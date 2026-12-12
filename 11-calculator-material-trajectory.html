@@ -975,6 +975,22 @@
         var p = { B: si.B, t: si.thick, arr: arr, lam: arr === 'flat' ? 0 : si.lam, lamIn: lamInV, D: si.D, alpha: si.alpha, rho: si.rho, beta: si.beta,
                   Q: si.Q, H: si.H, d: si.dLast, lift: liftV };
         p.bs = beltSection(p);
+        /* On flat idlers all of the load sits in the surcharge heap above the belt. With no surcharge angle, or once the incline
+           reaches the surcharge angle, the standard incline reduction takes that heap to nothing and the belt carries no load. */
+        if (!(p.bs.flooded > 1e-7)) {
+            $('resultError').hidden = false;
+            $('resultError').textContent = p.beta <= 0 ?
+                'The belt cannot carry any load. On flat idlers all of the load sits in the heap above the belt, and with a surcharge angle of 0 deg ' +
+                'there is no heap. Enter the surcharge angle of the material, or use troughing idlers.' :
+                'The belt cannot carry any load. On flat idlers all of the load sits in the heap above the belt. The standard reduction for an ' +
+                (p.alpha < 0 ? 'decline' : 'incline') + ' takes that heap to nothing once the slope reaches the surcharge angle, here ' + deg(p.beta) +
+                ', so at ' + deg(Math.abs(p.alpha)) + ' none of the load stays on the belt. Reduce the slope below the surcharge angle, or use troughing idlers.';
+            $(p.beta <= 0 ? 'beta' : 'alpha').classList.add('is-invalid');
+            $('resultBody').hidden = true;
+            $('barValue').textContent = 'No load on the belt';
+            last = null;
+            return;
+        }
         p.hT = troughHeight(arr, p.lam, p.lamIn, p.B);                     /* up to the top of the outer rolls, for the drawing */
         p.depth = bl.depth;
         p.zNA = bl.zNA;
@@ -1052,6 +1068,14 @@
                 'A belt speed of at least ' + speed(vStd) + ' gives the standard edge distance.');
         }
         if (many && p.lamIn >= p.lam) { warn.push('The inner roll angle is not less than the outer roll angle.'); }
+        if (Math.abs(p.alpha) >= p.beta) {
+            warn.push('The conveyor ' + (p.alpha < 0 ? 'decline' : 'incline') + ' of ' + deg(Math.abs(p.alpha)) + ' is at or above the surcharge angle of ' + deg(p.beta) +
+                ', so the load keeps no heap above the belt edges' + (arr === 'flat' ? '' : ' and lies level in the trough') +
+                '. Check that the material can be carried at this slope without sliding back.');
+        } else if (arr === 'flat' && Math.abs(p.alpha) > 0.5 * p.beta) {
+            warn.push('On flat idlers the slope of ' + deg(Math.abs(p.alpha)) + ' takes away much of the heap the load sits in (surcharge angle ' + deg(p.beta) +
+                '), so the belt carries little. Troughing idlers carry far more at this slope.');
+        }
         if (!r.tangent && phiDeg > 20) {
             warn.push('The load wraps ' + deg(phiDeg) + ' past the top before it leaves. At low discharge speeds wet or sticky material leaves later and falls closer to the pulley than shown.');
         }
