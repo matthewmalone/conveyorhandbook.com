@@ -43,7 +43,7 @@
         ['08-calculator-stockpile-capacity.html', 'Calculator 8', 'Stockpile Capacity', 'Capacity of six pile shapes, live and dead capacity over the reclaim feeders, and stacking and reclaim times.', 'stockpile'],
         ['09-calculator-belt-rating-converter.html', 'Calculator 9', 'Belt Rating Converter', 'Belt ratings in kN/m and PIW, equivalent classes across carcasses, allowable tensions, and cover thickness and grade.', 'convert'],
         ['10-calculator-belt-pull.html', 'Calculator 10', 'Belt Pull', 'Winch or drive pull through each section, staged pulling, least back tension, let-off brake torque and clamp loads.', 'pull'],
-        ['11-calculator-material-trajectory.html', 'Calculator 11', 'Material Trajectory', 'Discharge point, burden depth and stream trajectories to scale, throw and impact at the receiving belt, spillage check and DXF export.', 'trajectory']
+        ['11-calculator-material-trajectory.html', 'Calculator 11', 'Material Trajectory', 'Discharge point, load cross-section and stream trajectories to scale, throw and impact at the receiving belt, spillage check and DXF export.', 'trajectory']
     ];
 
     /* Icons: 24 x 24 line drawings in two colours. The outline is dark and the parts with class "r" are red

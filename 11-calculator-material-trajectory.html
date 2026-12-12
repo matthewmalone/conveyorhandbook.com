@@ -4,18 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculator 11 Material Trajectory – Modern Conveyor Handbook</title>
-    <meta name="description" content="Material trajectory calculator: discharge point at the head pulley, upper, centre of mass and belt-side trajectories drawn to scale, throw, stream width, impact speed and impact angle at the receiving belt, with a belt speed slider, edge distance and spillage check, and DXF export.">
+    <meta name="description" content="Material trajectory calculator: discharge point at the head pulley, load cross-section on the last idler set and leaving the pulley, full or half trough pulley, upper, centre of mass and belt-side trajectories drawn to scale, throw, stream width, impact speed and impact angle at the receiving belt, with a belt speed slider, edge distance and spillage check, and DXF export.">
     <meta name="author" content="Matthew Malone">
     <link rel="canonical" href="https://www.conveyorhandbook.com/11-calculator-material-trajectory.html">
 
     <meta property="og:type" content="article">
     <meta property="og:title" content="Calculator 11 Material Trajectory – Modern Conveyor Handbook">
-    <meta property="og:description" content="Material trajectory calculator: discharge point at the head pulley, upper, centre of mass and belt-side trajectories drawn to scale, throw, stream width, impact speed and impact angle at the receiving belt, with a belt speed slider, edge distance and spillage check, and DXF export.">
+    <meta property="og:description" content="Material trajectory calculator: discharge point at the head pulley, load cross-section on the last idler set and leaving the pulley, full or half trough pulley, upper, centre of mass and belt-side trajectories drawn to scale, throw, stream width, impact speed and impact angle at the receiving belt, with a belt speed slider, edge distance and spillage check, and DXF export.">
     <meta property="og:url" content="https://www.conveyorhandbook.com/11-calculator-material-trajectory.html">
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-12-12T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-12T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-13T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -25,7 +25,7 @@
 
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Calculator 11 Material Trajectory – Modern Conveyor Handbook">
-    <meta name="twitter:description" content="Material trajectory calculator: discharge point at the head pulley, upper, centre of mass and belt-side trajectories drawn to scale, throw, stream width, impact speed and impact angle at the receiving belt, with a belt speed slider, edge distance and spillage check, and DXF export.">
+    <meta name="twitter:description" content="Material trajectory calculator: discharge point at the head pulley, load cross-section on the last idler set and leaving the pulley, full or half trough pulley, upper, centre of mass and belt-side trajectories drawn to scale, throw, stream width, impact speed and impact angle at the receiving belt, with a belt speed slider, edge distance and spillage check, and DXF export.">
 
     <link rel="icon" type="image/svg+xml" href="ico/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="ico/favicon-32x32.png">
@@ -39,13 +39,13 @@
             {
                 "@type": "TechArticle",
                 "headline": "Calculator 11 Material Trajectory",
-                "description": "Material trajectory calculator: discharge point at the head pulley, upper, centre of mass and belt-side trajectories drawn to scale, throw, stream width, impact speed and impact angle at the receiving belt, with a belt speed slider, edge distance and spillage check, and DXF export.",
+                "description": "Material trajectory calculator: discharge point at the head pulley, load cross-section on the last idler set and leaving the pulley, full or half trough pulley, upper, centre of mass and belt-side trajectories drawn to scale, throw, stream width, impact speed and impact angle at the receiving belt, with a belt speed slider, edge distance and spillage check, and DXF export.",
                 "author": { "@type": "Person", "name": "Matthew Malone" },
                 "copyrightYear": "2026",
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-12-12",
-                "dateModified": "2026-12-12",
+                "dateModified": "2026-12-13",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/11-calculator-material-trajectory.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -111,6 +111,10 @@
         .calc-drawing svg { display: block; width: 100%; overflow: visible; }
         .calc-drawing text { font-size: 12px; fill: var(--bs-secondary-color); font-variant-numeric: tabular-nums; }
         .calc-drawing text.calc-on-fill { fill: #212529; paint-order: stroke; stroke: rgba(255, 255, 255, 0.85); stroke-width: 3px; }
+        .calc-xs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.5rem; row-gap: 1rem; }
+        @media (max-width: 575.98px) {
+            .calc-xs { grid-template-columns: minmax(0, 1fr); }
+        }
         .calc-tip {
             position: absolute;
             z-index: 5;
@@ -182,7 +186,7 @@
 
     <section id="calculator-11-material-trajectory">
         <h1 class="mb-3">1. Calculator 11. Material Trajectory</h1>
-        <p>Finds where the load leaves the head pulley and the path of the material stream, drawn to scale, with the throw, the width of the stream either side of the centre of mass, and the impact speed and impact angle at the receiving belt. Drag the belt speed slider over the drawing to see the trajectory change, and download the drawing as a DXF file. A warning shows when the load reaches the belt edges and spills at the chosen speed.</p>
+        <p>Finds where the load leaves the head pulley and the path of the material stream, drawn to scale, with the throw, the width of the stream either side of the centre of mass, and the impact speed and impact angle at the receiving belt. The load cross-section is shown on the last idler set (flat, 2, 3, 4 or 5-roll) and as it leaves the pulley. The head pulley can sit level with the bottom of the trough (full trough), half the trough depth above it (half trough) or anywhere between. Drag the belt speed slider over the drawing to see the trajectory change, and download the drawing as a DXF file. A warning shows when the load reaches the belt edges and spills at the chosen speed.</p>
         <noscript><div class="alert alert-warning">This calculator needs JavaScript.</div></noscript>
     </section>
 
@@ -227,12 +231,21 @@
                     <option value="flat">Flat (1 roll)</option>
                     <option value="two">2-roll</option>
                     <option value="three" selected>3-roll</option>
+                    <option value="four">4-roll</option>
+                    <option value="five">5-roll</option>
                 </select>
             </div>
             <div class="calc-row" data-show="trough">
-                <label for="lam">Troughing angle<span class="calc-hint" id="lam-hint"></span></label>
+                <label for="lam"><span id="lam-label">Troughing angle</span><span class="calc-hint" id="lam-hint"></span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="lam" data-kind="deg" min="0" step="any" value="35">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="inner" hidden>
+                <label for="lamIn">Inner roll angle<span class="calc-hint" id="lamIn-hint"></span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="lamIn" data-kind="deg" min="0" step="any" value="20">
                     <span class="input-group-text">deg</span>
                 </div>
             </div>
@@ -244,10 +257,32 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="alpha">Incline at the head pulley<span class="calc-hint">Angle of the belt as it reaches the head pulley. Enter a negative value for a decline.</span></label>
+                <label for="alpha">Conveyor incline at the head end<span class="calc-hint">Slope of the idlers approaching the head pulley. Enter a negative value for a decline.</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="alpha" data-kind="deg" step="any" value="0">
                     <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="dLast">Last idler set to the pulley centreline<span class="calc-hint">Distance along the conveyor from the last idler set before the head pulley to the pulley centre</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="dLast" data-kind="mm" min="0" step="any" value="1500">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="trough">
+                <label for="pos">Head pulley position<span class="calc-hint">Sets the pulley lift below</span></label>
+                <select class="form-select" id="pos">
+                    <option value="full" selected>Full trough, 0%</option>
+                    <option value="half">Half trough, 50%</option>
+                    <option value="other">Other (enter the percentage)</option>
+                </select>
+            </div>
+            <div class="calc-row" data-show="trough">
+                <label for="liftPct">Pulley lift, share of the trough height<span class="calc-hint" id="lift-hint"></span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="liftPct" data-kind="pct" step="any" value="0">
+                    <span class="input-group-text">%</span>
                 </div>
             </div>
             <h3 class="h5 calc-group">Material</h3>
@@ -301,7 +336,22 @@
                     <output class="calc-num" id="vSlideOut" for="vSlide"></output>
                 </div>
                 <div class="calc-drawing" id="drawing"></div>
-                <p class="small text-body-secondary mt-2 mb-0">The stream is drawn without air drag, adhesion or cohesion. Fine, light or sticky materials fall shorter than shown and can leave the belt later.</p>
+                <p class="small text-body-secondary mt-2 mb-0">The stream is drawn without air drag, adhesion or cohesion. Fine, light or sticky materials fall shorter than shown and can leave the belt later. On troughing idlers the thin line from the top of the wing roll is the belt edge, the dash-dot line is the belt line (the neutral axis of the troughed belt), and the burden is drawn on the centre of the belt.</p>
+            </figure>
+            <figure class="mt-4 mb-3">
+                <figcaption class="small fw-semibold mb-2">Load Cross-Section, Looking Along the Belt</figcaption>
+                <div class="calc-xs">
+                    <div>
+                        <p class="small mb-1">On the last idler set</p>
+                        <div class="calc-drawing" id="xsTrough"></div>
+                    </div>
+                    <div>
+                        <p class="small mb-1">Leaving the head pulley</p>
+                        <div class="calc-drawing" id="xsFlat"></div>
+                        <p class="small mt-1 mb-0" id="xsNote" hidden></p>
+                    </div>
+                </div>
+                <p class="small text-body-secondary mt-2 mb-0">Each part of the load stays on the part of the belt beneath it as the trough flattens on the way to the pulley, so the load spreads across the flat belt without changing its cross-section.</p>
             </figure>
             <div class="calc-tip" id="tip" hidden></div>
             <div class="calc-export d-flex flex-wrap gap-2 mb-4">
@@ -350,7 +400,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-12-12">12 December 2026</time><br>
-        Updated <time datetime="2026-12-12">12 December 2026</time><br>
+        Updated <time datetime="2026-12-13">13 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -361,11 +411,14 @@
 <script>
 /* Calculator 11 Material Trajectory. Plain JavaScript; every value is held in SI units (m, m/s, kg/m3, t/h, deg).
    The load cross-section A = Q / (3.6 v rho) sets the edge distance on the troughed belt (spillage once it reaches zero).
-   At the head pulley the belt is flat and the load lies across the same loaded width b = B - 2c with a parabolic surface,
-   so its depth at the belt centre is 1.5 A / b and its centre of mass sits 0.4 of that depth above the belt. The load turns
-   with the pulley at the belt's angular speed w, so a layer at radius R leaves at the tangent point when w^2 R / g reaches
-   cos(incline), and otherwise where w^2 R / g = cos(angle past the top): the upper surface first, the belt side last.
-   Each layer then follows a free-fall parabola. Air drag, adhesion and cohesion are not included. */
+   As the trough flattens between the last idler set and the head pulley, each vertical column of the load stays on the
+   strip of belt beneath it: on a roll at angle lambda its depth on the flat belt is its height times cos(lambda), which keeps
+   the cross-section. That flat-belt profile gives the depth at the belt centre and the height of the centre of mass.
+   A raised pulley (a share of the trough height: 0% full trough, 50% half trough) lifts the belt over the distance from
+   the last idler set, so the belt meets the pulley at the conveyor incline plus that rise. The load turns with the pulley at the belt's angular speed w, so a layer at radius R
+   leaves at the tangent point when w^2 R / g reaches cos(belt angle), and otherwise where w^2 R / g = cos(angle past the
+   top): the upper surface first, the belt side last. Each layer then follows a free-fall parabola. Air drag, adhesion and
+   cohesion are not included. */
 (function () {
     'use strict';
     var G = 9.81;
@@ -491,7 +544,7 @@
     /* ── Formatting ── */
     function num(v, dp) {
         if (Math.abs(v) < 0.5 * Math.pow(10, -dp)) { v = 0; }
-        return v.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+        return v.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp }).replace(/^-/, '\u2212');
     }
     function pair(a, b) { return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']'; }
     function first(text) { return text.split(' [')[0]; }
@@ -547,6 +600,14 @@
         }
     }
 
+    /* Pulley lift as a share of the trough height: 0% for a full trough pulley, 50% for a half trough pulley */
+    var posSel = $('pos'), LIFT_PCT = { full: 0, half: 50 };
+    function fillLift() { if (posSel.value in LIFT_PCT) { setSI('liftPct', LIFT_PCT[posSel.value]); } }
+    function matchLift() {
+        var v = si.liftPct;
+        posSel.value = Math.abs(v) < 1e-9 ? 'full' : Math.abs(v - 50) < 1e-9 ? 'half' : 'other';
+    }
+
     /* ── Belt speed slider ── */
     var slide = $('vSlide'), slideOut = $('vSlideOut');
     function slideRange() {
@@ -560,14 +621,28 @@
         if (isFinite(si.v)) { slide.value = String(fromSI('speed', si.v)); }
     }
 
-    /* ── Belt cross-section on the troughing idlers: standard roll lengths for the belt width, 10 mm roll gaps ── */
+    /* ── Belt cross-section on the troughing idlers: standard roll lengths for the belt width, 10 mm roll gaps ──
+       The same tables and roll sets as Calculator 3. All rolls in a set are the same length; 4-roll sets take a length between
+       the 3-roll and 5-roll values. */
     var ROLLS = {
         flat:  [[400, 500], [500, 600], [650, 750], [800, 950], [1000, 1150], [1200, 1400], [1400, 1600], [1600, 1800], [1800, 2000], [2000, 2200], [2200, 2500]],
         two:   [[400, 250], [500, 315], [650, 380], [800, 465], [1000, 600], [1200, 700], [1400, 800], [1600, 900], [1800, 1000], [2000, 1100], [2200, 1250], [2400, 1400], [2600, 1500]],
-        three: [[400, 160], [500, 200], [650, 250], [800, 315], [1000, 380], [1200, 465], [1400, 530], [1600, 600], [1800, 670], [2000, 750], [2200, 800], [2400, 900], [2600, 950]]
+        three: [[400, 160], [500, 200], [650, 250], [800, 315], [1000, 380], [1200, 465], [1400, 530], [1600, 600], [1800, 670], [2000, 750], [2200, 800], [2400, 900], [2600, 950]],
+        five:  [[800, 165], [1000, 205], [1200, 250], [1400, 290], [1600, 340], [1800, 380], [2000, 420], [2200, 460], [2400, 500], [2600, 540]]
     };
-    var ARR_DEFAULT_ANGLE = { two: 20, three: 35 };
-    var ARR_HINT = { two: 'Typically 10 to 30 deg', three: 'Typically 20 to 45 deg' };
+    var ARR_DEFAULT_ANGLE = { two: 20, three: 35, four: 45, five: 45 };
+    var ARR_DEFAULT_INNER = { four: 15, five: 20 };
+    var ARR_HINT = {
+        two: 'Typically 10 to 30 deg',
+        three: 'Typically 20 to 45 deg',
+        four: 'Angle of the outer rolls, typically 40 to 60 deg',
+        five: 'Angle of the outer rolls, typically 45 to 60 deg'
+    };
+    var INNER_HINT = {
+        four: 'Angle of the two inner rolls, typically 10 to 20 deg. A third of the outer roll angle gives an evenly curved garland.',
+        five: 'Angle of the inner wing rolls, typically 20 to 30 deg. Half the outer roll angle gives an evenly curved garland.'
+    };
+    function multi(arr) { return arr === 'four' || arr === 'five'; }
     function round5(x) { return Math.round(x / 5) * 5; }
     function tableRoll(key, B) {     /* roll length (mm) from the table, interpolated, or in proportion beyond its ends */
         var t = ROLLS[key], n = t.length;
@@ -578,15 +653,40 @@
         }
         return NaN;
     }
-    function stdRoll(arr, Bm) { return round5(tableRoll(arr, Bm * 1000)) / 1000; }
-    function stdClear(B) { return B <= 2.0 ? 0.05 * B + 0.025 : 0.125; }
-    /* Roll-top profile from the belt centre outwards as [length, angle deg]; the belt bends midway across each roll gap */
-    function profile(arr, lam, l, g) {
-        var h = g / 2;
-        if (arr === 'flat') { return [[l / 2, 0]]; }
-        if (arr === 'two') { return [[h + l, lam]]; }
-        return [[l / 2 + h, 0], [h + l, lam]];
+    function stdRoll(arr, Bm) {      /* standard roll length (m) for the belt width, to the nearest 5 mm */
+        var B = Bm * 1000;
+        if (arr === 'four') { return round5((3 * tableRoll('three', B) + 5 * tableRoll('five', B)) / 8) / 1000; }
+        return round5(tableRoll(arr, B)) / 1000;
     }
+    function stdClear(B) { return B <= 2.0 ? 0.05 * B + 0.025 : 0.125; }
+    /* Roll-top profile (the underside of the belt) from the centre outwards as [length, angle deg], and the right-hand rolls under
+       it, each placed by its top inner corner. The belt bends midway across each roll gap. Rolls that meet at the belt centre
+       (2 and 4-roll sets) take half the gap each side. lamIn is the inner roll angle of 4 and 5-roll sets. */
+    function rollSet(arr, lam, lamIn, l, g) {
+        var h = g / 2;
+        function dir(a) { var r = a * Math.PI / 180; return [Math.cos(r), Math.sin(r)]; }
+        var ci = { x: -l / 2, y: 0, a: 0, len: l, centre: true };
+        if (arr === 'flat') { return { segs: [[l / 2, 0]], rolls: [ci] }; }
+        if (arr === 'two') {
+            var u2 = dir(lam);
+            return { segs: [[h + l, lam]], rolls: [{ x: h * u2[0], y: h * u2[1], a: lam, len: l }] };
+        }
+        if (arr === 'four') {
+            var u4 = dir(lamIn), v4 = dir(lam), s1 = h + l + h;
+            return { segs: [[s1, lamIn], [h + l, lam]],
+                     rolls: [{ x: h * u4[0], y: h * u4[1], a: lamIn, len: l },
+                             { x: s1 * u4[0] + h * v4[0], y: s1 * u4[1] + h * v4[1], a: lam, len: l }] };
+        }
+        var b1 = l / 2 + h;
+        if (arr === 'three') {
+            var u3 = dir(lam);
+            return { segs: [[b1, 0], [h + l, lam]], rolls: [ci, { x: b1 + h * u3[0], y: h * u3[1], a: lam, len: l }] };
+        }
+        var ui = dir(lamIn), uo = dir(lam), b2 = [b1 + (l + g) * ui[0], (l + g) * ui[1]];
+        return { segs: [[b1, 0], [l + g, lamIn], [h + l, lam]],
+                 rolls: [ci, { x: b1 + h * ui[0], y: h * ui[1], a: lamIn, len: l }, { x: b2[0] + h * uo[0], y: b2[1] + h * uo[1], a: lam, len: l }] };
+    }
+    function profile(arr, lam, lamIn, l, g) { return rollSet(arr, lam, lamIn, l, g).segs; }
     function walk(segs, s) {               /* profile points over a developed half-length s; the last segment extends if needed */
         var pts = [[0, 0]], x = 0, y = 0, rem = s;
         for (var i = 0; i < segs.length && rem > 1e-12; i++) {
@@ -632,7 +732,7 @@
         return Math.sqrt((cd * cd - cb * cb) / (1 - cb * cb));
     }
     function beltSection(p) {
-        var l = stdRoll(p.arr, p.B), segs = profile(p.arr, p.lam, l, 0.01), f = surchargeFactor(Math.abs(p.alpha), p.beta);
+        var l = stdRoll(p.arr, p.B), segs = profile(p.arr, p.lam, p.lamIn, l, 0.01), f = surchargeFactor(Math.abs(p.alpha), p.beta);
         function areaAt(c) { var s = section(p.B, segs, p.t, c, p.beta); return s.A - s.A1 * (1 - f); }
         return { l: l, areaAt: areaAt, flooded: areaAt(0), std: areaAt(stdClear(p.B)) };
     }
@@ -648,14 +748,87 @@
         return (lo + hi) / 2;
     }
 
+    /* Height of the top of the outer rolls above the bottom of the trough (0 on flat idlers), for the drawing */
+    function troughHeight(arr, lam, lamIn, B) {
+        if (arr === 'flat') { return 0; }
+        return profile(arr, lam, lamIn, stdRoll(arr, B), 0.01).reduce(function (y, sg) { return y + sg[0] * Math.sin(sg[1] * Math.PI / 180); }, 0);
+    }
+    /* The troughed belt on the idlers, above the bottom of the trough: its trough depth at the belt edges, and its belt line, the
+       neutral axis, at the mean height of the belt across its width (just under a third of the trough depth on 3-roll idlers) */
+    function beltLine(arr, lam, lamIn, B) {
+        if (arr === 'flat') { return { depth: 0, zNA: 0 }; }
+        var pts = walk(profile(arr, lam, lamIn, stdRoll(arr, B), 0.01), B / 2), len = 0, mom = 0;
+        for (var i = 0; i < pts.length - 1; i++) {
+            var dx = pts[i + 1][0] - pts[i][0], dy = pts[i + 1][1] - pts[i][1], l = Math.sqrt(dx * dx + dy * dy);
+            len += l;
+            mom += l * (pts[i][1] + pts[i + 1][1]) / 2;
+        }
+        return { depth: pts[pts.length - 1][1], zNA: len > 0 ? mom / len : 0 };
+    }
+    /* Nominal idler roll diameter for the drawings */
+    function rollDia(B) { return B <= 0.65 ? 0.102 : B <= 1.0 ? 0.127 : B <= 1.6 ? 0.152 : B <= 2.2 ? 0.178 : 0.194; }
+    /* The belt line from the last idler set to the head pulley, in the conveyor's own frame (x along the idlers, y square to them,
+       pulley centre at the origin): it leaves the last idler set at (-d, Rp - rel), where rel is the height of the pulley top above
+       the belt line there, and meets the pulley on the tangent from that point. The belt is flat on the pulley, so the whole belt
+       meets it along this line's direction. Returns its rise in radians, or NaN where the last idler set is inside the pulley. */
+    function transitionRise(Rp, d, rel) {
+        var qx = -d, qy = Rp - rel, dist = Math.sqrt(qx * qx + qy * qy);
+        if (!(dist > Rp * 1.0001)) { return NaN; }
+        return Math.atan2(qy, qx) - Math.acos(Rp / dist) - Math.PI / 2;
+    }
+
+    /* ── The load cross-section: on the last idler set, and on the flat belt leaving the pulley ──
+       The load fills the trough over the loaded width with a parabolic surcharge on top. Each vertical column of it stays
+       on the strip of belt beneath it as the belt flattens, so its depth on the flat belt is its height times the cosine of
+       the belt slope under it. Where one roll meets the next the depth steps down over a few millimetres, as the belt bends
+       across the roll gap. No smoothing: the depth at the centre and the centre of mass come straight from this profile. */
+    function loadShape(p, A, c) {
+        var segs = profile(p.arr, p.lam, p.lamIn, p.bs.l, 0.01), half = Math.max(1e-4, (p.B - 2 * c) / 2);
+        var top = offsetTop(walk(segs, half), p.t), e = top[top.length - 1], w = 2 * e[0];
+        var hs = surchargeFactor(Math.abs(p.alpha), p.beta) * w * Math.tan(p.beta * Math.PI / 180) / 4;
+        function yTop(x) { var q = w > 0 ? 2 * x / w : 0; return e[1] + hs * (1 - q * q); }
+        var raw = [], run = 0, i, j;
+        for (i = 0; i < top.length - 1; i++) {
+            var a0 = top[i], a1 = top[i + 1], dx = a1[0] - a0[0], dy = a1[1] - a0[1], len = Math.sqrt(dx * dx + dy * dy);
+            if (len < 1e-9) { continue; }
+            var cs = dx / len;
+            if (!raw.length) { raw.push([0, Math.max(0, (yTop(a0[0]) - a0[1]) * cs)]); }
+            for (j = 1; j <= 100; j++) {
+                var f = j / 100;
+                raw.push([run + len * f, Math.max(0, (yTop(a0[0] + dx * f) - (a0[1] + dy * f)) * cs)]);
+            }
+            run += len;
+        }
+        /* onto the loaded half-width of the flat belt, on an even grid, keeping the area */
+        var kx = half / run, M = 400, sg = [], dg = [], k = 0;
+        for (i = 0; i <= M; i++) {
+            var x = half * i / M;
+            while (k < raw.length - 2 && raw[k + 1][0] * kx < x) { k++; }
+            var x0 = raw[k][0] * kx, x1 = raw[k + 1][0] * kx, t = x1 > x0 ? Math.min(1, Math.max(0, (x - x0) / (x1 - x0))) : 0;
+            sg.push(x);
+            dg.push((raw[k][1] + (raw[k + 1][1] - raw[k][1]) * t) / kx);
+        }
+        /* area and first moment of the half profile, exact for straight lines between the grid points */
+        var ar = 0, mom = 0;
+        for (i = 0; i < M; i++) {
+            var ds = sg[i + 1] - sg[i], d0 = dg[i], d1 = dg[i + 1];
+            ar += (d0 + d1) / 2 * ds;
+            mom += (d0 * d0 + d0 * d1 + d1 * d1) / 6 * ds;
+        }
+        var scale = ar > 0 ? A / 2 / ar : 0;           /* the sampling keeps the area to well within 0.1 %; this closes it */
+        var dd = dg.map(function (v) { return v * scale; });
+        return { segs: segs, top: top, e: e, w: w, hs: hs, yTop: yTop, half: half, s: sg, d: dd,
+                 h: dd[0], ycg: ar > 0 ? mom * scale / ar : 0, hTrough: yTop(0) - top[0][1], areaErr: ar > 0 ? 2 * ar / A - 1 : 0 };
+    }
+
     /* ── Discharge model ── */
     function model(p, v) {
         var Rp = p.D / 2, Rb = Rp + p.t;
         var Aq = p.Q / (3.6 * v * p.rho), spill = Aq >= p.bs.flooded;
         var A = spill ? p.bs.flooded : Aq;            /* the belt carries no more than its flooded cross-section */
-        var c = edgeFor(p.bs, A, p.B), b = p.B - 2 * c, h = 1.5 * A / b;
-        var Rc = Rb + 0.4 * h, Ru = Rb + h, w = v / Rb;
-        var a = p.alpha * Math.PI / 180, ca = Math.cos(a), yr = -p.H;
+        var c = edgeFor(p.bs, A, p.B), b = p.B - 2 * c, sh = loadShape(p, A, c), h = sh.h;
+        var Rc = Rb + sh.ycg, Ru = Rb + h, w = v / Rb;
+        var a = p.alphaEff * Math.PI / 180, ca = Math.cos(a), yr = -p.H;
         /* a layer at radius R moves at w R, so its v^2 / (g R) is w^2 R / g: it leaves at the tangent point once that reaches
            cos(incline), and otherwise where it equals the cosine of the angle past the top. Outer layers leave first. */
         function release(R) {
@@ -677,7 +850,7 @@
             return l;
         }
         var L = { up: layer(Ru), cg: layer(Rc), lo: layer(Rb) };
-        return { v: v, Rp: Rp, Rb: Rb, Aq: Aq, A: A, spill: spill, c: c, b: b, h: h, Rc: Rc, Ru: Ru, w: w, vc: w * Rc,
+        return { v: v, Rp: Rp, Rb: Rb, Aq: Aq, A: A, spill: spill, c: c, b: b, h: h, sh: sh, Rc: Rc, Ru: Ru, w: w, vc: w * Rc,
                  ratio: L.cg.ratio, a: a, ca: ca, tangent: L.cg.tangent, phi: L.cg.phi, phiC: -a, yr: yr, L: L };
     }
     /* lowest belt speed at which a condition holds, by bisection (the condition must hold at the top of the range) */
@@ -747,8 +920,20 @@
     var last = null;
     function compute(fromSlider) {
         var m = material(), arr = $('arr').value;
+        var many = multi(arr), lamInV = many ? si.lamIn : 0;
         form.querySelectorAll('[data-show="trough"]').forEach(function (e) { e.hidden = arr === 'flat'; });
-        if (arr !== 'flat') { $('lam-hint').textContent = 'Standard roll lengths for the belt width. ' + ARR_HINT[arr] + '.'; }
+        form.querySelectorAll('[data-show="inner"]').forEach(function (e) { e.hidden = !many; });
+        $('lam-label').textContent = many ? 'Outer roll angle' : 'Troughing angle';
+        if (arr !== 'flat') {
+            $('lam-hint').textContent = (arr === 'four' ? 'A typical roll length' : 'Standard roll lengths') + ' for the belt width. ' + ARR_HINT[arr] + '.';
+        }
+        if (many) { $('lamIn-hint').textContent = INNER_HINT[arr]; }
+        var bl = arr !== 'flat' && isFinite(si.B) && isFinite(si.lam) && isFinite(lamInV) ? beltLine(arr, si.lam, lamInV, si.B) : { depth: 0, zNA: 0 };
+        if (bl.depth > 0) {
+            $('lift-hint').textContent = 'Height of the pulley top above the bottom of the trough on the idlers, as a share of the trough depth of ' +
+                first(mm(bl.depth)) + ' from the centre of the belt to its edges. 0% is a full trough pulley and 50% a half trough pulley.' +
+                (isFinite(si.liftPct) ? ' This lift is ' + first(mm(si.liftPct / 100 * bl.depth)) + '.' : '');
+        }
         $('rho-hint').textContent = m ? 'Typically ' + range([m[1], m[2]], function (x) { return num(x, 0); }) + ' kg/m3 [' +
             range([m[1], m[2]], function (x) { return num(x * 0.06242796, 0); }) + ' lb/ft3]' : 'From a test of the material';
         $('beta-hint').textContent = m ? 'Typically ' + range([m[3], m[4]], function (x) { return num(x, 0) + ' deg'; }) :
@@ -764,9 +949,14 @@
         need('v', fin('v') && si.v >= 0.1 && si.v <= 15, 'belt speed (' + first(speed(0.1)) + ' to ' + first(speed(15)) + ')');
         need('B', fin('B') && si.B >= 0.3 && si.B <= 4, 'belt width (' + first(mm(0.3)) + ' to ' + first(mm(4)) + ')');
         need('thick', fin('thick') && si.thick >= 0 && si.thick <= 0.08, 'belt thickness (0 to ' + first(mm(0.08)) + ')');
-        if (arr !== 'flat') { need('lam', fin('lam') && si.lam > 0 && si.lam <= 60, 'troughing angle (above 0 and up to 60 deg)'); }
+        if (arr !== 'flat') { need('lam', fin('lam') && si.lam > 0 && si.lam < 80, (many ? 'outer roll angle' : 'troughing angle') + ' (above 0 and below 80 deg)'); }
+        if (many) { need('lamIn', fin('lamIn') && si.lamIn > 0 && si.lamIn < 80, 'inner roll angle (above 0 and below 80 deg)'); }
         need('D', fin('D') && si.D >= 0.1 && si.D <= 3, 'head pulley diameter (' + first(mm(0.1)) + ' to ' + first(mm(3)) + ')');
-        need('alpha', fin('alpha') && si.alpha >= -30 && si.alpha <= 30, 'incline at the head pulley (-30 to 30 deg)');
+        need('alpha', fin('alpha') && si.alpha >= -30 && si.alpha <= 30, 'conveyor incline (-30 to 30 deg)');
+        if (arr !== 'flat') { need('liftPct', fin('liftPct') && si.liftPct >= -50 && si.liftPct <= 100, 'pulley lift (-50 to 100% of the trough height)'); }
+        var liftV = arr === 'flat' ? 0 : si.liftPct / 100 * bl.depth;
+        need('dLast', fin('dLast') && si.dLast <= 20 && (!fin('D') || (si.dLast >= si.D / 2 + 0.05 && (!isFinite(liftV) || isFinite(transitionRise(si.D / 2, si.dLast, liftV - bl.zNA))))),
+             'distance from the last idler set (more than the pulley radius, up to ' + first(mm(20)) + ')');
         need('rho', fin('rho') && si.rho > 0, 'bulk density');
         need('beta', fin('beta') && si.beta >= 0 && si.beta < 45, 'surcharge angle (0 to 45 deg)');
         need('Q', fin('Q') && si.Q > 0, 'throughput');
@@ -782,20 +972,36 @@
         $('resultError').hidden = true;
         $('resultBody').hidden = false;
 
-        var p = { B: si.B, t: si.thick, arr: arr, lam: arr === 'flat' ? 0 : si.lam, D: si.D, alpha: si.alpha, rho: si.rho, beta: si.beta, Q: si.Q, H: si.H };
+        var p = { B: si.B, t: si.thick, arr: arr, lam: arr === 'flat' ? 0 : si.lam, lamIn: lamInV, D: si.D, alpha: si.alpha, rho: si.rho, beta: si.beta,
+                  Q: si.Q, H: si.H, d: si.dLast, lift: liftV };
         p.bs = beltSection(p);
+        p.hT = troughHeight(arr, p.lam, p.lamIn, p.B);                     /* up to the top of the outer rolls, for the drawing */
+        p.depth = bl.depth;
+        p.zNA = bl.zNA;
+        p.rise = transitionRise(p.D / 2, p.d, p.lift - p.zNA) * 180 / Math.PI;     /* deg, the belt line's rise over the transition */
+        p.alphaEff = p.alpha + p.rise;                                     /* belt angle where it meets the pulley */
         var r = model(p, si.v), L = r.L, phiDeg = r.phi * 180 / Math.PI;
         var cStd = stdClear(p.B);
         var vTan = lowestSpeed(p, function (q) { return q.tangent; });
         var vTanAll = Math.sqrt(G * r.Rb * r.ca);                       /* the belt side leaves at the tangent point from this speed */
         var vStd = p.Q / (3.6 * p.rho * p.bs.std), vFlood = p.Q / (3.6 * p.rho * p.bs.flooded);
-        var arrText = arr === 'flat' ? 'Flat idlers' : (arr === 'two' ? '2-roll' : '3-roll') + ' idlers at ' + deg(p.lam);
+        var arrText = arr === 'flat' ? 'flat idlers' : { two: '2-roll', three: '3-roll', four: '4-roll', five: '5-roll' }[arr] + ' idlers at ' +
+            (many ? num(p.lamIn, p.lamIn % 1 ? 1 : 0) + ' / ' : '') + deg(p.lam);
 
         /* discharge */
         var d = [];
-        d.push(row('Discharge point of the centre of mass', where(phiDeg, r.tangent, p.alpha), 'table-primary fw-semibold',
+        d.push(row('Discharge point of the centre of mass', where(phiDeg, r.tangent, p.alphaEff), 'table-primary fw-semibold',
             r.tangent ? 'The load leaves the belt as soon as it reaches the pulley' : 'The load turns with the pulley until its weight can no longer hold it to the belt'));
-        d.push(row('Burden depth just before discharge', mm(r.h), 'fw-semibold', 'At the belt centre, spread across a loaded width of ' + mm(r.b) + ' on the flat belt at the pulley'));
+        d.push(row('Burden depth just before discharge', mm(r.h), 'fw-semibold', 'At the belt centre, with the load spread across ' + mm(r.b) +
+            ' of the flat belt at the pulley.' + (arr === 'flat' ? '' : ' On the last idler set it is ' + mm(r.sh.hTrough) + ' deep at the centre' +
+            (Math.abs(r.sh.hTrough - r.h) > 5e-4 ? ', and the load spreads a little as the trough flattens.' : '.'))));
+        d.push(row('Centre of mass above the belt', mm(r.sh.ycg), 'fw-semibold', 'From the load cross-section on the flat belt at the pulley'));
+        var blNote = arr === 'flat' ? '' : ' The belt line, the neutral axis of the troughed belt, runs ' + mm(p.zNA) + ' above the bottom of the trough, and the pulley top is ' +
+            mm(p.lift) + ' above them.';
+        var riseNote = (Math.abs(p.rise) < 0.05 ? 'The same as the conveyor incline.' :
+            'Conveyor incline ' + deg(p.alpha) + (p.rise > 0 ? ', plus ' : ', less ') + deg(Math.abs(p.rise)) + ' as the belt line ' + (p.rise > 0 ? 'rises ' : 'drops ') +
+            mm(Math.abs(p.lift - p.zNA)) + ' over the ' + mm(p.d) + ' from the last idler set to the pulley.') + blNote;
+        d.push(row('Belt angle where it meets the pulley', deg(p.alphaEff), 'fw-semibold', riseNote));
         var wid = Math.abs(L.up.x0 - L.lo.x0), side = function (x) { return mm(Math.abs(x)) + (x < -5e-4 ? ' behind' : ' ahead of'); };
         d.push(row('Horizontal width of the burden at discharge', mm(wid), 'fw-semibold',
             Math.max(Math.abs(L.up.x0), Math.abs(L.lo.x0)) < 5e-4 ? 'The burden leaves on the pulley centreline' :
@@ -807,12 +1013,13 @@
         d.push(row('Load cross-section', area(r.A), '', r.spill ? 'The throughput needs ' + area(r.Aq) + ' at this speed. The belt carries at most ' + area(r.A) + ' and the rest spills.' :
             'Throughput ' + qm(p.Q) + ' at ' + speed(r.v)));
         d.push(row('Discharge ratio, v² / (g R)', num(r.ratio, 2), '',
-            'At the centre of mass. The load leaves at the tangent point when this reaches cos(incline), ' + num(r.ca, 2)));
+            'At the centre of mass. The load leaves at the tangent point when this reaches the cosine of the belt angle, ' + num(r.ca, 2)));
         d.push(row('Belt speed for discharge at the tangent point', speed(vTan), '',
             'Centre of mass. The whole burden, belt side included, from ' + speed(vTanAll)));
-        d.push(row('Position of the centre of mass at discharge', mm(L.cg.x0) + ' ahead, ' + mm(L.cg.y0) + ' above', '', 'From the pulley centre'));
-        d.push(row('Radius to the centre of mass', mm(r.Rc), '', 'Pulley radius ' + mm(r.Rp) + ', belt ' + mm(p.t) + ', centre of mass ' + mm(0.4 * r.h) + ' above the belt'));
-        d.push(row('Speed of the centre of mass', speed(r.vc), '', 'Belt speed scaled by the radius'));
+        d.push(row('Position of the centre of mass at discharge', mm(Math.abs(L.cg.x0)) + (L.cg.x0 < -5e-4 ? ' behind, ' : ' ahead, ') + mm(L.cg.y0) + ' above', '',
+            'From the pulley centre'));
+        d.push(row('Radius to the centre of mass', mm(r.Rc), '', 'Pulley radius ' + mm(r.Rp) + ', belt ' + mm(p.t) + ', centre of mass ' + mm(r.sh.ycg) + ' above the belt'));
+        d.push(row('Speed of the centre of mass', speed(r.vc), '', 'The belt speed at the belt surface, scaled up by the radius'));
         $('disBody').innerHTML = d.join('');
 
         /* the stream: upper surface, centre of mass and belt side */
@@ -844,6 +1051,7 @@
             warn.push('The edge distance is ' + mm(r.c) + ' at this belt speed, below the standard ' + mm(cStd) + ', so spillage along the conveyor is likely. ' +
                 'A belt speed of at least ' + speed(vStd) + ' gives the standard edge distance.');
         }
+        if (many && p.lamIn >= p.lam) { warn.push('The inner roll angle is not less than the outer roll angle.'); }
         if (!r.tangent && phiDeg > 20) {
             warn.push('The load wraps ' + deg(phiDeg) + ' past the top before it leaves. At low discharge speeds wet or sticky material leaves later and falls closer to the pulley than shown.');
         }
@@ -856,8 +1064,11 @@
         /* notes written into the DXF file */
         var notes = ['MATERIAL TRAJECTORY. Calculator 11, Modern Conveyor Handbook (www.conveyorhandbook.com)',
             'Belt speed ' + speed(r.v) + '. Head pulley ' + mm(p.D) + '. Throughput ' + qm(p.Q) + '. Drop ' + mm(p.H) + '.',
-            'Discharge of the centre of mass: ' + where(phiDeg, r.tangent, p.alpha) + '. Burden depth ' + mm(r.h) + '.'];
-        last = { p: p, r: r, phiDeg: phiDeg, notes: notes, scene: buildScene(p, r, phiDeg) };
+            'Last idler set ' + mm(p.d) + ' from the pulley centre' + (arr === 'flat' ? '' : ', pulley lift ' + mm(p.lift) + ' (' + num(si.liftPct, 0) + '% of the ' +
+            mm(p.depth) + ' trough depth), belt line ' + mm(p.zNA) + ' above the bottom of the trough') +
+            '. Belt angle at the pulley ' + deg(p.alphaEff) + '.',
+            'Discharge of the centre of mass: ' + where(phiDeg, r.tangent, p.alphaEff) + '. Burden depth ' + mm(r.h) + ', centre of mass ' + mm(r.sh.ycg) + ' above the belt.'];
+        last = { p: p, r: r, phiDeg: phiDeg, notes: notes, scene: buildScene(p, r, phiDeg), sec: buildSections(p, r) };
         renderDrawing();
     }
 
@@ -865,37 +1076,97 @@
        poly: points; circle: centre and radius; mark: a dot; text: a point with an offset in text heights;
        dim: a dimension between two points, offset in text heights */
     function buildScene(p, r, phiDeg) {
-        var S = [], L = r.L, a = r.a;
-        var u = [Math.cos(a), Math.sin(a)];
+        var S = [], L = r.L, a = r.a, a0 = p.alpha * Math.PI / 180;
+        var u = [Math.cos(a), Math.sin(a)], n = [-u[1], u[0]], u0 = [Math.cos(a0), Math.sin(a0)], n0 = [-u0[1], u0[0]];
         function P(R, f) { return [R * Math.sin(f), R * Math.cos(f)]; }
-        function arc(R, f0, f1, n) { var o = []; for (var i = 0; i <= n; i++) { o.push(P(R, f0 + (f1 - f0) * i / n)); } return o; }
+        function arc(R, f0, f1, k) { var o = []; for (var i = 0; i <= k; i++) { o.push(P(R, f0 + (f1 - f0) * i / k)); } return o; }
         function add(q, d) { return [q[0] + d[0], q[1] + d[1]]; }
-        var Lapp = Math.max(1.5 * p.D, 0.6), back = [-u[0] * Lapp, -u[1] * Lapp];
-        var fc = r.phiC, fr = fc + Math.PI, yr = r.yr;
+        function mul(q, k) { return [q[0] * k, q[1] * k]; }
+        function lerp(q0, q1, f) { return [q0[0] + (q1[0] - q0[0]) * f, q0[1] + (q1[1] - q0[1]) * f]; }
+        function cf(x, y) { return add(mul(u0, x), mul(n0, y)); }            /* a point in the conveyor's frame */
+        /* a line offset to its left by t, mitred at the corners */
+        function offLine(pts, t) {
+            var nm = [], out = [], i;
+            for (i = 0; i < pts.length - 1; i++) {
+                var dx = pts[i + 1][0] - pts[i][0], dy = pts[i + 1][1] - pts[i][1], l = Math.sqrt(dx * dx + dy * dy);
+                nm.push([-dy / l, dx / l]);
+            }
+            out.push(add(pts[0], mul(nm[0], t)));
+            for (i = 1; i < pts.length - 1; i++) {
+                var m = add(nm[i - 1], nm[i]), ml2 = m[0] * m[0] + m[1] * m[1];
+                out.push(add(pts[i], mul(m, 2 * t / ml2)));
+            }
+            out.push(add(pts[pts.length - 1], mul(nm[nm.length - 1], t)));
+            return out;
+        }
+        var fc = r.phiC, fr = Math.PI - a0, yr = r.yr, sh = r.sh;
         var up = trajectory(L.up, yr, 80), cg = trajectory(L.cg, yr, 80), lo = trajectory(L.lo, yr, 80);
+        var d = p.d, stub = Math.max(0.3, 0.3 * d), yI = r.Rp - p.lift, rr = rollDia(p.B) / 2;
+        /* the carry strand (belt underside at the centre): along the idlers, off the last idler set and onto the pulley. Each strip
+           of the belt runs from its height on the last idler set to the pulley, leaving and arriving along the belt line, so the belt
+           line itself is straight and the belt meets the pulley flat. */
+        var Su = cf(-d - stub, yI), Qu = cf(-d, yI), Tu = P(r.Rp, fc);
+        function strip(z, end) {
+            var p0 = cf(-d, yI + z), dx = end[0] - p0[0], dy = end[1] - p0[1], Ls = Math.sqrt(dx * dx + dy * dy), o = [];
+            for (var i = 0; i <= 24; i++) {
+                var t = i / 24, t2 = t * t, t3 = t2 * t, h00 = 2 * t3 - 3 * t2 + 1, h10 = t3 - 2 * t2 + t, h01 = -2 * t3 + 3 * t2, h11 = t3 - t2;
+                o.push([h00 * p0[0] + (h10 + h11) * Ls * u[0] + h01 * end[0], h00 * p0[1] + (h10 + h11) * Ls * u[1] + h01 * end[1]]);
+            }
+            return o;
+        }
+        var centre = strip(0, Tu), line = [Su].concat(centre);
+
+        /* last idler set: a wing roll seen end on, the centre roll and a stand */
+        var lamR = p.lam * Math.PI / 180;
+        if (p.hT > 0) {
+            var yw0 = yI - 2 * rr, yw1 = yI + p.hT + rr * (1 - Math.cos(lamR));
+            S.push({ k: 'poly', pts: [cf(-d - rr, yw0), cf(-d + rr, yw0), cf(-d + rr, yw1), cf(-d - rr, yw1)], closed: true, layer: 'IDLERS',
+                     fill: '#f8f9fa', stroke: '#adb5bd', width: 0.75, tip: 'Wing roll of the last idler set, ' + first(mm(p.hT)) + ' trough height' });
+        }
+        var post = Math.max(0.05, Math.min(0.2, 0.5 * (yI - rr + r.Rp)));
+        S.push({ k: 'poly', pts: [cf(-d, yI - rr), cf(-d, yI - rr - post)], layer: 'IDLERS', stroke: '#868e96', width: 1 });
+        S.push({ k: 'poly', pts: [cf(-d - 1.4 * rr, yI - rr - post), cf(-d + 1.4 * rr, yI - rr - post)], layer: 'IDLERS', stroke: '#868e96', width: 1.5 });
+        S.push({ k: 'circle', c: cf(-d, yI - rr), r: rr, layer: 'IDLERS', fill: '#f1f3f5', stroke: '#868e96', width: 1,
+                 tip: 'Last idler set, ' + first(mm(d)) + ' from the pulley centre' });
 
         /* pulley, hub and centre lines */
         S.push({ k: 'circle', c: [0, 0], r: r.Rp, layer: 'PULLEY', fill: '#f1f3f5', stroke: '#868e96', width: 1,
-                 tip: 'Head pulley ' + first(mm(p.D)) + ' including lagging' });
+                 tip: 'Head pulley ' + first(mm(p.D)) + ' including lagging' + (p.lift ? ', ' + first(mm(p.lift)) + ' above the bottom of the trough on the idlers' : '') });
         S.push({ k: 'circle', c: [0, 0], r: Math.min(0.12 * p.D, 0.1), layer: 'PULLEY', fill: 'none', stroke: '#868e96', width: 1 });
         var cl = r.Rp * 0.3;
         S.push({ k: 'poly', pts: [[-cl, 0], [cl, 0]], layer: 'CENTRE', stroke: '#868e96', width: 0.75 });
         S.push({ k: 'poly', pts: [[0, -cl], [0, cl]], layer: 'CENTRE', stroke: '#868e96', width: 0.75 });
 
-        /* belt wrapped 180 deg round the pulley, carry strand in and return strand out at the incline */
-        var outer = [add(P(r.Rb, fc), back)].concat(arc(r.Rb, fc, fr, 72), [add(P(r.Rb, fr), back)]);
-        var inner = [add(P(r.Rp, fc), back)].concat(arc(r.Rp, fc, fr, 72), [add(P(r.Rp, fr), back)]);
+        /* belt: carry strand onto the pulley, round it and back along the conveyor */
+        var retEnd = function (R) { return add(P(R, fr), mul(u0, -(d + stub))); };
+        var outer = offLine(line, p.t).concat(arc(r.Rb, fc, fr, 72).slice(1), [retEnd(r.Rb)]);
+        var inner = line.concat(arc(r.Rp, fc, fr, 72).slice(1), [retEnd(r.Rp)]);
         S.push({ k: 'poly', pts: outer.concat(inner.slice().reverse()), closed: true, layer: 'BELT', fill: '#343a40', stroke: '#343a40', width: 0.5,
-                 tip: 'Belt ' + first(mm(p.t)) + ' thick at ' + first(speed(r.v)) + (p.alpha ? ', ' + deg(p.alpha) + (p.alpha > 0 ? ' incline' : ' decline') : '') });
+                 tip: 'Belt ' + first(mm(p.t)) + ' thick at ' + first(speed(r.v)) + ', meeting the pulley at ' + deg(p.alphaEff) });
         /* the burden as one body: along the carry strand, round the pulley and on into the stream. The belt side follows the
-           pulley to where it leaves; the upper surface leaves first. */
-        var fLo = L.lo.phi, fUp = L.up.phi;
-        var body = [add(P(r.Rb, fc), back)].concat(arc(r.Rb, fc, fLo, 32), lo.slice(1), up.slice().reverse(), arc(r.Ru, fUp, fc, 32).slice(1),
-                                                    [add(P(r.Ru, fc), back)]);
+           pulley to where it leaves; the upper surface leaves first. Its depth at the belt centre holds through the transition. */
+        /* the load top at the belt centre: its depth on the idlers, easing to its depth on the flat belt at the pulley */
+        var fLo = L.lo.phi, fUp = L.up.phi, beltTop = offLine(line, p.t), hI = sh.hTrough;
+        var loadTop = beltTop.map(function (q, i) {
+            var j = Math.max(0, i - 1), k2 = Math.min(beltTop.length - 1, i + 1), dx = beltTop[k2][0] - beltTop[j][0], dy = beltTop[k2][1] - beltTop[j][1];
+            var l2 = Math.sqrt(dx * dx + dy * dy) || 1, f = i <= 1 ? 0 : (i - 1) / (beltTop.length - 2), dep = hI + (r.h - hI) * f;
+            return [q[0] - dy / l2 * dep, q[1] + dx / l2 * dep];
+        });
+        var body = beltTop.concat(arc(r.Rb, fc, fLo, 32).slice(1), lo.slice(1), up.slice().reverse(), arc(r.Ru, fUp, fc, 32).slice(1),
+                                  loadTop.slice().reverse().slice(1));
         S.push({ k: 'poly', pts: body, closed: true, layer: 'MATERIAL', fill: '#c3c8ce', stroke: '#495057', width: 1,
                  tip: 'Burden ' + first(mm(r.h)) + ' deep, cross-section ' + first(area(r.A)) + '. At the receiving level the stream is ' +
                       first(mm(L.up.xEnd - L.lo.xEnd)) + ' wide, ' + first(signed(L.lo.xEnd - L.cg.xEnd)) + ' to ' + first(signed(L.up.xEnd - L.cg.xEnd)) +
                       ' from the centre of mass.' });
+        /* belt edge: up at the wing rolls on the idlers, down to the flat belt at the pulley; and the belt line */
+        var hEdge = offsetTop(walk(sh.segs, p.B / 2), p.t).pop()[1];
+        if (p.hT > 0) {
+            S.push({ k: 'poly', pts: [cf(-d - stub, yI + hEdge)].concat(strip(hEdge, beltTop[beltTop.length - 1])), layer: 'BELT', stroke: '#343a40', width: 1,
+                     tip: 'Belt edge, ' + first(mm(hEdge)) + ' above the belt centre on the idlers, flat at the pulley' });
+            S.push({ k: 'poly', pts: [cf(-d - stub, yI + p.zNA + p.t / 2), cf(-d, yI + p.zNA + p.t / 2), P(r.Rp + p.t / 2, fc)], layer: 'CENTRE',
+                     stroke: '#495057', width: 0.75, dash: [10, 3, 2, 3],
+                     tip: 'Belt line, the neutral axis of the troughed belt, ' + first(mm(p.zNA)) + ' above the bottom of the trough: ' + deg(p.rise) + ' to the conveyor' });
+        }
         S.push({ k: 'poly', pts: up, layer: 'TRAJECTORY-UPPER', stroke: '#343a40', width: 1.25,
                  tip: 'Upper surface: throw ' + first(mm(L.up.xEnd)) + ', highest point ' + first(mm(L.up.yTop)) + ' above the pulley centre' });
         S.push({ k: 'poly', pts: lo, layer: 'TRAJECTORY-BELT-SIDE', stroke: '#343a40', width: 1.25,
@@ -907,39 +1178,46 @@
         S.push({ k: 'poly', pts: [[0, 0], [0, r.Ru + 0.25 * r.Rp]], layer: 'CENTRE', stroke: '#868e96', width: 0.75, dash: [2, 3] });
         S.push({ k: 'poly', pts: [[0, 0], P(r.Ru + 0.3 * r.Rp, r.phi)], layer: 'CENTRE', stroke: '#495057', width: 0.75, dash: [2, 3] });
         S.push({ k: 'mark', p: [L.cg.x0, L.cg.y0], layer: 'TRAJECTORY-CENTRE', fill: '#212529',
-                 tip: 'Centre of mass leaves ' + where(phiDeg, r.tangent, p.alpha).replace(/^At/, 'at') });
+                 tip: 'Centre of mass leaves ' + where(phiDeg, r.tangent, p.alphaEff).replace(/^At/, 'at') });
         /* the discharge label: beyond the radius when the load leaves well past the top, otherwise beside the top of the centreline,
            wherever is clear first */
         var leaves = r.tangent ? 'Leaves at the tangent point' : 'Leaves ' + deg(phiDeg) + ' past the top';
         var tipR = P(r.Ru + 0.3 * r.Rp, r.phi), tipC = [0, Math.max(r.Ru + 0.3 * r.Rp, L.up.yTop + 0.03)];
         var atR = [{ p: tipR, o: [0.5, 0], anchor: 'start' }, { p: tipR, o: [0.5, 0.7], anchor: 'start' }];
-        var atC = [{ p: tipC, o: [0.5, 0.4], anchor: 'start' }, { p: tipC, o: [-0.5, 0.4], anchor: 'end' }];
+        var atC = [{ p: tipC, o: [0.5, 0.4], anchor: 'start' }, { p: tipC, o: [-0.5, 0.4], anchor: 'end' }, { p: tipC, o: [0.5, 1.6], anchor: 'start' }];
         S.push({ k: 'text', cands: phiDeg >= 20 ? atR.concat(atC) : atC.concat(atR), layer: 'TEXT', cls: 'calc-on-fill', text: leaves,
                  short: r.tangent ? 'Leaves at the tangent' : 'Leaves at ' + deg(phiDeg) });
-        S.topEm = 2.2;
+        S.topEm = 3.4;
 
-        /* burden depth just before discharge, square to the carry strand a little before the pulley, labelled above the load */
-        var nB = [-Math.sin(a), Math.cos(a)], sB = 0.45 * Lapp;
-        var baseD = add(P(r.Rb, fc), [-u[0] * sB, -u[1] * sB]), topD = add(baseD, [nB[0] * r.h, nB[1] * r.h]);
+        /* distance from the last idler set to the pulley centre, along the conveyor above the load */
+        var yHi = Math.max(yI + Math.max(hEdge, p.t + r.h), r.Rp + p.t + r.h);
+        var ia = cf(-d, yI + Math.max(hEdge, p.t + r.h)), ib = cf(0, r.Rp + p.t + r.h);
+        S.push({ k: 'dim', a: ia, b: ib, ea: mul(n0, yHi - (yI + Math.max(hEdge, p.t + r.h))), eb: mul(n0, yHi - (r.Rp + p.t + r.h)),
+                 o: [n0[0] * 1.4, n0[1] * 1.4], aligned: true, fitA: true, at: [0.5, 0.35, 0.65, 0.25], layer: 'DIMENSIONS', cls: 'calc-on-fill',
+                 text: 'Last idler set ' + first(mm(d)), short: 'Idler ' + first(mm(d)) });
+
+        /* burden depth at the belt centre on the idlers before the last set, labelled above the load */
+        var depthText = (p.arr === 'flat' ? 'Burden depth ' : 'Burden depth on the idlers ') + first(mm(hI));
+        var baseD = lerp(beltTop[0], beltTop[1], 0.55), topD = add(baseD, mul(n0, hI));
         S.push({ k: 'dim', a: baseD, b: topD, o: [0, 0], layer: 'DIMENSIONS', text: '' });
         /* the figure above the load beside the dimension, or under the carry strand, wherever is clear first */
         S.push({ k: 'text', cands: [{ p: topD, o: [-0.3, 0.6], anchor: 'end' }, { p: topD, o: [0.3, 0.6], anchor: 'start' },
                                     { p: topD, o: [-0.3, 1.5], anchor: 'end' }, { p: topD, o: [0.3, 1.5], anchor: 'start' },
                                     { p: baseD, o: [0, -1.3], anchor: 'middle' }, { p: baseD, o: [-0.3, -1.3], anchor: 'end' }],
-                 layer: 'DIMENSIONS', cls: 'calc-on-fill', text: 'Burden depth ' + first(mm(r.h)), short: 'Depth ' + first(mm(r.h)) });
+                 layer: 'DIMENSIONS', cls: 'calc-on-fill', text: depthText, short: 'Depth ' + first(mm(hI)) });
 
         /* belt thickness: a leader from the middle of the carry strand to the first clear spot under it, or failing that from the
            return strand */
-        var leads = [];
+        var leads = [], onCarry = [centre[12], centre[7], lerp(Su, Qu, 0.5), centre[17]].map(function (q, i) {
+            return add(q, mul(i === 2 ? n0 : n, p.t / 2));
+        });
         [[[0.9, -1.6], 'start'], [[-0.9, -1.6], 'end'], [[0.9, -3], 'start'], [[-0.9, -3], 'end'], [[-1.2, -4.6], 'end'], [[1.2, -4.6], 'start'],
          [[-1.5, -6.2], 'end'], [[1.5, -6.2], 'start']].forEach(function (c) {
-            [0.8, 0.65, 0.95, 0.5].forEach(function (f) {
-                leads.push({ p: add(P(r.Rp + p.t / 2, fc), [-u[0] * f * Lapp, -u[1] * f * Lapp]), o: c[0], anchor: c[1], to: [c[1] === 'end' ? -0.3 : 0.3, -0.35] });
-            });
+            onCarry.forEach(function (q) { leads.push({ p: q, o: c[0], anchor: c[1], to: [c[1] === 'end' ? -0.3 : 0.3, -0.35] }); });
         });
         [[[-0.9, -1.6], 'end'], [[0.9, -1.6], 'start'], [[-1.2, -3], 'end'], [[1.2, -3], 'start']].forEach(function (c) {
             [0.85, 0.7, 0.55].forEach(function (f) {
-                leads.push({ p: add(P(r.Rp + p.t / 2, fr), [-u[0] * f * Lapp, -u[1] * f * Lapp]), o: c[0], anchor: c[1], to: [c[1] === 'end' ? -0.3 : 0.3, -0.35] });
+                leads.push({ p: add(P(r.Rp + p.t / 2, fr), mul(u0, -f * (d + stub))), o: c[0], anchor: c[1], to: [c[1] === 'end' ? -0.3 : 0.3, -0.35] });
             });
         });
         S.push({ k: 'leader', cands: leads, layer: 'DIMENSIONS', cls: 'calc-on-fill', text: 'Belt ' + first(mm(p.t)) + ' thick',
@@ -948,7 +1226,7 @@
         /* receiving level, throw and drop */
         var xR = Math.max(r.Rb + 0.05, L.up.xEnd, L.lo.xEnd) + 0.12 * Math.max(1, L.up.xEnd);
         var xDim = -(r.Rb + 0.1);
-        var xL = Math.min(xDim, -r.Rb - 0.15 * Lapp);
+        var xL = Math.min(xDim, -r.Rb - 0.2);
         S.push({ k: 'poly', pts: [[xL, yr], [xR, yr]], layer: 'RECEIVING', stroke: '#495057', width: 1, dash: [8, 4],
                  tip: 'Receiving level ' + first(mm(p.H)) + ' below the pulley centre' });
         S.push({ k: 'text', p: [xDim, yr], o: [0.6, 0.45], anchor: 'start', layer: 'TEXT', text: 'Receiving level' });
@@ -975,8 +1253,78 @@
         }
         /* room to keep on the left: the drop figure, and the burden depth figure beside its dimension unless on a decline */
         S.left = [{ x: xDim, em: 2.4 }];
-        if (p.alpha >= -2) { S.left.push({ x: topD[0], em: 0.6, text: 'Burden depth ' + first(mm(r.h)), short: 'Depth ' + first(mm(r.h)) }); }
+        S.right = dP > 5e-4 ? [{ x: L.cg.xEnd, em: 0.6, text: first(signed(dP)) }] : [];
+        if (p.alpha >= -2) { S.left.push({ x: topD[0], em: 0.6, text: depthText, short: 'Depth ' + first(mm(hI)) }); }
         return S;
+    }
+
+    /* ── The load cross-section looking along the belt: on the last idler set (belt centre on the bottom of the trough at the origin)
+       and leaving the head pulley (belt underside on the pulley top at the origin). Load outlines are soft: labels may sit on them. */
+    function buildSections(p, r) {
+        var sh = r.sh, t = p.t, B = p.B, Dr = rollDia(B), g = 0.01, l = p.bs.l;
+        function mirror(half) {                 /* a half profile from the centre outwards, as the whole width from left to right */
+            return half.slice(1).reverse().map(function (q) { return [-q[0], q[1]]; }).concat(half);
+        }
+        function rect(q0, q1, nrm, depth) {     /* a roll seen end on: its top line q0 to q1, its body below along -nrm */
+            return [q0, q1, [q1[0] - nrm[0] * depth, q1[1] - nrm[1] * depth], [q0[0] - nrm[0] * depth, q0[1] - nrm[1] * depth]];
+        }
+        var tipRoll = 'Idler roll, ' + first(mm(l)) + ' long';
+
+        /* on the last idler set */
+        var S1 = [];
+        rollSet(p.arr, p.lam, p.lamIn, l, g).rolls.forEach(function (rl) {
+            var ra = rl.a * Math.PI / 180, dir = [Math.cos(ra), Math.sin(ra)], nrm = [-Math.sin(ra), Math.cos(ra)];
+            var body = rect([rl.x, rl.y], [rl.x + dir[0] * rl.len, rl.y + dir[1] * rl.len], nrm, Dr);
+            (rl.centre ? [body] : [body, body.map(function (q) { return [-q[0], q[1]]; })]).forEach(function (pts) {
+                S1.push({ k: 'poly', pts: pts, closed: true, layer: 'IDLERS', fill: '#f1f3f5', stroke: '#868e96', width: 1, tip: tipRoll });
+            });
+        });
+        var under = walk(sh.segs, B / 2), over = offsetTop(under, t);
+        S1.push({ k: 'poly', pts: mirror(over).concat(mirror(under).reverse()), closed: true, layer: 'BELT', fill: '#343a40', stroke: '#343a40', width: 0.5,
+                  tip: 'Belt ' + first(mm(B)) + ' wide, ' + first(mm(t)) + ' thick' });
+        var surf = [];
+        for (var i = 0; i <= 40; i++) { var x = sh.e[0] * (1 - 2 * i / 40); surf.push([x, sh.yTop(x)]); }
+        S1.push({ k: 'poly', pts: mirror(sh.top).concat(surf.slice(1, -1)), closed: true, soft: true, layer: 'MATERIAL', fill: '#c3c8ce', stroke: '#495057', width: 1,
+                  tip: 'Load ' + first(area(r.A)) + ', ' + first(mm(sh.hTrough)) + ' deep at the belt centre' });
+        var c1 = [0, sh.top[0][1]], c2 = [0, sh.yTop(0)];
+        S1.push({ k: 'dim', a: c1, b: c2, o: [0, 0], layer: 'DIMENSIONS', text: '' });
+        S1.push({ k: 'text', cands: [{ p: c2, o: [0.5, 0.35], anchor: 'start' }, { p: c2, o: [-0.5, 0.35], anchor: 'end' },
+                                     { p: [0, (c1[1] + c2[1]) / 2], o: [0.5, -0.35], anchor: 'start' }],
+                  layer: 'DIMENSIONS', cls: 'calc-on-fill', text: 'Depth ' + first(mm(sh.hTrough)) });
+
+        /* leaving the head pulley */
+        var S2 = [], fw = B / 2 + 0.075, hp = Math.min(0.3 * p.D, 0.15), b2 = sh.half, h = sh.h, yc = sh.ycg;
+        S2.push({ k: 'poly', pts: [[-fw, -hp], [-fw, 0], [fw, 0], [fw, -hp]], closed: true, layer: 'PULLEY', fill: '#f1f3f5', stroke: 'none', width: 0,
+                  tip: 'Head pulley ' + first(mm(p.D)) });
+        S2.push({ k: 'poly', pts: [[-fw, -hp], [-fw, 0], [fw, 0], [fw, -hp]], layer: 'PULLEY', stroke: '#868e96', width: 1 });
+        S2.push({ k: 'poly', pts: [[-B / 2, 0], [B / 2, 0], [B / 2, t], [-B / 2, t]], closed: true, layer: 'BELT', fill: '#343a40', stroke: '#343a40', width: 0.5,
+                  tip: 'Belt ' + first(mm(B)) + ' wide, flat on the pulley' });
+        var prof = sh.s.map(function (x, i) { return [x, t + sh.d[i]]; });
+        S2.push({ k: 'poly', pts: mirror(prof), closed: true, soft: true, layer: 'MATERIAL', fill: '#c3c8ce', stroke: '#495057', width: 1,
+                  tip: 'Load ' + first(area(r.A)) + ' across ' + first(mm(r.b)) + ', ' + first(mm(h)) + ' deep at the belt centre' });
+        if (yc > 0) {
+            S2.push({ k: 'poly', pts: [[-b2, t + yc], [b2, t + yc]], layer: 'TRAJECTORY-CENTRE', stroke: '#212529', width: 1.25, dash: [6, 4],
+                      tip: 'Centre of mass ' + first(mm(yc)) + ' above the belt' });
+            S2.push({ k: 'mark', p: [0, t + yc], layer: 'TRAJECTORY-CENTRE', fill: '#212529' });
+            S2.push({ k: 'text', cands: [{ p: [-b2, t + yc], o: [-0.5, -0.3], anchor: 'end' }, { p: [b2, t + yc], o: [0.5, -0.3], anchor: 'start' },
+                                         { p: [-b2, t + yc], o: [-0.5, 0.5], anchor: 'end' }, { p: [b2, t + yc], o: [0.5, 0.5], anchor: 'start' }],
+                      layer: 'TEXT', cls: 'calc-on-fill', text: 'Centre of mass ' + first(mm(yc)), wide: true });
+            S2.sideL = 'Centre of mass ' + first(mm(yc));
+        }
+        S2.push({ k: 'dim', a: [0, t], b: [0, t + h], o: [0, 0], layer: 'DIMENSIONS', text: '' });
+        S2.push({ k: 'text', cands: [{ p: [0, t + h], o: [0.5, 0.35], anchor: 'start' }, { p: [0, t + h], o: [-0.5, 0.35], anchor: 'end' },
+                                     { p: [0, t + 0.75 * h], o: [0.5, -0.35], anchor: 'start' }],
+                  layer: 'DIMENSIONS', cls: 'calc-on-fill', text: 'Depth ' + first(mm(h)) });
+        S2.note = (yc > 0 ? 'Centre of mass ' + first(mm(yc)) + ' above the belt. ' : '') +
+                  (r.c > 5e-4 ? 'Edge distance ' + first(mm(r.c)) + '.' : 'The load reaches the belt edges.');
+        S2.push({ k: 'dim', a: [-b2, t], b: [b2, t], ea: [0, h], eb: [0, h], o: [0, 2.1], to: [0, 0.6], layer: 'DIMENSIONS',
+                  text: 'Loaded width ' + first(mm(r.b)), short: 'Width ' + first(mm(r.b)) });
+        if (r.c > 5e-4) {
+            S2.push({ k: 'dim', a: [b2, t], b: [B / 2, t], o: [0, 0.9], to: [0, 0.4], fit: 'b', out: true, layer: 'DIMENSIONS',
+                      text: 'Edge ' + first(mm(r.c)), wide: true });
+            S2.sideR = 'Edge ' + first(mm(r.c));
+        }
+        return { trough: S1, flat: S2 };
     }
 
     /* Extent of the drawing in metres */
@@ -987,7 +1335,7 @@
             if (s.k === 'poly') { s.pts.forEach(put); }
             if (s.k === 'circle') { put([s.c[0] - s.r, s.c[1] - s.r]); put([s.c[0] + s.r, s.c[1] + s.r]); }
             if (s.k === 'mark' || s.k === 'text' || s.k === 'leader') { put(s.cands ? s.cands[0].p : s.p); }
-            if (s.k === 'dim') { put(s.a); put(s.b); }
+            if (s.k === 'dim') { put(s.ea ? [s.a[0] + s.ea[0], s.a[1] + s.ea[1]] : s.a); put(s.eb ? [s.b[0] + s.eb[0], s.b[1] + s.eb[1]] : s.b); }
         });
         return b;
     }
@@ -1057,7 +1405,7 @@
             return pick;
         }
         var D = {
-            path: function (list, s) { keep(list, s.closed, s.closed && s.fill && s.fill !== 'none'); dev.path(list, s); },
+            path: function (list, s) { keep(list, s.closed, s.closed && !s.soft && s.fill && s.fill !== 'none'); dev.path(list, s); },
             circle: function (c, rad, s) {
                 var ring = [];
                 for (var i = 0; i < 24; i++) { ring.push([c[0] + rad * Math.cos(i * Math.PI / 12), c[1] + rad * Math.sin(i * Math.PI / 12)]); }
@@ -1078,6 +1426,7 @@
             if (s.k === 'poly') { D.path(s.pts.map(map), s); }
             else if (s.k === 'circle') { D.circle(map(s.c), s.r * map.k, s); }
             else if (s.k === 'mark') { if (s.fill !== 'none') { D.circle(map(s.p), 0.28 * em, { layer: s.layer, fill: s.fill, stroke: 'none', tip: s.tip }); } }
+            else if (s.k === 'text' && s.wide && dev.narrow) { return; }
             else if (s.k === 'text' && s.cands) {
                 /* placed last, at the first of its places that is clear */
                 later.push(function () {
@@ -1101,13 +1450,15 @@
             }
             else if (s.k === 'dim') {
                 var thin = { layer: s.layer, stroke: '#6c757d', width: 0.75, dash: [2, 3] }, line = { layer: s.layer, stroke: '#495057', width: 1 };
-                var A = map(s.a), B = map(s.b), A2 = off(A, s.o), B2 = off(B, s.o);
+                /* ea and eb (metres) carry the dimension line clear of the drawing before the offset o (text heights) */
+                var A = map(s.a), B = map(s.b);
+                var A2 = off(s.ea ? map([s.a[0] + s.ea[0], s.a[1] + s.ea[1]]) : A, s.o), B2 = off(s.eb ? map([s.b[0] + s.eb[0], s.b[1] + s.eb[1]]) : B, s.o);
                 D.path([A, A2], thin);
                 D.path([B, B2], thin);
                 D.path([A2, B2], line);
                 var dx = B2[0] - A2[0], dy = B2[1] - A2[1], len = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / len, ny = dx / len, tl = 0.4 * em;
                 [A2, B2].forEach(function (q) { D.path([[q[0] - nx * tl, q[1] - ny * tl], [q[0] + nx * tl, q[1] + ny * tl]], line); });
-                if (!s.text) { return; }
+                if (!s.text || (s.wide && dev.narrow)) { return; }
                 if (s.aligned) {
                     /* text along the dimension line, read from the left or from below, on the side the dimension is offset to,
                        at the first of the given places along it that is clear */
@@ -1116,16 +1467,25 @@
                         if (ang > 90 + 1e-6) { ang -= 180; } else if (ang <= -90 + 1e-6) { ang += 180; }
                         var ra = ang * Math.PI / 180, up = [-Math.sin(ra), Math.cos(ra)];
                         var away = up[0] * s.o[0] + up[1] * s.o[1] >= 0 ? 0.45 : -1.15;
+                        /* a figure too long for its dimension takes its short form, and with fitA set it moves out past the first end */
+                        var lab = label(s), roomy = function (t) { return dev.measure(t) + 0.8 * em <= len; };
+                        if (!roomy(lab) && s.short && roomy(s.short)) { lab = s.short; }
+                        if (s.fitA && !roomy(lab)) {
+                            D.text(off([A2[0] - dx / len * 0.4 * em, A2[1] - dy / len * 0.4 * em], [up[0] * away, up[1] * away]), lab, 'end',
+                                   { layer: s.layer, cls: s.cls, rotate: ang });
+                            return;
+                        }
                         var spots = (s.at || [0.5]).map(function (f) { return off([A2[0] + dx * f, A2[1] + dy * f], [up[0] * away, up[1] * away]); });
-                        var q = best(spots, function (t) { return cost(textBox(t, s.text, 'middle', ang)); });
-                        D.text(q, s.text, 'middle', { layer: s.layer, cls: s.cls, rotate: ang });
+                        var q = best(spots, function (t) { return cost(textBox(t, lab, 'middle', ang)); });
+                        D.text(q, lab, 'middle', { layer: s.layer, cls: s.cls, rotate: ang });
                     });
-                } else if (s.fit && dev.measure(s.text) + 0.8 * em > len) {
-                    /* too wide for its dimension: starts at the given end (the centre of mass) and runs back along the dimension and past it */
-                    var E = s.fit === 'a' ? A2 : B2, sideX = s.fit === 'a' ? 1 : -1;
-                    D.text(off([E[0] + sideX * 0.35 * em, E[1]], s.to || [0, 0.4]), s.text, s.fit === 'a' ? 'start' : 'end', s);
+                } else if (s.fit && dev.measure(label(s)) + 0.8 * em > len) {
+                    /* too wide for its dimension: starts at the given end and runs back along the dimension and past it,
+                       or with out set, runs away from the dimension beyond that end */
+                    var E = s.fit === 'a' ? A2 : B2, sideX = (s.fit === 'a' ? 1 : -1) * (s.out ? -1 : 1);
+                    D.text(off([E[0] + sideX * 0.35 * em, E[1]], s.to || [0, 0.4]), label(s), sideX > 0 ? 'start' : 'end', s);
                 } else {
-                    D.text(off([(A2[0] + B2[0]) / 2, (A2[1] + B2[1]) / 2], s.to || [0, 0.4]), s.text, s.anchor || 'middle', s);
+                    D.text(off([(A2[0] + B2[0]) / 2, (A2[1] + B2[1]) / 2], s.to || [0, 0.4]), label(s), s.anchor || 'middle', s);
                 }
             }
         });
@@ -1163,34 +1523,8 @@
         if (parent) { parent.appendChild(e); }
         return e;
     }
-    function renderDrawing() {
-        var box = $('drawing');
-        box.innerHTML = '';
-        if (!last) { return; }
-        var S = last.scene, r = last.r, p = last.p;
-        var W = Math.max(280, box.clientWidth), narrow = W < 560, em = 12;
-        var b = bounds(S);
-        var measure = textMeasure(box, em);
-        var padR = 10, padT = S.topEm * em, padB = 10.8 * em + (narrow ? em * 1.4 : 0);
-        /* room on the left for the drop and burden depth figures where the drawing is narrow there: settle the scale and the margin together */
-        var padL = 10, k = 1;
-        for (var it = 0; it < 4; it++) {
-            k = Math.min((W - padL - padR) / (b.x1 - b.x0), 460 / (b.y1 - b.y0));
-            var need = 10 + Math.max.apply(null, S.left.map(function (n) {
-                var w = n.em * em + (n.text ? measure(narrow && n.short ? n.short : n.text) : 0);
-                return Math.max(0, w - (n.x - b.x0) * k);
-            }));
-            if (need <= padL + 0.5) { break; }
-            padL = need;
-        }
-        var sc = scalePlan(b, em, (b.x1 - b.x0) * k);
-        var ox = padL + Math.max(0, (W - padL - padR - (b.x1 - b.x0) * k) / 2);
-        var Hh = padT + (b.y1 - b.y0) * k + padB;
-        var map = function (q) { return [ox + (q[0] - b.x0) * k, padT + (b.y1 - q[1]) * k]; };
-        map.k = k;
-        var svg = el('svg', { width: W, height: Hh, viewBox: '0 0 ' + W + ' ' + Hh, role: 'img',
-            'aria-label': 'Material trajectory from a ' + first(mm(p.D)) + ' head pulley at ' + first(speed(r.v)) + ', throw ' + first(mm(r.L.cg.xEnd)) +
-                ' at a drop of ' + first(mm(p.H)) }, box);
+    /* An SVG drawing device in the box: lines first and all the text over them, with hover tips */
+    function svgDevice(box, svg, short, view, em) {
         function hover(node, text) {
             if (!text) { return; }
             function at(e) { var rc = box.getBoundingClientRect(); showTip(text, box, e.clientX - rc.left, e.clientY - rc.top); }
@@ -1199,12 +1533,11 @@
             node.addEventListener('mouseleave', hideTip);
         }
         var pts = function (list) { return list.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '); };
-        /* lines first and all the text over them */
         var gLines = el('g', {}, svg), gText = el('g', {}, svg);
-        var dev = {
+        return {
             yUp: false,
-            short: narrow,
-            view: [2, 2, W - 2, padT + (b.y1 - b.y0) * k + 5 * em],
+            short: short,
+            view: view,
             path: function (list, s) {
                 var a = { points: pts(list), fill: s.closed ? (s.fill || 'none') : 'none', stroke: s.stroke || 'none', 'stroke-width': s.width || 1,
                           'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
@@ -1220,8 +1553,40 @@
                 if (s.rotate) { a.transform = 'rotate(' + (-s.rotate).toFixed(1) + ' ' + a.x + ' ' + a.y + ')'; }
                 el('text', a, gText).textContent = str;
             },
-            measure: measure
+            measure: textMeasure(box, em)
         };
+    }
+
+    function renderDrawing() {
+        var box = $('drawing');
+        box.innerHTML = '';
+        renderSections();
+        if (!last) { return; }
+        var S = last.scene, r = last.r, p = last.p;
+        var W = Math.max(280, box.clientWidth), narrow = W < 560, em = 12;
+        var b = bounds(S);
+        var measure = textMeasure(box, em);
+        var padR = 10, padT = S.topEm * em, padB = 10.8 * em + (narrow ? em * 1.4 : 0);
+        /* room on the left for the drop and burden depth figures where the drawing is narrow there: settle the scale and the margin together */
+        var padL = 10, k = 1;
+        function room(n) { return n.em * em + (n.text ? measure(narrow && n.short ? n.short : n.text) : 0); }
+        for (var it = 0; it < 6; it++) {
+            k = Math.min((W - padL - padR) / (b.x1 - b.x0), 460 / (b.y1 - b.y0));
+            var need = 10 + Math.max.apply(null, S.left.map(function (n) { return Math.max(0, room(n) - (n.x - b.x0) * k); }));
+            var needR = 10 + Math.max.apply(null, [0].concat(S.right.map(function (n) { return Math.max(0, room(n) - (b.x1 - n.x) * k); })));
+            if (need <= padL + 0.5 && needR <= padR + 0.5) { break; }
+            padL = Math.max(padL, need);
+            padR = Math.max(padR, needR);
+        }
+        var sc = scalePlan(b, em, (b.x1 - b.x0) * k);
+        var ox = padL + Math.max(0, (W - padL - padR - (b.x1 - b.x0) * k) / 2);
+        var Hh = padT + (b.y1 - b.y0) * k + padB;
+        var map = function (q) { return [ox + (q[0] - b.x0) * k, padT + (b.y1 - q[1]) * k]; };
+        map.k = k;
+        var svg = el('svg', { width: W, height: Hh, viewBox: '0 0 ' + W + ' ' + Hh, role: 'img',
+            'aria-label': 'Material trajectory from a ' + first(mm(p.D)) + ' head pulley at ' + first(speed(r.v)) + ', throw ' + first(mm(r.L.cg.xEnd)) +
+                ' at a drop of ' + first(mm(p.H)) }, box);
+        var dev = svgDevice(box, svg, narrow, [2, 2, W - 2, padT + (b.y1 - b.y0) * k + 5 * em], em);
         drawScene(S, dev, map, em);
         drawScale(dev, map, b, em, sc, 6 * em);
 
@@ -1233,6 +1598,37 @@
         } else {
             el('text', { x: W - 4, y: yb, 'text-anchor': 'end' }, svg).textContent = 'Solid lines: upper surface and belt side · Dashed: centre of mass';
         }
+    }
+
+    /* The two cross-sections, side by side or one above the other, to the same scale */
+    function renderSections() {
+        var boxes = [$('xsTrough'), $('xsFlat')], em = 12;
+        boxes.forEach(function (bx) { bx.innerHTML = ''; });
+        if (!last) { return; }
+        var scenes = [last.sec.trough, last.sec.flat], bs = scenes.map(bounds);
+        var Ws = boxes.map(function (bx) { return Math.max(200, bx.clientWidth); });
+        /* room each side for the labels that run out past the belt: the centre of mass on the left, the edge distance on the right */
+        var measure = textMeasure(boxes[1], em), narrow = Ws[1] < 400;
+        var side = scenes.map(function (S) {
+            return narrow ? [em, em] : [S.sideL ? measure(S.sideL) + 1.2 * em : em, S.sideR ? measure(S.sideR) + 1.2 * em : em];
+        });
+        var note = $('xsNote');
+        note.textContent = scenes[1].note;
+        note.hidden = !narrow;
+        var k = Math.min(240 / Math.max(bs[0].y1 - bs[0].y0, bs[1].y1 - bs[1].y0),
+                         (Ws[0] - side[0][0] - side[0][1]) / (bs[0].x1 - bs[0].x0), (Ws[1] - side[1][0] - side[1][1]) / (bs[1].x1 - bs[1].x0));
+        scenes.forEach(function (S, i) {
+            var b = bs[i], W = Ws[i], padT = 3.8 * em, padB = 0.8 * em, Hh = padT + (b.y1 - b.y0) * k + padB;
+            var ox = side[i][0] + (W - side[i][0] - side[i][1] - (b.x1 - b.x0) * k) / 2;
+            var map = function (q) { return [ox + (q[0] - b.x0) * k, padT + (b.y1 - q[1]) * k]; };
+            map.k = k;
+            var svg = el('svg', { width: W, height: Hh, viewBox: '0 0 ' + W + ' ' + Hh, role: 'img',
+                'aria-label': i ? 'Load cross-section leaving the head pulley, ' + first(mm(last.r.h)) + ' deep and ' + first(mm(last.r.b)) + ' wide' :
+                                  'Load cross-section on the last idler set' }, boxes[i]);
+            var dev = svgDevice(boxes[i], svg, narrow, [2, 2, W - 2, Hh - 2], em);
+            dev.narrow = narrow;
+            drawScene(S, dev, map, em);
+        });
     }
 
     var resizeTimer = null;
@@ -1263,16 +1659,29 @@
         var out = [];
         function g(code, val) { out.push(String(code), String(val)); }
         function f(x) { var v = Math.round(x * 10000) / 10000; return String(v === 0 ? 0 : v); }
-        var LAYERS = [['PULLEY', 8], ['CENTRE', 8], ['BELT', 7], ['MATERIAL', 9], ['TRAJECTORY-UPPER', 3],
+        var LAYERS = [['PULLEY', 8], ['IDLERS', 8], ['CENTRE', 8], ['BELT', 7], ['MATERIAL', 9], ['TRAJECTORY-UPPER', 3],
                       ['TRAJECTORY-CENTRE', 1], ['TRAJECTORY-BELT-SIDE', 5], ['RECEIVING', 6], ['DIMENSIONS', 4], ['TEXT', 7]];
 
-        /* header and tables */
-        var notesY = b.y1 * u + 5 * th;
+        /* the two load cross-sections go below the side view, side by side, each under its title */
+        var secs = [d.sec.trough, d.sec.flat], sb = secs.map(bounds), tm = th / u;
+        var wText = function (str) { return ascii(str).length * 0.6 * 0.8 * th; };
+        var titles = ['ON THE LAST IDLER SET', 'LEAVING THE HEAD PULLEY'];
+        var headY = b.y0 * u - 8 * th, titleY = headY - 2 * th;
+        var oy = (titleY - 1.5 * th) / u - 3.8 * tm - Math.max(sb[0].y1, sb[1].y1);
+        var ox = [b.x0 - sb[0].x0];
+        var left2 = Math.max(ox[0] + sb[0].x1 + (secs[1].sideL ? wText(secs[1].sideL) + 3 * th : 6 * th) / u,
+                             b.x0 + (wText(titles[0]) + 4 * th) / u);
+        ox.push(left2 - sb[1].x0);
+        var lowY = (Math.min(sb[0].y0, sb[1].y0) + oy) * u - 2 * th;
+
+        /* header and tables; the notes sit above everything drawn */
+        var nNotes = d.notes.length + 1;
+        var notesY = b.y1 * u + ((S.topEm || 2) + 1.5) * th + 1.4 * th * (nNotes - 1);
         g(0, 'SECTION'); g(2, 'HEADER');
         g(9, '$ACADVER'); g(1, 'AC1009');
         g(9, '$INSBASE'); g(10, 0); g(20, 0); g(30, 0);
-        g(9, '$EXTMIN'); g(10, f(b.x0 * u)); g(20, f(b.y0 * u - 3 * th)); g(30, 0);
-        g(9, '$EXTMAX'); g(10, f(b.x1 * u)); g(20, f(notesY + th)); g(30, 0);
+        g(9, '$EXTMIN'); g(10, f(b.x0 * u)); g(20, f(lowY)); g(30, 0);
+        g(9, '$EXTMAX'); g(10, f(Math.max(b.x1, sb[1].x1 + ox[1] + 9 * tm) * u)); g(20, f(notesY + th)); g(30, 0);
         g(9, '$LTSCALE'); g(40, 1);
         g(0, 'ENDSEC');
         g(0, 'SECTION'); g(2, 'TABLES');
@@ -1295,6 +1704,7 @@
         var dev = {
             yUp: true,
             path: function (list, s) {
+                if (s.stroke === 'none') { return; }                 /* fills only */
                 if (list.length === 2 && !s.closed) {
                     common(s, 'LINE');
                     g(10, f(list[0][0])); g(20, f(list[0][1])); g(30, 0);
@@ -1322,6 +1732,13 @@
         var map = function (q) { return [q[0] * u, q[1] * u]; };
         map.k = u;
         drawScene(S, dev, map, th);
+        dev.text([b.x0 * u, headY], 'LOAD CROSS-SECTION, LOOKING ALONG THE BELT', 'start', { layer: 'TEXT' });
+        titles.forEach(function (title, i) {
+            var mp = function (q) { return [(q[0] + ox[i]) * u, (q[1] + oy) * u]; };
+            mp.k = u;
+            dev.text([(sb[i].x0 + ox[i]) * u, titleY], title, 'start', { layer: 'TEXT' });
+            drawScene(secs[i], dev, mp, th);
+        });
 
         /* notes above the drawing */
         var notes = d.notes.concat(['Units: ' + (met ? 'millimetres' : 'inches') + ', origin at the head pulley centre.']);
@@ -1334,7 +1751,11 @@
 
     /* ── Events ── */
     numInputs.forEach(function (el) {
-        el.addEventListener('input', function () { readInput(el); compute(); });
+        el.addEventListener('input', function () {
+            readInput(el);
+            if (el.id === 'liftPct') { matchLift(); }
+            compute();
+        });
     });
     slide.addEventListener('input', function () {
         si.v = toSI('speed', parseFloat(slide.value));
@@ -1342,8 +1763,10 @@
         compute(true);
     });
     $('mat').addEventListener('change', function () { fillMaterial(); compute(); });
+    posSel.addEventListener('change', function () { fillLift(); compute(); });
     $('arr').addEventListener('change', function () {
         if (ARR_DEFAULT_ANGLE[this.value]) { setSI('lam', ARR_DEFAULT_ANGLE[this.value]); }
+        if (ARR_DEFAULT_INNER[this.value]) { setSI('lamIn', ARR_DEFAULT_INNER[this.value]); }
         compute();
     });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
@@ -1375,6 +1798,7 @@
     });
     MATERIALS.forEach(function (m, i) { if (m[0] === 'Iron Ore (Crushed)') { matSel.value = String(i); } });
     fillMaterial();
+    fillLift();
     compute();
 })();
 </script>
