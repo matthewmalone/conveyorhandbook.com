@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator 11 Material Trajectory – Modern Conveyor Handbook</title>
+    <meta name="description" content="Material trajectory calculator: discharge point at the head pulley, upper, centre of mass and belt-side trajectories drawn to scale, throw, stream width, impact speed and impact angle at the receiving belt, with a belt speed slider, edge distance and spillage check, and DXF export.">
+    <meta name="author" content="Matthew Malone">
+    <link rel="canonical" href="https://www.conveyorhandbook.com/11-calculator-material-trajectory.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Calculator 11 Material Trajectory – Modern Conveyor Handbook">
+    <meta property="og:description" content="Material trajectory calculator: discharge point at the head pulley, upper, centre of mass and belt-side trajectories drawn to scale, throw, stream width, impact speed and impact angle at the receiving belt, with a belt speed slider, edge distance and spillage check, and DXF export.">
+    <meta property="og:url" content="https://www.conveyorhandbook.com/11-calculator-material-trajectory.html">
+    <meta property="og:site_name" content="Modern Conveyor Handbook">
+    <meta property="og:locale" content="en_AU">
+    <meta property="article:published_time" content="2026-12-12T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-12T00:00:00+11:00">
+    <meta property="article:author" content="Matthew Malone">
+    <meta property="article:section" content="Engineering">
+    <meta property="article:tag" content="conveyors">
+    <meta property="article:tag" content="material trajectory">
+    <meta property="article:tag" content="transfer chutes">
+    <meta property="article:tag" content="engineering calculator">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Calculator 11 Material Trajectory – Modern Conveyor Handbook">
+    <meta name="twitter:description" content="Material trajectory calculator: discharge point at the head pulley, upper, centre of mass and belt-side trajectories drawn to scale, throw, stream width, impact speed and impact angle at the receiving belt, with a belt speed slider, edge distance and spillage check, and DXF export.">
+
+    <link rel="icon" type="image/svg+xml" href="ico/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="ico/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="ico/apple-touch-icon.png">
+    <link rel="home" href="https://www.conveyorhandbook.com/">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "TechArticle",
+                "headline": "Calculator 11 Material Trajectory",
+                "description": "Material trajectory calculator: discharge point at the head pulley, upper, centre of mass and belt-side trajectories drawn to scale, throw, stream width, impact speed and impact angle at the receiving belt, with a belt speed slider, edge distance and spillage check, and DXF export.",
+                "author": { "@type": "Person", "name": "Matthew Malone" },
+                "copyrightYear": "2026",
+                "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
+                "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
+                "datePublished": "2026-12-12",
+                "dateModified": "2026-12-12",
+                "mainEntityOfPage": "https://www.conveyorhandbook.com/11-calculator-material-trajectory.html",
+                "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
+                "inLanguage": "en-AU",
+                "about": { "@type": "Thing", "name": "Calculator 11 Material Trajectory" }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Modern Conveyor Handbook", "item": "https://www.conveyorhandbook.com/" },
+                    { "@type": "ListItem", "position": 2, "name": "Calculator 11 Material Trajectory", "item": "https://www.conveyorhandbook.com/11-calculator-material-trajectory.html" }
+                ]
+            }
+        ]
+    }
+    </script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="handbook.css">
+    <style>
+        /* Calculator page: only what Bootstrap's classes and handbook.css do not cover */
+        .calc-page { padding-bottom: 6rem; }
+        .calc-group { margin: 2rem 0 0.25rem; }
+
+        /* One input or result per row: label and hint on the left, field or value on the right */
+        .calc-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            column-gap: 1.5rem;
+            row-gap: 0.35rem;
+            align-items: center;
+            padding: 0.6rem 0.5rem;
+            border-bottom: 1px solid var(--bs-border-color);
+        }
+        .calc-row > label { margin: 0; }
+        .calc-hint { display: block; margin-top: 0.1rem; font-size: 0.8125rem; font-weight: 400; color: var(--bs-secondary-color); }
+        .calc-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+        @media (max-width: 575.98px) {
+            .calc-row { grid-template-columns: minmax(0, 1fr); padding-left: 0; padding-right: 0; }
+        }
+        #results { scroll-margin-top: 1rem; }
+
+        /* Belt speed slider over the drawing */
+        .calc-slider {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            column-gap: 1rem;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.6rem 0.75rem;
+            border: 1px solid var(--bs-border-color);
+            border-radius: var(--bs-border-radius);
+            background: var(--bs-tertiary-bg);
+        }
+        .calc-slider label { margin: 0; font-weight: 600; }
+        .calc-slider output { min-width: 8.5rem; text-align: right; font-weight: 600; }
+        @media (max-width: 575.98px) {
+            .calc-slider { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.25rem; }
+            .calc-slider .form-range { grid-column: 1 / -1; grid-row: 2; }
+        }
+
+        /* Trajectory drawn to scale */
+        .calc-drawing { position: relative; }
+        .calc-drawing svg { display: block; width: 100%; overflow: visible; }
+        .calc-drawing text { font-size: 12px; fill: var(--bs-secondary-color); font-variant-numeric: tabular-nums; }
+        .calc-drawing text.calc-on-fill { fill: #212529; paint-order: stroke; stroke: rgba(255, 255, 255, 0.85); stroke-width: 3px; }
+        .calc-tip {
+            position: absolute;
+            z-index: 5;
+            padding: 0.3rem 0.55rem;
+            border: 1px solid var(--bs-border-color);
+            border-radius: var(--bs-border-radius-sm);
+            background: var(--bs-body-bg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            font-size: 0.8rem;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        /* Result bar fixed to the bottom of the window while the inputs are on screen */
+        .calc-bar {
+            position: fixed;
+            left: 260px;
+            right: 0;
+            bottom: 0;
+            z-index: 1010;
+            padding: 0.6rem 3rem;
+            border-top: 1px solid var(--bs-border-color);
+            background: var(--bs-body-bg);
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+        }
+        @media (max-width: 991.98px) {
+            .calc-bar { left: 0; padding: 0.55rem 1rem; }
+        }
+        @media print {
+            .calc-page { padding-bottom: 0; }
+            .calc-bar, .calc-tip, .calc-slider, .calc-export { display: none !important; }
+            .calc-drawing svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center bg-white border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title">Modern Conveyor Handbook</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="chapterMenuBtn" aria-expanded="false" aria-controls="chapterMenu">Chapters</button>
+    </p>
+    <div class="chapter-menu" id="chapterMenu"></div>
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="false" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-3">Table of Contents</p>
+    <div class="toc">
+        <a href="#calculator-11-material-trajectory">1. Calculator 11. Material Trajectory</a>
+        <a href="#inputs">2. Inputs</a>
+        <a href="#results">3. Results</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="calculator-11-material-trajectory">
+        <h1 class="mb-3">1. Calculator 11. Material Trajectory</h1>
+        <p>Finds where the load leaves the head pulley and the path of the material stream, drawn to scale, with the throw, the width of the stream either side of the centre of mass, and the impact speed and impact angle at the receiving belt. Drag the belt speed slider over the drawing to see the trajectory change, and download the drawing as a DXF file. A warning shows when the load reaches the belt edges and spills at the chosen speed.</p>
+        <noscript><div class="alert alert-warning">This calculator needs JavaScript.</div></noscript>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate>
+    <section id="inputs">
+        <h2 class="border-top pt-4 mt-5">2. Inputs</h2>
+
+        <div>
+            <div class="calc-row mt-3">
+                <label for="units">Units</label>
+                <select class="form-select" id="units">
+                    <option value="met" selected>Metric</option>
+                    <option value="imp">Imperial</option>
+                </select>
+            </div>
+
+            <h3 class="h5 calc-group">Belt and Head Pulley</h3>
+            <div class="calc-row">
+                <label for="v">Belt speed<span class="calc-hint">Also set by the slider over the drawing</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="v" data-kind="speed" min="0" step="any" value="4">
+                    <span class="input-group-text" data-unit="speed">m/s</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="B">Belt width</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="B" data-kind="mm" min="0" step="any" value="1200">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="thick">Belt thickness<span class="calc-hint">Total thickness including covers</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="thick" data-kind="mm" min="0" step="any" value="20">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="arr">Idlers before the head pulley</label>
+                <select class="form-select" id="arr">
+                    <option value="flat">Flat (1 roll)</option>
+                    <option value="two">2-roll</option>
+                    <option value="three" selected>3-roll</option>
+                </select>
+            </div>
+            <div class="calc-row" data-show="trough">
+                <label for="lam">Troughing angle<span class="calc-hint" id="lam-hint"></span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="lam" data-kind="deg" min="0" step="any" value="35">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="D">Head pulley diameter<span class="calc-hint">Outside diameter including lagging</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="D" data-kind="mm" min="0" step="any" value="800">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="alpha">Incline at the head pulley<span class="calc-hint">Angle of the belt as it reaches the head pulley. Enter a negative value for a decline.</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="alpha" data-kind="deg" step="any" value="0">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <h3 class="h5 calc-group">Material</h3>
+            <div class="calc-row">
+                <label for="mat">Material</label>
+                <select class="form-select" id="mat"></select>
+            </div>
+            <div class="calc-row">
+                <label for="rho">Bulk density<span class="calc-hint" id="rho-hint"></span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="rho" data-kind="dens" min="0" step="any" value="2200">
+                    <span class="input-group-text" data-unit="dens">kg/m3</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="beta">Surcharge angle<span class="calc-hint" id="beta-hint"></span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="beta" data-kind="deg" min="0" step="any" value="20">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="Q">Throughput<span class="calc-hint">Mass flow on the belt at the head pulley</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Q" data-kind="cap" min="0" step="any" value="3000">
+                    <span class="input-group-text" data-unit="cap">t/h</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Receiving Point</h3>
+            <div class="calc-row">
+                <label for="H">Drop to the receiving level<span class="calc-hint">Vertical distance from the head pulley centre down to the receiving belt surface or impact point</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="H" data-kind="mm" min="0" step="any" value="2000">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">3. Results</h2>
+        <div class="alert alert-danger" id="resultError" role="alert" hidden></div>
+        <div id="resultBody">
+            <figure class="mt-4 mb-3">
+                <figcaption class="small fw-semibold mb-2">Trajectory to Scale</figcaption>
+                <div class="calc-slider">
+                    <label for="vSlide">Belt speed</label>
+                    <input type="range" class="form-range" id="vSlide" min="0.25" max="10" step="0.05" value="4">
+                    <output class="calc-num" id="vSlideOut" for="vSlide"></output>
+                </div>
+                <div class="calc-drawing" id="drawing"></div>
+                <p class="small text-body-secondary mt-2 mb-0">The stream is drawn without air drag, adhesion or cohesion. Fine, light or sticky materials fall shorter than shown and can leave the belt later.</p>
+            </figure>
+            <div class="calc-tip" id="tip" hidden></div>
+            <div class="calc-export d-flex flex-wrap gap-2 mb-4">
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="dxfBtn">Download DXF</button>
+            </div>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Discharge from the Head Pulley</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="disBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Material Stream</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Upper Surface</th>
+                            <th scope="col">Centre of Mass</th>
+                            <th scope="col">Belt Side</th>
+                        </tr>
+                    </thead>
+                    <tbody id="streamBody"></tbody>
+                </table>
+            </div>
+            <div class="alert alert-warning mt-4" id="warnBox" hidden>
+                <p class="fw-semibold mb-2">Check</p>
+                <ul class="mb-0 ps-3" id="warnList"></ul>
+            </div>
+        </div>
+    </section>
+
+    <div class="calc-bar d-print-none" id="calcBar">
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold">Throw</span>
+            <span class="fs-5 fw-semibold calc-num" id="barValue" role="status"></span>
+            <a href="#results" class="small">Results</a>
+        </div>
+    </div>
+
+    <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        Published <time datetime="2026-12-12">12 December 2026</time><br>
+        Updated <time datetime="2026-12-12">12 December 2026</time><br>
+        &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
+    </footer>
+
+</main>
+
+<script src="chapters.js"></script>
+<script src="handbook.js"></script>
+<script>
+/* Calculator 11 Material Trajectory. Plain JavaScript; every value is held in SI units (m, m/s, kg/m3, t/h, deg).
+   The load cross-section A = Q / (3.6 v rho) sets the edge distance on the troughed belt (spillage once it reaches zero).
+   At the head pulley the belt is flat and the load lies across the same loaded width b = B - 2c with a parabolic surface,
+   so its depth at the belt centre is 1.5 A / b and its centre of mass sits 0.4 of that depth above the belt. The load turns
+   with the pulley at the belt's angular speed w, so a layer at radius R leaves at the tangent point when w^2 R / g reaches
+   cos(incline), and otherwise where w^2 R / g = cos(angle past the top): the upper surface first, the belt side last.
+   Each layer then follows a free-fall parabola. Air drag, adhesion and cohesion are not included. */
+(function () {
+    'use strict';
+    var G = 9.81;
+
+    /* Material: name, bulk density kg/m3 [low, high], surcharge angle deg [low, high] */
+    var MATERIALS = [
+        ["Acid Phosphate", 1540, 1540, 10, 10],
+        ["Alum (Lump)", 800, 960, 10, 10],
+        ["Alum (Pulverised)", 720, 800, 25, 25],
+        ["Alumina", 800, 960, 5, 5],
+        ["Ashes (Boiler-house, dry, loose)", 560, 690, 25, 25],
+        ["Asphalt", 1280, 1360, 30, 30],
+        ["Bagasse (Dry, loose)", 80, 80, 25, 25],
+        ["Bagasse (Fresh, moist)", 120, 120, 25, 25],
+        ["Barytes (15 mm screenings)", 2080, 2320, 20, 20],
+        ["Barytes (50 to 75 mm lumps)", 2320, 2400, 25, 25],
+        ["Barytes (Dust)", 1760, 2080, 15, 15],
+        ["Basalt (15 mm screenings)", 2080, 2320, 20, 20],
+        ["Basalt (50 to 75 mm lumps)", 1680, 1760, 25, 25],
+        ["Bauxite (Crushed)", 1200, 1360, 15, 15],
+        ["Borax (Solid, 40 to 50 mm lumps)", 880, 960, 20, 30],
+        ["Borax (Solid, 50 to 100 mm lumps)", 960, 1040, 30, 30],
+        ["Brewers' Grain (Dry)", 400, 480, 30, 30],
+        ["Brewers' Grain (Wet)", 880, 960, 30, 30],
+        ["Brick (Hard)", 2000, 2000, 20, 30],
+        ["Brick (Soft)", 1600, 1600, 20, 30],
+        ["Carbon Black (Pellets)", 400, 400, 5, 5],
+        ["Cement (Portland, Dry)", 1200, 1360, 10, 10],
+        ["Cement Clinker", 1280, 1520, 25, 25],
+        ["Cement Slurry", 1440, 1440, 5, 5],
+        ["Chalk (40 to 50 mm lumps)", 1200, 1280, 30, 30],
+        ["Chalk (50 to 75 mm lumps)", 1280, 1360, 30, 30],
+        ["Clay (Brick, ground fine)", 1760, 1760, 15, 15],
+        ["Clay (Dry, loose)", 1010, 1440, 15, 25],
+        ["Coal (150 mm domestic sizes)", 830, 900, 25, 25],
+        ["Coal (Bituminous, Run-of-Mine (ROM))", 720, 880, 20, 25],
+        ["Coal (Lignite/Brown)", 640, 800, 25, 25],
+        ["Coal (Pulverised for coking)", 480, 590, 10, 10],
+        ["Coal (Slack)", 690, 800, 25, 25],
+        ["Coke (Breeze)", 380, 560, 20, 20],
+        ["Coke (Screened)", 400, 480, 25, 25],
+        ["Concrete (Wet, on conveyor)", 1760, 2400, 5, 5],
+        ["Copper Ore (Crushed)", 2080, 2400, 25, 25],
+        ["Corn Grits", 670, 670, 20, 30],
+        ["Cryolite (15 mm screenings)", 1440, 1600, 15, 15],
+        ["Cryolite (50 to 75 mm lumps)", 1600, 1680, 20, 20],
+        ["Cryolite (Dust)", 1200, 1440, 5, 5],
+        ["Dolomite (Lump)", 1440, 1600, 20, 20],
+        ["Earth (Dry, loose)", 1120, 1280, 20, 25],
+        ["Earth (Wet, mud)", 1600, 1760, 5, 5],
+        ["Foundry Refuse (Old sand, cores)", 960, 1280, 15, 15],
+        ["Garbage (Household)", 800, 800, 20, 20],
+        ["Glass (Batch)", 1680, 1680, 10, 10],
+        ["Glass (Broken)", 1280, 1600, 20, 30],
+        ["Grains (Wheat/Corn)", 720, 770, 10, 10],
+        ["Granite (15 mm screenings)", 1280, 1440, 10, 10],
+        ["Granite (40 to 50 mm lumps)", 1360, 1440, 20, 20],
+        ["Granite (Broken)", 1520, 1600, 20, 20],
+        ["Gravel (Dry, sharp)", 1440, 1600, 25, 25],
+        ["Gravel (Wet)", 1600, 1920, 25, 25],
+        ["Gypsum (15 mm screenings)", 1120, 1280, 15, 15],
+        ["Gypsum (50 to 75 mm lumps)", 1200, 1280, 20, 20],
+        ["Gypsum (Dust)", 960, 1120, 30, 30],
+        ["Hops (Brewery, moist)", 560, 560, 20, 30],
+        ["Ice (Crushed)", 640, 640, 5, 5],
+        ["Iron Ore (Crushed)", 2200, 2900, 20, 25],
+        ["Iron Pyrites (50 to 75 mm lumps)", 2160, 2320, 20, 20],
+        ["Lead Ore (Varies with lead content)", 3200, 4320, 15, 15],
+        ["Limestone (50 to 75 mm lumps)", 1440, 1520, 25, 25],
+        ["Limestone (Crushed)", 1280, 1440, 20, 20],
+        ["Limestone (Dust)", 1200, 1280, 5, 5],
+        ["Manganese Ore", 2000, 2240, 25, 25],
+        ["Paper Pulp", 640, 960, 5, 5],
+        ["Petroleum Coke", 560, 640, 10, 10],
+        ["Phosphate Rock", 1360, 1360, 10, 10],
+        ["Quartz (Dust)", 1120, 1280, 30, 30],
+        ["Quartz (Solid, 40 to 50 mm lumps)", 1360, 1440, 20, 20],
+        ["Quartz (Solid, 50 to 75 mm lumps)", 1440, 1520, 20, 20],
+        ["Rock (Soft, excavated)", 1600, 1760, 20, 20],
+        ["Rubber", 930, 930, 25, 25],
+        ["Rubber (Reclaim)", 560, 560, 20, 20],
+        ["Salt (Coarse)", 640, 900, 25, 25],
+        ["Salt (Fines)", 720, 720, 5, 5],
+        ["Salt (Lump, for stock)", 1600, 1600, 25, 25],
+        ["Sand (Beach or river, wet)", 1600, 2080, 5, 15],
+        ["Sand (Damp)", 1600, 2080, 25, 25],
+        ["Sand (Dry)", 1440, 1600, 15, 15],
+        ["Sand (Foundry, loose)", 1280, 1440, 15, 15],
+        ["Sand (Foundry, rammed lumps)", 1600, 1760, 10, 10],
+        ["Sandstone", 1360, 1440, 20, 20],
+        ["Sawdust", 160, 200, 25, 25],
+        ["Shale (Broken)", 1440, 1600, 20, 30],
+        ["Shale (Crushed)", 1360, 1440, 25, 25],
+        ["Slag (Blast furnace, crushed)", 1280, 1440, 25, 25],
+        ["Slag (Granulated, dry)", 960, 1040, 10, 10],
+        ["Slag (Granulated, wet)", 1440, 1600, 10, 10],
+        ["Slate (15 mm screenings)", 1280, 1440, 20, 20],
+        ["Slate (40 to 75 mm lumps)", 1360, 1520, 20, 20],
+        ["Soda Ash", 800, 1040, 20, 20],
+        ["Sugar (Raw)", 880, 1040, 25, 25],
+        ["Sugar (Refined)", 880, 880, 10, 10],
+        ["Sulphur (15 mm screenings)", 1200, 1360, 15, 15],
+        ["Sulphur (50 to 75 mm lumps)", 1360, 1440, 25, 25],
+        ["Talc (Dust)", 1220, 1280, 30, 30],
+        ["Woodchips", 190, 480, 25, 25],
+        ["Woodchips (Yellow pine)", 320, 400, 25, 25],
+        ["Zinc Ore (Crushed)", 2400, 2560, 20, 20],
+        ["Zinc Oxide (Heavy)", 480, 560, 10, 10],
+        ["Zinc Oxide (Light)", 160, 480, 10, 10]
+    ];
+
+    /* ── Units ── */
+    var sys = 'met';
+    var UNIT = {
+        mm:    { met: 'mm', imp: 'in', toM: 0.001, toI: 0.0254, dp: { met: 0, imp: 1 } },
+        speed: { met: 'm/s', imp: 'fpm', toM: 1, toI: 1 / 196.8504, dp: { met: 2, imp: 0 } },
+        dens:  { met: 'kg/m3', imp: 'lb/ft3', toM: 1, toI: 1 / 0.06242796, dp: { met: 0, imp: 1 } },
+        cap:   { met: 't/h', imp: 'stph', toM: 1, toI: 1 / 1.1023113, dp: { met: 0, imp: 0 } }
+    };
+    function toSI(kind, v) { var u = UNIT[kind]; return u ? v * (sys === 'met' ? u.toM : u.toI) : v; }
+    function fromSI(kind, v) { var u = UNIT[kind]; return u ? v / (sys === 'met' ? u.toM : u.toI) : v; }
+
+    /* ── Formatting ── */
+    function num(v, dp) {
+        if (Math.abs(v) < 0.5 * Math.pow(10, -dp)) { v = 0; }
+        return v.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+    }
+    function pair(a, b) { return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']'; }
+    function first(text) { return text.split(' [')[0]; }
+    function mm(m) { return pair(num(m * 1000, 0) + ' mm', num(m / 0.0254, 1) + ' in'); }
+    /* A distance with its direction: minus behind, plus ahead */
+    function signed(m) {
+        var s = m < -5e-4 ? '−' : m > 5e-4 ? '+' : '';
+        return mm(Math.abs(m)).replace(/^|\[/g, function (x) { return x + s; });
+    }
+    function area(m2) { return pair(num(m2, 3) + ' m2', num(m2 * 10.763910, 2) + ' ft2'); }
+    function qm(th) { return pair(num(th, 0) + ' t/h', num(th * 1.1023113, 0) + ' stph'); }
+    function speed(v) { return isFinite(v) ? pair(num(v, 2) + ' m/s', num(v * 196.8504, 0) + ' fpm') : 'Not possible'; }
+    function dens(r) { return pair(num(r, 0) + ' kg/m3', num(r * 0.06242796, 1) + ' lb/ft3'); }
+    function deg(a) { return num(a, 1) + ' deg'; }
+    function secs(t) { return num(t, 2) + ' s'; }
+    function range(r, f) { return r[0] === r[1] ? f(r[0]) : f(r[0]) + ' to ' + f(r[1]); }
+
+    /* ── Elements and stored values ── */
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $('calcForm');
+    var numInputs = Array.prototype.slice.call(form.querySelectorAll('input[data-kind]'));
+    var si = {};
+    function kindOf(el) { return el.getAttribute('data-kind'); }
+    function display(el) {
+        var v = si[el.id], k = kindOf(el);
+        if (!isFinite(v)) { el.value = ''; return; }
+        var dp = UNIT[k] ? UNIT[k].dp[sys] : 2;
+        el.value = String(Number(fromSI(k, v).toFixed(dp)));
+    }
+    function setSI(id, v) { si[id] = v; display($(id)); }
+    function readInput(el) {
+        var t = el.value.trim();
+        si[el.id] = t === '' ? NaN : toSI(kindOf(el), parseFloat(t));
+    }
+
+    var matSel = $('mat');
+    MATERIALS.forEach(function (m, i) {
+        var o = document.createElement('option');
+        o.value = String(i);
+        o.textContent = m[0];
+        matSel.appendChild(o);
+    });
+    var other = document.createElement('option');
+    other.value = 'other';
+    other.textContent = 'Other (enter values)';
+    matSel.appendChild(other);
+    function material() { return matSel.value === 'other' ? null : MATERIALS[parseInt(matSel.value, 10)]; }
+    function fillMaterial() {
+        var m = material();
+        if (m) {
+            setSI('rho', m[1]);
+            setSI('beta', m[3]);
+        }
+    }
+
+    /* ── Belt speed slider ── */
+    var slide = $('vSlide'), slideOut = $('vSlideOut');
+    function slideRange() {
+        var met = sys === 'met', top = Math.max(10, isFinite(si.v) ? si.v * 1.25 : 0);
+        slide.min = met ? '0.25' : '50';
+        slide.max = met ? String(Math.ceil(top * 4) / 4) : String(Math.ceil(top * 196.8504 / 50) * 50);
+        slide.step = met ? '0.05' : '5';
+    }
+    function syncSlide() {
+        slideRange();
+        if (isFinite(si.v)) { slide.value = String(fromSI('speed', si.v)); }
+    }
+
+    /* ── Belt cross-section on the troughing idlers: standard roll lengths for the belt width, 10 mm roll gaps ── */
+    var ROLLS = {
+        flat:  [[400, 500], [500, 600], [650, 750], [800, 950], [1000, 1150], [1200, 1400], [1400, 1600], [1600, 1800], [1800, 2000], [2000, 2200], [2200, 2500]],
+        two:   [[400, 250], [500, 315], [650, 380], [800, 465], [1000, 600], [1200, 700], [1400, 800], [1600, 900], [1800, 1000], [2000, 1100], [2200, 1250], [2400, 1400], [2600, 1500]],
+        three: [[400, 160], [500, 200], [650, 250], [800, 315], [1000, 380], [1200, 465], [1400, 530], [1600, 600], [1800, 670], [2000, 750], [2200, 800], [2400, 900], [2600, 950]]
+    };
+    var ARR_DEFAULT_ANGLE = { two: 20, three: 35 };
+    var ARR_HINT = { two: 'Typically 10 to 30 deg', three: 'Typically 20 to 45 deg' };
+    function round5(x) { return Math.round(x / 5) * 5; }
+    function tableRoll(key, B) {     /* roll length (mm) from the table, interpolated, or in proportion beyond its ends */
+        var t = ROLLS[key], n = t.length;
+        if (B <= t[0][0]) { return t[0][1] * B / t[0][0]; }
+        if (B >= t[n - 1][0]) { return t[n - 1][1] * B / t[n - 1][0]; }
+        for (var i = 0; i < n - 1; i++) {
+            if (B >= t[i][0] && B <= t[i + 1][0]) { return t[i][1] + (t[i + 1][1] - t[i][1]) * (B - t[i][0]) / (t[i + 1][0] - t[i][0]); }
+        }
+        return NaN;
+    }
+    function stdRoll(arr, Bm) { return round5(tableRoll(arr, Bm * 1000)) / 1000; }
+    function stdClear(B) { return B <= 2.0 ? 0.05 * B + 0.025 : 0.125; }
+    /* Roll-top profile from the belt centre outwards as [length, angle deg]; the belt bends midway across each roll gap */
+    function profile(arr, lam, l, g) {
+        var h = g / 2;
+        if (arr === 'flat') { return [[l / 2, 0]]; }
+        if (arr === 'two') { return [[h + l, lam]]; }
+        return [[l / 2 + h, 0], [h + l, lam]];
+    }
+    function walk(segs, s) {               /* profile points over a developed half-length s; the last segment extends if needed */
+        var pts = [[0, 0]], x = 0, y = 0, rem = s;
+        for (var i = 0; i < segs.length && rem > 1e-12; i++) {
+            var len = i === segs.length - 1 ? rem : Math.min(segs[i][0], rem);
+            if (len <= 1e-12) { continue; }
+            var a = segs[i][1] * Math.PI / 180;
+            x += len * Math.cos(a);
+            y += len * Math.sin(a);
+            pts.push([x, y]);
+            rem -= len;
+        }
+        return pts;
+    }
+    function offsetTop(P, t) {             /* top surface of a belt of thickness t lying on the profile P */
+        var n = [], Q = [], i;
+        for (i = 0; i < P.length - 1; i++) {
+            var dx = P[i + 1][0] - P[i][0], dy = P[i + 1][1] - P[i][1], L = Math.sqrt(dx * dx + dy * dy);
+            n.push([-dy / L, dx / L]);
+        }
+        if (!n.length) { return [[P[0][0], P[0][1] + t]]; }
+        Q.push([0, P[0][1] + (t + n[0][0] * P[0][0]) / n[0][1]]);
+        for (i = 1; i < P.length - 1; i++) {
+            var a = n[i - 1], b = n[i], det = a[0] * b[1] - a[1] * b[0];
+            if (Math.abs(det) < 1e-9) { Q.push([P[i][0] + t * b[0], P[i][1] + t * b[1]]); continue; }
+            var ca = a[0] * P[i][0] + a[1] * P[i][1] + t, cb = b[0] * P[i][0] + b[1] * P[i][1] + t;
+            Q.push([(ca * b[1] - a[1] * cb) / det, (a[0] * cb - ca * b[0]) / det]);
+        }
+        var m = n[n.length - 1], e = P[P.length - 1];
+        Q.push([e[0] + t * m[0], e[1] + t * m[1]]);
+        return Q;
+    }
+    /* Load cross-section on the troughed belt over the loaded width B - 2c, topped by a surcharge of w^2 tan(surcharge) / 6 */
+    function section(B, segs, t, c, beta) {
+        var pts = offsetTop(walk(segs, (B - 2 * c) / 2), t), e = pts[pts.length - 1], intY = 0;
+        for (var i = 0; i < pts.length - 1; i++) { intY += (pts[i + 1][0] - pts[i][0]) * (pts[i][1] + pts[i + 1][1]) / 2; }
+        var A2 = 2 * (e[0] * e[1] - intY), w = 2 * e[0], A1 = w * w * Math.tan(beta * Math.PI / 180) / 6;
+        return { A1: A1, A: A1 + A2 };
+    }
+    function surchargeFactor(delta, beta) {   /* share of the surcharge kept on the incline */
+        if (beta <= 0) { return 1; }
+        if (delta >= beta) { return 0; }
+        var cd = Math.cos(delta * Math.PI / 180), cb = Math.cos(beta * Math.PI / 180);
+        return Math.sqrt((cd * cd - cb * cb) / (1 - cb * cb));
+    }
+    function beltSection(p) {
+        var l = stdRoll(p.arr, p.B), segs = profile(p.arr, p.lam, l, 0.01), f = surchargeFactor(Math.abs(p.alpha), p.beta);
+        function areaAt(c) { var s = section(p.B, segs, p.t, c, p.beta); return s.A - s.A1 * (1 - f); }
+        return { l: l, areaAt: areaAt, flooded: areaAt(0), std: areaAt(stdClear(p.B)) };
+    }
+    /* edge distance at which the belt carries the cross-section A (zero once the load reaches the belt edges) */
+    function edgeFor(bs, A, B) {
+        if (!(bs.flooded > A)) { return 0; }
+        var lo = 0, hi = B / 2 - 1e-4;
+        if (bs.areaAt(hi) >= A) { return hi; }
+        for (var i = 0; i < 40; i++) {
+            var mid = (lo + hi) / 2;
+            if (bs.areaAt(mid) > A) { lo = mid; } else { hi = mid; }
+        }
+        return (lo + hi) / 2;
+    }
+
+    /* ── Discharge model ── */
+    function model(p, v) {
+        var Rp = p.D / 2, Rb = Rp + p.t;
+        var Aq = p.Q / (3.6 * v * p.rho), spill = Aq >= p.bs.flooded;
+        var A = spill ? p.bs.flooded : Aq;            /* the belt carries no more than its flooded cross-section */
+        var c = edgeFor(p.bs, A, p.B), b = p.B - 2 * c, h = 1.5 * A / b;
+        var Rc = Rb + 0.4 * h, Ru = Rb + h, w = v / Rb;
+        var a = p.alpha * Math.PI / 180, ca = Math.cos(a), yr = -p.H;
+        /* a layer at radius R moves at w R, so its v^2 / (g R) is w^2 R / g: it leaves at the tangent point once that reaches
+           cos(incline), and otherwise where it equals the cosine of the angle past the top. Outer layers leave first. */
+        function release(R) {
+            var q = w * w * R / G;
+            return q >= ca - 1e-12 ? { tangent: true, phi: -a, ratio: q } : { tangent: false, phi: Math.acos(Math.min(1, q)), ratio: q };
+        }
+        function layer(R) {
+            var rl = release(R), f = rl.phi, sp = w * R;
+            var l = { R: R, sp: sp, phi: f, tangent: rl.tangent, ratio: rl.ratio,
+                      x0: R * Math.sin(f), y0: R * Math.cos(f), vx: sp * Math.cos(f), vy: -sp * Math.sin(f) };
+            l.tEnd = (l.vy + Math.sqrt(l.vy * l.vy + 2 * G * (l.y0 - yr))) / G;
+            l.xEnd = l.x0 + l.vx * l.tEnd;
+            var vyE = l.vy - G * l.tEnd;
+            l.vEnd = Math.sqrt(l.vx * l.vx + vyE * vyE);
+            l.angEnd = Math.atan2(-vyE, l.vx) * 180 / Math.PI;
+            l.yTop = l.vy > 0 ? l.y0 + l.vy * l.vy / (2 * G) : l.y0;
+            var t0 = (l.vy + Math.sqrt(l.vy * l.vy + 2 * G * l.y0)) / G;     /* back down to the pulley centre level */
+            l.xMid = l.x0 + l.vx * t0;
+            return l;
+        }
+        var L = { up: layer(Ru), cg: layer(Rc), lo: layer(Rb) };
+        return { v: v, Rp: Rp, Rb: Rb, Aq: Aq, A: A, spill: spill, c: c, b: b, h: h, Rc: Rc, Ru: Ru, w: w, vc: w * Rc,
+                 ratio: L.cg.ratio, a: a, ca: ca, tangent: L.cg.tangent, phi: L.cg.phi, phiC: -a, yr: yr, L: L };
+    }
+    /* lowest belt speed at which a condition holds, by bisection (the condition must hold at the top of the range) */
+    function lowestSpeed(p, ok) {
+        var lo = 0.02, hi = 40;
+        if (!ok(model(p, hi))) { return NaN; }
+        if (ok(model(p, lo))) { return lo; }
+        for (var i = 0; i < 50; i++) {
+            var mid = (lo + hi) / 2;
+            if (ok(model(p, mid))) { hi = mid; } else { lo = mid; }
+        }
+        return hi;
+    }
+    function trajectory(l, yr, n) {
+        var pts = [];
+        for (var i = 0; i <= n; i++) {
+            var t = l.tEnd * i / n;
+            pts.push([l.x0 + l.vx * t, Math.max(yr, l.y0 + l.vy * t - G * t * t / 2)]);
+        }
+        return pts;
+    }
+    function niceStep(x) {
+        var p = Math.pow(10, Math.floor(Math.log(x) / Math.LN10)), m = x / p;
+        return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
+    }
+    function textWidth(s, size) { return s.length * size * 0.6; }
+    /* Widths of text in the drawing's own font, or an estimate where the browser cannot measure */
+    function textMeasure(node, size) {
+        try {
+            var ctx = document.createElement('canvas').getContext('2d');
+            ctx.font = size + 'px ' + getComputedStyle(node).fontFamily;
+            if (ctx.measureText('0').width > 0) { return function (s) { return ctx.measureText(s).width * 1.04; }; }
+        } catch (e) { /* estimate below */ }
+        return function (s) { return textWidth(s, size); };
+    }
+
+    /* ── Tooltip ── */
+    var tip = $('tip');
+    function showTip(text, anchor, x, y) {
+        anchor.appendChild(tip);
+        tip.textContent = text;
+        tip.hidden = false;
+        var w = tip.offsetWidth, wrap = anchor.clientWidth;
+        tip.style.left = Math.max(0, Math.min(wrap - w, x - w / 2)) + 'px';
+        tip.style.top = Math.max(-tip.offsetHeight - 4, y - tip.offsetHeight - 10) + 'px';
+    }
+    function hideTip() { tip.hidden = true; }
+
+    /* ── Results helpers ── */
+    function row(label, value, cls, hint) {
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + label + '</th><td><span class="calc-num">' + value + '</span>' +
+            (hint ? '<span class="calc-hint">' + hint + '</span>' : '') + '</td></tr>';
+    }
+    function cells(values, cls, head) {
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' + values.map(function (v, i) {
+            return i === 0 && head ? '<th scope="row">' + v + '</th>' : '<td class="calc-num">' + v + '</td>';
+        }).join('') + '</tr>';
+    }
+    function where(phiDeg, tangent, alpha) {
+        if (tangent) {
+            return 'At the tangent point' + (Math.abs(alpha) > 1e-9 ? ', ' + deg(Math.abs(alpha)) + (alpha > 0 ? ' before' : ' past') + ' the top' : ', at the top');
+        }
+        return deg(phiDeg) + ' past the top of the pulley';
+    }
+
+    /* ── Main calculation ── */
+    var last = null;
+    function compute(fromSlider) {
+        var m = material(), arr = $('arr').value;
+        form.querySelectorAll('[data-show="trough"]').forEach(function (e) { e.hidden = arr === 'flat'; });
+        if (arr !== 'flat') { $('lam-hint').textContent = 'Standard roll lengths for the belt width. ' + ARR_HINT[arr] + '.'; }
+        $('rho-hint').textContent = m ? 'Typically ' + range([m[1], m[2]], function (x) { return num(x, 0); }) + ' kg/m3 [' +
+            range([m[1], m[2]], function (x) { return num(x * 0.06242796, 0); }) + ' lb/ft3]' : 'From a test of the material';
+        $('beta-hint').textContent = m ? 'Typically ' + range([m[3], m[4]], function (x) { return num(x, 0) + ' deg'; }) :
+            'From a test of the material, typically 5 to 15 deg less than the angle of repose';
+        if (!fromSlider) { syncSlide(); }
+        slideOut.textContent = isFinite(si.v) && si.v > 0 ? first(speed(si.v)) : '';
+
+        /* validation */
+        var bad = [];
+        numInputs.forEach(function (el) { el.classList.remove('is-invalid'); });
+        function fin(id) { return isFinite(si[id]); }
+        function need(id, ok, label) { if (!ok) { $(id).classList.add('is-invalid'); bad.push(label); } }
+        need('v', fin('v') && si.v >= 0.1 && si.v <= 15, 'belt speed (' + first(speed(0.1)) + ' to ' + first(speed(15)) + ')');
+        need('B', fin('B') && si.B >= 0.3 && si.B <= 4, 'belt width (' + first(mm(0.3)) + ' to ' + first(mm(4)) + ')');
+        need('thick', fin('thick') && si.thick >= 0 && si.thick <= 0.08, 'belt thickness (0 to ' + first(mm(0.08)) + ')');
+        if (arr !== 'flat') { need('lam', fin('lam') && si.lam > 0 && si.lam <= 60, 'troughing angle (above 0 and up to 60 deg)'); }
+        need('D', fin('D') && si.D >= 0.1 && si.D <= 3, 'head pulley diameter (' + first(mm(0.1)) + ' to ' + first(mm(3)) + ')');
+        need('alpha', fin('alpha') && si.alpha >= -30 && si.alpha <= 30, 'incline at the head pulley (-30 to 30 deg)');
+        need('rho', fin('rho') && si.rho > 0, 'bulk density');
+        need('beta', fin('beta') && si.beta >= 0 && si.beta < 45, 'surcharge angle (0 to 45 deg)');
+        need('Q', fin('Q') && si.Q > 0, 'throughput');
+        need('H', fin('H') && si.H >= 0 && si.H <= 50, 'drop to the receiving level (0 to ' + first(mm(50)) + ')');
+        if (bad.length) {
+            $('resultError').hidden = false;
+            $('resultError').textContent = 'Check these inputs: ' + bad.join(', ') + '.';
+            $('resultBody').hidden = true;
+            $('barValue').textContent = 'Check the inputs';
+            last = null;
+            return;
+        }
+        $('resultError').hidden = true;
+        $('resultBody').hidden = false;
+
+        var p = { B: si.B, t: si.thick, arr: arr, lam: arr === 'flat' ? 0 : si.lam, D: si.D, alpha: si.alpha, rho: si.rho, beta: si.beta, Q: si.Q, H: si.H };
+        p.bs = beltSection(p);
+        var r = model(p, si.v), L = r.L, phiDeg = r.phi * 180 / Math.PI;
+        var cStd = stdClear(p.B);
+        var vTan = lowestSpeed(p, function (q) { return q.tangent; });
+        var vTanAll = Math.sqrt(G * r.Rb * r.ca);                       /* the belt side leaves at the tangent point from this speed */
+        var vStd = p.Q / (3.6 * p.rho * p.bs.std), vFlood = p.Q / (3.6 * p.rho * p.bs.flooded);
+        var arrText = arr === 'flat' ? 'Flat idlers' : (arr === 'two' ? '2-roll' : '3-roll') + ' idlers at ' + deg(p.lam);
+
+        /* discharge */
+        var d = [];
+        d.push(row('Discharge point of the centre of mass', where(phiDeg, r.tangent, p.alpha), 'table-primary fw-semibold',
+            r.tangent ? 'The load leaves the belt as soon as it reaches the pulley' : 'The load turns with the pulley until its weight can no longer hold it to the belt'));
+        d.push(row('Burden depth just before discharge', mm(r.h), 'fw-semibold', 'At the belt centre, spread across a loaded width of ' + mm(r.b) + ' on the flat belt at the pulley'));
+        var wid = Math.abs(L.up.x0 - L.lo.x0), side = function (x) { return mm(Math.abs(x)) + (x < -5e-4 ? ' behind' : ' ahead of'); };
+        d.push(row('Horizontal width of the burden at discharge', mm(wid), 'fw-semibold',
+            Math.max(Math.abs(L.up.x0), Math.abs(L.lo.x0)) < 5e-4 ? 'The burden leaves on the pulley centreline' :
+            'Belt side ' + side(L.lo.x0) + ' the pulley centreline, upper surface ' + side(L.up.x0) + ' it'));
+        d.push(row('Edge distance at this belt speed', r.spill ? '<span class="text-danger fw-semibold">None, the load spills</span>' :
+            (r.c < cStd - 5e-4 ? '<span class="text-danger fw-semibold">' + mm(r.c) + '</span>' : mm(r.c)), 'fw-semibold',
+            'Standard ' + mm(cStd) + ' on ' + arrText + ', ' + mm(p.bs.l) + ' rolls'));
+        d.push(row('Belt speed for the standard edge distance', speed(vStd), '', 'The load reaches the belt edges and spills below ' + speed(vFlood)));
+        d.push(row('Load cross-section', area(r.A), '', r.spill ? 'The throughput needs ' + area(r.Aq) + ' at this speed. The belt carries at most ' + area(r.A) + ' and the rest spills.' :
+            'Throughput ' + qm(p.Q) + ' at ' + speed(r.v)));
+        d.push(row('Discharge ratio, v² / (g R)', num(r.ratio, 2), '',
+            'At the centre of mass. The load leaves at the tangent point when this reaches cos(incline), ' + num(r.ca, 2)));
+        d.push(row('Belt speed for discharge at the tangent point', speed(vTan), '',
+            'Centre of mass. The whole burden, belt side included, from ' + speed(vTanAll)));
+        d.push(row('Position of the centre of mass at discharge', mm(L.cg.x0) + ' ahead, ' + mm(L.cg.y0) + ' above', '', 'From the pulley centre'));
+        d.push(row('Radius to the centre of mass', mm(r.Rc), '', 'Pulley radius ' + mm(r.Rp) + ', belt ' + mm(p.t) + ', centre of mass ' + mm(0.4 * r.h) + ' above the belt'));
+        d.push(row('Speed of the centre of mass', speed(r.vc), '', 'Belt speed scaled by the radius'));
+        $('disBody').innerHTML = d.join('');
+
+        /* the stream: upper surface, centre of mass and belt side */
+        var ks = ['up', 'cg', 'lo'];
+        function each(f) { return ks.map(function (k) { return f(L[k]); }); }
+        var streamRows = [
+            ['Throw at the receiving level'].concat(each(function (l) { return mm(l.xEnd); })),
+            ['From the centre of mass throw at the receiving level'].concat(each(function (l) { return signed(l.xEnd - L.cg.xEnd); })),
+            ['Impact speed'].concat(each(function (l) { return speed(l.vEnd); })),
+            ['Impact angle below horizontal'].concat(each(function (l) { return deg(l.angEnd); })),
+            ['Time to the receiving level'].concat(each(function (l) { return secs(l.tEnd); })),
+            ['Leaves the belt'].concat(each(function (l) { return l.tangent ? 'At the tangent point' : deg(l.phi * 180 / Math.PI) + ' past the top'; })),
+            ['Speed at discharge'].concat(each(function (l) { return speed(l.sp); })),
+            ['Discharge position, ahead of the pulley centre'].concat(each(function (l) { return mm(l.x0); })),
+            ['Discharge position, above the pulley centre'].concat(each(function (l) { return mm(l.y0); })),
+            ['Highest point above the pulley centre'].concat(each(function (l) { return mm(l.yTop); })),
+            ['Distance ahead at the pulley centre level'].concat(each(function (l) { return mm(l.xMid); }))
+        ];
+        $('streamBody').innerHTML = streamRows.map(function (rw, i) { return cells(rw, i === 0 ? 'table-primary fw-semibold' : '', true); }).join('');
+
+        $('barValue').textContent = first(mm(L.cg.xEnd)) + ', ' + (r.spill ? 'the load spills' : r.tangent ? 'leaves at the tangent point' : 'leaves ' + deg(phiDeg) + ' past the top');
+
+        /* warnings */
+        var warn = [];
+        if (r.spill) {
+            warn.push('The load reaches the belt edges at this belt speed. The belt cannot carry ' + qm(p.Q) + ' below ' + speed(vFlood) +
+                ' and spills. The drawing shows the load the belt can carry. A belt speed of at least ' + speed(vStd) + ' gives the standard edge distance of ' + mm(cStd) + '.');
+        } else if (r.c < cStd - 5e-4) {
+            warn.push('The edge distance is ' + mm(r.c) + ' at this belt speed, below the standard ' + mm(cStd) + ', so spillage along the conveyor is likely. ' +
+                'A belt speed of at least ' + speed(vStd) + ' gives the standard edge distance.');
+        }
+        if (!r.tangent && phiDeg > 20) {
+            warn.push('The load wraps ' + deg(phiDeg) + ' past the top before it leaves. At low discharge speeds wet or sticky material leaves later and falls closer to the pulley than shown.');
+        }
+        if (p.H < r.Rb) {
+            warn.push('The receiving level is within the pulley radius of the pulley centre. Check the clearance between the head pulley and the receiving belt.');
+        }
+        $('warnList').innerHTML = warn.map(function (w) { return '<li>' + w + '</li>'; }).join('');
+        $('warnBox').hidden = !warn.length;
+
+        /* notes written into the DXF file */
+        var notes = ['MATERIAL TRAJECTORY. Calculator 11, Modern Conveyor Handbook (www.conveyorhandbook.com)',
+            'Belt speed ' + speed(r.v) + '. Head pulley ' + mm(p.D) + '. Throughput ' + qm(p.Q) + '. Drop ' + mm(p.H) + '.',
+            'Discharge of the centre of mass: ' + where(phiDeg, r.tangent, p.alpha) + '. Burden depth ' + mm(r.h) + '.'];
+        last = { p: p, r: r, phiDeg: phiDeg, notes: notes, scene: buildScene(p, r, phiDeg) };
+        renderDrawing();
+    }
+
+    /* ── The drawing as a list of shapes in metres (pulley centre at the origin, y up), shared by the page and the DXF ──
+       poly: points; circle: centre and radius; mark: a dot; text: a point with an offset in text heights;
+       dim: a dimension between two points, offset in text heights */
+    function buildScene(p, r, phiDeg) {
+        var S = [], L = r.L, a = r.a;
+        var u = [Math.cos(a), Math.sin(a)];
+        function P(R, f) { return [R * Math.sin(f), R * Math.cos(f)]; }
+        function arc(R, f0, f1, n) { var o = []; for (var i = 0; i <= n; i++) { o.push(P(R, f0 + (f1 - f0) * i / n)); } return o; }
+        function add(q, d) { return [q[0] + d[0], q[1] + d[1]]; }
+        var Lapp = Math.max(1.5 * p.D, 0.6), back = [-u[0] * Lapp, -u[1] * Lapp];
+        var fc = r.phiC, fr = fc + Math.PI, yr = r.yr;
+        var up = trajectory(L.up, yr, 80), cg = trajectory(L.cg, yr, 80), lo = trajectory(L.lo, yr, 80);
+
+        /* pulley, hub and centre lines */
+        S.push({ k: 'circle', c: [0, 0], r: r.Rp, layer: 'PULLEY', fill: '#f1f3f5', stroke: '#868e96', width: 1,
+                 tip: 'Head pulley ' + first(mm(p.D)) + ' including lagging' });
+        S.push({ k: 'circle', c: [0, 0], r: Math.min(0.12 * p.D, 0.1), layer: 'PULLEY', fill: 'none', stroke: '#868e96', width: 1 });
+        var cl = r.Rp * 0.3;
+        S.push({ k: 'poly', pts: [[-cl, 0], [cl, 0]], layer: 'CENTRE', stroke: '#868e96', width: 0.75 });
+        S.push({ k: 'poly', pts: [[0, -cl], [0, cl]], layer: 'CENTRE', stroke: '#868e96', width: 0.75 });
+
+        /* belt wrapped 180 deg round the pulley, carry strand in and return strand out at the incline */
+        var outer = [add(P(r.Rb, fc), back)].concat(arc(r.Rb, fc, fr, 72), [add(P(r.Rb, fr), back)]);
+        var inner = [add(P(r.Rp, fc), back)].concat(arc(r.Rp, fc, fr, 72), [add(P(r.Rp, fr), back)]);
+        S.push({ k: 'poly', pts: outer.concat(inner.slice().reverse()), closed: true, layer: 'BELT', fill: '#343a40', stroke: '#343a40', width: 0.5,
+                 tip: 'Belt ' + first(mm(p.t)) + ' thick at ' + first(speed(r.v)) + (p.alpha ? ', ' + deg(p.alpha) + (p.alpha > 0 ? ' incline' : ' decline') : '') });
+        /* the burden as one body: along the carry strand, round the pulley and on into the stream. The belt side follows the
+           pulley to where it leaves; the upper surface leaves first. */
+        var fLo = L.lo.phi, fUp = L.up.phi;
+        var body = [add(P(r.Rb, fc), back)].concat(arc(r.Rb, fc, fLo, 32), lo.slice(1), up.slice().reverse(), arc(r.Ru, fUp, fc, 32).slice(1),
+                                                    [add(P(r.Ru, fc), back)]);
+        S.push({ k: 'poly', pts: body, closed: true, layer: 'MATERIAL', fill: '#c3c8ce', stroke: '#495057', width: 1,
+                 tip: 'Burden ' + first(mm(r.h)) + ' deep, cross-section ' + first(area(r.A)) + '. At the receiving level the stream is ' +
+                      first(mm(L.up.xEnd - L.lo.xEnd)) + ' wide, ' + first(signed(L.lo.xEnd - L.cg.xEnd)) + ' to ' + first(signed(L.up.xEnd - L.cg.xEnd)) +
+                      ' from the centre of mass.' });
+        S.push({ k: 'poly', pts: up, layer: 'TRAJECTORY-UPPER', stroke: '#343a40', width: 1.25,
+                 tip: 'Upper surface: throw ' + first(mm(L.up.xEnd)) + ', highest point ' + first(mm(L.up.yTop)) + ' above the pulley centre' });
+        S.push({ k: 'poly', pts: lo, layer: 'TRAJECTORY-BELT-SIDE', stroke: '#343a40', width: 1.25,
+                 tip: 'Belt side: throw ' + first(mm(L.lo.xEnd)) });
+        S.push({ k: 'poly', pts: cg, layer: 'TRAJECTORY-CENTRE', stroke: '#212529', width: 1.5, dash: [6, 4],
+                 tip: 'Centre of mass: throw ' + first(mm(L.cg.xEnd)) + ', impact ' + first(speed(L.cg.vEnd)) + ' at ' + deg(L.cg.angEnd) + ' below horizontal' });
+
+        /* discharge point of the centre of mass, measured from the top of the pulley */
+        S.push({ k: 'poly', pts: [[0, 0], [0, r.Ru + 0.25 * r.Rp]], layer: 'CENTRE', stroke: '#868e96', width: 0.75, dash: [2, 3] });
+        S.push({ k: 'poly', pts: [[0, 0], P(r.Ru + 0.3 * r.Rp, r.phi)], layer: 'CENTRE', stroke: '#495057', width: 0.75, dash: [2, 3] });
+        S.push({ k: 'mark', p: [L.cg.x0, L.cg.y0], layer: 'TRAJECTORY-CENTRE', fill: '#212529',
+                 tip: 'Centre of mass leaves ' + where(phiDeg, r.tangent, p.alpha).replace(/^At/, 'at') });
+        /* the discharge label: beyond the radius when the load leaves well past the top, otherwise beside the top of the centreline,
+           wherever is clear first */
+        var leaves = r.tangent ? 'Leaves at the tangent point' : 'Leaves ' + deg(phiDeg) + ' past the top';
+        var tipR = P(r.Ru + 0.3 * r.Rp, r.phi), tipC = [0, Math.max(r.Ru + 0.3 * r.Rp, L.up.yTop + 0.03)];
+        var atR = [{ p: tipR, o: [0.5, 0], anchor: 'start' }, { p: tipR, o: [0.5, 0.7], anchor: 'start' }];
+        var atC = [{ p: tipC, o: [0.5, 0.4], anchor: 'start' }, { p: tipC, o: [-0.5, 0.4], anchor: 'end' }];
+        S.push({ k: 'text', cands: phiDeg >= 20 ? atR.concat(atC) : atC.concat(atR), layer: 'TEXT', cls: 'calc-on-fill', text: leaves,
+                 short: r.tangent ? 'Leaves at the tangent' : 'Leaves at ' + deg(phiDeg) });
+        S.topEm = 2.2;
+
+        /* burden depth just before discharge, square to the carry strand a little before the pulley, labelled above the load */
+        var nB = [-Math.sin(a), Math.cos(a)], sB = 0.45 * Lapp;
+        var baseD = add(P(r.Rb, fc), [-u[0] * sB, -u[1] * sB]), topD = add(baseD, [nB[0] * r.h, nB[1] * r.h]);
+        S.push({ k: 'dim', a: baseD, b: topD, o: [0, 0], layer: 'DIMENSIONS', text: '' });
+        /* the figure above the load beside the dimension, or under the carry strand, wherever is clear first */
+        S.push({ k: 'text', cands: [{ p: topD, o: [-0.3, 0.6], anchor: 'end' }, { p: topD, o: [0.3, 0.6], anchor: 'start' },
+                                    { p: topD, o: [-0.3, 1.5], anchor: 'end' }, { p: topD, o: [0.3, 1.5], anchor: 'start' },
+                                    { p: baseD, o: [0, -1.3], anchor: 'middle' }, { p: baseD, o: [-0.3, -1.3], anchor: 'end' }],
+                 layer: 'DIMENSIONS', cls: 'calc-on-fill', text: 'Burden depth ' + first(mm(r.h)), short: 'Depth ' + first(mm(r.h)) });
+
+        /* belt thickness: a leader from the middle of the carry strand to the first clear spot under it, or failing that from the
+           return strand */
+        var leads = [];
+        [[[0.9, -1.6], 'start'], [[-0.9, -1.6], 'end'], [[0.9, -3], 'start'], [[-0.9, -3], 'end'], [[-1.2, -4.6], 'end'], [[1.2, -4.6], 'start'],
+         [[-1.5, -6.2], 'end'], [[1.5, -6.2], 'start']].forEach(function (c) {
+            [0.8, 0.65, 0.95, 0.5].forEach(function (f) {
+                leads.push({ p: add(P(r.Rp + p.t / 2, fc), [-u[0] * f * Lapp, -u[1] * f * Lapp]), o: c[0], anchor: c[1], to: [c[1] === 'end' ? -0.3 : 0.3, -0.35] });
+            });
+        });
+        [[[-0.9, -1.6], 'end'], [[0.9, -1.6], 'start'], [[-1.2, -3], 'end'], [[1.2, -3], 'start']].forEach(function (c) {
+            [0.85, 0.7, 0.55].forEach(function (f) {
+                leads.push({ p: add(P(r.Rp + p.t / 2, fr), [-u[0] * f * Lapp, -u[1] * f * Lapp]), o: c[0], anchor: c[1], to: [c[1] === 'end' ? -0.3 : 0.3, -0.35] });
+            });
+        });
+        S.push({ k: 'leader', cands: leads, layer: 'DIMENSIONS', cls: 'calc-on-fill', text: 'Belt ' + first(mm(p.t)) + ' thick',
+                 short: first(mm(p.t)) + ' thick' });
+
+        /* receiving level, throw and drop */
+        var xR = Math.max(r.Rb + 0.05, L.up.xEnd, L.lo.xEnd) + 0.12 * Math.max(1, L.up.xEnd);
+        var xDim = -(r.Rb + 0.1);
+        var xL = Math.min(xDim, -r.Rb - 0.15 * Lapp);
+        S.push({ k: 'poly', pts: [[xL, yr], [xR, yr]], layer: 'RECEIVING', stroke: '#495057', width: 1, dash: [8, 4],
+                 tip: 'Receiving level ' + first(mm(p.H)) + ' below the pulley centre' });
+        S.push({ k: 'text', p: [xDim, yr], o: [0.6, 0.45], anchor: 'start', layer: 'TEXT', text: 'Receiving level' });
+        S.push({ k: 'poly', pts: [[0, -cl], [0, yr]], layer: 'CENTRE', stroke: '#868e96', width: 0.75, dash: [2, 3] });
+        S.push({ k: 'text', p: [0, yr], o: [-0.4, -1.25], anchor: 'end', layer: 'TEXT', text: 'CL' });
+        S.push({ k: 'mark', p: [L.cg.xEnd, yr], layer: 'TRAJECTORY-CENTRE', fill: '#212529',
+                 tip: 'Centre of mass reaches the receiving level ' + first(mm(L.cg.xEnd)) + ' ahead of the pulley centre' });
+        /* width of the stream at the receiving level, behind (negative) and ahead (positive) of the centre of mass throw.
+           A figure too wide for its dimension sits against the centre of mass side instead. */
+        var dN = L.lo.xEnd - L.cg.xEnd, dP = L.up.xEnd - L.cg.xEnd;
+        if (dN < -5e-4) {
+            S.push({ k: 'dim', a: [L.lo.xEnd, yr], b: [L.cg.xEnd, yr], o: [0, -1.5], to: [0, -1.25], fit: 'b', layer: 'DIMENSIONS', text: first(signed(dN)) });
+        }
+        if (dP > 5e-4) {
+            S.push({ k: 'dim', a: [L.cg.xEnd, yr], b: [L.up.xEnd, yr], o: [0, -1.5], to: [0, -1.25], fit: 'a', layer: 'DIMENSIONS', text: first(signed(dP)) });
+        }
+        S.push({ k: 'dim', a: [0, yr], b: [L.cg.xEnd, yr], o: [0, -3.6], to: [0, -1.25], anchor: 'middle', layer: 'DIMENSIONS',
+                 text: 'Throw ' + first(mm(L.cg.xEnd)) });
+        if (p.H > 0) {
+            S.push({ k: 'poly', pts: [[-cl, 0], [xDim, 0]], layer: 'CENTRE', stroke: '#868e96', width: 0.75, dash: [2, 3] });
+            /* the figure goes in the first clear place along the dimension, away from the return strand on an incline */
+            S.push({ k: 'dim', a: [xDim, 0], b: [xDim, yr], o: [-0.8, 0], aligned: true, at: [0.5, 0.62, 0.38, 0.72, 0.28, 0.8, 0.2], layer: 'DIMENSIONS',
+                     cls: 'calc-on-fill', text: 'Drop ' + first(mm(p.H)) });
+        }
+        /* room to keep on the left: the drop figure, and the burden depth figure beside its dimension unless on a decline */
+        S.left = [{ x: xDim, em: 2.4 }];
+        if (p.alpha >= -2) { S.left.push({ x: topD[0], em: 0.6, text: 'Burden depth ' + first(mm(r.h)), short: 'Depth ' + first(mm(r.h)) }); }
+        return S;
+    }
+
+    /* Extent of the drawing in metres */
+    function bounds(S) {
+        var b = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
+        function put(q) { b.x0 = Math.min(b.x0, q[0]); b.x1 = Math.max(b.x1, q[0]); b.y0 = Math.min(b.y0, q[1]); b.y1 = Math.max(b.y1, q[1]); }
+        S.forEach(function (s) {
+            if (s.k === 'poly') { s.pts.forEach(put); }
+            if (s.k === 'circle') { put([s.c[0] - s.r, s.c[1] - s.r]); put([s.c[0] + s.r, s.c[1] + s.r]); }
+            if (s.k === 'mark' || s.k === 'text' || s.k === 'leader') { put(s.cands ? s.cands[0].p : s.p); }
+            if (s.k === 'dim') { put(s.a); put(s.b); }
+        });
+        return b;
+    }
+    /* Draws the shapes on a device: map turns metres into device units, em is the text height in device units */
+    function drawScene(S, dev, map, em) {
+        var fy = dev.yUp ? -1 : 1;
+        function off(q, o) { return [q[0] + o[0] * em, q[1] - fy * o[1] * em]; }
+
+        /* Everything drawn is kept, in a frame with y down, so that a label with several possible places takes the first clear one */
+        var segs = [], areas = [];
+        function scr(q) { return [q[0], fy * q[1]]; }
+        function keep(list, closed, filled) {
+            var l = list.map(scr), i;
+            for (i = 1; i < l.length; i++) { segs.push([l[i - 1], l[i]]); }
+            if (closed) { segs.push([l[l.length - 1], l[0]]); }
+            if (filled) { areas.push(l); }
+        }
+        function cross(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+        function meets(p1, p2, p3, p4) {
+            return (cross(p3, p4, p1) > 0) !== (cross(p3, p4, p2) > 0) && (cross(p1, p2, p3) > 0) !== (cross(p1, p2, p4) > 0);
+        }
+        function inside(q, poly) {
+            var c = false;
+            for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+                var a = poly[i], b = poly[j];
+                if ((a[1] > q[1]) !== (b[1] > q[1]) && q[0] < (b[0] - a[0]) * (q[1] - a[1]) / (b[1] - a[1]) + a[0]) { c = !c; }
+            }
+            return c;
+        }
+        /* The box round a line of text at q (device units), turned by rot degrees, with a little room round it */
+        function textBox(q, str, anchor, rot) {
+            var w = dev.measure(str), x0 = anchor === 'middle' ? -w / 2 : anchor === 'end' ? -w : 0, g = 0.25 * em;
+            var t = -(rot || 0) * Math.PI / 180, c = Math.cos(t), sn = Math.sin(t), Q = scr(q);
+            return [[x0 - g, -0.8 * em - g], [x0 + w + g, -0.8 * em - g], [x0 + w + g, 0.3 * em], [x0 - g, 0.3 * em]].map(function (v) {
+                return [Q[0] + v[0] * c - v[1] * sn, Q[1] + v[0] * sn + v[1] * c];
+            });
+        }
+        function inView(v) { return !dev.view || (v[0] >= dev.view[0] && v[0] <= dev.view[2] && v[1] >= dev.view[1] && v[1] <= dev.view[3]); }
+        /* How much a box of text would clash: none is clear, anything off the drawing counts most */
+        function cost(box) {
+            var n = 0, i, j, s;
+            box.forEach(function (v) { if (!inView(v)) { n += 1000; } });
+            for (i = 0; i < segs.length; i++) {
+                s = segs[i];
+                if (inside(s[0], box) || inside(s[1], box)) { n++; continue; }
+                for (j = 0; j < 4; j++) { if (meets(s[0], s[1], box[j], box[(j + 1) % 4])) { n++; break; } }
+            }
+            for (i = 0; i < areas.length; i++) {
+                for (j = 0; j < 4; j++) { if (inside(box[j], areas[i])) { n++; break; } }
+            }
+            return n;
+        }
+        function lineCost(a, b) {
+            var n = 0, i;
+            for (i = 0; i < segs.length; i++) { if (meets(a, b, segs[i][0], segs[i][1])) { n++; } }
+            for (i = 0; i < areas.length; i++) { if (inside(b, areas[i])) { n++; } }
+            return n;
+        }
+        /* The first clear choice, or failing that the one that clashes least */
+        function best(list, f) {
+            var pick = list[0], low = Infinity;
+            for (var i = 0; i < list.length; i++) {
+                var c = f(list[i]);
+                if (c === 0) { return list[i]; }
+                if (c < low) { low = c; pick = list[i]; }
+            }
+            return pick;
+        }
+        var D = {
+            path: function (list, s) { keep(list, s.closed, s.closed && s.fill && s.fill !== 'none'); dev.path(list, s); },
+            circle: function (c, rad, s) {
+                var ring = [];
+                for (var i = 0; i < 24; i++) { ring.push([c[0] + rad * Math.cos(i * Math.PI / 12), c[1] + rad * Math.sin(i * Math.PI / 12)]); }
+                keep(ring, true, s.fill && s.fill !== 'none');
+                dev.circle(c, rad, s);
+            },
+            text: function (q, str, anchor, s) {
+                var box = textBox(q, str, anchor, s.rotate), i;
+                for (i = 0; i < 4; i++) { segs.push([box[i], box[(i + 1) % 4]]); }
+                areas.push(box);
+                dev.text(q, str, anchor, s);
+            }
+        };
+        function label(s) { return dev.short && s.short ? s.short : s.text; }
+
+        var later = [];
+        S.forEach(function (s) {
+            if (s.k === 'poly') { D.path(s.pts.map(map), s); }
+            else if (s.k === 'circle') { D.circle(map(s.c), s.r * map.k, s); }
+            else if (s.k === 'mark') { if (s.fill !== 'none') { D.circle(map(s.p), 0.28 * em, { layer: s.layer, fill: s.fill, stroke: 'none', tip: s.tip }); } }
+            else if (s.k === 'text' && s.cands) {
+                /* placed last, at the first of its places that is clear */
+                later.push(function () {
+                    var spots = s.cands.map(function (c) { return { q: off(map(c.p), c.o), anchor: c.anchor }; });
+                    var t = best(spots, function (c) { return cost(textBox(c.q, label(s), c.anchor, 0)); });
+                    D.text(t.q, label(s), t.anchor, s);
+                });
+            }
+            else if (s.k === 'text') { D.text(off(map(s.p), s.o || [0, 0]), label(s), s.anchor || 'start', s); }
+            else if (s.k === 'leader') {
+                /* placed last, clear of the lines and the other labels where it can be */
+                later.push(function () {
+                    var pick = best(s.cands.map(function (c) {
+                        var Lp = map(c.p), Le = off(Lp, c.o), dx = Le[0] - Lp[0], dy = Le[1] - Lp[1], n = Math.sqrt(dx * dx + dy * dy) || 1;
+                        return { Lp: Lp, Le: Le, Lt: off(Le, c.to), anchor: c.anchor, start: [Lp[0] + dx / n * 0.6 * em, Lp[1] + dy / n * 0.6 * em] };
+                    }), function (c) { return cost(textBox(c.Lt, label(s), c.anchor, 0)) + lineCost(scr(c.start), scr(c.Le)); });
+                    D.path([pick.Lp, pick.Le], { layer: s.layer, stroke: '#495057', width: 0.75 });
+                    D.circle(pick.Lp, 0.15 * em, { layer: s.layer, fill: '#495057', stroke: 'none' });
+                    D.text(pick.Lt, label(s), pick.anchor, s);
+                });
+            }
+            else if (s.k === 'dim') {
+                var thin = { layer: s.layer, stroke: '#6c757d', width: 0.75, dash: [2, 3] }, line = { layer: s.layer, stroke: '#495057', width: 1 };
+                var A = map(s.a), B = map(s.b), A2 = off(A, s.o), B2 = off(B, s.o);
+                D.path([A, A2], thin);
+                D.path([B, B2], thin);
+                D.path([A2, B2], line);
+                var dx = B2[0] - A2[0], dy = B2[1] - A2[1], len = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / len, ny = dx / len, tl = 0.4 * em;
+                [A2, B2].forEach(function (q) { D.path([[q[0] - nx * tl, q[1] - ny * tl], [q[0] + nx * tl, q[1] + ny * tl]], line); });
+                if (!s.text) { return; }
+                if (s.aligned) {
+                    /* text along the dimension line, read from the left or from below, on the side the dimension is offset to,
+                       at the first of the given places along it that is clear */
+                    later.push(function () {
+                        var ang = Math.atan2(dev.yUp ? dy : -dy, dx) * 180 / Math.PI;
+                        if (ang > 90 + 1e-6) { ang -= 180; } else if (ang <= -90 + 1e-6) { ang += 180; }
+                        var ra = ang * Math.PI / 180, up = [-Math.sin(ra), Math.cos(ra)];
+                        var away = up[0] * s.o[0] + up[1] * s.o[1] >= 0 ? 0.45 : -1.15;
+                        var spots = (s.at || [0.5]).map(function (f) { return off([A2[0] + dx * f, A2[1] + dy * f], [up[0] * away, up[1] * away]); });
+                        var q = best(spots, function (t) { return cost(textBox(t, s.text, 'middle', ang)); });
+                        D.text(q, s.text, 'middle', { layer: s.layer, cls: s.cls, rotate: ang });
+                    });
+                } else if (s.fit && dev.measure(s.text) + 0.8 * em > len) {
+                    /* too wide for its dimension: starts at the given end (the centre of mass) and runs back along the dimension and past it */
+                    var E = s.fit === 'a' ? A2 : B2, sideX = s.fit === 'a' ? 1 : -1;
+                    D.text(off([E[0] + sideX * 0.35 * em, E[1]], s.to || [0, 0.4]), s.text, s.fit === 'a' ? 'start' : 'end', s);
+                } else {
+                    D.text(off([(A2[0] + B2[0]) / 2, (A2[1] + B2[1]) / 2], s.to || [0, 0.4]), s.text, s.anchor || 'middle', s);
+                }
+            }
+        });
+        later.forEach(function (f) { f(); });
+    }
+
+    /* Horizontal scale measured from the pulley centreline: a figure every step and four small ticks between.
+       The step is a round number in the displayed units, about six text heights apart or more. */
+    function minus(t) { return t.replace(/^-/, '\u2212'); }
+    function scalePlan(b, em, drawW) {
+        var n = Math.max(2, Math.min(10, Math.floor(drawW / (6 * em))));
+        var step = niceStep(fromSI('mm', b.x1 - b.x0) / n);
+        return { step: step, dp: step < 1 ? 1 : 0 };
+    }
+    function drawScale(dev, map, b, em, sc, below) {
+        var toD = function (m) { return fromSI('mm', m); }, toM = function (d) { return toSI('mm', d); };
+        var minor = sc.step / 5, unit = UNIT.mm[sys], line = { layer: 'AXES', stroke: '#495057', width: 0.75 };
+        var x0 = map([b.x0, 0])[0], x1 = map([b.x1, 0])[0], ya = map([0, b.y0])[1] + below, i, q, lab;
+        dev.path([[x0, ya], [x1, ya]], line);
+        for (i = Math.ceil(toD(b.x0) / minor - 1e-9); i * minor <= toD(b.x1) + 1e-9; i++) {
+            q = map([toM(i * minor), 0])[0];
+            dev.path([[q, ya], [q, ya + (i % 5 ? 0.3 : 0.6) * em]], line);
+            if (i % 5 === 0) { dev.text([q, ya + 1.55 * em], minus(num(i * minor, sc.dp)), 'middle', { layer: 'AXES' }); }
+        }
+        lab = 'Horizontal distance from the pulley centreline, ' + unit;
+        if (dev.measure(lab) > x1 - x0) { lab = 'Distance from the pulley centreline, ' + unit; }
+        dev.text([(x0 + x1) / 2, ya + 2.9 * em], lab, 'middle', { layer: 'AXES' });
+    }
+
+    /* ── Drawing on the page ── */
+    var SVGNS = 'http://www.w3.org/2000/svg';
+    function el(name, attrs, parent) {
+        var e = document.createElementNS(SVGNS, name);
+        Object.keys(attrs).forEach(function (key) { e.setAttribute(key, attrs[key]); });
+        if (parent) { parent.appendChild(e); }
+        return e;
+    }
+    function renderDrawing() {
+        var box = $('drawing');
+        box.innerHTML = '';
+        if (!last) { return; }
+        var S = last.scene, r = last.r, p = last.p;
+        var W = Math.max(280, box.clientWidth), narrow = W < 560, em = 12;
+        var b = bounds(S);
+        var measure = textMeasure(box, em);
+        var padR = 10, padT = S.topEm * em, padB = 10.8 * em + (narrow ? em * 1.4 : 0);
+        /* room on the left for the drop and burden depth figures where the drawing is narrow there: settle the scale and the margin together */
+        var padL = 10, k = 1;
+        for (var it = 0; it < 4; it++) {
+            k = Math.min((W - padL - padR) / (b.x1 - b.x0), 460 / (b.y1 - b.y0));
+            var need = 10 + Math.max.apply(null, S.left.map(function (n) {
+                var w = n.em * em + (n.text ? measure(narrow && n.short ? n.short : n.text) : 0);
+                return Math.max(0, w - (n.x - b.x0) * k);
+            }));
+            if (need <= padL + 0.5) { break; }
+            padL = need;
+        }
+        var sc = scalePlan(b, em, (b.x1 - b.x0) * k);
+        var ox = padL + Math.max(0, (W - padL - padR - (b.x1 - b.x0) * k) / 2);
+        var Hh = padT + (b.y1 - b.y0) * k + padB;
+        var map = function (q) { return [ox + (q[0] - b.x0) * k, padT + (b.y1 - q[1]) * k]; };
+        map.k = k;
+        var svg = el('svg', { width: W, height: Hh, viewBox: '0 0 ' + W + ' ' + Hh, role: 'img',
+            'aria-label': 'Material trajectory from a ' + first(mm(p.D)) + ' head pulley at ' + first(speed(r.v)) + ', throw ' + first(mm(r.L.cg.xEnd)) +
+                ' at a drop of ' + first(mm(p.H)) }, box);
+        function hover(node, text) {
+            if (!text) { return; }
+            function at(e) { var rc = box.getBoundingClientRect(); showTip(text, box, e.clientX - rc.left, e.clientY - rc.top); }
+            node.addEventListener('mouseenter', at);
+            node.addEventListener('mousemove', at);
+            node.addEventListener('mouseleave', hideTip);
+        }
+        var pts = function (list) { return list.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '); };
+        /* lines first and all the text over them */
+        var gLines = el('g', {}, svg), gText = el('g', {}, svg);
+        var dev = {
+            yUp: false,
+            short: narrow,
+            view: [2, 2, W - 2, padT + (b.y1 - b.y0) * k + 5 * em],
+            path: function (list, s) {
+                var a = { points: pts(list), fill: s.closed ? (s.fill || 'none') : 'none', stroke: s.stroke || 'none', 'stroke-width': s.width || 1,
+                          'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
+                if (s.dash) { a['stroke-dasharray'] = s.dash.join(' '); }
+                hover(el(s.closed ? 'polygon' : 'polyline', a, gLines), s.tip);
+            },
+            circle: function (c, rad, s) {
+                hover(el('circle', { cx: c[0].toFixed(1), cy: c[1].toFixed(1), r: rad.toFixed(1), fill: s.fill || 'none', stroke: s.stroke || 'none',
+                                     'stroke-width': s.width || 1 }, gLines), s.tip);
+            },
+            text: function (q, str, anchor, s) {
+                var a = { x: q[0].toFixed(1), y: q[1].toFixed(1), 'text-anchor': anchor, 'class': s.cls || '' };
+                if (s.rotate) { a.transform = 'rotate(' + (-s.rotate).toFixed(1) + ' ' + a.x + ' ' + a.y + ')'; }
+                el('text', a, gText).textContent = str;
+            },
+            measure: measure
+        };
+        drawScene(S, dev, map, em);
+        drawScale(dev, map, b, em, sc, 6 * em);
+
+        /* legend along the bottom */
+        var yb = padT + (b.y1 - b.y0) * k + 10.6 * em;
+        if (narrow) {
+            el('text', { x: 4, y: yb }, svg).textContent = 'Solid lines: upper surface and belt side';
+            el('text', { x: 4, y: yb + 1.4 * em }, svg).textContent = 'Dashed: centre of mass';
+        } else {
+            el('text', { x: W - 4, y: yb, 'text-anchor': 'end' }, svg).textContent = 'Solid lines: upper surface and belt side · Dashed: centre of mass';
+        }
+    }
+
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderDrawing, 120);
+    });
+
+    /* ── Downloads ── */
+    function download(text, name, type) {
+        var blob = new Blob([text], { type: type }), url = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.parentNode.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    }
+    /* Plain ASCII for DXF text */
+    function ascii(s) {
+        return s.replace(/[–—·−]/g, '-').replace(/×/g, 'x').replace(/²/g, '2').replace(/[^\x20-\x7e]/g, '?');
+    }
+
+    /* ── DXF: AutoCAD R12 ASCII, in millimetres (metric) or inches (imperial), pulley centre at the origin ── */
+    function dxfFile(d) {
+        var met = sys === 'met', u = met ? 1000 : 1 / 0.0254, S = d.scene, b = bounds(S);
+        var ext = Math.max(b.x1 - b.x0, b.y1 - b.y0) * u, th = niceStep(ext / 80);
+        var out = [];
+        function g(code, val) { out.push(String(code), String(val)); }
+        function f(x) { var v = Math.round(x * 10000) / 10000; return String(v === 0 ? 0 : v); }
+        var LAYERS = [['PULLEY', 8], ['CENTRE', 8], ['BELT', 7], ['MATERIAL', 9], ['TRAJECTORY-UPPER', 3],
+                      ['TRAJECTORY-CENTRE', 1], ['TRAJECTORY-BELT-SIDE', 5], ['RECEIVING', 6], ['DIMENSIONS', 4], ['TEXT', 7]];
+
+        /* header and tables */
+        var notesY = b.y1 * u + 5 * th;
+        g(0, 'SECTION'); g(2, 'HEADER');
+        g(9, '$ACADVER'); g(1, 'AC1009');
+        g(9, '$INSBASE'); g(10, 0); g(20, 0); g(30, 0);
+        g(9, '$EXTMIN'); g(10, f(b.x0 * u)); g(20, f(b.y0 * u - 3 * th)); g(30, 0);
+        g(9, '$EXTMAX'); g(10, f(b.x1 * u)); g(20, f(notesY + th)); g(30, 0);
+        g(9, '$LTSCALE'); g(40, 1);
+        g(0, 'ENDSEC');
+        g(0, 'SECTION'); g(2, 'TABLES');
+        g(0, 'TABLE'); g(2, 'LTYPE'); g(70, 2);
+        g(0, 'LTYPE'); g(2, 'CONTINUOUS'); g(70, 0); g(3, 'Solid line'); g(72, 65); g(73, 0); g(40, 0);
+        g(0, 'LTYPE'); g(2, 'DASHED'); g(70, 0); g(3, 'Dashed __ __ __'); g(72, 65); g(73, 2); g(40, f(1.5 * th)); g(49, f(th)); g(49, f(-0.5 * th));
+        g(0, 'ENDTAB');
+        g(0, 'TABLE'); g(2, 'LAYER'); g(70, LAYERS.length + 1);
+        g(0, 'LAYER'); g(2, '0'); g(70, 0); g(62, 7); g(6, 'CONTINUOUS');
+        LAYERS.forEach(function (ly) { g(0, 'LAYER'); g(2, ly[0]); g(70, 0); g(62, ly[1]); g(6, 'CONTINUOUS'); });
+        g(0, 'ENDTAB');
+        g(0, 'TABLE'); g(2, 'STYLE'); g(70, 1);
+        g(0, 'STYLE'); g(2, 'STANDARD'); g(70, 0); g(40, 0); g(41, 1); g(50, 0); g(71, 0); g(42, f(th)); g(3, 'txt'); g(4, '');
+        g(0, 'ENDTAB');
+        g(0, 'ENDSEC');
+
+        /* entities */
+        g(0, 'SECTION'); g(2, 'ENTITIES');
+        function common(s, type) { g(0, type); g(8, s.layer || '0'); if (s.dash) { g(6, 'DASHED'); } }
+        var dev = {
+            yUp: true,
+            path: function (list, s) {
+                if (list.length === 2 && !s.closed) {
+                    common(s, 'LINE');
+                    g(10, f(list[0][0])); g(20, f(list[0][1])); g(30, 0);
+                    g(11, f(list[1][0])); g(21, f(list[1][1])); g(31, 0);
+                    return;
+                }
+                common(s, 'POLYLINE');
+                g(66, 1); g(10, 0); g(20, 0); g(30, 0); g(70, s.closed ? 1 : 0);
+                list.forEach(function (q) { g(0, 'VERTEX'); g(8, s.layer || '0'); g(10, f(q[0])); g(20, f(q[1])); g(30, 0); });
+                g(0, 'SEQEND'); g(8, s.layer || '0');
+            },
+            circle: function (c, rad, s) {
+                common({ layer: s.layer }, 'CIRCLE');
+                g(10, f(c[0])); g(20, f(c[1])); g(30, 0); g(40, f(rad));
+            },
+            text: function (q, str, anchor, s) {
+                var j = anchor === 'middle' ? 1 : anchor === 'end' ? 2 : 0;
+                g(0, 'TEXT'); g(8, s.layer === 'DIMENSIONS' ? 'DIMENSIONS' : 'TEXT');
+                g(10, f(q[0])); g(20, f(q[1])); g(30, 0); g(40, f(0.8 * th)); g(1, ascii(str));
+                if (s.rotate) { g(50, f(s.rotate)); }
+                if (j) { g(72, j); g(11, f(q[0])); g(21, f(q[1])); g(31, 0); }
+            },
+            measure: function (str) { return ascii(str).length * 0.6 * 0.8 * th; }
+        };
+        var map = function (q) { return [q[0] * u, q[1] * u]; };
+        map.k = u;
+        drawScene(S, dev, map, th);
+
+        /* notes above the drawing */
+        var notes = d.notes.concat(['Units: ' + (met ? 'millimetres' : 'inches') + ', origin at the head pulley centre.']);
+        notes.forEach(function (t, i) { dev.text([b.x0 * u, notesY - i * 1.4 * th], t, 'start', { layer: 'TEXT' }); });
+
+        g(0, 'ENDSEC');
+        g(0, 'EOF');
+        return out.join('\r\n') + '\r\n';
+    }
+
+    /* ── Events ── */
+    numInputs.forEach(function (el) {
+        el.addEventListener('input', function () { readInput(el); compute(); });
+    });
+    slide.addEventListener('input', function () {
+        si.v = toSI('speed', parseFloat(slide.value));
+        display($('v'));
+        compute(true);
+    });
+    $('mat').addEventListener('change', function () { fillMaterial(); compute(); });
+    $('arr').addEventListener('change', function () {
+        if (ARR_DEFAULT_ANGLE[this.value]) { setSI('lam', ARR_DEFAULT_ANGLE[this.value]); }
+        compute();
+    });
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    $('units').addEventListener('change', function () {
+        sys = this.value;
+        numInputs.forEach(display);
+        document.querySelectorAll('[data-unit]').forEach(function (s) { s.textContent = UNIT[s.getAttribute('data-unit')][sys]; });
+        compute();
+    });
+    $('dxfBtn').addEventListener('click', function () { if (last) { download(dxfFile(last), 'material-trajectory.dxf', 'application/dxf'); } });
+
+    /* The bottom result bar hides while the results are on screen */
+    var bar = $('calcBar');
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { bar.hidden = e.isIntersecting; });
+        }, { rootMargin: '0px 0px -15% 0px' }).observe($('results'));
+    }
+
+    /* ── Start from the example values (metric), whatever the browser restored ── */
+    numInputs.forEach(function (el) {
+        var d = el.getAttribute('value');
+        el.value = d === null ? '' : d;
+        readInput(el);
+    });
+    form.querySelectorAll('select').forEach(function (s) {
+        var sel = s.querySelector('option[selected]');
+        if (sel) { s.value = sel.value; }
+    });
+    MATERIALS.forEach(function (m, i) { if (m[0] === 'Iron Ore (Crushed)') { matSel.value = String(i); } });
+    fillMaterial();
+    compute();
+})();
+</script>
+
+</body>
+</html>
