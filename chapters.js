@@ -5,7 +5,7 @@
        The third field is the one-line description shown under the title on the contents page.
        The fourth field names the chapter's icon in the icons list below. */
     var chapters = [
-        ['01-introduction.html', 'Introduction', 'Scope, key design principle, independence, disclaimer of liability and engineering responsibility, privacy policy and the glossary of abbreviations used throughout the handbook.', 'book'],
+        ['01-introduction.html', 'Introduction', 'Scope, design principle, independence, disclaimer, privacy policy, abbreviations, regional terminology, and conveyor terms in Spanish, Portuguese, French, German and Chinese.', 'book'],
         ['02-conveyor-belts-and-grades.html', 'Conveyor Belts and Grades', 'Fabric, solid woven and steel cord carcass selection, CEMA and ISO/DIN ratings, cover grades for heat, oil and fire resistance, cover thickness, troughability and belt tolerances.', 'layers'],
         ['03-belt-capacities-and-material-properties.html', 'Belt Capacities and Material Properties', 'Bulk density, angle of repose and surcharge angle, lump size, belt speeds, edge clearance, troughing angle, volumetric and mass capacity, and design versus nominal capacity.', 'trough'],
         ['04-belt-power-and-tensions.html', 'Belt Power and Tensions', 'Conveyor resistances, effective tension and drive power, belt slip, wrap angle and the Euler-Eytelwein equation, and drive and take-up configurations.', 'bolt'],

@@ -24,8 +24,12 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
 
     var MAX_SHOWN = 20;      /* results listed */
     var MAX_PER_PAGE = 3;    /* sections listed from any one page */
-    var WORD = '0-9a-z\\u00b5\\u00c0-\\u024f\\u0370-\\u03ff';  /* digits, Latin letters with accents, Greek */
+    var CJK_CHARS = '\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uf900-\\ufaff';  /* Chinese and Japanese */
+    var WORD = '0-9a-z\\u00b5\\u00c0-\\u024f\\u0370-\\u03ff' + CJK_CHARS;  /* digits, Latin letters with accents, Greek, Chinese and Japanese */
     var notWord = new RegExp('[^' + WORD + ']+', 'g');
+    var CJK = new RegExp('[' + CJK_CHARS + ']');
+    /* Before a match: the start, a non-word character, or (for Chinese and Japanese, written without spaces) nothing */
+    var BEFORE = '(^|[^' + WORD + ']|(?=[' + CJK_CHARS + ']))';
     var mobileQuery = window.matchMedia('(max-width: 991.98px)');
 
     /* Lower case, punctuation to spaces, padded so " term" finds the start of a word */
@@ -52,11 +56,14 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
             return true;
         });
     }
+    /* What to look for in normalised text: a word starting with the term, or the term anywhere for Chinese and Japanese */
+    function key(term) { return CJK.test(term) ? term : ' ' + term; }
     function count(text, term, cap) {
-        var n = 0, at = text.indexOf(' ' + term);
+        var k = key(term);
+        var n = 0, at = text.indexOf(k);
         while (at !== -1 && n < cap) {
             n++;
-            at = text.indexOf(' ' + term, at + term.length + 1);
+            at = text.indexOf(k, at + k.length);
         }
         return n;
     }
@@ -85,14 +92,14 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
     input.setAttribute('enterkeyhint', 'search');
     input.setAttribute('aria-controls', 'searchResults');
     input.setAttribute('aria-describedby', 'searchStatus');
-    var key = document.createElement('kbd');
-    key.className = 'search-key';
-    key.textContent = '/';
-    key.setAttribute('aria-hidden', 'true');
-    key.title = 'Press / to search';
+    var slashHint = document.createElement('kbd');
+    slashHint.className = 'search-key';
+    slashHint.textContent = '/';
+    slashHint.setAttribute('aria-hidden', 'true');
+    slashHint.title = 'Press / to search';
     field.appendChild(hb.icon('search'));
     field.appendChild(input);
-    field.appendChild(key);
+    field.appendChild(slashHint);
     var status = document.createElement('p');
     status.className = 'search-status';
     status.id = 'searchStatus';
@@ -191,8 +198,8 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
             var pt = pageText[pageNo];
             var score = 0;
             for (var i = 0; i < terms.length; i++) {
-                if (pt.all.indexOf(' ' + terms[i]) === -1) { return; }
-                score += pt.title.indexOf(' ' + terms[i]) !== -1 ? 5 : 1;
+                if (pt.all.indexOf(key(terms[i])) === -1) { return; }
+                score += pt.title.indexOf(key(terms[i])) !== -1 ? 5 : 1;
             }
             hits.push({ p: pageNo, id: '', h: p.title, t: p.desc, score: score });
         });
@@ -210,11 +217,11 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
             var score = 0, textMatches = 0;
             for (var i = 0; i < terms.length; i++) {
                 var term = terms[i];
-                var inHeading = s.nh.indexOf(' ' + term) !== -1;
-                var inTitle = pt.title.indexOf(' ' + term) !== -1;
+                var inHeading = s.nh.indexOf(key(term)) !== -1;
+                var inTitle = pt.title.indexOf(key(term)) !== -1;
                 var inText = count(s.nt, term, 4);
                 /* A page's description in the contents list also counts towards its first section */
-                var inDesc = isFirst && pt.desc.indexOf(' ' + term) !== -1;
+                var inDesc = isFirst && pt.desc.indexOf(key(term)) !== -1;
                 if (!inHeading && !inTitle && !inText && !inDesc) { return; }
                 score += (inHeading ? 8 : 0) + (inTitle ? (isFirst ? 6 : 2) : 0) + (inDesc ? 3 : 0) + inText;
                 textMatches += inText;
@@ -232,7 +239,7 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
     /* ── Showing the results ── */
     function highlight(el, text, terms) {
         var sorted = terms.slice().sort(function (a, b) { return b.length - a.length; });
-        var re = new RegExp('(^|[^' + WORD + '])((?:' + sorted.map(escapeRe).join('|') + ')[' + WORD + ']*)', 'gi');
+        var re = new RegExp(BEFORE + '((?:' + sorted.map(escapeRe).join('|') + ')[' + WORD + ']*)', 'gi');
         var last = 0, m;
         while ((m = re.exec(text)) !== null) {
             var start = m.index + m[1].length;
@@ -247,7 +254,7 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
     }
 
     function snippet(text, terms) {
-        var re = new RegExp('(^|[^' + WORD + '])(' + terms.map(escapeRe).join('|') + ')', 'i');
+        var re = new RegExp(BEFORE + '(' + terms.map(escapeRe).join('|') + ')', 'i');
         var m = re.exec(text);
         var start = m ? Math.max(0, m.index + m[1].length - 45) : 0;
         if (start > 0) {
@@ -314,9 +321,9 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
             status.textContent = '';
             return;
         }
-        var key = terms.join(' ') + (sections ? '|s' : '');
-        if (key === lastQuery) { return; }
-        lastQuery = key;
+        var queryKey = terms.join(' ') + (sections ? '|s' : '');
+        if (queryKey === lastQuery) { return; }
+        lastQuery = queryKey;
 
         var useSections = sections && sections.length;
         var hits = useSections ? searchSections(terms) : searchTitles(terms);
