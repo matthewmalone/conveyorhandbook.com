@@ -288,7 +288,7 @@ section[id] { scroll-margin-top: 1rem; }
 .chapter-index li { border-bottom: 1px solid var(--bs-border-color); }
 .chapter-link {
     display: block;
-    padding: 0.5rem 0.3rem;
+    padding: 0.75rem 0.3rem;
     color: var(--bs-body-color);
     text-decoration: none;
 }
@@ -304,7 +304,7 @@ section[id] { scroll-margin-top: 1rem; }
 .chapter-icon .hb-icon { width: 19px; height: 19px; stroke-width: 1.4; }
 .chapter-desc {
     display: block;
-    margin-top: 0.1rem;
+    margin-top: 0.2rem;
     font-size: 0.85rem;
     line-height: 1.4;
     color: var(--bs-secondary-color);
