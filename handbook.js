@@ -182,7 +182,7 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
 
     /* ── Matching and ranking ── */
     var pageText = hb.pages.map(function (p) {
-        return { title: normalise(p.title), all: normalise(p.label + ' ' + p.title + ' ' + p.desc) };
+        return { title: normalise(p.title), desc: normalise(p.desc), all: normalise(p.label + ' ' + p.title + ' ' + p.desc) };
     });
 
     function searchTitles(terms) {
@@ -207,20 +207,24 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
             var pt = pageText[s.p];
             var isFirst = !firstOfPage[s.p];
             firstOfPage[s.p] = true;
-            var score = 0;
+            var score = 0, textMatches = 0;
             for (var i = 0; i < terms.length; i++) {
                 var term = terms[i];
                 var inHeading = s.nh.indexOf(' ' + term) !== -1;
                 var inTitle = pt.title.indexOf(' ' + term) !== -1;
                 var inText = count(s.nt, term, 4);
-                if (!inHeading && !inTitle && !inText) { return; }
-                score += (inHeading ? 8 : 0) + (inTitle ? (isFirst ? 6 : 2) : 0) + inText;
+                /* A page's description in the contents list also counts towards its first section */
+                var inDesc = isFirst && pt.desc.indexOf(' ' + term) !== -1;
+                if (!inHeading && !inTitle && !inText && !inDesc) { return; }
+                score += (inHeading ? 8 : 0) + (inTitle ? (isFirst ? 6 : 2) : 0) + (inDesc ? 3 : 0) + inText;
+                textMatches += inText;
             }
             if (terms.length > 1) {
                 if (s.nh.indexOf(phrase) !== -1) { score += 12; }
                 if (s.nt.indexOf(phrase) !== -1) { score += 4; }
             }
-            hits.push({ p: s.p, id: s.id, h: s.h || hb.pages[s.p].title, t: s.t, score: score });
+            var text = isFirst && !textMatches ? hb.pages[s.p].desc : s.t;
+            hits.push({ p: s.p, id: s.id, h: s.h || hb.pages[s.p].title, t: text, score: score });
         });
         return hits;
     }
