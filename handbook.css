@@ -57,12 +57,13 @@ main:focus { outline: none; }
     text-decoration: none;
 }
 .sidebar-title:hover { color: var(--bs-primary); }
-/* The favicon beside the title, with its colours fixed (favicon.svg turns light in dark mode, but the sidebar stays light) */
+/* The favicon beside the title, cropped to its drawing and sized to the text, with its colours fixed
+   (favicon.svg turns light in dark mode, but the sidebar stays light) */
 .sidebar-title::before {
     content: "";
-    flex: 0 0 26px;
-    height: 26px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1.875' y='8.5' width='28.25' height='15' rx='7.5' fill='none' stroke='%23343a40' stroke-width='2.75'/%3E%3Ccircle cx='9.375' cy='16' r='4' fill='%23e00000'/%3E%3Ccircle cx='22.625' cy='16' r='4' fill='%23e00000'/%3E%3C/svg%3E") center / contain no-repeat;
+    flex: 0 0 1.48em;          /* the drawing is 31 x 17.75, so this keeps its shape */
+    height: 0.85em;            /* about the height of the title's capital letters */
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0.5 7.125 31 17.75'%3E%3Crect x='1.875' y='8.5' width='28.25' height='15' rx='7.5' fill='none' stroke='%23343a40' stroke-width='2.75'/%3E%3Ccircle cx='9.375' cy='16' r='4' fill='%23e00000'/%3E%3Ccircle cx='22.625' cy='16' r='4' fill='%23e00000'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .sidebar-heading {
     margin: 0;
@@ -121,9 +122,9 @@ main:focus { outline: none; }
     gap: 0.55rem;
     padding-top: 4px;
     padding-bottom: 4px;
-    font-size: 0.82rem;
 }
-.chapter-menu .hb-icon { width: 17px; height: 17px; margin-top: 1px; stroke-width: 1.45; }
+/* Centred on the first line of the title (0.9rem text, 1.5 line height) */
+.chapter-menu .hb-icon { width: 17px; height: 17px; margin-top: calc((1.35rem - 17px) / 2); stroke-width: 1.45; }
 .toc a { transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
 .chapter-menu a:hover,
 .toc a:hover { background: var(--bs-secondary-bg); color: var(--bs-body-color); }

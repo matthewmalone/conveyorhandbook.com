@@ -30,19 +30,19 @@
     ];
 
     /* Calculators have their own sidebar menu and follow the chapters on the contents page.
-       The second field is the label in the contents page number column; the menu shows its number and the title.
-       Every calculator uses the "calculator" icon. */
+       The second field is the calculator's label (its number comes from it), then the title, the description
+       and the icon name, as for chapters. */
     var calculators = [
-        ['01-calculator-take-up-travel-and-belt-storage.html', 'Calculator 1', 'Take-Up Travel and Belt Storage', 'Minimum and design take-up travel for single-pulley loop take-ups and belt storage units.'],
-        ['02-calculator-transfer-chute-overflow-on-stopping.html', 'Calculator 2', 'Transfer Chute Overflow on Stopping', 'Material discharged into a transfer chute after a stop, chute margin and receiving belt stop delay.'],
-        ['03-calculator-belt-capacity.html', 'Calculator 3', 'Belt Capacity', 'Load cross-section, volumetric and mass capacity, incline reduction and loading for flat, 2, 3, 4 and 5-roll idlers.'],
-        ['04-calculator-belt-roll-size.html', 'Calculator 4', 'Belt Roll Size', 'Circular and racetrack (figure 8) roll sizes, core centre distance and a truck height check.'],
-        ['05-calculator-vertical-curve-radius.html', 'Calculator 5', 'Vertical Curve Radius', 'Concave or convex curve radius in each load case, with a nominal radius check.'],
-        ['06-calculator-horizontal-curve-radius.html', 'Calculator 6', 'Horizontal Curve Radius', 'Radius the idler banking allows on the carry or return strand, with edge tension and belt drift.'],
-        ['07-calculator-transition-distance.html', 'Calculator 7', 'Transition Distance', 'Strain-based transition length for full or half trough pulleys, with the transition idler layout.'],
-        ['08-calculator-stockpile-capacity.html', 'Calculator 8', 'Stockpile Capacity', 'Capacity of six pile shapes, live and dead capacity over the reclaim feeders, and stacking and reclaim times.'],
-        ['09-calculator-belt-rating-converter.html', 'Calculator 9', 'Belt Rating Converter', 'Belt ratings in kN/m and PIW, equivalent classes across carcasses, allowable tensions, and cover thickness and grade.'],
-        ['10-calculator-belt-pull.html', 'Calculator 10', 'Belt Pull', 'Winch or drive pull through each section, staged pulling, least back tension, let-off brake torque and clamp loads.']
+        ['01-calculator-take-up-travel-and-belt-storage.html', 'Calculator 1', 'Take-Up Travel and Belt Storage', 'Minimum and design take-up travel for single-pulley loop take-ups and belt storage units.', 'takeuptravel'],
+        ['02-calculator-transfer-chute-overflow-on-stopping.html', 'Calculator 2', 'Transfer Chute Overflow on Stopping', 'Material discharged into a transfer chute after a stop, chute margin and receiving belt stop delay.', 'overflow'],
+        ['03-calculator-belt-capacity.html', 'Calculator 3', 'Belt Capacity', 'Load cross-section, volumetric and mass capacity, incline reduction and loading for flat, 2, 3, 4 and 5-roll idlers.', 'trough'],
+        ['04-calculator-belt-roll-size.html', 'Calculator 4', 'Belt Roll Size', 'Circular and racetrack (figure 8) roll sizes, core centre distance and a truck height check.', 'rollsize'],
+        ['05-calculator-vertical-curve-radius.html', 'Calculator 5', 'Vertical Curve Radius', 'Concave or convex curve radius in each load case, with a nominal radius check.', 'curve'],
+        ['06-calculator-horizontal-curve-radius.html', 'Calculator 6', 'Horizontal Curve Radius', 'Radius the idler banking allows on the carry or return strand, with edge tension and belt drift.', 'hcurve'],
+        ['07-calculator-transition-distance.html', 'Calculator 7', 'Transition Distance', 'Strain-based transition length for full or half trough pulleys, with the transition idler layout.', 'transition'],
+        ['08-calculator-stockpile-capacity.html', 'Calculator 8', 'Stockpile Capacity', 'Capacity of six pile shapes, live and dead capacity over the reclaim feeders, and stacking and reclaim times.', 'stockpile'],
+        ['09-calculator-belt-rating-converter.html', 'Calculator 9', 'Belt Rating Converter', 'Belt ratings in kN/m and PIW, equivalent classes across carcasses, allowable tensions, and cover thickness and grade.', 'convert'],
+        ['10-calculator-belt-pull.html', 'Calculator 10', 'Belt Pull', 'Winch or drive pull through each section, staged pulling, least back tension, let-off brake torque and clamp loads.', 'pull']
     ];
 
     /* Icons: 24 x 24 line drawings in two colours. The outline is dark and the parts with class "r" are red
@@ -71,7 +71,15 @@
         idler: '<rect class="r" x="8.25" y="14.5" width="7.5" height="3" rx="1.5"/><rect class="r" x="-3.75" y="-1.5" width="7.5" height="3" rx="1.5" transform="translate(4.6 12.2) rotate(-35)"/><rect class="r" x="-3.75" y="-1.5" width="7.5" height="3" rx="1.5" transform="translate(19.4 12.2) rotate(35)"/><path d="M2.5 21h19"/><path d="M5 17.5V21M19 17.5V21M12 17.5V21"/>',
         pulley: '<rect class="rt" x="6" y="4" width="12" height="16" rx="1.5"/><rect class="r" x="6" y="4" width="12" height="16" rx="1.5"/><path class="r" d="M9 4v16M15 4v16"/><path d="M1.5 12H6M18 12h4.5"/>',
         calculator: '<rect x="5" y="2.5" width="14" height="19" rx="2"/><path class="r" d="M8.5 6.5h7v3h-7z"/><g class="kf"><circle cx="8.75" cy="13.5" r=".9"/><circle cx="12" cy="13.5" r=".9"/><circle cx="15.25" cy="13.5" r=".9"/><circle cx="8.75" cy="17.5" r=".9"/><circle cx="12" cy="17.5" r=".9"/><circle class="rf" cx="15.25" cy="17.5" r=".9"/></g>',
-        search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>'
+        search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
+        takeuptravel: '<path d="M6 2.5v9M15 2.5v9"/><path d="M6 11.5a4.5 4.5 0 0 0 9 0"/><circle cx="10.5" cy="11.5" r="1"/><path d="M10.5 12.5V16"/><rect x="6" y="16" width="9" height="5.5" rx="1"/><path class="r" d="M20 5v14"/><path class="r" d="m18 7 2-2 2 2M18 17l2 2 2-2"/>',
+        overflow: '<path class="rt" d="M4 6.5C6 4 8 3 10 3c2.5 0 4.2 1.3 5 2.6V15l-3 5.5H7L4 15z"/><path d="M4 5.5V15l3 5.5h5l3-5.5V7"/><path class="r" d="M4 6.5C6 4 8 3 10 3c2.8 0 4.6 1.6 6 3.8 1.2 1.8 2 4.4 2.3 7.2"/><circle class="rf" cx="18.5" cy="17.2" r=".9"/><circle class="rf" cx="18.6" cy="20.4" r=".8"/>',
+        rollsize: '<circle cx="12" cy="10.5" r="8"/><circle cx="12" cy="10.5" r="4.5"/><circle class="rf" cx="12" cy="10.5" r="1.5"/><path class="r" d="M4 22h16M4 20.5v3M20 20.5v3"/>',
+        hcurve: '<path d="M12 21A9 9 0 0 0 3 12"/><path d="M19 21A16 16 0 0 0 3 5"/><circle class="rf" cx="3" cy="21" r="1.2"/><path class="r" d="m3 21 8.8-8.8" stroke-dasharray="2 2.5"/>',
+        transition: '<path d="M3 3.5v8"/><path d="M3 4.5 18.5 10.5"/><path d="M3 10.5h15.5"/><circle cx="18.5" cy="13.5" r="3"/><path class="r" d="M3 20.5h15.5M3 19v3M18.5 19v3"/>',
+        stockpile: '<path class="rt" d="M2.5 19.5 12 8l9.5 11.5z"/><path d="M2.5 19.5 12 8l9.5 11.5"/><path d="M1.5 19.5h21"/><path class="r" d="M2.5 3 10.8 4.7"/><circle class="r" cx="12" cy="5" r="1.2"/>',
+        convert: '<path d="M4 8h15"/><path d="m16 5 3 3-3 3"/><path class="r" d="M20 16H5"/><path class="r" d="m8 13-3 3 3 3"/>',
+        pull: '<path d="M2 12.5h16"/><circle cx="18" cy="16" r="3.5"/><circle cx="18" cy="16" r="1"/><path d="M14.5 21.5h7"/><path class="r" d="M3.5 7.5h9"/><path class="r" d="m10 5 2.5 2.5L10 10"/>'
     };
 
     /* An icon as an <svg> element. The markup above is fixed text in this file, never page or user content. */
@@ -110,7 +118,7 @@
         pages.push({ file: ch[0], label: 'Chapter ' + (i + 1), name: (i + 1) + '. ' + ch[1], title: ch[1], desc: ch[2], icon: ch[3] });
     });
     calculators.forEach(function (calc) {
-        pages.push({ file: calc[0], label: calc[1], name: calc[1].replace(/^\D*/, '') + '. ' + calc[2], title: calc[2], desc: calc[3], icon: 'calculator', calc: true });
+        pages.push({ file: calc[0], label: calc[1], name: calc[1].replace(/^\D*/, '') + '. ' + calc[2], title: calc[2], desc: calc[3], icon: calc[4] || 'calculator', calc: true });
     });
 
     /* ── Sidebar chapter and calculator menus ── */
@@ -134,7 +142,7 @@
     var calcMenu = document.getElementById('calcMenu') || menu;
     if (calcMenu) {
         calculators.forEach(function (calc, i) {
-            calcMenu.appendChild(menuLink(calc[0], pages[chapters.length + i].name, 'calculator', i === currentCalc));
+            calcMenu.appendChild(menuLink(calc[0], pages[chapters.length + i].name, pages[chapters.length + i].icon, i === currentCalc));
         });
     }
 
