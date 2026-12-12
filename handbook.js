@@ -1,4 +1,4 @@
-/* handbook.js – Google Tag Manager, mobile sidebar, chapter and calculator menu toggles, scrollspy */
+/* handbook.js – Google Tag Manager, sidebar search, mobile sidebar, chapter and calculator menu toggles, scrollspy */
 
 /* ── Google Tag Manager on every page (not loaded when a page is opened from a local file) ── */
 window.dataLayer = window.dataLayer || [];
@@ -12,6 +12,382 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
         document.head.appendChild(gtm);
     })();
 }
+
+/* ── Sidebar search ──
+   Page titles match at once from the list in chapters.js. The first search also reads every chapter and
+   calculator page (kept for the browsing session) so that each section's heading and text can be searched.
+   Opened from a local file, where pages cannot be read, it searches titles only. */
+(function () {
+    var hb = window.Handbook;
+    var sidebar = document.getElementById('sidebar');
+    if (!hb || !sidebar) { return; }
+
+    var MAX_SHOWN = 20;      /* results listed */
+    var MAX_PER_PAGE = 3;    /* sections listed from any one page */
+    var WORD = '0-9a-z\\u00b5\\u00c0-\\u024f\\u0370-\\u03ff';  /* digits, Latin letters with accents, Greek */
+    var notWord = new RegExp('[^' + WORD + ']+', 'g');
+    var mobileQuery = window.matchMedia('(max-width: 991.98px)');
+
+    /* Lower case, punctuation to spaces, padded so " term" finds the start of a word */
+    function normalise(s) {
+        return ' ' + s.toLowerCase().replace(notWord, ' ').trim() + ' ';
+    }
+    /* Words match from their start, so trimming common endings lets "cleaners" find "cleaning" and "idlers" find "idler" */
+    var ENDINGS = ['ing', 'ies', 'ers', 'ed', 'es', 'er', 's'];
+    function stem(t) {
+        if (t.length < 5 || /^\d/.test(t)) { return t; }
+        for (var i = 0; i < ENDINGS.length; i++) {
+            var e = ENDINGS[i];
+            if (t.slice(-e.length) === e && t.length - e.length >= 4 && !(e === 's' && t.slice(-2) === 'ss')) {
+                return t.slice(0, -e.length);
+            }
+        }
+        return t;
+    }
+    function termsOf(q) {
+        var seen = {};
+        return normalise(q).trim().split(' ').map(stem).filter(function (t) {
+            if (!t || seen[t]) { return false; }
+            seen[t] = true;
+            return true;
+        });
+    }
+    function count(text, term, cap) {
+        var n = 0, at = text.indexOf(' ' + term);
+        while (at !== -1 && n < cap) {
+            n++;
+            at = text.indexOf(' ' + term, at + term.length + 1);
+        }
+        return n;
+    }
+    function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    /* "8.1 Splice Inspection" and "1. Calculator 3. Belt Capacity" lose their numbering; the page line above shows it */
+    function stripNumber(h) { return h.replace(/^\d+(\.\d+)*\.?\s+/, '').replace(/^Calculator \d+\.\s*/, ''); }
+
+    /* ── Search box, status line and results list ── */
+    var form = document.createElement('form');
+    form.className = 'sidebar-search';
+    form.setAttribute('role', 'search');
+    form.noValidate = true;
+    var label = document.createElement('label');
+    label.className = 'visually-hidden';
+    label.htmlFor = 'siteSearch';
+    label.textContent = 'Search the handbook';
+    var field = document.createElement('div');
+    field.className = 'search-field';
+    var input = document.createElement('input');
+    input.type = 'search';
+    input.id = 'siteSearch';
+    input.className = 'form-control form-control-sm';
+    input.placeholder = 'Search the handbook';
+    input.autocomplete = 'off';
+    input.spellcheck = false;
+    input.setAttribute('enterkeyhint', 'search');
+    input.setAttribute('aria-controls', 'searchResults');
+    input.setAttribute('aria-describedby', 'searchStatus');
+    var key = document.createElement('kbd');
+    key.className = 'search-key';
+    key.textContent = '/';
+    key.setAttribute('aria-hidden', 'true');
+    key.title = 'Press / to search';
+    field.appendChild(hb.icon('search'));
+    field.appendChild(input);
+    field.appendChild(key);
+    var status = document.createElement('p');
+    status.className = 'search-status';
+    status.id = 'searchStatus';
+    status.setAttribute('aria-live', 'polite');
+    var results = document.createElement('ol');
+    results.className = 'search-results';
+    results.id = 'searchResults';
+    results.setAttribute('aria-label', 'Search results');
+    form.appendChild(label);
+    form.appendChild(field);
+    form.appendChild(status);
+    form.appendChild(results);
+    sidebar.insertBefore(form, sidebar.querySelector('.sidebar-heading'));
+
+    /* ── Reading the pages into sections ── */
+    /* The stored copy is named after the page list, so adding or renaming a page starts a fresh one */
+    var names = hb.pages.map(function (p) { return p.file; }).join('|');
+    var hash = 0;
+    for (var c = 0; c < names.length; c++) { hash = (hash * 31 + names.charCodeAt(c)) | 0; }
+    var cacheKey = 'handbook.search.' + (hash >>> 0).toString(36);
+    var sections = null;     /* [{p: page number, id, h: heading, t: text}], plus normalised copies */
+    var fullText = false;    /* every page was read */
+    var loading = false;
+
+    function readPage(html, pageNo) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var main = doc.querySelector('main') || doc.body;
+        var drop = main.querySelectorAll('script, style, noscript, template, svg, select, button, footer');
+        Array.prototype.forEach.call(drop, function (el) { el.parentNode.removeChild(el); });
+        /* Keep words in neighbouring cells, list items and paragraphs apart */
+        var blocks = main.querySelectorAll('p, li, td, th, caption, dt, dd, label, h1, h2, h3, h4, h5, h6, figcaption, pre, div, tr');
+        Array.prototype.forEach.call(blocks, function (el) { el.appendChild(doc.createTextNode(' ')); });
+
+        var found = main.querySelectorAll('section[id]');
+        var list = found.length ? Array.prototype.slice.call(found) : [main];
+        return list.map(function (s) {
+            var heading = s.querySelector('h1, h2, h3, h4');
+            var h = heading ? heading.textContent.replace(/\s+/g, ' ').trim() : '';
+            if (heading) { heading.parentNode.removeChild(heading); }
+            return { p: pageNo, id: s.id || '', h: stripNumber(h), t: s.textContent.replace(/\s+/g, ' ').trim() };
+        });
+    }
+
+    function prepare(raw) {
+        raw.forEach(function (s) {
+            s.nh = normalise(s.h);
+            s.nt = normalise(s.t);
+        });
+        return raw;
+    }
+
+    function load() {
+        if (sections || loading) { return; }
+        try {
+            var cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+            if (cached && cached.length) {
+                sections = prepare(cached);
+                fullText = true;
+                return;
+            }
+        } catch (e) { /* storage unavailable: read the pages */ }
+        if (!window.fetch || !window.DOMParser || location.protocol === 'file:') {
+            sections = [];
+            return;
+        }
+        loading = true;
+        var failed = false;
+        Promise.all(hb.pages.map(function (p, pageNo) {
+            return fetch(p.file)
+                .then(function (r) {
+                    if (!r.ok) { throw new Error(r.status); }
+                    return r.text();
+                })
+                .then(function (html) { return readPage(html, pageNo); })
+                .catch(function () { failed = true; return []; });
+        })).then(function (lists) {
+            var raw = [].concat.apply([], lists);
+            if (!failed) {
+                try { sessionStorage.setItem(cacheKey, JSON.stringify(raw)); } catch (e) { /* too large or unavailable */ }
+            }
+            sections = prepare(raw);
+            fullText = !failed;
+            loading = false;
+            run();
+        });
+    }
+
+    /* ── Matching and ranking ── */
+    var pageText = hb.pages.map(function (p) {
+        return { title: normalise(p.title), all: normalise(p.label + ' ' + p.title + ' ' + p.desc) };
+    });
+
+    function searchTitles(terms) {
+        var hits = [];
+        hb.pages.forEach(function (p, pageNo) {
+            var pt = pageText[pageNo];
+            var score = 0;
+            for (var i = 0; i < terms.length; i++) {
+                if (pt.all.indexOf(' ' + terms[i]) === -1) { return; }
+                score += pt.title.indexOf(' ' + terms[i]) !== -1 ? 5 : 1;
+            }
+            hits.push({ p: pageNo, id: '', h: p.title, t: p.desc, score: score });
+        });
+        return hits;
+    }
+
+    function searchSections(terms) {
+        var phrase = ' ' + terms.join(' ');
+        var hits = [];
+        var firstOfPage = {};
+        sections.forEach(function (s) {
+            var pt = pageText[s.p];
+            var isFirst = !firstOfPage[s.p];
+            firstOfPage[s.p] = true;
+            var score = 0;
+            for (var i = 0; i < terms.length; i++) {
+                var term = terms[i];
+                var inHeading = s.nh.indexOf(' ' + term) !== -1;
+                var inTitle = pt.title.indexOf(' ' + term) !== -1;
+                var inText = count(s.nt, term, 4);
+                if (!inHeading && !inTitle && !inText) { return; }
+                score += (inHeading ? 8 : 0) + (inTitle ? (isFirst ? 6 : 2) : 0) + inText;
+            }
+            if (terms.length > 1) {
+                if (s.nh.indexOf(phrase) !== -1) { score += 12; }
+                if (s.nt.indexOf(phrase) !== -1) { score += 4; }
+            }
+            hits.push({ p: s.p, id: s.id, h: s.h || hb.pages[s.p].title, t: s.t, score: score });
+        });
+        return hits;
+    }
+
+    /* ── Showing the results ── */
+    function highlight(el, text, terms) {
+        var sorted = terms.slice().sort(function (a, b) { return b.length - a.length; });
+        var re = new RegExp('(^|[^' + WORD + '])((?:' + sorted.map(escapeRe).join('|') + ')[' + WORD + ']*)', 'gi');
+        var last = 0, m;
+        while ((m = re.exec(text)) !== null) {
+            var start = m.index + m[1].length;
+            if (start > last) { el.appendChild(document.createTextNode(text.slice(last, start))); }
+            var mark = document.createElement('mark');
+            mark.textContent = m[2];
+            el.appendChild(mark);
+            last = start + m[2].length;
+            re.lastIndex = last;
+        }
+        if (last < text.length) { el.appendChild(document.createTextNode(text.slice(last))); }
+    }
+
+    function snippet(text, terms) {
+        var re = new RegExp('(^|[^' + WORD + '])(' + terms.map(escapeRe).join('|') + ')', 'i');
+        var m = re.exec(text);
+        var start = m ? Math.max(0, m.index + m[1].length - 45) : 0;
+        if (start > 0) {
+            var space = text.indexOf(' ', start);
+            if (space !== -1 && space < start + 15) { start = space + 1; }
+        }
+        var end = Math.min(text.length, start + 190);
+        return (start > 0 ? '… ' : '') + text.slice(start, end) + (end < text.length ? ' …' : '');
+    }
+
+    function hitLink(hit) {
+        var p = hb.pages[hit.p];
+        /* The 404 page reads links from the site root (its <base>), so it never links within itself */
+        var samePage = !document.querySelector('base[href]') && hb.pageName(p.file) === hb.pageName(location.pathname);
+        if (samePage && hit.id) { return '#' + hit.id; }
+        return p.file + (hit.id ? '#' + hit.id : '');
+    }
+
+    function show(hits, terms) {
+        results.textContent = '';
+        hits.sort(function (a, b) { return b.score - a.score || a.p - b.p; });
+        var perPage = {};
+        var shown = 0;
+        hits.forEach(function (hit) {
+            perPage[hit.p] = (perPage[hit.p] || 0) + 1;
+            if (perPage[hit.p] > MAX_PER_PAGE || shown >= MAX_SHOWN) { return; }
+            shown++;
+            var p = hb.pages[hit.p];
+            var li = document.createElement('li');
+            var a = document.createElement('a');
+            a.href = hitLink(hit);
+            var where = document.createElement('span');
+            where.className = 'search-hit-page';
+            where.appendChild(hb.icon(p.icon));
+            where.appendChild(document.createTextNode(p.label + ' · ' + p.title));
+            var title = document.createElement('span');
+            title.className = 'search-hit-title';
+            highlight(title, hit.h, terms);
+            var text = document.createElement('span');
+            text.className = 'search-hit-text';
+            highlight(text, snippet(hit.t, terms), terms);
+            a.appendChild(where);
+            a.appendChild(title);
+            if (hit.t) { a.appendChild(text); }
+            li.appendChild(a);
+            results.appendChild(li);
+        });
+        if (hits.length > shown) {
+            var more = document.createElement('li');
+            more.className = 'search-more';
+            more.textContent = 'Showing the best ' + shown + ' of ' + hits.length + ' matches. Add a word to narrow the search.';
+            results.appendChild(more);
+        }
+        return shown;
+    }
+
+    var lastQuery = null;
+    function run() {
+        var q = input.value.trim();
+        var terms = termsOf(q);
+        if (!terms.length) {
+            lastQuery = '';
+            results.textContent = '';
+            status.textContent = '';
+            return;
+        }
+        var key = terms.join(' ') + (sections ? '|s' : '');
+        if (key === lastQuery) { return; }
+        lastQuery = key;
+
+        var useSections = sections && sections.length;
+        var hits = useSections ? searchSections(terms) : searchTitles(terms);
+        show(hits, terms);
+        if (loading) {
+            status.textContent = 'Searching the chapters…';
+        } else if (!hits.length) {
+            status.textContent = 'No matches for “' + q + '”.';
+        } else {
+            status.textContent = hits.length + (hits.length === 1 ? ' match' : ' matches');
+        }
+        if (!loading && !fullText) {
+            status.textContent += useSections
+                ? ' Some pages could not be read, so these results may be incomplete.'
+                : ' Titles only: full-text search works on the published site.';
+        }
+    }
+
+    var timer = null;
+    input.addEventListener('focus', load);
+    input.addEventListener('input', function () {
+        load();
+        clearTimeout(timer);
+        timer = setTimeout(run, 120);
+    });
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearTimeout(timer);
+        run();
+        var first = results.querySelector('a');
+        if (first) { first.click(); }
+    });
+
+    /* Arrow keys move between the box and the results; Escape clears the box before it closes the panel */
+    input.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') {
+            var first = results.querySelector('a');
+            if (first) {
+                e.preventDefault();
+                first.focus();
+            }
+        } else if (e.key === 'Escape' && input.value) {
+            e.preventDefault();
+            e.stopPropagation();
+            input.value = '';
+            run();
+        }
+    });
+    results.addEventListener('keydown', function (e) {
+        var links = Array.prototype.slice.call(results.querySelectorAll('a'));
+        var i = links.indexOf(document.activeElement);
+        if (i === -1) { return; }
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (links[i + 1]) { links[i + 1].focus(); }
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            (links[i - 1] || input).focus();
+        } else if (e.key === 'Escape') {
+            e.stopPropagation();
+            input.focus();
+        }
+    });
+
+    /* "/" jumps to the search box, except while typing in a field */
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) { return; }
+        var t = e.target;
+        if (t && t.closest && t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) { return; }
+        if (mobileQuery.matches && !sidebar.classList.contains('open')) { return; }
+        e.preventDefault();
+        input.focus();
+        input.select();
+    });
+})();
 
 (function () {
     var sidebar = document.getElementById('sidebar');
@@ -54,7 +430,7 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
         });
         /* Tapping a chapter or section link closes the panel on small screens */
         sidebar.addEventListener('click', function (e) {
-            if (mobileQuery.matches && e.target.closest('.toc a, .chapter-menu a')) { setSidebar(false); }
+            if (mobileQuery.matches && e.target.closest('.toc a, .chapter-menu a, .search-results a')) { setSidebar(false); }
         });
         /* Rotating or resizing up to desktop width resets the panel */
         var onBreakpoint = function (e) { if (!e.matches) { setSidebar(false); } };

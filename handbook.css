@@ -2,7 +2,28 @@
    Colours and corners use Bootstrap's variables so the site follows Bootstrap in one place. */
 
 /* ── Base ── */
+:root {
+    --hb-red: #e00000;            /* the pulley red in ico/favicon.svg */
+    --hb-ink: #343a40;            /* the belt grey in ico/favicon.svg */
+    --hb-red-tint: #fdeaea;
+}
 main:focus { outline: none; }
+
+/* ── Chapter icons (drawn by chapters.js): thin two-colour line drawings, dark with red parts ── */
+.hb-icon {
+    flex: 0 0 auto;
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: var(--hb-ink);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.hb-icon .r { stroke: var(--hb-red); }
+.hb-icon .rf { fill: var(--hb-red); stroke: none; }
+.hb-icon .rt { fill: var(--hb-red); fill-opacity: 0.14; stroke: none; }
+.hb-icon .kf { fill: var(--hb-ink); stroke: none; }
 
 /* ── Sidebar ── */
 .sidebar {
@@ -25,15 +46,24 @@ main:focus { outline: none; }
     padding: 2rem 3rem 3rem;
 }
 .sidebar-title {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     padding: 0 2px;
-    font-size: 0.95rem;
+    font-size: 0.82rem;
     font-weight: 700;
     line-height: 1.3;
     color: var(--bs-body-color);
     text-decoration: none;
 }
 .sidebar-title:hover { color: var(--bs-primary); }
+/* The favicon beside the title, with its colours fixed (favicon.svg turns light in dark mode, but the sidebar stays light) */
+.sidebar-title::before {
+    content: "";
+    flex: 0 0 26px;
+    height: 26px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1.875' y='8.5' width='28.25' height='15' rx='7.5' fill='none' stroke='%23343a40' stroke-width='2.75'/%3E%3Ccircle cx='9.375' cy='16' r='4' fill='%23e00000'/%3E%3Ccircle cx='22.625' cy='16' r='4' fill='%23e00000'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .sidebar-heading {
     margin: 0;
     padding: 0 2px;
@@ -85,7 +115,15 @@ main:focus { outline: none; }
     border-radius: var(--bs-border-radius-sm);
     border-left: 3px solid transparent;
 }
-.chapter-menu a { padding-top: 4px; padding-bottom: 4px; font-size: 0.82rem; }
+.chapter-menu a {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    font-size: 0.82rem;
+}
+.chapter-menu .hb-icon { width: 17px; height: 17px; margin-top: 1px; stroke-width: 1.45; }
 .toc a { transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
 .chapter-menu a:hover,
 .toc a:hover { background: var(--bs-secondary-bg); color: var(--bs-body-color); }
@@ -102,6 +140,97 @@ main:focus { outline: none; }
     font-weight: 500;
 }
 .toc .sub { padding-left: 1.5rem; font-size: 0.85rem; }
+
+/* ── Sidebar search (added by handbook.js) ── */
+.sidebar-search { margin: 0.75rem 0 0.9rem; }
+.search-field { position: relative; }
+.search-field .hb-icon {
+    position: absolute;
+    top: 50%;
+    left: 0.6rem;
+    width: 15px;
+    height: 15px;
+    transform: translateY(-50%);
+    stroke: var(--bs-secondary-color);
+    stroke-width: 1.8;
+    pointer-events: none;
+}
+.search-field .form-control {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    font-size: 0.85rem;
+}
+.search-field .form-control::-webkit-search-cancel-button { cursor: pointer; }
+.search-field .form-control:focus {
+    border-color: rgba(224, 0, 0, 0.45);
+    box-shadow: 0 0 0 0.2rem rgba(224, 0, 0, 0.12);
+}
+.search-key {
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    transform: translateY(-50%);
+    padding: 0 0.35rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius-sm);
+    background: var(--bs-body-bg);
+    color: var(--bs-secondary-color);
+    font: 0.7rem/1.4 var(--bs-font-monospace);
+    pointer-events: none;
+}
+.search-field .form-control:focus ~ .search-key,
+.search-field .form-control:not(:placeholder-shown) ~ .search-key { display: none; }
+.search-status {
+    margin: 0.5rem 2px 0;
+    font-size: 0.75rem;
+    color: var(--bs-secondary-color);
+}
+.search-status:empty { display: none; }
+.search-results {
+    margin: 0.35rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+.search-results:empty { display: none; }
+.search-results a {
+    display: block;
+    padding: 6px 10px;
+    border-radius: var(--bs-border-radius-sm);
+    border-left: 3px solid transparent;
+    color: var(--bs-body-color);
+    text-decoration: none;
+}
+.search-results a:hover,
+.search-results a:focus-visible { background: var(--bs-secondary-bg); border-left-color: var(--hb-red); }
+.search-hit-page {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--bs-secondary-color);
+}
+.search-hit-page .hb-icon { width: 13px; height: 13px; stroke-width: 1.6; }
+.search-hit-title { display: block; font-size: 0.82rem; font-weight: 500; line-height: 1.35; margin-top: 1px; }
+.search-hit-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    margin-top: 2px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--bs-secondary-color);
+}
+.search-results mark {
+    padding: 0 1px;
+    border-radius: 2px;
+    background: var(--hb-red-tint);
+    color: inherit;
+    font-weight: 600;
+}
+.search-more { padding: 6px 10px 0; font-size: 0.75rem; color: var(--bs-secondary-color); }
 
 /* Visible keyboard focus (Bootstrap buttons have their own) */
 .sidebar a:focus-visible,
@@ -140,8 +269,45 @@ section[id] { scroll-margin-top: 1rem; }
 .formula-block > .callout,
 .formula-block > p { margin: 0.75rem 0 0; }
 
-/* Contents list (landing page): fixed-width chapter number column */
-.chapter-num { flex: 0 0 7rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Contents lists (landing and 404 pages): a heading over each list, then compact rows of icon and title over a description */
+.contents-heading {
+    margin: 2rem 0 0;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--hb-red);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.chapter-index {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.chapter-index li { border-bottom: 1px solid var(--bs-border-color); }
+.chapter-link {
+    display: block;
+    padding: 0.5rem 0.3rem;
+    color: var(--bs-body-color);
+    text-decoration: none;
+}
+.chapter-link:hover { background: var(--bs-tertiary-bg); color: var(--bs-body-color); }
+.chapter-title {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 500;
+    line-height: 1.35;
+}
+.chapter-icon { display: inline-flex; flex: 0 0 auto; }
+.chapter-icon .hb-icon { width: 19px; height: 19px; stroke-width: 1.4; }
+.chapter-desc {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--bs-secondary-color);
+}
 
 /* ── Tablets and phones: off-canvas sidebar ── */
 @media (max-width: 991.98px) {
@@ -171,6 +337,9 @@ section[id] { scroll-margin-top: 1rem; }
     /* Larger tap targets */
     .chapter-menu a,
     .toc a { padding-top: 7px; padding-bottom: 7px; }
+    .sidebar-search { margin-top: 1rem; }
+    .search-field .form-control { font-size: 1rem; }   /* 16px stops phones zooming in on focus */
+    .search-key { display: none; }
 
     .main-content {
         margin-left: 0;
@@ -178,10 +347,6 @@ section[id] { scroll-margin-top: 1rem; }
     }
     /* Clear the sticky top bar when jumping to a section */
     section[id] { scroll-margin-top: 4.5rem; }
-}
-
-@media (max-width: 575.98px) {
-    .chapter-num { flex-basis: 6.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

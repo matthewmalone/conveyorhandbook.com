@@ -1,35 +1,37 @@
-/* chapters.js – shared chapter and calculator list: sidebar chapter menu, contents page */
+/* chapters.js – shared chapter and calculator list, chapter icons: sidebar menus, contents list, search */
 (function () {
     /* Titles are plain text (inserted with textContent), so write "&", not "&amp;".
        Write titles without numbers: the sidebar menu adds "N. " from each chapter's position.
-       The third field is the one-line description shown under the title on the contents page. */
+       The third field is the one-line description shown under the title on the contents page.
+       The fourth field names the chapter's icon in the icons list below. */
     var chapters = [
-        ['01-introduction.html', 'Introduction', 'Scope, key design principle, independence, disclaimer and glossary of abbreviations.'],
-        ['02-conveyor-belts-and-grades.html', 'Conveyor Belts and Grades', 'Carcass constructions and selection, cover grades, cover thickness and tolerances.'],
-        ['03-belt-capacities-and-material-properties.html', 'Belt Capacities and Material Properties', 'Bulk material properties, lump size, belt speed and capacity calculations.'],
-        ['04-belt-power-and-tensions.html', 'Belt Power and Tensions', 'Conveyor resistances, effective tension, drive power and the slip limit.'],
-        ['05-belt-manufacturing.html', 'Belt Manufacturing', 'How fabric, solid woven, steel cord and TPU belts are made and tested.'],
-        ['06-belt-mass-roll-sizes-and-storage.html', 'Belt Mass, Roll Sizes and Storage', 'Belt mass and thickness, roll sizes, lifting, storage and inspection.'],
-        ['07-belt-splicing.html', 'Belt Splicing', 'Hot and cold vulcanised, finger and steel cord splices, inspection and repair.'],
-        ['08-belt-and-conveyor-monitoring.html', 'Belt and Conveyor Monitoring', 'Safety switches, weighing, rip and wear detection, scanning and digital twins.'],
-        ['09-conveyor-commissioning-tracking-and-maintenance.html', 'Conveyor Commissioning, Tracking and Maintenance', 'Alignment, belt installation, drive and safety commissioning, tracking and handover.'],
-        ['10-tensioning-and-take-up-systems.html', 'Tensioning and Take-Up Systems', 'Belt elongation, take-up types and selection, and minimum take-up travel.'],
-        ['11-transfer-points-belt-cleaning-and-skirting.html', 'Transfer Points, Belt Cleaning, and Skirting', 'Chute design and trajectories, skirting, belt cleaners and dust control.'],
-        ['12-intermediate-conveyor-drives-and-trippers.html', 'Intermediate Conveyor Drives and Trippers', 'Tension distribution, tripper and booster drives, placement and control.'],
-        ['13-feeder-hopper-and-bin-design.html', 'Feeder, Hopper and Bin Design', 'Feeder types, mass and funnel flow, wall angles, liners and flow aids.'],
-        ['14-horizontal-and-vertical-curves-and-transitions.html', 'Horizontal and Vertical Curves and Transitions', 'Convex and concave curves, horizontal curve radius and transition distances.'],
-        ['15-fire-detection-and-suppression-systems.html', 'Fire Detection and Suppression Systems', 'Fire prevention, CO, smoke and heat detection, deluge and gas suppression.'],
-        ['16-conveyor-availability-and-reliability.html', 'Conveyor Availability and Reliability', 'Failure modelling, downtime cost, life cycle cost, FMEA, RCM and spares.'],
-        ['17-conveyor-drives-and-gearboxes.html', 'Conveyor Drives and Gearboxes', 'Gearbox types, mounting, service and thermal ratings, lubrication and failures.'],
-        ['18-conveyor-electric-motors.html', 'Conveyor Electric Motors', 'Motor types, efficiency classes, IP ratings, hazardous areas and protection.'],
-        ['19-conveyor-starting-methods-and-control.html', 'Conveyor Starting Methods and Control', 'Starting methods, control networks, start sequences and load sharing.'],
-        ['20-deceleration-braking-and-anti-runback.html', 'Deceleration, Braking, and Anti-Runback', 'Coasting, brakes, anti-runback devices, regenerative conveyors and stopping.'],
-        ['21-idler-engineering.html', 'Idler Engineering', 'Idler load ratings, bearings, seals, shells, spacing, tolerances and QA.'],
-        ['22-pulley-engineering.html', 'Pulley Engineering', 'Pulley diameters, crowning, lagging, shafts, locking assemblies and bearings.']
+        ['01-introduction.html', 'Introduction', 'Scope, key design principle, independence, disclaimer, privacy policy and glossary of abbreviations.', 'book'],
+        ['02-conveyor-belts-and-grades.html', 'Conveyor Belts and Grades', 'Carcass constructions and selection, cover grades, cover thickness and tolerances.', 'layers'],
+        ['03-belt-capacities-and-material-properties.html', 'Belt Capacities and Material Properties', 'Bulk material properties, lump size, belt speed and capacity calculations.', 'trough'],
+        ['04-belt-power-and-tensions.html', 'Belt Power and Tensions', 'Conveyor resistances, effective tension, drive power and the slip limit.', 'bolt'],
+        ['05-belt-manufacturing.html', 'Belt Manufacturing', 'How fabric, solid woven, steel cord and TPU belts are made and tested.', 'factory'],
+        ['06-belt-mass-roll-sizes-and-storage.html', 'Belt Mass, Roll Sizes and Storage', 'Belt mass and thickness, roll sizes, lifting, storage and inspection.', 'roll'],
+        ['07-belt-splicing.html', 'Belt Splicing', 'Hot and cold vulcanised, finger and steel cord splices, inspection and repair.', 'splice'],
+        ['08-belt-and-conveyor-monitoring.html', 'Belt and Conveyor Monitoring', 'Safety switches, weighing, rip and wear detection, scanning and digital twins.', 'pulse'],
+        ['09-conveyor-commissioning-tracking-and-maintenance.html', 'Conveyor Commissioning, Tracking and Maintenance', 'Alignment, belt installation, drive and safety commissioning, tracking and handover.', 'checklist'],
+        ['10-tensioning-and-take-up-systems.html', 'Tensioning and Take-Up Systems', 'Belt elongation, take-up types and selection, and minimum take-up travel.', 'takeup'],
+        ['11-transfer-points-belt-cleaning-and-skirting.html', 'Transfer Points, Belt Cleaning, and Skirting', 'Chute design and trajectories, skirting, belt cleaners and dust control.', 'transfer'],
+        ['12-intermediate-conveyor-drives-and-trippers.html', 'Intermediate Conveyor Drives and Trippers', 'Tension distribution, tripper and booster drives, placement and control.', 'tripper'],
+        ['13-feeder-hopper-and-bin-design.html', 'Feeder, Hopper and Bin Design', 'Feeder types, mass and funnel flow, wall angles, liners and flow aids.', 'hopper'],
+        ['14-horizontal-and-vertical-curves-and-transitions.html', 'Horizontal and Vertical Curves and Transitions', 'Convex and concave curves, horizontal curve radius and transition distances.', 'curve'],
+        ['15-fire-detection-and-suppression-systems.html', 'Fire Detection and Suppression Systems', 'Fire prevention, CO, smoke and heat detection, deluge and gas suppression.', 'flame'],
+        ['16-conveyor-availability-and-reliability.html', 'Conveyor Availability and Reliability', 'Failure modelling, downtime cost, life cycle cost, FMEA, RCM and spares.', 'bathtub'],
+        ['17-conveyor-drives-and-gearboxes.html', 'Conveyor Drives and Gearboxes', 'Gearbox types, mounting, service and thermal ratings, lubrication and failures.', 'gear'],
+        ['18-conveyor-electric-motors.html', 'Conveyor Electric Motors', 'Motor types, efficiency classes, IP ratings, hazardous areas and protection.', 'motor'],
+        ['19-conveyor-starting-methods-and-control.html', 'Conveyor Starting Methods and Control', 'Starting methods, control networks, start sequences and load sharing.', 'power'],
+        ['20-deceleration-braking-and-anti-runback.html', 'Deceleration, Braking, and Anti-Runback', 'Coasting, brakes, anti-runback devices, regenerative conveyors and stopping.', 'brake'],
+        ['21-idler-engineering.html', 'Idler Engineering', 'Idler load ratings, bearings, seals, shells, spacing, tolerances and QA.', 'idler'],
+        ['22-pulley-engineering.html', 'Pulley Engineering', 'Pulley diameters, crowning, lagging, shafts, locking assemblies and bearings.', 'pulley']
     ];
 
     /* Calculators have their own sidebar menu and follow the chapters on the contents page.
-       The second field is the label in the contents page number column; the menu shows its number and the title. */
+       The second field is the label in the contents page number column; the menu shows its number and the title.
+       Every calculator uses the "calculator" icon. */
     var calculators = [
         ['01-calculator-take-up-travel-and-belt-storage.html', 'Calculator 1', 'Take-Up Travel and Belt Storage', 'Minimum and design take-up travel for single-pulley loop take-ups and belt storage units.'],
         ['02-calculator-transfer-chute-overflow-on-stopping.html', 'Calculator 2', 'Transfer Chute Overflow on Stopping', 'Material discharged into a transfer chute after a stop, chute margin and receiving belt stop delay.'],
@@ -42,6 +44,42 @@
         ['09-calculator-belt-rating-converter.html', 'Calculator 9', 'Belt Rating Converter', 'Belt ratings in kN/m and PIW, equivalent classes across carcasses, allowable tensions, and cover thickness and grade.'],
         ['10-calculator-belt-pull.html', 'Calculator 10', 'Belt Pull', 'Winch or drive pull through each section, staged pulling, least back tension, let-off brake torque and clamp loads.']
     ];
+
+    /* Icons: 24 x 24 line drawings in two colours. The outline is dark and the parts with class "r" are red
+       (see .hb-icon in handbook.css): "rf" is a solid red fill, "rt" a light red fill and "kf" a solid dark fill. */
+    var icons = {
+        book: '<path d="M12 6.5C10.2 5.1 7.8 4.5 4 4.5v13c3.8 0 6.2.6 8 2 1.8-1.4 4.2-2 8-2v-13c-3.8 0-6.2.6-8 2z"/><path class="r" d="M12 6.5v13"/><path class="r" d="M15 7.2V12l1.6-1.1 1.6 1.1V6.1"/>',
+        layers: '<path class="rt" d="M12 4 3 8.5l9 4.5 9-4.5z"/><path class="r" d="M12 4 3 8.5l9 4.5 9-4.5z"/><path d="m3 12.5 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/>',
+        trough: '<path class="rt" d="M4.1 11.7 6.5 16.5h11l2.4-4.8C17 8 14.5 6.8 12 6.8S7 8 4.1 11.7z"/><path class="r" d="M4.1 11.7C7 8 9.5 6.8 12 6.8s5 1.2 7.9 4.9"/><path d="m2.5 8.5 4 8h11l4-8"/><path d="M9.5 19.5h5"/>',
+        bolt: '<circle cx="12" cy="12" r="9.25"/><path class="rt" d="M13 6.5 8.5 13H12l-1 4.5 4.5-6.5H12z"/><path class="r" d="M13 6.5 8.5 13H12l-1 4.5 4.5-6.5H12z"/>',
+        factory: '<path d="M3 20.5V10l5 3v-3l5 3v-3l5 3V3.5h3v17z"/><path d="M2 20.5h20"/><path class="r" d="M6 17h2.5M10.75 17h2.5M15.5 17h2.5"/>',
+        roll: '<circle cx="10" cy="11.5" r="7.5"/><circle class="r" cx="10" cy="11.5" r="4.5"/><circle class="rf" cx="10" cy="11.5" r="1.6"/><path d="M10 19h11.5"/>',
+        splice: '<path d="M2.5 7h19v10h-19z"/><path class="r" d="m11 7 2.5 2.5-2.5 2.5 2.5 2.5L11 17"/>',
+        pulse: '<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M9 21h6M12 17v4"/><path class="r" d="M5.5 11h3l1.5-3.5 3 7 1.5-3.5h4"/>',
+        checklist: '<rect x="5" y="4.5" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path class="r" d="m8.5 13 2.5 2.5 4.5-5"/>',
+        takeup: '<path d="M7.5 2.5v9M16.5 2.5v9"/><path d="M7.5 11.5a4.5 4.5 0 0 0 9 0"/><circle cx="12" cy="11.5" r="1"/><path d="M12 12.5V16"/><rect class="rt" x="7.5" y="16" width="9" height="5.5" rx="1"/><rect class="r" x="7.5" y="16" width="9" height="5.5" rx="1"/>',
+        transfer: '<rect x="2" y="3.5" width="11" height="4.5" rx="2.25"/><rect x="11" y="16.5" width="11" height="4.5" rx="2.25"/><path class="r" d="M13.5 5.75c3 .25 5 2.75 5.5 7.25"/><path class="r" d="m17 11.3 2 1.95 1.7-2.25"/>',
+        tripper: '<path d="M2 20.5h4.5l8.1-10.9"/><path d="M15.9 12.5 13 17.4"/><path d="M14.8 19h7.2"/><circle class="r" cx="16.6" cy="10.4" r="2.2"/><circle class="r" cx="13.3" cy="19" r="1.5"/>',
+        hopper: '<path d="M3.5 3h17L15 10.5V13H9v-2.5z"/><rect class="r" x="3" y="15.5" width="18" height="5.5" rx="2.75"/><circle class="rf" cx="7.25" cy="18.25" r="1"/><circle class="rf" cx="16.75" cy="18.25" r="1"/>',
+        curve: '<path class="r" d="M2.5 19H6A14 14 0 0 0 20 5V2.5"/><circle class="kf" cx="6" cy="5" r="1.1"/><path d="m6 5 9.5 9.5" stroke-dasharray="2 2.5"/>',
+        flame: '<path class="rt" d="M12 2.5c.5 3.5 6 6 6 11.5a6 6 0 0 1-12 0c0-2.6 1.3-4.6 2.6-5.8.2 2.1 1.2 3.3 2.4 3.3 0-3.5-.7-6 1-9z"/><path class="r" d="M12 2.5c.5 3.5 6 6 6 11.5a6 6 0 0 1-12 0c0-2.6 1.3-4.6 2.6-5.8.2 2.1 1.2 3.3 2.4 3.3 0-3.5-.7-6 1-9z"/><path d="M12 19.5a2.3 2.3 0 0 1-2.3-2.3c0-1.4 1-2.4 2.3-3.9 1.3 1.5 2.3 2.5 2.3 3.9a2.3 2.3 0 0 1-2.3 2.3z"/>',
+        bathtub: '<path d="M3 3v18h18"/><path class="r" d="M6 5.5c.6 5 2.2 8.5 5 9.5h3c2.8-1 4.4-4.5 5-9.5"/>',
+        gear: '<path d="M19.33 10.96L21.60 11.70L21.50 13.35L19.17 13.84A7.4 7.4 0 0 1 17.92 16.44L19.00 18.57L17.76 19.68L15.77 18.37A7.4 7.4 0 0 1 13.04 19.33L12.30 21.60L10.65 21.50L10.16 19.17A7.4 7.4 0 0 1 7.56 17.92L5.43 19.00L4.32 17.76L5.63 15.77A7.4 7.4 0 0 1 4.67 13.04L2.40 12.30L2.50 10.65L4.83 10.16A7.4 7.4 0 0 1 6.08 7.56L5.00 5.43L6.24 4.32L8.23 5.63A7.4 7.4 0 0 1 10.96 4.67L11.70 2.40L13.35 2.50L13.84 4.83A7.4 7.4 0 0 1 16.44 6.08L18.57 5.00L19.68 6.24L18.37 8.23A7.4 7.4 0 0 1 19.33 10.96Z"/><circle class="r" cx="12" cy="12" r="3"/>',
+        motor: '<rect x="3" y="7" width="13" height="10" rx="1.5"/><path d="M7 7v10M10 7v10M13 7v10"/><path class="r" d="M16 12h5.5"/><path class="r" d="M7.5 7V4.5h4V7"/><path d="M4.5 17v3.5M14.5 17v3.5M2.5 20.5h14"/>',
+        power: '<path d="M6.6 6.6a7.5 7.5 0 1 0 10.8 0"/><path class="r" d="M12 3v8"/>',
+        brake: '<circle cx="10" cy="13.5" r="7.5"/><circle cx="10" cy="13.5" r="2.5"/><rect class="rf" x="13.5" y="3" width="7" height="7.5" rx="1.5"/>',
+        idler: '<rect class="r" x="8.25" y="14.5" width="7.5" height="3" rx="1.5"/><rect class="r" x="-3.75" y="-1.5" width="7.5" height="3" rx="1.5" transform="translate(4.6 12.2) rotate(-35)"/><rect class="r" x="-3.75" y="-1.5" width="7.5" height="3" rx="1.5" transform="translate(19.4 12.2) rotate(35)"/><path d="M2.5 21h19"/><path d="M5 17.5V21M19 17.5V21M12 17.5V21"/>',
+        pulley: '<rect class="rt" x="6" y="4" width="12" height="16" rx="1.5"/><rect class="r" x="6" y="4" width="12" height="16" rx="1.5"/><path class="r" d="M9 4v16M15 4v16"/><path d="M1.5 12H6M18 12h4.5"/>',
+        calculator: '<rect x="5" y="2.5" width="14" height="19" rx="2"/><path class="r" d="M8.5 6.5h7v3h-7z"/><g class="kf"><circle cx="8.75" cy="13.5" r=".9"/><circle cx="12" cy="13.5" r=".9"/><circle cx="15.25" cy="13.5" r=".9"/><circle cx="8.75" cy="17.5" r=".9"/><circle cx="12" cy="17.5" r=".9"/><circle class="rf" cx="15.25" cy="17.5" r=".9"/></g>',
+        search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>'
+    };
+
+    /* An icon as an <svg> element. The markup above is fixed text in this file, never page or user content. */
+    function icon(name, className) {
+        var holder = document.createElement('span');
+        holder.innerHTML = '<svg class="hb-icon' + (className ? ' ' + className : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (icons[name] || '') + '</svg>';
+        return holder.firstChild;
+    }
 
     /* "chapter04.html", "chapter04" (clean URLs) and "/" all resolve sensibly */
     function pageName(path) {
@@ -66,66 +104,79 @@
         return s;
     }
 
+    /* Every page in contents order, for the contents list and search */
+    var pages = [];
+    chapters.forEach(function (ch, i) {
+        pages.push({ file: ch[0], label: 'Chapter ' + (i + 1), name: (i + 1) + '. ' + ch[1], title: ch[1], desc: ch[2], icon: ch[3] });
+    });
+    calculators.forEach(function (calc) {
+        pages.push({ file: calc[0], label: calc[1], name: calc[1].replace(/^\D*/, '') + '. ' + calc[2], title: calc[2], desc: calc[3], icon: 'calculator', calc: true });
+    });
+
     /* ── Sidebar chapter and calculator menus ── */
+    function menuLink(href, text, iconName, active) {
+        var a = document.createElement('a');
+        a.href = href;
+        a.appendChild(icon(iconName));
+        a.appendChild(span('', text));
+        if (active) {
+            a.className = 'chapter-active';
+            a.setAttribute('aria-current', 'page');
+        }
+        return a;
+    }
     var menu = document.getElementById('chapterMenu');
     if (menu) {
         chapters.forEach(function (ch, i) {
-            var a = document.createElement('a');
-            a.href = ch[0];
-            a.textContent = (i + 1) + '. ' + ch[1];
-            if (i === currentIndex) {
-                a.className = 'chapter-active';
-                a.setAttribute('aria-current', 'page');
-            }
-            menu.appendChild(a);
+            menu.appendChild(menuLink(ch[0], pages[i].name, ch[3], i === currentIndex));
         });
     }
     var calcMenu = document.getElementById('calcMenu') || menu;
     if (calcMenu) {
         calculators.forEach(function (calc, i) {
-            var a = document.createElement('a');
-            a.href = calc[0];
-            a.textContent = calc[1].replace(/^\D*/, '') + '. ' + calc[2];
-            if (i === currentCalc) {
-                a.className = 'chapter-active';
-                a.setAttribute('aria-current', 'page');
-            }
-            calcMenu.appendChild(a);
+            calcMenu.appendChild(menuLink(calc[0], pages[chapters.length + i].name, 'calculator', i === currentCalc));
         });
     }
 
-    /* ── Contents list on the handbook landing page ──
-       index.html carries the list as static links (for search engines and no-script readers);
-       it is only built here if the page has none. */
-    var index = document.getElementById('chapterIndex');
-    if (index && !index.children.length) {
-        chapters.forEach(function (ch, i) {
-            var li = document.createElement('li');
-            li.className = 'list-group-item list-group-item-action p-0';
-            var a = document.createElement('a');
-            a.href = ch[0];
-            a.className = 'd-flex gap-3 px-1 py-3 text-body text-decoration-none';
-            a.appendChild(span('chapter-num text-body-secondary', 'Chapter ' + (i + 1)));
-            var text = span('d-flex flex-column', '');
-            text.appendChild(span('fw-medium', ch[1]));
-            if (ch[2]) { text.appendChild(span('small text-body-secondary', ch[2])); }
-            a.appendChild(text);
-            li.appendChild(a);
-            index.appendChild(li);
-        });
-        calculators.forEach(function (calc) {
-            var li = document.createElement('li');
-            li.className = 'list-group-item list-group-item-action p-0';
-            var a = document.createElement('a');
-            a.href = calc[0];
-            a.className = 'd-flex gap-3 px-1 py-3 text-body text-decoration-none';
-            a.appendChild(span('chapter-num text-body-secondary', calc[1]));
-            var text = span('d-flex flex-column', '');
-            text.appendChild(span('fw-medium', calc[2]));
-            if (calc[3]) { text.appendChild(span('small text-body-secondary', calc[3])); }
-            a.appendChild(text);
-            li.appendChild(a);
-            index.appendChild(li);
-        });
+    /* ── Contents lists on the handbook landing page and the 404 page ──
+       index.html carries both lists as static links (for search engines and no-script readers), with an empty
+       .chapter-icon in each title for the icon added here. A list is only built here if the page leaves it empty. */
+    function contentsItem(p) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = p.file;
+        a.className = 'chapter-link';
+        var title = span('chapter-title', '');
+        title.appendChild(span('chapter-icon', ''));
+        title.appendChild(document.createTextNode(p.name));
+        a.appendChild(title);
+        if (p.desc) { a.appendChild(span('chapter-desc', p.desc)); }
+        li.appendChild(a);
+        return li;
     }
+    var byName = {};
+    pages.forEach(function (p) { byName[pageName(p.file)] = p; });
+    [['chapterIndex', false], ['calcIndex', true]].forEach(function (list) {
+        var ol = document.getElementById(list[0]);
+        if (!ol) { return; }
+        if (!ol.children.length) {
+            pages.forEach(function (p) {
+                if (!!p.calc === list[1]) { ol.appendChild(contentsItem(p)); }
+            });
+        }
+        Array.prototype.forEach.call(ol.querySelectorAll('a[href]'), function (a) {
+            var p = byName[pageName(a.getAttribute('href'))];
+            var slot = a.querySelector('.chapter-icon');
+            if (!p || !slot) { return; }
+            slot.setAttribute('aria-hidden', 'true');
+            if (!slot.firstChild) { slot.appendChild(icon(p.icon)); }
+        });
+    });
+
+    /* Shared with handbook.js (search) and the 404 page */
+    window.Handbook = {
+        pages: pages,
+        pageName: pageName,
+        icon: icon
+    };
 })();
