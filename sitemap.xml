@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://www.conveyorhandbook.com/</loc>
-        <lastmod>2026-12-13</lastmod>
+        <lastmod>2026-12-15</lastmod>
     </url>
     <url>
         <loc>https://www.conveyorhandbook.com/01-introduction.html</loc>
@@ -135,5 +135,9 @@
     <url>
         <loc>https://www.conveyorhandbook.com/11-calculator-material-trajectory.html</loc>
         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+        <loc>https://www.conveyorhandbook.com/12-calculator-vvvf-starting-profile.html</loc>
+        <lastmod>2026-12-15</lastmod>
     </url>
 </urlset>

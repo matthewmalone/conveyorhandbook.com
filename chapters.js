@@ -43,7 +43,8 @@
         ['08-calculator-stockpile-capacity.html', 'Calculator 8', 'Stockpile Capacity', 'Capacity of six pile shapes, live and dead capacity over the reclaim feeders, and stacking and reclaim times.', 'stockpile'],
         ['09-calculator-belt-rating-converter.html', 'Calculator 9', 'Belt Rating Converter', 'Belt ratings in kN/m and PIW, equivalent classes across carcasses, allowable tensions, and cover thickness and grade.', 'convert'],
         ['10-calculator-belt-pull.html', 'Calculator 10', 'Belt Pull', 'Winch or drive pull through each section, staged pulling, least back tension, let-off brake torque and clamp loads.', 'pull'],
-        ['11-calculator-material-trajectory.html', 'Calculator 11', 'Material Trajectory', 'Discharge point, load cross-section and stream trajectories to scale, throw and impact at the receiving belt, spillage check and DXF export.', 'trajectory']
+        ['11-calculator-material-trajectory.html', 'Calculator 11', 'Material Trajectory', 'Discharge point, load cross-section and stream trajectories to scale, throw and impact at the receiving belt, spillage check and DXF export.', 'trajectory'],
+        ['12-calculator-vvvf-starting-profile.html', 'Calculator 12', 'VVVF Starting Profile', 'VVVF starting curve with creep, pre-tension, jerk-limited S-curve and holds, and speed points for the drive.', 'startcurve']
     ];
 
     /* Icons: 24 x 24 line drawings in two colours. The outline is dark and the parts with class "r" are red
@@ -81,7 +82,9 @@
         stockpile: '<path class="rt" d="M2.5 19.5 12 8l9.5 11.5z"/><path d="M2.5 19.5 12 8l9.5 11.5"/><path d="M1.5 19.5h21"/><path class="r" d="M2.5 3 10.8 4.7"/><circle class="r" cx="12" cy="5" r="1.2"/>',
         convert: '<path d="M4 8h15"/><path d="m16 5 3 3-3 3"/><path class="r" d="M20 16H5"/><path class="r" d="m8 13-3 3 3 3"/>',
         pull: '<path d="M2 12.5h16"/><circle cx="18" cy="16" r="3.5"/><circle cx="18" cy="16" r="1"/><path d="M14.5 21.5h7"/><path class="r" d="M3.5 7.5h9"/><path class="r" d="m10 5 2.5 2.5L10 10"/>',
-        trajectory: '<circle cx="6.5" cy="8" r="3.5"/><path d="M1.5 4.5h5M1.5 11.5h5"/><path class="r" d="M6.5 4.5c5.5 0 10 4 11.5 13"/><path d="M12 20.5h10"/><circle class="rf" cx="18.3" cy="17.6" r="1.1"/>'
+        trajectory: '<circle cx="6.5" cy="8" r="3.5"/><path d="M1.5 4.5h5M1.5 11.5h5"/><path class="r" d="M6.5 4.5c5.5 0 10 4 11.5 13"/><path d="M12 20.5h10"/><circle class="rf" cx="18.3" cy="17.6" r="1.1"/>',
+        tension: '<path d="M3 3v18h18"/><path class="r" d="M5.5 16 14 7v10l5.5-1.5"/><circle class="kf" cx="14" cy="7" r="1.1"/>',
+        startcurve: '<path d="M3 3v18h18"/><path d="M5.5 8h14.5" stroke-dasharray="2 2.5"/><path class="r" d="M5.5 18H8c4.5 0 4.5-10 9-10h3"/>'
     };
 
     /* An icon as an <svg> element. The markup above is fixed text in this file, never page or user content. */
