@@ -322,36 +322,37 @@
         <h3>3.1 Curve Mechanics</h3>
         <p>When negotiating a curve, longitudinal belt tension acts to straighten the belt, generating a resultant force directed toward the inside radius. The belt follows the curve by in-plane bending, which stretches the outer edge and relaxes the inner edge. Keep the inner edge in tension at the lowest-tension load case. The tension resultant displaces the belt laterally across the idler rolls until the restoring forces balance the radial load.</p>
         <p>The restoring mechanisms are the gravity component from idler banking, the self-centring effect of the troughed profile (the belt climbing a wing roll generates a gravity restoring force) and belt-to-roll friction. Friction varies with moisture and contamination. Do not rely on it as the sole restoring mechanism.</p>
-        <p>Although centrifugal force acts on the material, the inward component of belt tension predominates at operating speeds. At 5 m/s [1,000 fpm] on a 1,500 m [4,900 ft] radius, centrifugal acceleration is less than 0.02 m/s2 [0.07 ft/s2] and is negligible in the lateral force balance.</p>
+        <p>Although centrifugal force acts on the belt and material, the inward component of belt tension predominates at operating speeds. At 5 m/s [1,000 fpm] on a 1,500 m [4,900 ft] radius, centrifugal acceleration is less than 0.02 m/s2 [0.07 ft/s2], under 2% of the gravity component from 6 deg of banking. Formula 5 carries it as the m * v^2 term.</p>
     </section>
 
     <section id="equilibrium-and-radius-selection">
         <h3>3.2 Equilibrium and Radius Selection</h3>
-        <p>Size the radius from a first-pass balance between the inward tension resultant and the outward gravity component from banking.</p>
+        <p>Size the radius from the balance between the inward tension resultant, less the centrifugal force on the moving belt and material, and the outward gravity component from banking.</p>
         <div class="formula-block">
             <figure class="formula">
                 <figcaption class="small fw-semibold text-body-secondary py-2">Formula 5: Horizontal Curve Equilibrium Radius</figcaption>
                 <div class="border rounded p-3">
-                    <p class="font-monospace mt-0 mb-3">Metric: R = T / (m * g * SIN(beta))<br>Imperial: R = T / (w * SIN(beta))</p>
+                    <p class="font-monospace mt-0 mb-3">Metric: R = (T - m * v^2) / (m * g * TAN(beta))<br>Imperial: R = (T - w * v^2 / (3,600 * g)) / (w * TAN(beta))</p>
                     <p class="mb-1">Where:</p>
                     <ul class="list-unstyled ms-3 mb-0">
                         <li>R = Curve radius (m) [ft]</li>
                         <li>T = Local belt tension at the idler station considered (N) [lbf]</li>
                         <li>m = Combined belt and material mass per unit length on the strand (kg/m)</li>
                         <li>w = Combined belt and material weight per unit length on the strand [lbf/ft]</li>
-                        <li>g = Gravitational acceleration, 9.81 (m/s2)</li>
+                        <li>v = Belt speed (m/s) [fpm]</li>
+                        <li>g = Gravitational acceleration, 9.81 (m/s2) [32.2 ft/s2]</li>
                         <li>beta = Idler banking angle (deg)</li>
                     </ul>
                 </div>
             </figure>
             <div class="callout" role="note">
-                <p><strong>Note:</strong> Rearranged from the equilibrium condition SIN(beta) = T / (R * m * g). Friction and trough self-centring are ignored, so the radius is conservative.</p>
+                <p><strong>Note:</strong> Rearranged from the equilibrium condition TAN(beta) = (T - m * v^2) / (R * m * g), the balance of forces along the banked idler. Friction and trough self-centring are ignored, so the radius is conservative.</p>
             </div>
             <div class="callout" role="note">
-                <p><strong>Engineering Takeaway:</strong> Required radius is inversely proportional to the sine of the banking angle, so increasing banking from 4 to 8 deg approximately halves it. Outward drift of the loaded belt at minimum tension sets the upper limit on banking.</p>
+                <p><strong>Engineering Takeaway:</strong> Required radius is inversely proportional to the tangent of the banking angle, so increasing banking from 4 to 8 deg approximately halves it. Outward drift of the loaded belt at minimum tension sets the upper limit on banking.</p>
             </div>
         </div>
-        <p>Evaluate the balance at every idler station through the arc, using the local tension for each load case, and design to the worst-case envelope. Locate curves in low-tension regions of the tension profile where the alignment permits, since required radius is directly proportional to local tension.</p>
+        <p>Evaluate the balance at every idler station through the arc, using the local tension for each load case, and design to the worst-case envelope. Locate curves in low-tension regions of the tension profile where the alignment permits, since required radius increases linearly with local tension.</p>
     </section>
 
     <section id="superelevation-of-the-carry-strand">

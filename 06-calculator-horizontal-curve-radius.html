@@ -366,7 +366,7 @@
                 </div>
             </div>
             <div class="calc-row" data-show="mat">
-                <label for="v">Belt speed</label>
+                <label for="v">Belt speed<span class="calc-hint">Also sets the centrifugal force on the belt and load round the curve</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="v" data-kind="speed" min="0" step="any" value="4">
                     <span class="input-group-text" data-unit="speed">m/s</span>
@@ -534,8 +534,8 @@
 <script src="chapters.js"></script>
 <script>
 /* Calculator 6 Horizontal Curve Radius. Plain JavaScript; every value is held in SI units (m, kg/m, kN, kN/m, deg).
-   Equilibrium radius (Chapter 14 Formula 5): R = T / (m g sin(banking)), where the inward pull of the belt tension, T / R per metre,
-   balances the outward pull of the belt and material weight on the banked idlers. A vertical curve through the horizontal curve
+   Equilibrium radius (Chapter 14 Formula 5): R = (T - m v^2) / (m g tan(banking)), where the inward pull of the belt tension, T / R per
+   metre less the m v^2 / R that turns the moving belt and load, balances the pull of their weight down the banked idlers. A vertical curve through the horizontal curve
    lifts (concave) or presses (convex) the belt with T / Rv per metre, which changes the weight pressing on the idlers.
    Edge tension: in-plane bending stretches the strips of belt on the outside of the curve and relaxes those on the inside, so each
    strip's tension shifts by E (its distance outwards in plan from the belt's mean line) / R, plus, in a vertical curve,
@@ -716,6 +716,7 @@
     function dist(m) { return pair(num(m, 1) + ' m', num(m / 0.3048, 0) + ' ft'); }
     function len(m) { return pair(num(m * 1000, 0) + ' mm', num(m / 0.0254, 1) + ' in'); }
     function force(kN) { return pair(num(kN, 1) + ' kN', num(kN * 224.80894, 0) + ' lbf'); }
+    function spd(v) { return pair(num(v, 2) + ' m/s', num(v * 196.8504, 0) + ' fpm'); }
     function lin(kNm) { return pair(num(kNm, 2) + ' kN/m', num(kNm * 68.521766, 1) + ' lbf/ft'); }
     function nlin(kNm) { return pair(num(kNm * 1000, 0) + ' N/m', num(kNm * 68.521766, 2) + ' lbf/ft'); }
     function nforce(kN) { return pair(num(kN * 1000, 0) + ' N', num(kN * 224.80894, 0) + ' lbf'); }
@@ -929,6 +930,8 @@
             c.m = c.mbelt + c.mmat;
             c.wEff = c.m * G / 1000 - sW * T / Rv;               /* weight pressing the belt onto the idlers, kN/m */
             c.qb = c.mbelt * G / 1000 / W - sW * c.t / Rv;        /* the belt's own share per unit width, kN/m2 */
+            c.qbm = c.mbelt * G / 1000 / W;                       /* its weight alone, for the inertia round the curve */
+            c.Tn = Math.max(0, T - c.m * G / 1000 * iv);          /* the tension less m v^2, kN: the inward pull on the idlers times the radius */
             c.lift = !(c.wEff > 0);
             c.edgeLift = !(c.qb > 0);
             c.mat = c.mmat > 0 ? mat : null;
@@ -971,23 +974,25 @@
             P.junc.forEach(function (sj) { br.push(sj - delta, -sj - delta, sj, -sj); });
             if (c.mat) { br.push(c.mat.sec.se, -c.mat.sec.se); }
             br = br.filter(function (x) { return x >= -half && x <= half; }).sort(function (p, q) { return p - q; });
-            var A = 0, Qw = 0, Qc = 0, As = 0, bb = b * RAD;
+            var A = 0, Qw = 0, Qc = 0, As = 0, Mc = 0, Ms = 0, bb = b * RAD;
             for (var i = 0; i < br.length - 1; i++) {
                 var a = br[i], e = br[i + 1];
                 if (e - a < 1e-12) { continue; }
                 var m = (a + e) / 2, s = m + delta, k = segIdx(P, Math.abs(s));
                 var th = (s < 0 ? -1 : 1) * P.segs[k][1] * RAD + bb;
-                var q = c.qb * (e - a);
-                if (c.mat) { q += (e - a) / 6 * (c.mat.q(a, m) + 4 * c.mat.q(m, m) + c.mat.q(e, m)); }
+                var q = c.qb * (e - a), qm = c.qbm * (e - a);
+                if (c.mat) { var qx = (e - a) / 6 * (c.mat.q(a, m) + 4 * c.mat.q(m, m) + c.mat.q(e, m)); q += qx; qm += qx; }
                 A += (e - a) * Math.cos(th);
                 As += (e - a) * Math.sin(th);
                 Qw += q * Math.sin(th);
                 Qc += q * Math.cos(th);
+                Mc += qm * Math.cos(th);
+                Ms += qm * Math.sin(th);
             }
-            return { A: A, Q: Qw, Qc: Qc, As: As };
+            return { A: A, Q: Qw, Qc: Qc, As: As, Mc: Mc, Ms: Ms };
         }
-        function pullT(c, r, R) { return (c.t * r.A - iv * r.Qc) / R; }     /* the tension's inward pull along the profile, less the load's inertia */
-        function pullN(c, r, R) { return (c.t * r.As - iv * r.Q) / R; }     /* and its share pressing on the rolls */
+        function pullT(c, r, R) { return (c.t * r.A - iv * r.Mc) / R; }     /* the tension's inward pull along the profile, less the load's inertia */
+        function pullN(c, r, R) { return (c.t * r.As - iv * r.Ms) / R; }     /* and its share pressing on the rolls */
         function force0(c, R, b) { var r = lateral(c, b, 0); return pullT(c, r, R) - r.Q; }   /* out-of-balance force with the belt centred, kN/m */
         function fric0(c, R, b) { var r = lateral(c, b, 0); return mu * Math.max(0, r.Qc + pullN(c, r, R)); }   /* friction available, kN/m */
         function drift(c, R, b) {                                 /* belt drift at radius R (m, inwards positive); +-Infinity where it runs off */
@@ -1003,7 +1008,7 @@
         /* the radius at which the belt drifts exactly delta, inwards (sg 1) or outwards (sg -1), with friction resisting the movement:
            (t (A - sg mu As) - (v^2 / g)(Qc - sg mu Qw)) / R = Qw + sg mu Qc. Infinity where no radius gives it (inwards) or none limits it (outwards) */
         function limR(c, b, delta, sg) {
-            var r = lateral(c, b, delta), numr = c.t * (r.A - sg * mu * r.As) - iv * (r.Qc - sg * mu * r.Q), den = r.Q + sg * mu * r.Qc;
+            var r = lateral(c, b, delta), numr = c.t * (r.A - sg * mu * r.As) - iv * (r.Mc - sg * mu * r.Ms), den = r.Q + sg * mu * r.Qc;
             if (!(den > 0)) { return Infinity; }
             if (!(numr > 0)) { return 0; }
             return numr / den;
@@ -1030,9 +1035,9 @@
                     if (Pj > 0) { N += sg * mu * Pj / Math.cos(D / 2); Pt += Pj; }
                 }
                 prev = th;
-                var L = e - a, qi = c.qb * L;
-                if (c.mat) { qi += L / 6 * (c.mat.q(a, m) + 4 * c.mat.q(m, m) + c.mat.q(e, m)); }
-                var pl = f * L - fi * qi;                              /* the strip's inward pull, less its inertia */
+                var L = e - a, qi = c.qb * L, qmi = c.qbm * L;
+                if (c.mat) { var qxi = L / 6 * (c.mat.q(a, m) + 4 * c.mat.q(m, m) + c.mat.q(e, m)); qi += qxi; qmi += qxi; }
+                var pl = f * L - fi * qmi;                              /* the strip's inward pull, less its inertia */
                 var n = Math.max(0, qi * Math.cos(th) + pl * Math.sin(th));
                 Nd += n;
                 N += qi * Math.sin(th) - pl * Math.cos(th) + sg * mu * n;
@@ -1092,7 +1097,7 @@
         function mkCheck(k) {
             k.det = k.list.map(function (c) {
                 if (k.pts) { return tenR(k.pts, c, k.hi(c)); }
-                return { r: c.lift || !(k.b > 0) ? Infinity : c.T / (c.wEff * Math.sin(k.b * RAD)) };   /* no radius unless the inside is raised */
+                return { r: c.lift || !(k.b > 0) ? Infinity : c.Tn / (c.wEff * Math.tan(k.b * RAD)) };   /* no radius unless the inside is raised */
             });
             k.per = k.det.map(function (d) { return d.r; });
             var gi = 0;
@@ -1106,7 +1111,7 @@
             return { v: v, kind: kind, m: kind === 'hi' ? mh : ml, lim: kind === 'hi' ? hiLim : Tmin };
         }
         function passes(k, c, R) {
-            if (!k.pts) { return !c.lift && c.T / (R * c.wEff) <= Math.sin(k.b * RAD) * (1 + 1e-12); }
+            if (!k.pts) { return !c.lift && c.Tn / (R * c.wEff) <= Math.tan(k.b * RAD) * (1 + 1e-12); }
             var hiLim = k.hi(c), req = k.per[k.list.indexOf(c)];
             return R >= req * (1 - 1e-9) && k.pts.every(function (p) { var v = tAt(p, c, R); return v <= hiLim + 1e-9 && v >= Tmin - 1e-9; });
         }
@@ -1131,13 +1136,19 @@
            and outwards (largest radius Rout, where the banking overbalances the pull); the governing radius meets it as well */
         var gov0 = gov, hasDrift = !isNaN(main.Rin);
         function driftIn(R) { return !hasDrift || R >= main.Rin * (1 - 1e-9) && R <= main.Rout * (1 + 1e-9); }
-        var driftK = { key: 'drift', name: 'Belt drift', r: !hasDrift ? 0 : isFinite(main.Rin) && main.Rin <= main.Rout * (1 + 1e-12) ? main.Rin : Infinity,
-            c: hasDrift && isFinite(main.Rin) ? cases[main.rin.indexOf(main.Rin)] : cases[0] };
-        if (hasDrift && isFinite(gov0.r)) {
-            var Rlo = Math.max(gov0.r, driftK.r);
-            if (!isFinite(Rlo) || Rlo > main.Rout * (1 + 1e-12)) { gov = { key: 'drift', name: 'Belt drift', r: Infinity, c: driftK.c, clash: isFinite(driftK.r) }; }
-            else if (driftK.r > gov0.r) { gov = driftK; }
+        function withDrift(s) {
+            var g = s.gov, has = !isNaN(s.Rin);
+            var dk = { key: 'drift', name: 'Belt drift', r: !has ? 0 : isFinite(s.Rin) && s.Rin <= s.Rout * (1 + 1e-12) ? s.Rin : Infinity,
+                c: has && isFinite(s.Rin) ? cases[s.rin.indexOf(s.Rin)] : cases[0] };
+            if (has && isFinite(g.r)) {
+                var Rlo = Math.max(g.r, dk.r);
+                if (!isFinite(Rlo) || Rlo > s.Rout * (1 + 1e-12)) { g = { key: 'drift', name: 'Belt drift', r: Infinity, c: dk.c, clash: isFinite(dk.r) }; }
+                else if (dk.r > g.r) { g = dk; }
+            }
+            return { gov: g, driftK: dk };
         }
+        var wd = withDrift(main), driftK = wd.driftK;
+        gov = wd.gov;
         function radDown(m) { return pair(num(Math.floor(m + 1e-9), 0) + ' m', num(Math.floor(m / 0.3048 + 1e-9), 0) + ' ft'); }
         function tenChecks(list) { return list.filter(function (k) { return k.pts; }); }
 
@@ -1161,7 +1172,7 @@
                     return (k.b < 0 ? 'With the outside of the curve raised, the banking adds to the inward pull' : 'With the idlers level, no banking balances the inward pull') +
                         '. Only the trough self-centring and friction hold the belt';
                 }
-                return c.name + ': ' + lc1(massDesc(c)) + ', ' + first(kgm(c.m)) + ', at ' + first(force(c.T)) + ' and ' + bankWords(k.b) +
+                return c.name + ': ' + lc1(massDesc(c)) + ', ' + first(kgm(c.m)) + ', at ' + first(force(c.T)) + (iv > 0 ? ', ' + first(spd(si.v)) : '') + ' and ' + bankWords(k.b) +
                     (vert ? '. The ' + vword + ' curve ' + (conc ? 'lifts' : 'presses down') + ' the belt with ' + first(lin(c.T / Rv)) : '');
             }
             if (k.r === 0) { return 'No limit'; }
@@ -1176,9 +1187,9 @@
         function atNominal(k) {
             if (!k.pts) {
                 var worst = null, wv = -1;
-                k.list.forEach(function (c) { var v = c.lift ? Infinity : c.T / (Rn * c.wEff); if (v > wv) { wv = v; worst = c; } });
+                k.list.forEach(function (c) { var v = c.lift ? Infinity : c.Tn / (Rn * c.wEff); if (v > wv) { wv = v; worst = c; } });
                 if (worst.lift) { return [bad('Lifts off'), worst.name + ': the concave curve lifts the belt off the idlers']; }
-                var nb = wv < 1 ? Math.asin(wv) / RAD : NaN, good = passes(k, worst, Rn);
+                var nb = Math.atan(wv) / RAD, good = passes(k, worst, Rn);
                 return [(isFinite(nb) ? degV(nb) + ' needed ' : 'Not possible ') + (good ? ok('OK') : bad('Fails')),
                     worst.name + ': the banking that balances the belt tension at the nominal radius. The idlers have ' + bankWords(k.b)];
             }
@@ -1209,7 +1220,7 @@
             if (hasNom) { cells.push(atNominal(k)); }
             return rowN(k.name, cells, k === gov ? 'fw-semibold' : '', k.key === 'eq' ? 'Formula 5' : '');
         });
-        var govHint = isFinite(gov.r) ? 'Set by ' + lc1(gov.name) + ' ' + whenCase(gov.c) + (hasDrift && isFinite(main.Rout) ? '. At most ' + first(radDown(main.Rout)) + ' for the drift limit' : '')
+        var govHint = isFinite(gov.r) ? 'Set by ' + lc1(gov.name) + ' ' + whenCase(gov.c) + (!hasDrift || !isFinite(main.Rout) ? '' : Math.ceil(gov.r - 1e-9) > Math.floor(main.Rout + 1e-9) ? '. The drift limit allows only about this radius' : '. At most ' + first(radDown(main.Rout)) + ' for the drift limit')
             : gov.key === 'drift' ? (gov.clash ? 'The ' + lc1(gov0.name) + ' check needs ' + first(radUp(gov0.r)) + ', above the ' + first(radDown(main.Rout)) + ' the drift limit allows'
                 : 'No radius keeps the belt drift within ' + first(len(dlim)) + ' in every load case')
             : 'The ' + lc1(gov.name) + ' check cannot be met';
@@ -1228,9 +1239,7 @@
         function needCell(c, R, bb) {
             if (!(R > 0) || !isFinite(R)) { return ['–', 'No radius is enough']; }
             if (c.lift) { return [bad('Lifts off'), 'The concave curve lifts the belt off the idlers']; }
-            var x = c.T / (R * c.wEff);
-            if (x >= 1) { return [bad('Not possible'), 'The belt tension is more than the weight on the idlers can balance']; }
-            var nb = Math.asin(x) / RAD;
+            var nb = Math.atan(c.Tn / (R * c.wEff)) / RAD;
             return [degV(nb), nb < 4 - 1e-9 ? 'Below 4°' : nb > 8 + 1e-9 ? 'Above 8°' : 'Within 4 to 8°'];
         }
         /* the drift-limit range with the roll junction loads, in words, for the hints */
@@ -1439,7 +1448,8 @@
         $('cmpHead').innerHTML = head(['Banking Angle', 'Equilibrium Radius', 'Required Radius', 'Radius Range for the Drift Limit'].concat(hasNom ? ['Largest Drift at the Nominal Radius'] : []));
         $('cmpBody').innerHTML = angles.map(function (a) {
             var s = a === beta ? main : solve(a), entered = Math.abs(a - beta) < 1e-9, eqK = s.checks[0];
-            var cells = [[radText(eqK.r), isFinite(eqK.r) ? eqK.c.name : ''], [radText(s.gov.r), isFinite(s.gov.r) ? s.gov.name + ' ' + whenCase(s.gov.c) : ''],
+            var sg = entered ? gov : withDrift(s).gov;
+            var cells = [[radText(eqK.r), isFinite(eqK.r) ? eqK.c.name : ''], [radText(sg.r), isFinite(sg.r) ? sg.name + ' ' + whenCase(sg.c) : sg.key === 'drift' ? 'The belt drift limit cannot be met' : ''],
                 rangeCell(s.Rin, s.Rout)];
             if (hasNom) {
                 var din = 0, dout = 0, runs = false, nan = false;

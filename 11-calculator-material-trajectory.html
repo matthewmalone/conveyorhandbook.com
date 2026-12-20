@@ -1069,8 +1069,11 @@
         d.push(row('Belt speed for the standard edge distance', speed(vStd), '', 'The load reaches the belt edges and spills below ' + speed(vFlood)));
         d.push(row('Load cross-section', area(r.A), '', r.spill ? 'The throughput needs ' + area(r.Aq) + ' at this speed. The belt carries at most ' + area(r.A) + ' and the rest spills.' :
             'Throughput ' + qm(p.Q) + ' at ' + speed(r.v)));
+        var qTurn = r.w * r.w * r.Rc / G, caTxt = 'the cosine of the belt angle, ' + num(r.ca, 2);
         d.push(row('Discharge ratio, v² / (g R)', num(r.ratio, 2), '',
-            'At the centre of mass. The load leaves at the tangent point when this reaches the cosine of the belt angle, ' + num(r.ca, 2)));
+            r.ratio >= r.ca - 1e-12 ? 'At the centre of mass and belt speed. At or above ' + caTxt + ', so the load leaves at the tangent point at belt speed'
+            : r.tangent ? 'At the centre of mass and belt speed, below ' + caTxt + '. Turning with the pulley would take the load to ' + first(speed(r.w * r.Rc)) + ' and the ratio to ' + num(qTurn, 2) + ', so it still leaves at the tangent point'
+            : 'At the centre of mass and belt speed. Turning with the pulley at ' + first(speed(r.w * r.Rc)) + ' the ratio is ' + num(qTurn, 2) + ', below ' + caTxt + ', so the load stays on past the tangent point'));
         d.push(row('Belt speed for discharge at the tangent point', speed(vTan), '',
             'Centre of mass. The whole burden, belt side included, from ' + speed(vTanAll)));
         d.push(row('Position of the centre of mass at discharge', mm(Math.abs(L.cg.x0)) + (L.cg.x0 < -5e-4 ? ' behind, ' : ' ahead, ') + mm(L.cg.y0) + ' above', '',
