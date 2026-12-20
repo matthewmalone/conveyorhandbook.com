@@ -218,7 +218,7 @@
                 <input type="number" class="form-control" id="strands" data-kind="n" min="2" step="1" value="4">
             </div>
             <div class="calc-row" data-show="gravity">
-                <label for="cwratio">Counterweight travel ratio<span class="calc-hint">Counterweight travel per unit carriage travel; 1.0 where the counterweight moves with the carriage</span></label>
+                <label for="cwratio">Counterweight travel ratio<span class="calc-hint">Counterweight travel per unit carriage travel. 1.0 where the counterweight moves with the carriage</span></label>
                 <input type="number" class="form-control" id="cwratio" data-kind="n" min="0" step="any" value="1">
             </div>
             <div class="calc-row" data-show="winch">
@@ -272,7 +272,7 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="tuperm">Permanent elongation travel override (optional)<span class="calc-hint">Leave blank to use the calculated travel. Enter less where the belt will be cut and respliced to remove permanent stretch; include that resplice in the planned splices.</span></label>
+                <label for="tuperm">Permanent elongation travel override (optional)<span class="calc-hint">Leave blank to use the calculated travel. Enter less where the belt will be cut and respliced to remove permanent stretch. Include that resplice in the planned splices.</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="tuperm" data-kind="m" min="0" step="any" value="">
                     <span class="input-group-text" data-unit="m">m</span>
@@ -286,7 +286,7 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="rT">Tension ratio<span class="calc-hint">Average belt tension divided by rated working tension; 1.0 applies the full elastic elongation (conservative)</span></label>
+                <label for="rT">Tension ratio<span class="calc-hint">Average belt tension divided by rated working tension. 1.0 applies the full elastic elongation (conservative)</span></label>
                 <input type="number" class="form-control" id="rT" data-kind="n" min="0" step="any" value="1">
             </div>
 
@@ -314,7 +314,7 @@
                 </div>
             </div>
             <div class="calc-row" data-show="steel">
-                <label for="grade">Steel cord grade<span class="calc-hint">Typical splice lengths; confirm with the belt manufacturer's splice design</span></label>
+                <label for="grade">Steel cord grade<span class="calc-hint">Typical splice lengths. Confirm with the belt manufacturer's splice design</span></label>
                 <select class="form-select" id="grade"></select>
             </div>
             <div class="calc-row" data-show="bias">
@@ -333,7 +333,7 @@
                 </select>
             </div>
             <div class="calc-row" data-show="direct">
-                <label for="Ldirect">Belt length consumed per splice<span class="calc-hint">Mechanical fasteners 100 to 200 mm [4 to 8 in]; finger splices from the splice design</span></label>
+                <label for="Ldirect">Belt length consumed per splice<span class="calc-hint">Mechanical fasteners 100 to 200 mm [4 to 8 in]. Finger splices from the splice design</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="Ldirect" data-kind="mm" min="0" step="any" value="1000">
                     <span class="input-group-text" data-unit="mm">mm</span>
@@ -418,6 +418,9 @@
 
     <section id="results">
         <h2 class="border-top pt-4 mt-5">3. Results</h2>
+        <div class="alert alert-warning mt-3" role="note">
+            <p class="mb-0"><span class="fw-semibold">Planning allowance.</span> Elastic stretch uses the tension ratio. On long or high-tension conveyors, work it out from the tension profile. Use the supplier's stretch data for the belt ordered.</p>
+        </div>
         <div class="alert alert-danger" id="resultError" role="alert" hidden></div>
         <div id="resultBody">
             <figure class="mt-4 mb-4">
@@ -480,6 +483,8 @@
 /* Calculator 1 Take-Up Travel and Belt Storage. Plain JavaScript; every value is held in SI units. */
 (function () {
     'use strict';
+    function capS(t) { return String(t).replace(/^((?:\s|<[^>]+>)*)([a-z])/, function (m, a, b) { return a + b.toUpperCase(); }); }   /* a sentence after a full stop */
+    function capRest(a) { return a.map(function (t, i) { return i ? capS(t) : t; }); }
 
     /* Carcass: id, name, permanent elongation % [low, high], elastic elongation % [low, high], splice family */
     var CARCASS = [
@@ -737,7 +742,7 @@
         var Lsc = steel ? steelLength(sm, gradeSel.value) : null;
         if (steel && Lsc === null) {
             gradeSel.classList.add('is-invalid');
-            bad.push('steel cord grade (no typical splice length; choose "Enter length per splice" as the splice type)');
+            bad.push('steel cord grade (no typical splice length. Choose "Enter length per splice" as the splice type)');
         }
         need('nnew', isInt('nnew') && si.nnew >= 0, 'planned splices (a whole number)');
         need('nrep', isInt('nrep') && si.nrep >= 0, 'planned replacement splices (a whole number)');
@@ -754,7 +759,7 @@
 
         if (bad.length) {
             $('resultError').hidden = false;
-            $('resultError').textContent = 'Check these inputs: ' + bad.join('; ') + '.';
+            $('resultError').textContent = 'Check these inputs: ' + capRest(bad).join('. ') + '.';
             $('resultBody').hidden = true;
             $('barValue').textContent = 'Check the inputs';
             parts = [];

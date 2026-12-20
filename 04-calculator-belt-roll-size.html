@@ -228,7 +228,7 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="H">Maximum roll height<span class="calc-hint">Height available for the roll above the truck deck; the roll stands with the core axis horizontal</span></label>
+                <label for="H">Maximum roll height<span class="calc-hint">Height available for the roll above the truck deck. The roll stands with the core axis horizontal</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="H" data-kind="m" min="0" step="any" value="3">
                     <span class="input-group-text" data-unit="m">m</span>
@@ -313,6 +313,8 @@
    two straight runs of the core centre distance. */
 (function () {
     'use strict';
+    function capS(t) { return String(t).replace(/^((?:\s|<[^>]+>)*)([a-z])/, function (m, a, b) { return a + b.toUpperCase(); }); }   /* a sentence after a full stop */
+    function capRest(a) { return a.map(function (t, i) { return i ? capS(t) : t; }); }
 
     /* ── Units ── */
     var sys = 'met';
@@ -433,14 +435,14 @@
         var Cmin = geomOk ? raceC(si.L, si.G, si.d, si.H - si.pack) : NaN;
         if (cAuto) {
             if (geomOk) { setSI('Cr', Math.ceil(Math.max(Cmin, si.d) * 100 - 1e-6) / 100); } else { si.Cr = NaN; $('Cr').value = ''; }   /* rounded up to 0.01 m, so the shown value works */
-            $('Cr-hint').textContent = 'Set to suit the maximum roll height; type a value to override';
+            $('Cr-hint').textContent = 'Set to suit the maximum roll height. Type a value to override';
         } else {
-            $('Cr-hint').textContent = 'Entered; clear the field to set it to suit the maximum roll height';
+            $('Cr-hint').textContent = 'Entered. Clear the field to set it to suit the maximum roll height';
             need('Cr', fin('Cr') && si.Cr >= 0 && (!fin('d') || si.Cr >= si.d - 1e-9), 'racetrack core centre distance (at least the core diameter, so the cores do not overlap)');
         }
         if (errs.length) {
             $('resultError').hidden = false;
-            $('resultError').textContent = 'Check these inputs: ' + errs.join('; ') + '.';
+            $('resultError').textContent = 'Check these inputs: ' + capRest(errs).join('. ') + '.';
             $('resultBody').hidden = true;
             $('barValue').textContent = 'Check the inputs';
             last = null;
@@ -477,7 +479,7 @@
         }
         r.push(row2('Roll height' + (p > 0 ? ', with packaging' : ''), heightCell(hc), heightCell(hr), 'fw-semibold'));
         r.push(row2('Outer diameter', dim(Dc), [dim(Dr), 'At the rounded ends']));
-        r.push(row2('Core centre distance', '–', [dim(Cr), cAuto ? (Cmin > d ? 'Set to suit the maximum roll height' : 'Cores one core diameter apart; the circular roll fits') : 'Entered'],
+        r.push(row2('Core centre distance', '–', [dim(Cr), cAuto ? (Cmin > d ? 'Set to suit the maximum roll height' : 'Cores one core diameter apart. The circular roll fits') : 'Entered'],
             'table-primary fw-semibold'));
         r.push(row2('Roll length on the deck' + (p > 0 ? ', with packaging' : ''), dim(hc), dim(lr)));
         r.push(row2('Number of wraps', count(wraps(Dc, d, G)), count(wraps(Dr, d, G))));

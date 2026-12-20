@@ -204,7 +204,7 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="H">Lift<span class="calc-hint">Head above tail; negative for a decline</span></label>
+                <label for="H">Lift<span class="calc-hint">Head above tail. Negative for a decline</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="H" data-kind="len" step="any" value="25">
                     <span class="input-group-text" data-unit="len">m</span>
@@ -225,18 +225,18 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="Q">Capacity<span class="calc-hint">The loaded belt sets the times; 0 for an empty belt</span></label>
+                <label for="Q">Capacity<span class="calc-hint">The loaded belt sets the times. 0 for an empty belt</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="Q" data-kind="tph" min="0" step="any" value="3000">
                     <span class="input-group-text" data-unit="tph">t/h</span>
                 </div>
             </div>
             <div class="calc-row">
-                <label for="f">Friction factor f<span class="calc-hint">0.020 typical; 0.012 to 0.017 for long, well-aligned conveyors; 0.023 to 0.030 for poor conditions</span></label>
+                <label for="f">Friction factor f<span class="calc-hint">0.020 typical. 0.012 to 0.017 for long, well-aligned conveyors. 0.023 to 0.030 for poor conditions</span></label>
                 <input type="number" class="form-control" id="f" data-kind="n" min="0" step="any" value="0.02">
             </div>
             <div class="calc-row">
-                <label for="geo">Conveyor profile<span class="calc-hint">Flat then incline counts as a few vertical curves; the lift sets the direction</span></label>
+                <label for="geo">Conveyor profile<span class="calc-hint">Flat then incline counts as a few vertical curves. The lift sets the direction</span></label>
                 <select class="form-select" id="geo">
                     <option value="straight">Straight, no major curves</option>
                     <option value="curves" selected>A few vertical curves</option>
@@ -387,7 +387,7 @@
                 </select>
             </div>
             <div class="calc-row">
-                <label for="hsp">Own hold speed<span class="calc-hint">Optional: a hold of your own, as a share of full speed; leave blank for none</span></label>
+                <label for="hsp">Own hold speed<span class="calc-hint">Optional: a hold of your own, as a share of full speed. Leave blank for none</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="hsp" data-kind="n" min="0" step="any" value="">
                     <span class="input-group-text">%</span>
@@ -403,7 +403,7 @@
 
             <h3 class="h5 calc-group">Speed Points</h3>
             <div class="calc-row">
-                <label for="tol">Tolerance<span class="calc-hint">Largest gap between the curve and straight lines through the speed points; a smaller tolerance gives more points</span></label>
+                <label for="tol">Tolerance<span class="calc-hint">Largest gap between the curve and straight lines through the speed points. A smaller tolerance gives more points</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="tol" data-kind="n" min="0" step="any" value="0.5">
                     <span class="input-group-text">% of full speed</span>
@@ -536,6 +536,8 @@
    covers at 1.11 kg/m2 per mm of rubber or 1.28 kg/m2 per mm of PVC. */
 (function () {
     'use strict';
+    function capS(t) { return String(t).replace(/^((?:\s|<[^>]+>)*)([a-z])/, function (m, a, b) { return a + b.toUpperCase(); }); }   /* a sentence after a full stop */
+    function capRest(a) { return a.map(function (t, i) { return i ? capS(t) : t; }); }
 
     var G = 9.81;
     /* Upper elastic stretch at the rated working tension, %, and the safety factor that rating uses */
@@ -717,8 +719,8 @@
         if (cls) {
             var con = c === 'ep' || c === 'nn' ? cls.plies + ' plies of ' + first(pair(num(R / cls.plies, 0) + ' kN/m', num(R / cls.plies * 5.710147, 0) + ' PIW')) :
                 c === 'wp' ? cls.plies + (cls.plies > 1 ? ' straight-warp plies' : ' straight-warp ply') : c === 'ar' ? cls.plies + (cls.plies > 1 ? ' aramid plies' : ' aramid ply') :
-                c === 'sw' ? 'Solid woven, ' + cls.cls + ' PIW class; weft ' + first(pair(num(cls.weft, 0) + ' kN/m', num(cls.weft * 5.710147, 0) + ' PIW')) :
-                'Cords ' + first(mmT(cls.cord, 1)) + ' at ' + first(mmT(cls.pitch, 1)) + ' pitch' + (isFinite(B) ? '; about ' + (Math.floor((B * 1000 - 30) / cls.pitch) + 1) + ' cords across the belt' : '');
+                c === 'sw' ? 'Solid woven, ' + cls.cls + ' PIW class. Weft ' + first(pair(num(cls.weft, 0) + ' kN/m', num(cls.weft * 5.710147, 0) + ' PIW')) :
+                'Cords ' + first(mmT(cls.cord, 1)) + ' at ' + first(mmT(cls.pitch, 1)) + ' pitch' + (isFinite(B) ? '. About ' + (Math.floor((B * 1000 - 30) / cls.pitch) + 1) + ' cords across the belt' : '');
             r.push(rowN('Construction', [[con, c === 'st' && cls.minC ? 'Covers at least ' + first(mmT(cls.minC, 0)) + ' each side' : '']]));
         }
         r.push(rowN('Carcass', [[pair(num(bt.ct, 1) + ' mm, ' + num(bt.cm, 1) + ' kg/m2', num(bt.ct / 25.4, 2) + ' in, ' + num(bt.cm * 0.2048161, 2) + ' lb/ft2'),
@@ -726,7 +728,7 @@
         r.push(rowN('Covers', [[pair(num(si.covT, 1) + ' + ' + num(si.covB, 1) + ' mm', num(si.covT / 25.4, 2) + ' + ' + num(si.covB / 25.4, 2) + ' in'), 'Top and bottom, ' + (c === 'sw' ? 'PVC' : 'rubber')]]));
         r.push(rowN('Belt thickness', [[mmT(bt.t, 1), '']]));
         r.push(rowN('Belt mass', [[pair(num(mB, 1) + ' kg/m2', num(mB * 0.2048161, 2) + ' lb/ft2') + (isFinite(B) ? ', ' + kgmT(mB * B) : ''),
-            AUTO.mB ? 'Carcass and covers' + (isFinite(B) ? ', and per length at this width' : '') : 'Entered; the carcass and covers give ' + first(pair(num(bt.m, 1) + ' kg/m2', num(bt.m * 0.2048161, 2) + ' lb/ft2'))]]));
+            AUTO.mB ? 'Carcass and covers' + (isFinite(B) ? ', and per length at this width' : '') : 'Entered. The carcass and covers give ' + first(pair(num(bt.m, 1) + ' kg/m2', num(bt.m * 0.2048161, 2) + ' lb/ft2'))]]));
         r.push(rowN('Working tension', [[pair(sig(wt) + ' kN/m', sig(wt * 5.710147) + ' PIW') + (isFinite(B) ? ', ' + first(kN(wt * B)) + ' across the belt' : ''), 'The breaking strength over ' + num(K.sf, K.sf % 1 ? 1 : 0) + ':1']]));
         r.push(rowN('Elastic stretch', [[num(wt / E * 100, 2) + '%', 'At the working tension']]));
         r.push(rowN('Modulus', [[kNm(E), AUTO.E ? 'From ' + num(K.st, 2) + '% stretch at the working tension' : 'Entered']]));
@@ -750,11 +752,11 @@
         setAuto('covT', cov0[0]);
         setAuto('covB', cov0[1]);
         var bName = cls ? cls.name : 'the breaking strength', covWhy = c === 'sw' ? 'PVC covers' : 'rubber covers';
-        $('std-hint').textContent = custom ? 'Enter the breaking strength; the covers, mass and modulus are estimated from it, and can be typed over' :
+        $('std-hint').textContent = custom ? 'Enter the breaking strength. The covers, mass and modulus are estimated from it, and can be typed over' :
             'A standard ' + K.name + ' class with its tabled parameters, or Custom values to enter your own';
         ['covT', 'covB'].forEach(function (id, k) {
-            $(id + '-hint').textContent = AUTO[id] ? 'Typical ' + covWhy + (minC ? '; at least ' + first(pair(num(minC, 0) + ' mm', num(minC / 25.4, 2) + ' in')) + ' each side for ' + cls.name : '') + '; type over to change' :
-                'Entered; clear it to return to ' + first(pair(num(cov0[k], 1) + ' mm', num(cov0[k] / 25.4, 2) + ' in'));
+            $(id + '-hint').textContent = AUTO[id] ? 'Typical ' + covWhy + (minC ? '. At least ' + first(pair(num(minC, 0) + ' mm', num(minC / 25.4, 2) + ' in')) + ' each side for ' + cls.name : '') + '. Type over to change' :
+                'Entered. Clear it to return to ' + first(pair(num(cov0[k], 1) + ' mm', num(cov0[k] / 25.4, 2) + ' in'));
         });
         var rOK = fin('R') && si.R > 0, cOK = fin('covT') && si.covT >= 0 && si.covT <= 30 && fin('covB') && si.covB >= 0 && si.covB <= 30, bt = null, ee = NaN;
         if (rOK && cOK) {
@@ -763,8 +765,8 @@
             setAuto('mB', bt.m);
             setAuto('E', ee);
             $('mB-hint').textContent = AUTO.mB ? (cls ? 'From the ' + cls.name + ' tables' : 'Estimated from the breaking strength') + ' with the covers above' +
-                (c === 'nn' || c === 'wp' || c === 'ar' ? ', from EP carcass values' : '') + '; type over to change' : 'Entered; clear it to return to ' + first(pair(num(bt.m, 1) + ' kg/m2', num(bt.m * 0.2048161, 2) + ' lb/ft2'));
-            $('E-hint').textContent = AUTO.E ? 'From ' + num(K.st, 2) + '% stretch at the rated working tension (' + num(K.sf, K.sf % 1 ? 1 : 0) + ':1); type over to change' : 'Entered; clear it to return to ' + first(kNm(ee));
+                (c === 'nn' || c === 'wp' || c === 'ar' ? ', from EP carcass values' : '') + '. Type over to change' : 'Entered. Clear it to return to ' + first(pair(num(bt.m, 1) + ' kg/m2', num(bt.m * 0.2048161, 2) + ' lb/ft2'));
+            $('E-hint').textContent = AUTO.E ? 'From ' + num(K.st, 2) + '% stretch at the rated working tension (' + num(K.sf, K.sf % 1 ? 1 : 0) + ':1). Type over to change' : 'Entered. Clear it to return to ' + first(kNm(ee));
         }
         renderBelt(c, K, cls, bt, ee);
 
@@ -800,7 +802,7 @@
         req('tol', fin('tol') && si.tol >= 0.05 && si.tol <= 5, 'speed point tolerance (0.05% to 5%)');
         if (errs.length) {
             $('resultError').hidden = false;
-            $('resultError').textContent = 'Check these inputs: ' + errs.join('; ') + '.';
+            $('resultError').textContent = 'Check these inputs: ' + capRest(errs).join('. ') + '.';
             $('resultBody').hidden = true;
             $('barValue').textContent = 'Check the inputs';
             last = null;
@@ -865,8 +867,8 @@
         var vcP = useCreep ? si.vc : 0, vC = vcP / 100 * v;
         var tptSug = ptOn ? up(Math.max(1.5 * dL / vC, 4 * tW, 5), 5) : 0;
         setAuto('tpt', tptSug);
-        $('vc-hint').textContent = AUTO.vc ? (ptOn ? '4% to 10% of rated speed; suggested ' + vcSug + '%' : 'The first ramp ends here, past breakaway') + '; type over to change' : 'Entered; clear it to return to ' + vcSug + '%';
-        $('tpt-hint').textContent = AUTO.tpt ? 'Draws in the stretch and slack at creep speed; type over to change' : 'Entered; clear it to return to ' + secs(tptSug);
+        $('vc-hint').textContent = AUTO.vc ? (ptOn ? '4% to 10% of rated speed. Suggested ' + vcSug + '%' : 'The first ramp ends here, past breakaway') + '. Type over to change' : 'Entered. Clear it to return to ' + vcSug + '%';
+        $('tpt-hint').textContent = AUTO.tpt ? 'Draws in the stretch and slack at creep speed. Type over to change' : 'Entered. Clear it to return to ' + secs(tptSug);
         var tpt = ptOn ? si.tpt : 0;
 
         /* ── Acceleration and knees: the ramp time rule within the typical range, then the starting tension and jerk limits;
@@ -895,9 +897,9 @@
         setAuto('acc', A.a);
         setAuto('knee', Math.round(kSug * 100));
         if (!AUTO.knee) { s = si.knee / 100; }
-        $('acc-hint').textContent = AUTO.acc ? 'Suggested from ' + A.why + '; type over to change' : 'Entered; clear it to return to ' + first(accT(A.a));
-        var kTxt = kSug > 0.2 + 1e-9 ? 'lengthened to ' + Math.round(kSug * 100) + '% so each knee covers ' + waveTxt() : '15% to 25% typical; suggested 20%';
-        $('knee-hint').textContent = AUTO.knee ? 'Each knee as a share of the main ramp; ' + kTxt + '; type over to change' : 'Each knee as a share of the main ramp; entered; clear it to return to ' + Math.round(kSug * 100) + '%';
+        $('acc-hint').textContent = AUTO.acc ? 'Suggested from ' + A.why + '. Type over to change' : 'Entered. Clear it to return to ' + first(accT(A.a));
+        var kTxt = kSug > 0.2 + 1e-9 ? 'lengthened to ' + Math.round(kSug * 100) + '% so each knee covers ' + waveTxt() : '15% to 25% typical. Suggested 20%';
+        $('knee-hint').textContent = AUTO.knee ? 'Each knee as a share of the main ramp. ' + capS(kTxt) + '. Type over to change' : 'Each knee as a share of the main ramp. Entered. Clear it to return to ' + Math.round(kSug * 100) + '%';
         var Tmain = dv / (a * (1 - s)), tk = s * Tmain, j = a / tk;
 
         /* ── Mid-ramp holds ── */
@@ -916,7 +918,7 @@
         useHolds = useHolds.filter(function (h, n) {                 /* two holds at the same speed become one, for the longer time */
             var o = useHolds[n - 1];
             if (!o || h.p > o.p + 0.01) { return true; }
-            o.t = Math.max(o.t, h.t); o.name = o.name + ' and ' + h.name.toLowerCase(); o.why = o.why + '; ' + h.why.charAt(0).toLowerCase() + h.why.slice(1);
+            o.t = Math.max(o.t, h.t); o.name = o.name + ' and ' + h.name.toLowerCase(); o.why = o.why + '. ' + capS(h.why.charAt(0).toLowerCase()) + h.why.slice(1);
             return false;
         });
 
@@ -924,7 +926,7 @@
         var ph = [], t0 = 0;
         function add(p) { p.t0 = t0; t0 += p.T; ph.push(p); }
         function sNote(g, extra) {
-            return 'Knees ' + secs(g.tk) + ' each, ' + (g.tb > 1e-6 ? secs(g.tb) + ' at ' + first(accT(g.ap)) : 'no constant-acceleration body; peak ' + first(accT(g.ap))) + (extra || '');
+            return 'Knees ' + secs(g.tk) + ' each, ' + (g.tb > 1e-6 ? secs(g.tb) + ' at ' + first(accT(g.ap)) : 'no constant-acceleration body. Peak ' + first(accT(g.ap))) + (extra || '');
         }
         var tBrk = up(Math.max(brk, 2), 0.5), t1 = 0;
         if (dwell) {
@@ -936,7 +938,7 @@
         } else {
             t1 = up(Math.max(brk, 2 * vC / a, 2), 0.5);
             var ac = 2 * vC / t1, g1 = scurve(0, vC, ac, ac / (t1 / 2));
-            add({ kind: 's', seg: g1, T: g1.T, creep: true, name: 'Ramp to creep', note: 'Breakaway at low speed; the tension wave needs about ' + secs(brk) + ' to reach the tail' + (tuGov ? ' and for the take-up to answer' : ' and settle') + '. Peak ' + first(accT(ac)) });
+            add({ kind: 's', seg: g1, T: g1.T, creep: true, name: 'Ramp to creep', note: 'Breakaway at low speed. The tension wave needs about ' + secs(brk) + ' to reach the tail' + (tuGov ? ' and for the take-up to answer' : ' and settle') + '. Peak ' + first(accT(ac)) });
         }
         if (ptOn && tpt > 0) { add({ kind: 'flat', v: vC, T: tpt, name: 'Pre-tension at creep', note: 'Draws about ' + first(len(1.5 * dL)) + ' of stretch and slack into the take-up' }); }
         var vNow = vC, sTot = 0, nS = 0;
@@ -944,7 +946,7 @@
             var slow = h.slow && n === 0, g = scurve(vNow, h.p / 100 * v, slow ? 0.6 * a : a, j);
             sTot += g.T;
             nS++;
-            add({ kind: 's', seg: g, T: g.T, name: h.p === 100 ? (useHolds.length ? 'S-curve to full speed' : 'S-curve ramp') : 'S-curve to ' + pctS(h.p), note: sNote(g, slow ? '; 60% of the acceleration before the decline' : '') });
+            add({ kind: 's', seg: g, T: g.T, name: h.p === 100 ? (useHolds.length ? 'S-curve to full speed' : 'S-curve ramp') : 'S-curve to ' + pctS(h.p), note: sNote(g, slow ? '. 60% of the acceleration before the decline' : '') });
             if (h.p < 100) { add({ kind: 'flat', v: h.p / 100 * v, T: h.t, name: h.name, note: h.why }); }
             vNow = h.p / 100 * v;
         });
@@ -964,7 +966,7 @@
         /* ── Sequence table ── */
         $('seqBody').innerHTML = ph.map(function (p, n) {
             return rowN((n + 1) + '. ' + p.name, [[secs(p.T), ''], [secs(p.t0 + p.T), ''], [pctS(vEnd(p) / v * 100), '']], '', p.note);
-        }).join('') + rowN('Total start', [[secs(total), ''], ['', ''], ['', '']], 'table-primary fw-semibold', 'Full speed at ' + secs(tFull) + '; pre-magnetisation comes before time 0');
+        }).join('') + rowN('Total start', [[secs(total), ''], ['', ''], ['', '']], 'table-primary fw-semibold', 'Full speed at ' + secs(tFull) + '. Pre-magnetisation comes before time 0');
 
         /* ── Speed points for the drive: chords across each knee, as many as keep the gap to the curve within the tolerance ── */
         var tolV = si.tol / 100 * v, pts = [[0, 0, 'Start']], gapMax = 0;
@@ -991,41 +993,41 @@
                 [nx ? (Math.abs(rate) < 0.005 ? 'Hold' : num(rate, 2) + '%/s') : '', nx && Math.abs(rate) >= 0.005 ? '0 to 100% in ' + secs(100 / rate) : '']], '', q[2]);
         }).join('');
         $('ptsBody').innerHTML = ptsHtml;
-        $('ptsNote').textContent = pts.length + ' points; the straight lines between them stay within ' + pct2(gapMax / v * 100) + ' of the curve, and step the acceleration by up to ' +
+        $('ptsNote').textContent = pts.length + ' points. The straight lines between them stay within ' + pct2(gapMax / v * 100) + ' of the curve, and step the acceleration by up to ' +
             first(accT(stepMax)) + ' at a point, so use the drive\'s own ramp rounding where it has one';
 
         /* ── Basis table ── */
         var bb = [];
         bb.push(rowN('Tension wave speed', [[pair(sig(vwL) + ' m/s loaded, ' + sig(vwE) + ' m/s empty', sig(vwL * 3.2808399) + ' ft/s loaded, ' + sig(vwE * 3.2808399) + ' ft/s empty'), 'The square root of the belt stiffness over the moving mass per metre']]));
         bb.push(rowN('One-way transit time', [[num(tL, 1) + ' s loaded, ' + num(tE, 1) + ' s empty', 'Head to tail']]));
-        if (xTU > 0) { bb.push(rowN('Take-up response', [[secs(tTU), 'The tension wave to the take-up, ' + first(len(xTU)) + ' along the return belt, and back; added to the loaded transit for the breakaway, pre-tension and knee times']])); }
+        if (xTU > 0) { bb.push(rowN('Take-up response', [[secs(tTU), 'The tension wave to the take-up, ' + first(len(xTU)) + ' along the return belt, and back. Added to the loaded transit for the breakaway, pre-tension and knee times']])); }
         bb.push(rowN('Pre-magnetisation', [['Before time 0', 'The drive builds the motor flux at zero speed first: 0.3 to 1.5 s for LV motors, 1.5 to 3.0 s for MV motors']]));
         bb.push(rowN('PLC scan time', [['Up to ' + sig(tE * 100) + ' ms', '10% of the empty belt transit time']]));
         bb.push(rowN('Moving mass', [[kgm(qB) + ' belt, ' + first(kgm(qG)) + ' load', 'Idler rotating mass estimated at ' + first(kgm(qRO)) + ' carry and ' + first(kgm(qRU)) + ' return']]));
-        bb.push(rowN('Total moving mass', [[tonne(ML), 'Loaded; ' + first(tonne(ME)) + ' empty. Pulleys and drives add more, mostly on short conveyors']]));
+        bb.push(rowN('Total moving mass', [[tonne(ML), 'Loaded. ' + capS(first(tonne(ME))) + ' empty. Pulleys and drives add more, mostly on short conveyors']]));
         bb.push(rowN('Effective tension', [[pair(sig(TeL) + ' kN loaded, ' + sig(TeE) + ' kN empty', sig(TeL * 224.80894) + ' lbf loaded, ' + sig(TeE * 224.80894) + ' lbf empty'),
-            'ISO 5048 with C ' + num(C, 2) + (L < 80 ? ' (held at 80 m)' : '') + ' and f ' + num(f, 3) + (regen ? '; the loaded conveyor regenerates' : '')]]));
-        bb.push(rowN('Running T1', [[kN(T1ref), (refL ? 'Loaded' : 'Empty') + '; lagged drive pulley, ' + num(MU, 2) + ' friction, ' + WRAP + ' deg wrap, slip factor ' + num(SLIP, 1) +
+            'ISO 5048 with C ' + num(C, 2) + (L < 80 ? ' (held at 80 m)' : '') + ' and f ' + num(f, 3) + (regen ? '. The loaded conveyor regenerates' : '')]]));
+        bb.push(rowN('Running T1', [[kN(T1ref), (refL ? 'Loaded' : 'Empty') + '. Lagged drive pulley, ' + num(MU, 2) + ' friction, ' + WRAP + ' deg wrap, slip factor ' + num(SLIP, 1) +
             ', with T2 at ' + first(kN(T2run))]]));
         var fa = (isFinite(T1L) ? ML : ME) * a / 1000, rise = ((isFinite(T1L) ? T1L : T1E) + fa) / T1ref - 1, riseE = (T1E + ME * a / 1000) / T1ref - 1;
-        bb.push(rowN('Starting force', [[kN(fa), (isFinite(T1L) ? 'Loaded' : 'Empty') + ' start at ' + first(accT(a)) + ': the peak T1 is ' + pctS((1 + rise) * 100) + ' of the running T1; keep it within 115% to 120%' +
-            (rise > 0.2 + 1e-9 ? '; <span class="text-danger fw-semibold">above it</span>' : '')]]));
+        bb.push(rowN('Starting force', [[kN(fa), (isFinite(T1L) ? 'Loaded' : 'Empty') + ' start at ' + first(accT(a)) + ': the peak T1 is ' + pctS((1 + rise) * 100) + ' of the running T1. Keep it within 115% to 120%' +
+            (rise > 0.2 + 1e-9 ? '. <span class="text-danger fw-semibold">Above it</span>' : '')]]));
         {
             var gripUse = function (te, m, dip) { var t2 = T2run - dip * a / 1000; return t2 > 0 ? (te + m * a / 1000) / (t2 * (ek - 1)) : Infinity; };
             var useL = isFinite(T1L) ? gripUse(TeL, ML, dipL) : -Infinity, useE = gripUse(TeE, ME, dipE);
             var use = Math.max(useL, useE), dipA = (useL >= useE ? dipL : dipE) * a / 1000;
             bb.push(rowN('Drive grip', [[(use > 9.99 ? 'Over 999%' : pctS(use * 100)) + ' used', (useL >= useE ? 'Loaded' : 'Empty') + ' start on the lagged drive pulley, with T2 at the running setting' +
                 (dipA > 0 ? ' less ' + first(kN(dipA)) + (tuT === 'fix' ? ' as the fixed take-up shares the extra stretch' : ' while the return belt to the take-up accelerates') : '') +
-                (tuT === 'win' ? '; a winch that raises T2 for the start allows more' : '') +
-                (use > 1 + 1e-6 ? '; <span class="text-danger fw-semibold">the drive slips</span>' : '')]]));
+                (tuT === 'win' ? '. A winch that raises T2 for the start allows more' : '') +
+                (use > 1 + 1e-6 ? '. <span class="text-danger fw-semibold">The drive slips</span>' : '')]]));
         }
         var Wb0 = si.R / K.sf * B;
-        bb.push(rowN('Belt working tension', [[kN(Wb0), 'The breaking strength over ' + num(K.sf, K.sf % 1 ? 1 : 0) + ':1 across the belt; the running T1 is ' + pctS(T1ref / Wb0 * 100) + ' of it' +
-            (T1ref > Wb0 * (1 + 1e-9) ? '; <span class="text-danger fw-semibold">too weak</span>' : '')]]));
-        bb.push(rowN('Elastic stretch', [[len(dL), sig(dL / L * 100) + '% of the length' + (tuT === 'grav' ? '; the counterweight moves up to about ' + first(len(0.75 * dL)) + ' during the start on a single loop' : '')]]));
+        bb.push(rowN('Belt working tension', [[kN(Wb0), 'The breaking strength over ' + num(K.sf, K.sf % 1 ? 1 : 0) + ':1 across the belt. The running T1 is ' + pctS(T1ref / Wb0 * 100) + ' of it' +
+            (T1ref > Wb0 * (1 + 1e-9) ? '. <span class="text-danger fw-semibold">Too weak</span>' : '')]]));
+        bb.push(rowN('Elastic stretch', [[len(dL), sig(dL / L * 100) + '% of the length' + (tuT === 'grav' ? '. The counterweight moves up to about ' + first(len(0.75 * dL)) + ' during the start on a single loop' : '')]]));
         bb.push(rowN('Acceleration', [[accT(a), 'Constant-acceleration body of each S-curve']], 'fw-semibold'));
-        bb.push(rowN('Knees', [[secs(tk) + ' each', Math.round(s * 100) + '% of the main ramp; ' + (tk < tW - 1e-9 ? 'shorter than ' : 'at least ') + waveTxt()]]));
-        bb.push(rowN('Jerk', [[jerkT(j), 'Acceleration over the knee time' + (jAll > j * (1 + 1e-6) ? '; ' + first(jerkT(jAll)) + ' on the ramp to creep' : '') + '; keep it within ' + first(pair('0.1 m/s3', '0.33 ft/s3'))]]));
+        bb.push(rowN('Knees', [[secs(tk) + ' each', Math.round(s * 100) + '% of the main ramp. ' + (capS(tk < tW - 1e-9 ? 'shorter than ' : 'at least ')) + waveTxt()]]));
+        bb.push(rowN('Jerk', [[jerkT(j), 'Acceleration over the knee time' + (jAll > j * (1 + 1e-6) ? '. ' + capS(first(jerkT(jAll))) + ' on the ramp to creep' : '') + '. Keep it within ' + first(pair('0.1 m/s3', '0.33 ft/s3'))]]));
         bb.push(rowN('Belt travel', [[len(travel), 'From time 0 to full speed']]));
         $('basisBody').innerHTML = bb.join('');
 
@@ -1049,7 +1051,7 @@
         /* ── Suggestions and checks ── */
         var sug = [], warn = [];
         if (dwell) { sug.push('Set the breakaway torque within the drive pulley traction limit, and start the ramp as soon as the drive senses movement.'); }
-        if (ptOn) { sug.push('Hold creep speed until the take-up settles; extend the pre-tension stage if the carriage is still moving.'); }
+        if (ptOn) { sug.push('Hold creep speed until the take-up settles. Extend the pre-tension stage if the carriage is still moving.'); }
         if (regen) { sug.push('Trigger the crossover hold when motoring torque falls below 5%, and resume once regenerative braking is stable.'); }
         if (decl) { sug.push('Keep the take-up brake locked until the drive confirms speed control, at 10% to 15% speed.'); }
         if (crest) { sug.push('Keep the crest hold below the speed at which the belt lifts off the tightest crest at the starting tension.'); }
@@ -1058,33 +1060,33 @@
         if (tuT === 'grav') { sug.push('Check that the counterweight can follow about ' + first(len(0.75 * dL)) + ' of carriage movement during the start without lagging.'); }
         if (L > 3000) { warn.push('Over 3 km: confirm the ramp, creep and pre-tension times by dynamic simulation.'); }
         if (ptSel === 'off' && ptSug) { warn.push('A pre-tension stage is suggested for ' + list(ptWhy) + '.'); }
-        if (jAll > JMAX + 1e-9) { warn.push('The jerk is above ' + first(pair('0.1 m/s3', '0.33 ft/s3')) + (j > JMAX + 1e-9 ? '' : ' on the ramp to creep') + '; lengthen the knees or lower the acceleration' + (j > JMAX + 1e-9 ? '' : ' or the creep speed') + '.'); }
+        if (jAll > JMAX + 1e-9) { warn.push('The jerk is above ' + first(pair('0.1 m/s3', '0.33 ft/s3')) + (j > JMAX + 1e-9 ? '' : ' on the ramp to creep') + '. Lengthen the knees or lower the acceleration' + (j > JMAX + 1e-9 ? '' : ' or the creep speed') + '.'); }
         var kMin = Infinity;                                      /* the shortest knee of any main S-curve that changes the speed by 5% or more */
         ph.forEach(function (p) { if (p.kind === 's' && !p.creep && p.seg.v1 - p.seg.v0 >= 0.05 * v - 1e-9) { kMin = Math.min(kMin, p.seg.tk); } });
-        if (kMin < tW - 1e-6) { warn.push((kMin < tk - 1e-6 ? 'A knee (' + secs(kMin) + ', between holds)' : 'Each knee (' + secs(tk) + ')') + ' is shorter than ' + waveTxt() + '; lengthen the knees or lower the acceleration.'); }
+        if (kMin < tW - 1e-6) { warn.push((kMin < tk - 1e-6 ? 'A knee (' + secs(kMin) + ', between holds)' : 'Each knee (' + secs(tk) + ')') + ' is shorter than ' + waveTxt() + '. Lengthen the knees or lower the acceleration.'); }
         if (xTU >= 5000) { warn.push('The take-up is over 5 km from the drive: hold the take-up through the breakaway until the lower knee confirms positive speed, and confirm by dynamic simulation.'); }
-        if (use > 1 + 1e-6) { warn.push('The starting force is ' + (use > 9.99 ? 'over 999%' : pctS(use * 100)) + ' of the drive grip; lower the acceleration' + (tuT === 'grav' && xTU > 0 ? ', move the take-up nearer the drive' : '') + ' or raise T2 for the start.'); }
-        if (rise > 0.2 + 1e-9) { warn.push('The start takes T1 to ' + pctS((1 + rise) * 100) + ' of the running T1; lower the acceleration to keep it within 115% to 120%.'); }
-        if (isFinite(T1L) && riseE > 0.2 + 1e-9) { warn.push('An empty start takes T1 to ' + pctS((1 + riseE) * 100) + ' of the running T1; lower the acceleration.'); }
+        if (use > 1 + 1e-6) { warn.push('The starting force is ' + (use > 9.99 ? 'over 999%' : pctS(use * 100)) + ' of the drive grip. Lower the acceleration' + (tuT === 'grav' && xTU > 0 ? ', move the take-up nearer the drive' : '') + ' or raise T2 for the start.'); }
+        if (rise > 0.2 + 1e-9) { warn.push('The start takes T1 to ' + pctS((1 + rise) * 100) + ' of the running T1. Lower the acceleration to keep it within 115% to 120%.'); }
+        if (isFinite(T1L) && riseE > 0.2 + 1e-9) { warn.push('An empty start takes T1 to ' + pctS((1 + riseE) * 100) + ' of the running T1. Lower the acceleration.'); }
         if (incdec && !holdOn) { warn.push('An incline into a long decline calls for a gentler start to about 30% speed and a hold at 20% to 30% speed.'); }
         if (crest && !holdOn) { warn.push('Tight crests call for a hold at 50% to 70% speed for at least two transit times.'); }
         if (!AUTO.acc && (a > aHi * (1 + 1e-6) || a < aLo * (1 - 1e-6))) { warn.push('The acceleration is outside the typical range for this length.'); }
-        if (regen) { warn.push('The loaded conveyor regenerates: the starting force and T1 above use the empty belt; check braking and the decline take-up by dynamic analysis.'); }
+        if (regen) { warn.push('The loaded conveyor regenerates: the starting force and T1 above use the empty belt. Check braking and the decline take-up by dynamic analysis.'); }
         var Wb = si.R / K.sf * B, pkF = c === 'st' ? 6.7 / 4.5 : 1.4, T1pk = T1ref * (1 + Math.max(rise, isFinite(T1L) ? riseE : -1));
-        if (T1ref > Wb * (1 + 1e-9)) { warn.push('The running T1 of ' + first(kN(T1ref)) + ' is ' + pctS(T1ref / Wb * 100) + ' of the belt working tension, ' + first(kN(Wb)) + ' across the belt; choose a stronger belt.'); }
-        else if (T1pk > pkF * Wb * (1 + 1e-9)) { warn.push('The starting T1 of ' + first(kN(T1pk)) + ' is above the ' + first(kN(pkF * Wb)) + ' the belt takes when starting, ' + pctS(pkF * 100) + ' of its working tension; lower the acceleration or choose a stronger belt.'); }
-        if (qG > 500 * B * B) { warn.push('The load is ' + first(kgm(qG)) + ', more than a belt this wide carries; check the capacity, speed and width.'); }
-        if (total > 600) { warn.push('The start takes ' + secs(total) + (ptOn && tpt > total / 2 ? ', mostly to draw in ' + first(len(1.5 * dL)) + ' of stretch and slack at creep speed; a stiffer belt or a higher creep speed shortens it' : '; check the acceleration and holds') + '.'); }
+        if (T1ref > Wb * (1 + 1e-9)) { warn.push('The running T1 of ' + first(kN(T1ref)) + ' is ' + pctS(T1ref / Wb * 100) + ' of the belt working tension, ' + first(kN(Wb)) + ' across the belt. Choose a stronger belt.'); }
+        else if (T1pk > pkF * Wb * (1 + 1e-9)) { warn.push('The starting T1 of ' + first(kN(T1pk)) + ' is above the ' + first(kN(pkF * Wb)) + ' the belt takes when starting, ' + pctS(pkF * 100) + ' of its working tension. Lower the acceleration or choose a stronger belt.'); }
+        if (qG > 500 * B * B) { warn.push('The load is ' + first(kgm(qG)) + ', more than a belt this wide carries. Check the capacity, speed and width.'); }
+        if (total > 600) { warn.push('The start takes ' + secs(total) + (ptOn && tpt > total / 2 ? ', mostly to draw in ' + first(len(1.5 * dL)) + ' of stretch and slack at creep speed. A stiffer belt or a higher creep speed shortens it' : '. Check the acceleration and holds') + '.'); }
         if (L < 80) { warn.push('Under 80 m, the secondary resistances are larger than the C coefficient allows.'); }
         if (ptOn && tpt < 1.5 * dL / vC - 1e-6) { warn.push('The pre-tension time is shorter than the ' + secs(1.5 * dL / vC) + ' to draw in the stretch at this creep speed.'); }
         skipped.forEach(function (h) { warn.push(h.name + ' at ' + pctS(h.p) + ' is left out: it is not above the creep speed.'); });
-        if (pts.length > 60) { warn.push(pts.length + ' speed points; raise the tolerance if the drive takes fewer.'); }
+        if (pts.length > 60) { warn.push(pts.length + ' speed points. Raise the tolerance if the drive takes fewer.'); }
         $('sugList').innerHTML = sug.map(function (t) { return '<li>' + t + '</li>'; }).join('');
         $('sugBox').hidden = !sug.length;
         $('warnList').innerHTML = warn.map(function (t) { return '<li>' + t + '</li>'; }).join('');
         $('warnBox').hidden = !warn.length;
 
-        $('barValue').textContent = secs(total) + (ptOn && tpt > 0 ? ', creep ' + pctS(vcP) + ' for ' + secs(tpt) : '') + ', ' + first(accT(a)) + (T1ref > Wb * (1 + 1e-9) ? '; the belt is too weak' : '');
+        $('barValue').textContent = secs(total) + (ptOn && tpt > 0 ? ', creep ' + pctS(vcP) + ' for ' + secs(tpt) : '') + ', ' + first(accT(a)) + (T1ref > Wb * (1 + 1e-9) ? '. The belt is too weak' : '');
         last = { ph: ph, v: v, total: total, tFull: tFull, pts: pts, a: a };
         renderCharts();
     }

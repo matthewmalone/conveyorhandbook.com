@@ -187,7 +187,7 @@
 
             <h3 class="h5 calc-group">Curve</h3>
             <div class="calc-row">
-                <label for="a1">Belt slope entering the curve<span class="calc-hint">In the direction of belt travel; 0 for horizontal</span></label>
+                <label for="a1">Belt slope entering the curve<span class="calc-hint">In the direction of belt travel. 0 for horizontal</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="a1" data-kind="deg" min="0" step="any" value="0">
                     <span class="input-group-text">deg</span>
@@ -198,7 +198,7 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="a2">Belt slope leaving the curve<span class="calc-hint">In the direction of belt travel; 0 for horizontal</span></label>
+                <label for="a2">Belt slope leaving the curve<span class="calc-hint">In the direction of belt travel. 0 for horizontal</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="a2" data-kind="deg" min="0" step="any" value="10">
                     <span class="input-group-text">deg</span>
@@ -213,7 +213,7 @@
                 <output class="fw-semibold" id="ctypeOut" for="a1 a2"></output>
             </div>
             <div class="calc-row">
-                <label for="Rn">Nominal curve radius (optional)<span class="calc-hint">The radius as designed; it is checked against each requirement and drawn with the required radius</span></label>
+                <label for="Rn">Nominal curve radius (optional)<span class="calc-hint">The radius as designed. It is checked against each requirement and drawn with the required radius</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="Rn" data-kind="m" min="0" step="any" value="">
                     <span class="input-group-text" data-unit="m">m</span>
@@ -236,7 +236,7 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="mbw">Worn belt mass per metre (optional)<span class="calc-hint">The belt near the end of its life, with the covers worn, for lift-off; a heavily worn belt can be 30% lighter. Leave blank to use the belt mass</span></label>
+                <label for="mbw">Worn belt mass per metre (optional)<span class="calc-hint">The belt near the end of its life, with the covers worn, for lift-off. A heavily worn belt can be 30% lighter. Leave blank to use the belt mass</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="mbw" data-kind="kgm" min="0" step="any" value="">
                     <span class="input-group-text" data-unit="kgm">kg/m</span>
@@ -257,14 +257,14 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="TaT">Allowable starting and stopping tension (optional)<span class="calc-hint">Per unit width. Belts are often allowed more tension for the short time of a start or stop; leave blank to use the allowable working tension</span></label>
+                <label for="TaT">Allowable starting and stopping tension (optional)<span class="calc-hint">Per unit width. Belts are often allowed more tension for the short time of a start or stop. Leave blank to use the allowable working tension</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="TaT" data-kind="kNm" min="0" step="any" value="">
                     <span class="input-group-text" data-unit="kNm">kN/m</span>
                 </div>
             </div>
             <div class="calc-row">
-                <label for="edgeA">Edge tension allowance (optional)<span class="calc-hint">How far above the allowable tension the belt edge may go in a curve; leave blank for none</span></label>
+                <label for="edgeA">Edge tension allowance (optional)<span class="calc-hint">How far above the allowable tension the belt edge may go in a curve. Leave blank for none</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="edgeA" data-kind="pct" min="0" step="any" value="">
                     <span class="input-group-text">%</span>
@@ -378,7 +378,7 @@
                 <input type="number" class="form-control" id="Fs" data-kind="n" min="0" step="any" value="1.6">
             </div>
             <div class="calc-row">
-                <label for="Tstop">Belt tension when stopping (optional)<span class="calc-hint">For example on a decline with a brake, where the tension at the curve rises during a stop; leave blank to leave out the stopping case</span></label>
+                <label for="Tstop">Belt tension when stopping (optional)<span class="calc-hint">For example on a decline with a brake, where the tension at the curve rises during a stop. Leave blank to leave out the stopping case</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="Tstop" data-kind="kN" min="0" step="any" value="">
                     <span class="input-group-text" data-unit="kN">kN</span>
@@ -392,7 +392,7 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="Fl">Lift-off design factor (optional)<span class="calc-hint">Multiplies the belt tension in the lift-off check. About 1.1 allows for the belt lifting near the ends of the curve; leave blank for 1</span></label>
+                <label for="Fl">Lift-off design factor (optional)<span class="calc-hint">Multiplies the belt tension in the lift-off check. About 1.1 allows for the belt lifting near the ends of the curve. Leave blank for 1</span></label>
                 <input type="number" class="form-control" id="Fl" data-kind="n" min="0" step="any" value="">
             </div>
         </div>
@@ -498,6 +498,8 @@
    curve that is too tight, and the idler spacing for an idler load rating. */
 (function () {
     'use strict';
+    function capS(t) { return String(t).replace(/^((?:\s|<[^>]+>)*)([a-z])/, function (m, a, b) { return a + b.toUpperCase(); }); }   /* a sentence after a full stop */
+    function capRest(a) { return a.map(function (t, i) { return i ? capS(t) : t; }); }
 
     var G = 9.81;
 
@@ -518,8 +520,8 @@
         five: 'Angle of the outer rolls, typically 45 to 60 deg'
     };
     var INNER_HINT = {
-        four: 'Angle of the two inner rolls, typically 10 to 20 deg; a third of the outer roll angle gives an evenly curved garland',
-        five: 'Angle of the inner wing rolls, typically 20 to 30 deg; half the outer roll angle gives an evenly curved garland'
+        four: 'Angle of the two inner rolls, typically 10 to 20 deg. A third of the outer roll angle gives an evenly curved garland',
+        five: 'Angle of the inner wing rolls, typically 20 to 30 deg. Half the outer roll angle gives an evenly curved garland'
     };
     var SEG_NAME = { flat: ['Flat roll'], two: ['Roll'], three: ['Centre roll', 'Wing roll'], four: ['Inner roll', 'Outer roll'],
                      five: ['Centre roll', 'Inner wing roll', 'Outer wing roll'] };
@@ -722,7 +724,7 @@
         $('lroll-hint').textContent = 'Leave blank for ' + (arr === 'four' ? 'a typical' : 'the standard') + ' length for this belt width' +
             (isFinite(lStd) ? ': ' + len(lStd) : '');
         $('lroll').placeholder = isFinite(lStd) ? first(len(lStd)).replace(/ (mm|in)$/, '') : '';
-        $('Tmin-hint').textContent = 'Typically ' + tpw(4.4) + '; 0 gives the zero tension limit';
+        $('Tmin-hint').textContent = 'Typically ' + tpw(4.4) + '. 0 gives the zero tension limit';
         var st = START[$('start').value];
         $('Fs-hint').textContent = st ? st.text : 'Typically 1.3 to 2.5, depending on the starting method';
 
@@ -763,7 +765,7 @@
         need('rate', blank('rate') || fin('rate') && si.rate > 0, 'idler set load rating');
         if (errs.length) {
             $('resultError').hidden = false;
-            $('resultError').textContent = 'Check these inputs: ' + errs.join('; ') + '.';
+            $('resultError').textContent = 'Check these inputs: ' + capRest(errs).join('. ') + '.';
             $('resultBody').hidden = true;
             $('barValue').textContent = 'Check the inputs';
             last = null;
@@ -865,7 +867,7 @@
         /* required radius by check */
         function checkHint(k) {
             if (k.key === 'mat') {
-                return k.r > 0 ? k.c.name + ': the load starts to lift off the belt over the crest at ' + first(speedText(vBelt)) + ' below this radius; allow a margin' : 'The belt is empty in every load case';
+                return k.r > 0 ? k.c.name + ': the load starts to lift off the belt over the crest at ' + first(speedText(vBelt)) + ' below this radius. Allow a margin' : 'The belt is empty in every load case';
             }
             var c = k.c, who = k.key === 'edge' ? 'edge' : 'centre', R = k.r;
             if (k.key === 'idl') {
@@ -906,20 +908,20 @@
             if (k.key === 'lift') {
                 var hold = Rn * cw.wh * G / 1000 * cosS, good = passes(k, cw, tr, Rn), Rf = cw.T / (cw.wh * G / 1000 * cosS);
                 var lift = Rf > Rn ? (Rf - Rn) * (1 / Math.cos(D / 2) - 1) : 0;   /* the lifted belt takes the radius its tension and weight allow, between the same slopes */
-                return [good ? ok('Stays on') : bad('Lifts off'), cw.name + ': lift-off begins at ' + first(force(hold)) + '; the belt tension is ' + first(force(cw.T)) +
+                return [good ? ok('Stays on') : bad('Lifts off'), cw.name + ': lift-off begins at ' + first(force(hold)) + '. The belt tension is ' + first(force(cw.T)) +
                     ', ' + pct(cw.T / hold * 100) + ' of it' + (Fl !== 1 ? ', or ' + pct(Fl * cw.T / hold * 100) + ' with the lift-off design factor of ' + num(Fl, 2) : '') +
                     (good ? '' : lift > 0 ? '. The belt would rise about ' + first(len(lift)) + ' off the idlers at the middle of the curve' : '. It stays on the idlers without the design factor')];
             }
             if (k.key === 'idl') {
                 var ld = setW(cw) + cw.T * si.sp / Rn;
                 return [first(force(ld)) + ' ' + (passes(k, cw, tr, Rn) ? ok('OK') : bad('Over rating')), cw.name + ': ' + first(force(setW(cw))) + ' of weight plus ' +
-                    first(force(cw.T * si.sp / Rn)) + ' from the belt tension; the rating is ' + first(force(rating))];
+                    first(force(cw.T * si.sp / Rn)) + ' from the belt tension. The rating is ' + first(force(rating))];
             }
             if (baseFail(cw)) { return [first(tpw(cw.t)) + ' ' + bad('Fails'), baseText(cw)]; }
             if (tr.flat) { return ['No limit', FLAT]; }
             var vw = cw.t + (k.falls ? -1 : 1) * E * shiftOf(k, tr) / Rn, lim = limitOf(k, cw);
             return [first(tpw(vw)) + ' ' + (passes(k, cw, tr, Rn) ? ok('OK') : bad('Fails')),
-                cw.name + ': ' + (k.key === 'edge' ? 'edge' : 'centre') + ' tension; the ' + (k.falls ? 'lowest allowed' : 'limit') + ' is ' + first(tpw(lim))];
+                cw.name + ': ' + (k.key === 'edge' ? 'edge' : 'centre') + ' tension. The ' + (k.falls ? 'lowest allowed' : 'limit') + ' is ' + first(tpw(lim))];
         }
         var nomOK = hasNom ? allPass(Rn, cases) : null;
         function nomGov(r) {
@@ -945,7 +947,7 @@
         /* load cases: every check in every case */
         var govCase = gov.c, Rref = isFinite(gov.r) && gov.r > 0 ? gov.r : NaN;
         function tensionHint(c) {
-            return first(tpw(c.t)) + '; ' + (c.loaded ? 'belt and material' : c.key === 'full' && !(mm > 0) ? 'belt only (no throughput entered)' : 'belt empty') + ' at the curve';
+            return first(tpw(c.t)) + '. ' + (capS(c.loaded ? 'belt and material' : c.key === 'full' && !(mm > 0) ? 'belt only (no throughput entered)' : 'belt empty')) + ' at the curve';
         }
         $('caseHead').innerHTML = head(['Load Case', 'Belt Tension'].concat(checks.map(function (k) { return k.name; }), ['Required Radius'], hasNom ? ['At the Nominal Radius'] : []));
         $('caseBody').innerHTML = cases.map(function (c, i) {
@@ -984,14 +986,14 @@
                 function (s) { return 'At ' + first(spacingText(sp)) + ' spacing, each set turned ' + num(sp / s.R * 180 / Math.PI, 2) + '° from the next'; })));
             if (!conc) {
                 gt.push(rowN('Extra load on each idler set', each(function (s) { return force(tHigh(full, s.R) * sp / s.R); },
-                    function (s) { return 'Running full; up to ' + first(force(Math.max.apply(null, cases.map(function (c) { return tHigh(c, s.R); })) * sp / s.R)) + ' in other load cases'; })));
+                    function (s) { return 'Running full. Up to ' + first(force(Math.max.apply(null, cases.map(function (c) { return tHigh(c, s.R); })) * sp / s.R)) + ' in other load cases'; })));
                 gt.push(rowN('Total load on each idler set', each(function (s) {
                     var tot = wSet + tHigh(full, s.R) * sp / s.R;
                     return force(tot) + (isFinite(rating) ? ' ' + (tot <= rating ? ok('OK') : bad('Over rating')) : '');
                 }, function (s) {
                     var peak = cases.filter(function (c) { return c.key === 'start'; })[0];
-                    return 'Running full: ' + (full.loaded ? 'belt and material' : 'belt') + ' weight of ' + first(force(wSet)) + ' plus the extra load; ' +
-                        first(force(wSet + tHigh(peak, s.R) * sp / s.R)) + ' at the starting tension with the same weight';
+                    return 'Running full: ' + (full.loaded ? 'belt and material' : 'belt') + ' weight of ' + first(force(wSet)) + ' plus the extra load. ' +
+                        capS(first(force(wSet + tHigh(peak, s.R) * sp / s.R))) + ' at the starting tension with the same weight';
                 })));
             }
         }
@@ -1012,11 +1014,11 @@
         var setText = arr === 'flat' ? ARR_NAME.flat : ARR_NAME[arr] + ', ' + (multiRoll ? deg(lamIn) + ' and ' : '') + deg(lam);
         tn.push(row('Idler set', setText + ', ' + first(len(l)) + ' rolls', '', fin('lroll') ? 'Entered roll length' : (arr === 'four' ? 'Typical' : 'Standard') + ' roll length for this belt width'));
         tn.push(row('Height of the belt edge above the belt centre', len(tr.h), '', tr.flat ? 'Flat belt' : ''));
-        if (worn) { tn.push(row('Worn belt mass per metre', kgm(mbHold), '', pct((1 - mbHold / mb) * 100) + ' lighter than the belt; used for lift-off')); }
-        if (mm > 0) { tn.push(row('Material mass per metre', kgm(mm), '', 'From the throughput and belt speed; with the belt, ' + first(kgm(mb + mm)))); }
+        if (worn) { tn.push(row('Worn belt mass per metre', kgm(mbHold), '', pct((1 - mbHold / mb) * 100) + ' lighter than the belt. Used for lift-off')); }
+        if (mm > 0) { tn.push(row('Material mass per metre', kgm(mm), '', 'From the throughput and belt speed. With the belt, ' + first(kgm(mb + mm)))); }
         tn.push(row('Allowable working tension', tpw(Ta), '', 'When running'));
         if (fin('TaT')) { tn.push(row('Allowable starting and stopping tension', tpw(TaT))); }
-        if (allow > 0) { tn.push(row('Allowable edge tension', tpw(Ta * edgeF) + (fin('TaT') ? '; ' + first(tpw(TaT * edgeF)) : ''), '', num(allow, allow % 1 ? 1 : 0) + '% above the allowable tension' + (fin('TaT') ? '; running, then starting and stopping' : ''))); }
+        if (allow > 0) { tn.push(row('Allowable edge tension', tpw(Ta * edgeF) + (fin('TaT') ? '. ' + capS(first(tpw(TaT * edgeF))) : ''), '', num(allow, allow % 1 ? 1 : 0) + '% above the allowable tension' + (fin('TaT') ? '. Running, then starting and stopping' : ''))); }
         cases.forEach(function (c) {
             tn.push(row(c.name + ', tension per unit width', tpw(c.t), '', pct(c.t / c.Ta * 100) + ' of the ' + limName(c, false)));
         });
@@ -1034,7 +1036,7 @@
             }
             $('cmpBody').innerHTML = angles.map(function (a) {
                 var inner = multiRoll ? lamIn * a / lam : 0, s = solve(a, inner), entered = Math.abs(a - lam) < 1e-9;
-                var noteText = [entered ? 'Entered' : '', multiRoll ? 'Inner rolls ' + deg(inner) : ''].filter(Boolean).join('; ');
+                var noteText = capRest([entered ? 'Entered' : '', multiRoll ? 'Inner rolls ' + deg(inner) : ''].filter(Boolean)).join('. ');
                 return '<tr' + (entered ? ' class="table-primary fw-semibold"' : '') + '><th scope="row">' + deg(a) +
                     (noteText ? '<span class="calc-hint">' + noteText + '</span>' : '') + '</th>' + cell(len(s.t.h)) +
                     cell(radText(s.gov.r), s.gov.r > 0 && isFinite(s.gov.r) ? s.gov.name + ' when ' + lc1(s.gov.c.name) : '') + '</tr>';
@@ -1189,7 +1191,7 @@
         function rtext(c) { return first(c.role === 'nominal' ? rad(c.s.R) : radUp(c.s.R)); }
         var svg = el('svg', { width: Wpx, height: H, viewBox: '0 0 ' + Wpx + ' ' + H, role: 'img',
             'aria-label': (g.isConc ? 'Concave' : 'Convex') + ' curve drawn to scale from ' + slopeText(g.a1) + ' to ' + slopeText(g.a2) + ': ' +
-                g.curves.map(function (c) { return rname(c).toLowerCase() + ' radius ' + rtext(c) + ', ' + first(dist(c.s.L)) + ' long'; }).join('; ') }, box);
+                capRest(g.curves.map(function (c) { return rname(c).toLowerCase() + ' radius ' + rtext(c) + ', ' + first(dist(c.s.L)) + ' long'; })).join('. ') }, box);
 
         el('polyline', { points: pts([main.tp1, pm, main.tp2]), fill: 'none', stroke: '#adb5bd', 'stroke-width': 1, 'stroke-dasharray': '4 4' }, svg);
         var s1 = reach - main.s.Tn;
@@ -1284,7 +1286,7 @@
             hitDot(c.tp1, rname(c) + ' curve starts');
             hitDot(c.tp2, rname(c) + ' curve ends');
         });
-        hitDot(pm, 'Slopes meet; ' + g.curves.map(function (c) { return rname(c).toLowerCase() + ' tangent length ' + first(dist(c.s.Tn)); }).join(', '));
+        hitDot(pm, 'Slopes meet. ' + capS(g.curves.map(function (c) { return rname(c).toLowerCase() + ' tangent length ' + first(dist(c.s.Tn)); }).join(', ')));
     }
 
     /* ── Tension across the belt width in each load case, at the required or the nominal radius ── */
@@ -1322,9 +1324,9 @@
         function Y(v) { return top + ph - (fromSI('kNm', v) - dBot) / (dTop - dBot) * ph; }
         function line(vals) { return us.map(function (u, n) { return X(u).toFixed(1) + ',' + Y(vals[n]).toFixed(1); }); }
         var svg = el('svg', { width: Wpx, height: H, viewBox: '0 0 ' + Wpx + ' ' + H, role: 'img',
-            'aria-label': name + ' at ' + radShort(R) + ': ' + lines.map(function (ln) {
+            'aria-label': name + ' at ' + radShort(R) + ': ' + capRest(lines.map(function (ln) {
                 return lc1(ln.c.name) + ' edge ' + first(tpw(ln.vals[0])) + ' and centre ' + first(tpw(ten(half, ln.c.t)));
-            }).join('; ') }, box);
+            })).join('. ') }, box);
 
         /* roll bands (alternate rolls shaded), grid and axes */
         var nSeg = t.pts.length - 1, merged = t.names[0] === 'Centre roll' || t.names[0] === 'Flat roll', bands = [];

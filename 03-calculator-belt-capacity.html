@@ -376,6 +376,8 @@
    surcharge of area w^2 * tan(surcharge) / 6 over the surface width w. */
 (function () {
     'use strict';
+    function capS(t) { return String(t).replace(/^((?:\s|<[^>]+>)*)([a-z])/, function (m, a, b) { return a + b.toUpperCase(); }); }   /* a sentence after a full stop */
+    function capRest(a) { return a.map(function (t, i) { return i ? capS(t) : t; }); }
 
     /* Material: name, bulk density kg/m3 [low, high], surcharge angle deg [low, high], maximum incline deg [low, high] or null */
     var MATERIALS = [
@@ -502,8 +504,8 @@
         five: 'Angle of the outer rolls, typically 45 to 60 deg'
     };
     var INNER_HINT = {
-        four: 'Angle of the two inner rolls, typically 10 to 20 deg; a third of the outer roll angle gives an evenly curved garland',
-        five: 'Angle of the inner wing rolls, typically 20 to 30 deg; half the outer roll angle gives an evenly curved garland'
+        four: 'Angle of the two inner rolls, typically 10 to 20 deg. A third of the outer roll angle gives an evenly curved garland',
+        five: 'Angle of the inner wing rolls, typically 20 to 30 deg. Half the outer roll angle gives an evenly curved garland'
     };
     /* [arrangement, troughing or outer angle, inner angle] */
     var COMPARE = [['flat', 0], ['two', 10], ['two', 15], ['two', 20], ['two', 25], ['two', 30],
@@ -762,7 +764,7 @@
         $('lroll').placeholder = isFinite(lStd) ? first(mm(lStd)).replace(/ (mm|in)$/, '') : '';
         var cForm = '0.05 × belt width + ' + (sys === 'met' ? '25 mm' : '1.0 in');
         var cRule = isFinite(Bv) && Bv > 2.0 ? 'the standard for belts wider than ' + first(mm(2.0)) : 'the standard ' + cForm;
-        $('clear-hint').textContent = 'Leave blank for ' + cRule + (isFinite(cStd) ? ', ' + mm(cStd) : '') + '; increase it for large lumps';
+        $('clear-hint').textContent = 'Leave blank for ' + cRule + (isFinite(cStd) ? ', ' + mm(cStd) : '') + '. Increase it for large lumps';
         $('clear').placeholder = isFinite(cStd) ? first(mm(cStd)).replace(/ (mm|in)$/, '') : '';
         if (m) {
             $('rho-hint').textContent = 'Typically ' + range([m[1], m[2]], function (x) { return num(x, 0); }) + ' kg/m3 [' +
@@ -804,7 +806,7 @@
             $('barValue').textContent = 'Check the inputs';
             last = null;
         }
-        if (bad.length) { fail(bad.join('; ')); return; }
+        if (bad.length) { fail(capRest(bad).join('. ')); return; }
 
         var B = si.B, lam = arr === 'flat' ? 0 : si.lam, v = si.v, rho = si.rho, beta = si.beta, delta = si.delta;
         var lamIn = five ? si.lamIn : lam / 2, g = arr === 'flat' ? 0 : si.gap, tk = si.thick;
@@ -814,7 +816,7 @@
         var sf = section(B, arr, lam, lamIn, l, g, tk, 0, beta);     /* flooded: load spread to the belt edges */
         if (!s.ok || !sf.ok) {
             ['gap', 'thick'].forEach(function (id) { $(id).classList.add('is-invalid'); });
-            fail('roll gap and belt thickness (the belt folds over at the first bend; reduce the overlap or the thickness)');
+            fail('roll gap and belt thickness (the belt folds over at the first bend. Reduce the overlap or the thickness)');
             return;
         }
         $('resultError').hidden = true;
@@ -893,8 +895,8 @@
         gm.push(row('Loaded width along the belt', mm(s.b)));
         gm.push(row('Roll length', mm(l), '', fin('lroll') ? 'Entered' : arr === 'four' ? 'Typical for the belt width' : 'Standard for the belt width'));
         if (arr !== 'flat') {
-            gm.push(row('Roll gap', mm(g), '', g < 0 ? 'Offset set; the belt bends midway along each overlap' :
-                g > 0 ? 'Inline set; the belt bends midway across each gap' :
+            gm.push(row('Roll gap', mm(g), '', g < 0 ? 'Offset set. The belt bends midway along each overlap' :
+                g > 0 ? 'Inline set. The belt bends midway across each gap' :
                 (arr === 'two' ? 'Rolls meet at the centre' : arr === 'four' ? 'Inner rolls meet at the centre' : '')));
         }
         gm.push(row('Belt thickness', mm(tk)));

@@ -263,7 +263,7 @@
 
             <h3 class="h5 calc-group">Reclaim Feeders</h3>
             <div class="calc-row">
-                <label for="nf">Number of feeders<span class="calc-hint">In a reclaim tunnel under the pile ridge; 0 for none</span></label>
+                <label for="nf">Number of feeders<span class="calc-hint">In a reclaim tunnel under the pile ridge. 0 for none</span></label>
                 <input type="number" class="form-control" id="nf" data-kind="n" min="0" step="1" value="6">
             </div>
             <div class="calc-row" data-show="feed">
@@ -288,7 +288,7 @@
                 </div>
             </div>
             <div class="calc-row" data-show="feed">
-                <label for="delta">Draw-down angle<span class="calc-hint">Slope of the crater above each feeder, steeper than the angle of repose; typically 50 to 70 deg, steeper for cohesive material</span></label>
+                <label for="delta">Draw-down angle<span class="calc-hint">Slope of the crater above each feeder, steeper than the angle of repose. Typically 50 to 70 deg, steeper for cohesive material</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="delta" data-kind="deg" min="0" step="any" value="60">
                     <span class="input-group-text">deg</span>
@@ -316,6 +316,9 @@
 
     <section id="results">
         <h2 class="border-top pt-4 mt-5">3. Results</h2>
+        <div class="alert alert-warning mt-3" role="note">
+            <p class="mb-0"><span class="fw-semibold">Free-flowing material.</span> Live capacity is the geometric draw-down of free-flowing material. Cohesive, wet or consolidated material can form ratholes and stable slopes and reclaim much less. Confirm with flow property tests.</p>
+        </div>
         <div class="alert alert-danger" id="resultError" role="alert" hidden></div>
         <div id="resultBody">
             <figure class="mt-4 mb-4">
@@ -419,6 +422,8 @@
    Times: the capacity over the stacking rate, and the live and total capacity over the plant feed (reclaim) rate. */
 (function () {
     'use strict';
+    function capS(t) { return String(t).replace(/^((?:\s|<[^>]+>)*)([a-z])/, function (m, a, b) { return a + b.toUpperCase(); }); }   /* a sentence after a full stop */
+    function capRest(a) { return a.map(function (t, i) { return i ? capS(t) : t; }); }
 
     var RAD = Math.PI / 180;
     /* Materials from Chapter 3 Table 1: name, bulk density kg/m3 [low, high], angle of repose deg [low, high] */
@@ -771,7 +776,7 @@
         show('top', !isDozed);
         show('feed', fin('nf') && si.nf > 0);
         $('btop-label').textContent = shape === 'cone' ? 'Flat top diameter (optional)' : 'Flat top width (optional)';
-        $('btop-hint').textContent = shape === 'cone' ? 'Leave blank for a peaked pile' : shape === 'wall' ? 'Out from the wall; leave blank for a peak at the wall' : 'Leave blank for a peaked ridge';
+        $('btop-hint').textContent = shape === 'cone' ? 'Leave blank for a peaked pile' : shape === 'wall' ? 'Out from the wall. Leave blank for a peak at the wall' : 'Leave blank for a peaked ridge';
         $('Lb-hint').textContent = shape === 'long' ? 'Overall, including the conical ends' : shape === 'wall' ? 'Along the wall, including the ends' : 'At the toe';
         $('alpha-label').textContent = isDozed ? 'Side slope angle' : 'Angle of repose';
         var m = material();
@@ -813,13 +818,13 @@
             if ((shape === 'kidney' || shape === 'ring') && fin('Rc')) { need('Rc', si.Rc >= R - 1e-9, 'ridge radius (at least half the base width, ' + first(distUp(R)) + ')'); }
             if (shape === 'kidney' && fin('Rc') && si.Rc >= R) {
                 slewMax = 360 - 2 * Math.asin(Math.min(1, R / si.Rc)) / RAD;
-                if (fin('slew')) { need('slew', si.slew <= slewMax + 1e-9, 'slew angle (up to ' + deg(Math.floor(slewMax * 10) / 10) + ', where the ends meet; use a ring)'); }
+                if (fin('slew')) { need('slew', si.slew <= slewMax + 1e-9, 'slew angle (up to ' + deg(Math.floor(slewMax * 10) / 10) + ', where the ends meet. Use a ring)'); }
             }
         }
-        $('slew-hint').textContent = 'The arc the ridge turns through' + (isFinite(slewMax) ? '; up to ' + deg(Math.floor(slewMax * 10) / 10) + ' before the ends meet' : '');
+        $('slew-hint').textContent = 'The arc the ridge turns through' + (isFinite(slewMax) ? '. Up to ' + deg(Math.floor(slewMax * 10) / 10) + ' before the ends meet' : '');
         if (errs.length) {
             $('resultError').hidden = false;
-            $('resultError').textContent = 'Check these inputs: ' + errs.join('; ') + '.';
+            $('resultError').textContent = 'Check these inputs: ' + capRest(errs).join('. ') + '.';
             $('resultBody').hidden = true;
             $('barValue').textContent = 'Check the inputs';
             last = null;
@@ -842,8 +847,8 @@
         var cb = [];
         cb.push(rowN('Capacity', [[tonnes(Mt), 'At ' + first(dens(si.rho))], [vol(Vt), '']], 'table-primary fw-semibold'));
         if (nf > 0) {
-            cb.push(rowN('Live capacity', [[tonnes(Ml), pct(share * 100) + ' of the capacity; drains to the ' + (nf === 1 ? 'feeder' : nf + ' feeders')], [vol(Vl), '']], 'fw-semibold'));
-            cb.push(rowN('Dead capacity', [[tonnes(Md), pct((1 - share) * 100) + ' of the capacity; stays outside the draw-down craters'], [vol(Vd), '']]));
+            cb.push(rowN('Live capacity', [[tonnes(Ml), pct(share * 100) + ' of the capacity. Drains to the ' + (nf === 1 ? 'feeder' : nf + ' feeders')], [vol(Vl), '']], 'fw-semibold'));
+            cb.push(rowN('Dead capacity', [[tonnes(Md), pct((1 - share) * 100) + ' of the capacity. Stays outside the draw-down craters'], [vol(Vd), '']]));
             cb.push(rowN('Live capacity per feeder', [[tonnes(Ml / nf), 'Average'], [vol(Vl / nf), '']]));
         } else {
             cb.push(rowN('Live capacity', [['–', 'No reclaim feeders entered'], ['–', '']]));
@@ -863,7 +868,7 @@
             dRow('Base width', dist(2 * R));
             dRow(r0 > 0 ? 'Flat top' : 'Ridge length', r0 > 0 ? first(dist(g.Lr + 2 * r0)) + ' by ' + dist(2 * r0) : dist(g.Lr), r0 > 0 ? 'Length and width' : 'Between the conical ends');
         } else if (shape === 'wall') {
-            dRow('Base length along the wall', dist(si.Lb), 'Entered; the wall is at least this long and ' + first(dist(H)) + ' high');
+            dRow('Base length along the wall', dist(si.Lb), 'Entered. The wall is at least this long and ' + first(dist(H)) + ' high');
             dRow('Base width from the wall', dist(R));
             dRow(r0 > 0 ? 'Flat top' : 'Ridge length at the wall', r0 > 0 ? first(dist(g.Lr + 2 * r0)) + ' by ' + dist(r0) : dist(g.Lr), r0 > 0 ? 'Length along the wall and width from it' : 'Between the ends');
         } else if (shape === 'kidney') {
@@ -881,7 +886,7 @@
         dRow('Footprint area', area(g.foot), 'At the toe');
         if (g.topA > 1e-9) { dRow('Flat top area', area(g.topA)); }
         dRow('Exposed surface area', area(g.surf), 'The sloping faces and the flat top, for dust suppression and covers');
-        if (nf > 0) { dRow('Feeder tunnel', dist((nf - 1) * sp + fa), 'From the first feeder opening to the last; ' + (nf > 1 ? first(dist(sp)) + ' feeder spacing' : 'one feeder')); }
+        if (nf > 0) { dRow('Feeder tunnel', dist((nf - 1) * sp + fa), 'From the first feeder opening to the last. ' + (capS(nf > 1 ? first(dist(sp)) + ' feeder spacing' : 'one feeder'))); }
         $('dimBody').innerHTML = dm.join('');
 
         /* ── Times ── */
@@ -909,7 +914,7 @@
                 if (k === nf) { lv = Vl; }
                 else { lv = Math.min(liveVolume(g, fk, td, H, 160), Vt); }
                 var on = k === nf, outK = fk.filter(function (f) { return !(g.hRaw(f.x, f.y) > 1e-9); }).length;   /* centred, so the outer ones can run off the pile */
-                cmpRows.push(rowN(String(k), [[tonnes(lv * rhoT), (on ? 'Entered' : '') + (outK ? (on ? '; ' : '') + (outK === k ? 'all' : outK) + ' outside the pile' : '')],
+                cmpRows.push(rowN(String(k), [[tonnes(lv * rhoT), (on ? 'Entered' : '') + (outK ? (on ? '. ' : '') + (outK === k ? 'All' : outK) + ' outside the pile' : '')],
                     [pct(lv / Vt * 100), ''], [hrs(lv * rhoT / Qp), '']], on ? 'table-primary fw-semibold' : '',
                     k > 1 ? first(dist(spC)) + ' apart, centred on the ridge' : 'At the middle of the ridge'));
             }
@@ -922,9 +927,9 @@
         /* ── Warnings ── */
         var warn = [];
         if (nf > 0) {
-            if (delta <= alpha + 1e-9) { warn.push('The draw-down angle is not steeper than the ' + (isDozed ? 'side slope' : 'angle of repose') + '; draw-down angles are typically 50 to 70 deg, so check the value.'); }
+            if (delta <= alpha + 1e-9) { warn.push('The draw-down angle is not steeper than the ' + (isDozed ? 'side slope' : 'angle of repose') + '. Draw-down angles are typically 50 to 70 deg, so check the value.'); }
             var outside = fs.filter(function (f) { return !(g.hRaw(f.x, f.y) > 1e-9); }).length;
-            if (outside) { warn.push((outside === nf ? 'Every feeder lies' : outside + ' of the ' + nf + ' feeders lie') + ' outside the pile footprint; reduce the spacing or the number of feeders.'); }
+            if (outside) { warn.push((outside === nf ? 'Every feeder lies' : outside + ' of the ' + nf + ' feeders lie') + ' outside the pile footprint. Reduce the spacing or the number of feeders.'); }
             if (nf > 1 && sp < fa - 1e-9) { warn.push('The feeder openings overlap: the spacing is less than the opening length.'); }
             if ((shape === 'kidney' || shape === 'ring') && nf > 1 && (nf - 1) * sp >= 2 * Math.PI * si.Rc) { warn.push('The feeders wrap past a full turn of the ridge.'); }
         }
@@ -991,7 +996,7 @@
             hoverOn(box, lr, 'Live: ' + first(tonnes(d.Ml)) + ', ' + pct(d.share * 100) + ' of the capacity');
         }
         var dr = el('rect', { x: xl + (d.nf > 0 ? 1 : 0), y: top, width: Math.max(1, x1 - xl - (d.nf > 0 ? 1 : 0)), height: barH, rx: 3, fill: '#ced4da' }, svg);
-        hoverOn(box, dr, d.nf > 0 ? 'Dead: ' + first(tonnes(d.Md)) + ', ' + pct((1 - d.share) * 100) + ' of the capacity' : 'Capacity: ' + first(tonnes(d.Mt)) + '; no feeders entered');
+        hoverOn(box, dr, d.nf > 0 ? 'Dead: ' + first(tonnes(d.Md)) + ', ' + pct((1 - d.share) * 100) + ' of the capacity' : 'Capacity: ' + first(tonnes(d.Mt)) + '. No feeders entered');
         var yl = top + barH + 18;
         if (d.nf > 0) {
             var t1 = el('text', { x: x0, y: yl, 'class': 'calc-dark' }, svg);
@@ -1012,7 +1017,7 @@
         var d = last, g = d.g, bb = g.bbox.slice(), shape = d.shape;
         if (shape === 'wall') { bb[2] = -0.06 * g.R; }
         if (shape === 'kidney' || shape === 'ring') { bb[2] = Math.min(bb[2], -0.03 * g.Rc); bb[3] = Math.max(bb[3], 0.03 * g.Rc); bb[0] = Math.min(bb[0], -0.03 * g.Rc); bb[1] = Math.max(bb[1], 0.03 * g.Rc); }
-        note(box, (d.nf > 0 ? 'The live zone over the feeders in blue' : 'No reclaim feeders entered') + (shape === 'kidney' || shape === 'ring' ? '; the stacker pivot marked' : ''));
+        note(box, (d.nf > 0 ? 'The live zone over the feeders in blue' : 'No reclaim feeders entered') + (shape === 'kidney' || shape === 'ring' ? '. The stacker pivot marked' : ''));
         var Wpx = Math.max(280, box.clientWidth), pad = 10, top = 10, bottom = 70, maxH = 420;
         var k = Math.min((Wpx - 2 * pad) / (bb[1] - bb[0]), maxH / (bb[3] - bb[2])), H = top + (bb[3] - bb[2]) * k + bottom;
         var offX = pad + ((Wpx - 2 * pad) - (bb[1] - bb[0]) * k) / 2;

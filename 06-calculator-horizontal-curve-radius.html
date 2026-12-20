@@ -250,14 +250,14 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="mbw">Worn belt mass per metre (optional)<span class="calc-hint">For the lightest belt cases; a heavily worn belt can be 30% lighter</span></label>
+                <label for="mbw">Worn belt mass per metre (optional)<span class="calc-hint">For the lightest belt cases. A heavily worn belt can be 30% lighter</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="mbw" data-kind="kgm" min="0" step="any" value="">
                     <span class="input-group-text" data-unit="kgm">kg/m</span>
                 </div>
             </div>
             <div class="calc-row">
-                <label for="E">Belt elastic modulus<span class="calc-hint">Per unit width; about 10 times the rated breaking strength for fabric belts</span></label>
+                <label for="E">Belt elastic modulus<span class="calc-hint">Per unit width. About 10 times the rated breaking strength for fabric belts</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="E" data-kind="kNm" min="0" step="any" value="100000">
                     <span class="input-group-text" data-unit="kNm">kN/m</span>
@@ -271,7 +271,7 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="TaT">Allowable starting and stopping tension (optional)<span class="calc-hint">Per unit width; leave blank to use the working value</span></label>
+                <label for="TaT">Allowable starting and stopping tension (optional)<span class="calc-hint">Per unit width. Leave blank to use the working value</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="TaT" data-kind="kNm" min="0" step="any" value="">
                     <span class="input-group-text" data-unit="kNm">kN/m</span>
@@ -332,7 +332,7 @@
                 </div>
             </div>
             <div class="calc-row" data-show="gap">
-                <label for="gap">Roll gap<span class="calc-hint">Typically 10 to 20 mm; negative for offset sets, where the rolls overlap</span></label>
+                <label for="gap">Roll gap<span class="calc-hint">Typically 10 to 20 mm. Negative for offset sets, where the rolls overlap</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="gap" data-kind="mm" step="any" value="10">
                     <span class="input-group-text" data-unit="mm">mm</span>
@@ -359,7 +359,7 @@
 
             <h3 class="h5 calc-group" data-show="carry">Material on the Belt</h3>
             <div class="calc-row" data-show="carry">
-                <label for="Q">Throughput (optional)<span class="calc-hint">Carried in the loaded cases; leave blank for an empty belt</span></label>
+                <label for="Q">Throughput (optional)<span class="calc-hint">Carried in the loaded cases. Leave blank for an empty belt</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="Q" data-kind="cap" min="0" step="any" value="2000">
                     <span class="input-group-text" data-unit="cap">t/h</span>
@@ -403,7 +403,7 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="TtH">Highest belt tension when starting or stopping (optional)<span class="calc-hint">From the starting and stopping analysis; taken with the lightest belt</span></label>
+                <label for="TtH">Highest belt tension when starting or stopping (optional)<span class="calc-hint">From the starting and stopping analysis. Taken with the lightest belt</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="TtH" data-kind="kN" min="0" step="any" value="110">
                     <span class="input-group-text" data-unit="kN">kN</span>
@@ -554,6 +554,8 @@
    strands are run separately; the return strand carries no material. */
 (function () {
     'use strict';
+    function capS(t) { return String(t).replace(/^((?:\s|<[^>]+>)*)([a-z])/, function (m, a, b) { return a + b.toUpperCase(); }); }   /* a sentence after a full stop */
+    function capRest(a) { return a.map(function (t, i) { return i ? capS(t) : t; }); }
 
     var G = 9.81, RAD = Math.PI / 180;
 
@@ -810,8 +812,8 @@
         $('beta-hint').textContent = 'Positive raises the inside (' + inSide + ' side), negative the outside. Typically 4 to 8 deg';
         $('TrF-label').textContent = isRet ? 'Belt tension when the conveyor runs full' : 'Belt tension when running full';
         $('TrE-label').textContent = isRet ? 'Belt tension when the conveyor runs empty' : 'Belt tension when running empty';
-        $('TrF-hint').textContent = isRet ? 'At the curve; the higher running tension takes the worn belt' : 'At the curve, at design capacity';
-        $('TrE-hint').textContent = isRet ? 'At the curve' : 'At the curve; use a lower part-loaded tension if there is one';
+        $('TrF-hint').textContent = isRet ? 'At the curve. The higher running tension takes the worn belt' : 'At the curve, at design capacity';
+        $('TrE-hint').textContent = isRet ? 'At the curve' : 'At the curve. Use a lower part-loaded tension if there is one';
         show('trough', arr !== 'flat');
         show('inner', multiRoll);
         show('gap', arr !== 'flat');
@@ -825,9 +827,9 @@
             (isFinite(lStd) ? ': ' + len(lStd) : '');
         $('lroll').placeholder = isFinite(lStd) ? first(len(lStd)).replace(/ (mm|in)$/, '') : '';
         var dStd = fin('W') && si.W > 0 ? stdDia(si.W) : NaN;
-        $('droll-hint').textContent = 'For the drawing only; leave blank for a typical diameter' + (isFinite(dStd) ? ': ' + len(dStd) : '');
+        $('droll-hint').textContent = 'For the drawing only. Leave blank for a typical diameter' + (isFinite(dStd) ? ': ' + len(dStd) : '');
         $('droll').placeholder = isFinite(dStd) ? first(len(dStd)).replace(/ (mm|in)$/, '') : '';
-        $('Tmin-hint').textContent = 'Typically ' + tpw(4.4) + '; 0 for the zero tension limit';
+        $('Tmin-hint').textContent = 'Typically ' + tpw(4.4) + '. 0 for the zero tension limit';
         var lHint = fin('lroll') && si.lroll > 0 ? si.lroll : lStd, gHint = arr === 'flat' ? 0 : si.gap, spaceHint = NaN;
         if (isFinite(lHint) && isFinite(gHint) && fin('W')) {
             spaceHint = profile(arr, fin('lam') ? si.lam : 0, fin('lamIn') ? si.lamIn : 0, lHint, gHint).end - si.W / 2;
@@ -877,7 +879,7 @@
             'lowest belt tension when starting or stopping (above 0 and not more than the highest)');
         if (errs.length) {
             $('resultError').hidden = false;
-            $('resultError').textContent = 'Check these inputs: ' + errs.join('; ') + '.';
+            $('resultError').textContent = 'Check these inputs: ' + capRest(errs).join('. ') + '.';
             $('resultBody').hidden = true;
             $('barValue').textContent = 'Check the inputs';
             last = null;
@@ -1157,10 +1159,10 @@
                 if (c.lift) { return c.name + ': the concave curve lifts the belt off the idlers'; }
                 if (!(k.b > 0)) {
                     return (k.b < 0 ? 'With the outside of the curve raised, the banking adds to the inward pull' : 'With the idlers level, no banking balances the inward pull') +
-                        '; only the trough self-centring and friction hold the belt';
+                        '. Only the trough self-centring and friction hold the belt';
                 }
                 return c.name + ': ' + lc1(massDesc(c)) + ', ' + first(kgm(c.m)) + ', at ' + first(force(c.T)) + ' and ' + bankWords(k.b) +
-                    (vert ? '; the ' + vword + ' curve ' + (conc ? 'lifts' : 'presses down') + ' the belt with ' + first(lin(c.T / Rv)) : '');
+                    (vert ? '. The ' + vword + ' curve ' + (conc ? 'lifts' : 'presses down') + ' the belt with ' + first(lin(c.T / Rv)) : '');
             }
             if (k.r === 0) { return 'No limit'; }
             var at = where(k, d.p);
@@ -1178,7 +1180,7 @@
                 if (worst.lift) { return [bad('Lifts off'), worst.name + ': the concave curve lifts the belt off the idlers']; }
                 var nb = wv < 1 ? Math.asin(wv) / RAD : NaN, good = passes(k, worst, Rn);
                 return [(isFinite(nb) ? degV(nb) + ' needed ' : 'Not possible ') + (good ? ok('OK') : bad('Fails')),
-                    worst.name + ': the banking that balances the belt tension at the nominal radius; the idlers have ' + bankWords(k.b)];
+                    worst.name + ': the banking that balances the belt tension at the nominal radius. The idlers have ' + bankWords(k.b)];
             }
             var w = null;
             k.list.forEach(function (c) {
@@ -1190,7 +1192,7 @@
             });
             var allOK = k.list.every(function (c) { return passes(k, c, Rn); });
             return [first(tpw(w.v)) + ' ' + (allOK ? ok('OK') : bad('Fails')),
-                w.c.name + ': ' + where(k, w.p) + ' tension; the ' + (w.kind === 'hi' ? 'limit' : 'lowest allowed') + ' is ' + first(tpw(w.lim))];
+                w.c.name + ': ' + where(k, w.p) + ' tension. The ' + (w.kind === 'hi' ? 'limit' : 'lowest allowed') + ' is ' + first(tpw(w.lim))];
         }
         var nomOK = hasNom ? checks.every(function (k) { return k.list.every(function (c) { return passes(k, c, Rn); }); }) && driftIn(Rn) : null;
         function nomGov(r) {
@@ -1207,13 +1209,13 @@
             if (hasNom) { cells.push(atNominal(k)); }
             return rowN(k.name, cells, k === gov ? 'fw-semibold' : '', k.key === 'eq' ? 'Formula 5' : '');
         });
-        var govHint = isFinite(gov.r) ? 'Set by ' + lc1(gov.name) + ' ' + whenCase(gov.c) + (hasDrift && isFinite(main.Rout) ? '; at most ' + first(radDown(main.Rout)) + ' for the drift limit' : '')
+        var govHint = isFinite(gov.r) ? 'Set by ' + lc1(gov.name) + ' ' + whenCase(gov.c) + (hasDrift && isFinite(main.Rout) ? '. At most ' + first(radDown(main.Rout)) + ' for the drift limit' : '')
             : gov.key === 'drift' ? (gov.clash ? 'The ' + lc1(gov0.name) + ' check needs ' + first(radUp(gov0.r)) + ', above the ' + first(radDown(main.Rout)) + ' the drift limit allows'
                 : 'No radius keeps the belt drift within ' + first(len(dlim)) + ' in every load case')
             : 'The ' + lc1(gov.name) + ' check cannot be met';
         if (hasDrift) {                                           /* the drift limit, after the radius checks */
             var dcells = [rangeCell(main.Rin, main.Rout)];
-            if (hasNom) { dcells.push([driftIn(Rn) ? ok('OK') : bad('Too far'), 'Every load case at the nominal radius; see Belt Drift']); }
+            if (hasNom) { dcells.push([driftIn(Rn) ? ok('OK') : bad('Too far'), 'Every load case at the nominal radius. See Belt Drift']); }
             ckRows.push(rowN('Belt drift', dcells, gov === driftK ? 'fw-semibold' : '', 'Within ' + first(len(dlim))));
         }
         var gcells = [[radText(gov.r), govHint]];
@@ -1274,7 +1276,7 @@
             var et = null;
             tchecks.forEach(function (k) { var j = k.list.indexOf(c); if (j >= 0 && (!et || k.per[j] > et.r)) { et = { r: k.per[j], k: k }; } });
             var ci = cases.indexOf(c);
-            var cells = [[force(c.T), first(tpw(c.t)) + '; ' + lc1(massDesc(c)) + ', ' + first(kgm(c.m))],
+            var cells = [[force(c.T), first(tpw(c.t)) + '. ' + capS(lc1(massDesc(c))) + ', ' + first(kgm(c.m))],
                 [radText(eqK.per[i]), 'At ' + bankWords(eqK.b), eqK.c === c ? 'fw-semibold' : ''],
                 [radText(et.r), et.r > 0 ? et.k.name : '', et.k.c === c && et.r > 0 ? 'fw-semibold' : ''],
                 rangeCellJ(main.rin[ci], main.rout[ci], rinJ[ci], routJ[ci]),
@@ -1306,7 +1308,7 @@
             var F0 = force0(c, R, beta), Fr = fric0(c, R, beta), room = space - Math.abs(d), good = Math.abs(d) <= dlim + 1e-6;
             var hint = (Math.abs(d) < 0.0005 ? (mu > 0 && Math.abs(F0) > 1e-9 ? 'Held centred by friction' : 'Centred') : (d > 0 ? 'Inside (' + inSide + ')' : 'Outside (' + outSide + ')') + ' edge ' +
                 (room >= 0 ? first(len(room)) + ' from' : first(len(-room)) + ' past') + ' the end of the ' + END_NAME[arr]) +
-                '; out-of-balance force ' + per(Math.abs(F0)) + (/^0 /.test(per(Math.abs(F0))) ? '' : F0 > 0 ? ' inward' : ' outward') +
+                '. Out-of-balance force ' + per(Math.abs(F0)) + (/^0 /.test(per(Math.abs(F0))) ? '' : F0 > 0 ? ' inward' : ' outward') +
                 (mu > 0 ? ', friction up to ' + per(Fr) : '') + (isFinite(sp) ? ' on each idler set' : '');
             return [driftTxt(d) + ' ' + (good ? ok('OK') : bad('Too far')), hint + jNote()];
         }
@@ -1329,7 +1331,7 @@
         function geoCells(fn) { return cols.map(function (cl) { return isFinite(cl.R) ? fn(cl.R) : ['–', 'No radius is enough']; }); }
         function span(cellv) { cellv.span = cols.length; return [cellv]; }
         gt.push(rowN('Radius', cols.map(function (cl) { return cl.role === 'nominal' ? [rad(Rn), 'Entered'] : [radText(gov.r), govHint]; })));
-        gt.push(rowN('Curve angle', span(hasTh ? [deg(theta), 'Entered'] : ['–', 'Enter the curve angle for the curve length; the plan is drawn turning 30°'])));
+        gt.push(rowN('Curve angle', span(hasTh ? [deg(theta), 'Entered'] : ['–', 'Enter the curve angle for the curve length. The plan is drawn turning 30°'])));
         if (hasTh) {
             gt.push(rowN('Curve length', geoCells(function (R) { return [dist(R * thR), 'Along the belt centreline']; })));
             gt.push(rowN('Chord', geoCells(function (R) { return [dist(2 * R * Math.sin(thR / 2)), 'Straight line between the tangent points']; })));
@@ -1389,15 +1391,15 @@
         info.push(row('Strand', sname));
         info.push(row('Idler set', setText + ', ' + first(len(l)) + ' rolls, ' + first(len(dRoll)) + ' diameter', '',
             (fin('lroll') ? 'Entered roll length' : (arr === 'four' ? 'Typical' : 'Standard') + ' roll length for this belt width') +
-            (fin('droll') ? '; entered diameter' : '; typical diameter, for the drawing only')));
-        info.push(row('Curve direction', turn === 'left' ? 'Turns left' : 'Turns right', '', 'Looking along the belt travel; the inside of the curve is on the ' + inSide));
+            (fin('droll') ? '. Entered diameter' : '. Typical diameter, for the drawing only')));
+        info.push(row('Curve direction', turn === 'left' ? 'Turns left' : 'Turns right', '', 'Looking along the belt travel. The inside of the curve is on the ' + inSide));
         info.push(row('Idler banking', Math.abs(beta) < 1e-9 ? '0°, level' : deg(Math.abs(beta)) + ', ' + (beta > 0 ? inSide + ' (inside)' : outSide + ' (outside)') + ' side raised', '', bankNote(beta)));
         info.push(row('Height of the belt edge above the belt centre', len(bp.edgeH), '', arr === 'flat' ? 'Flat belt' : 'With the idlers level'));
         info.push(row('Edge distance from the belt\'s mean line, in plan', 'Outer (' + outSide + ') ' + first(len(bp.pts[0].a)) + ', inner (' + inSide + ') ' + first(len(-bp.pts[bp.pts.length - 1].a)), '',
             'In-plane bending changes the edge tension in proportion to these distances'));
         info.push(row('Space from the belt edge to the end of the ' + END_NAME[arr], len(space), '', space < 0 ? 'The belt is wider than the idler set' : ''));
         if (mu > 0) {
-            info.push(row('Lateral friction coefficient', num(mu, 2), '', 'Resists the belt drift; the equilibrium and required radius leave friction out'));
+            info.push(row('Lateral friction coefficient', num(mu, 2), '', 'Resists the belt drift. The equilibrium and required radius leave friction out'));
             var Rf = isFinite(gov.r) ? gov.r : hasNom ? Rn : NaN, inc = [];
             if (isFinite(Rf)) {
                 cases.forEach(function (c) {
@@ -1411,13 +1413,13 @@
                 info.push(row('Friction with the roll junction loads', Math.abs(iHi) < 0.5 ? 'No change' :
                     (Math.round(iLo) === Math.round(iHi) ? '+' + pct(iHi) : '+' + pct(iLo) + ' to +' + pct(iHi)), '',
                     'Where the belt bends over a roll junction it presses harder on the rolls, giving more friction. The main drift results leave this out ' +
-                    'to be cautious; the Belt Drift and Load Cases hints show the results with it, at the ' + (isFinite(gov.r) ? 'required' : 'nominal') + ' radius here'));
+                    'to be cautious. The Belt Drift and Load Cases hints show the results with it, at the ' + (isFinite(gov.r) ? 'required' : 'nominal') + ' radius here'));
             }
         }
         if (mm > 0) {
-            info.push(row('Material mass per metre', kgm(mm), '', 'From the throughput and belt speed; with the belt, ' + first(kgm(mb + mm))));
-            info.push(row('Material cross-section', area(mat.need), '', over ? 'More than the belt holds at the standard edge distance, ' + first(area(mat.full.A)) + '; spread over the standard loaded width'
-                : 'Loaded width ' + first(len(2 * mat.sec.se)) + ' along the belt; ' + pct(mat.need / mat.full.A * 100) + ' of the area at the standard edge distance'));
+            info.push(row('Material mass per metre', kgm(mm), '', 'From the throughput and belt speed. With the belt, ' + first(kgm(mb + mm))));
+            info.push(row('Material cross-section', area(mat.need), '', over ? 'More than the belt holds at the standard edge distance, ' + first(area(mat.full.A)) + '. Spread over the standard loaded width'
+                : 'Loaded width ' + first(len(2 * mat.sec.se)) + ' along the belt. ' + capS(pct(mat.need / mat.full.A * 100)) + ' of the area at the standard edge distance'));
         }
         if (vert) {
             var cHi = cases[0];                                   /* the case with the most tension for its weight */
@@ -1428,7 +1430,7 @@
         }
         info.push(row('Allowable working tension', tpw(Ta), '', 'When running'));
         if (fin('TaT')) { info.push(row('Allowable starting and stopping tension', tpw(TaT))); }
-        if (allow > 0) { info.push(row('Allowable edge tension', tpw(Ta * edgeF) + (fin('TaT') ? '; ' + first(tpw(TaT * edgeF)) : ''), '', num(allow, allow % 1 ? 1 : 0) + '% above the allowable tension' + (fin('TaT') ? '; running, then starting and stopping' : ''))); }
+        if (allow > 0) { info.push(row('Allowable edge tension', tpw(Ta * edgeF) + (fin('TaT') ? '. ' + capS(first(tpw(TaT * edgeF))) : ''), '', num(allow, allow % 1 ? 1 : 0) + '% above the allowable tension' + (fin('TaT') ? '. Running, then starting and stopping' : ''))); }
         $('infoBody').innerHTML = info.join('');
 
         /* ── Banking angle comparison ── */
@@ -1496,7 +1498,7 @@
         if (!isNaN(main.Rin) && isFinite(main.Rin) && main.Rin <= main.Rout * (1 + 1e-12) && isFinite(main.Rout) && isFinite(gov0.r) && gov0.r > main.Rout) {
             var co = cases[main.rout.indexOf(main.Rout)];
             warn.push(co.name + ': at the required radius the ' + lc1(massDesc(co)).replace(' (no throughput entered)', '') + ' drifts more than ' + first(len(dlim)) +
-                ' to the outside; less banking reduces the drift.');
+                ' to the outside. Less banking reduces the drift.');
         }
         if (!isNaN(main.Rin) && (!isFinite(main.Rin) || main.Rin > main.Rout * (1 + 1e-12))) {
             warn.push('No radius keeps the belt drift within ' + first(len(dlim)) + ' in every load case at ' + bankWords(beta) + '.');
@@ -1680,9 +1682,9 @@
         function X(T) { return left + fromSI('kN', T) / xTop * pw; }
         function Y(v) { return top + ph / 2 - fromSI('mm', v) / yTop * ph / 2; }
         var svg = el('svg', { width: Wpx, height: H, viewBox: '0 0 ' + Wpx + ' ' + H, role: 'img',
-            'aria-label': 'Belt drift against belt tension at ' + radLabel(R, role) + ': ' + dots.map(function (o) {
+            'aria-label': 'Belt drift against belt tension at ' + radLabel(R, role) + ': ' + capRest(dots.map(function (o) {
                 return lc1(o.c.name) + ' ' + (isFinite(o.v) ? first(driftTxt(o.v)) : isNaN(o.v) ? 'not found' : 'runs off');
-            }).join('; ') }, box);
+            })).join('. ') }, box);
         var clipId = 'clipDrift' + role;
         var defs = el('defs', {}, svg), cp = el('clipPath', { id: clipId }, defs);
         el('rect', { x: left, y: top, width: pw, height: ph }, cp);
@@ -1797,9 +1799,9 @@
         function Y(v) { return top + ph - (fromSI('kNm', v) - dBot) / (dTop - dBot) * ph; }
         function line(vals) { return pts.map(function (p, n) { return X(p.sg).toFixed(1) + ',' + Y(vals[n]).toFixed(1); }); }
         var svg = el('svg', { width: Wpx, height: H, viewBox: '0 0 ' + Wpx + ' ' + H, role: 'img',
-            'aria-label': 'Tension across the belt width at ' + radLabel(R, role) + ': ' + lines.map(function (ln) {
+            'aria-label': 'Tension across the belt width at ' + radLabel(R, role) + ': ' + capRest(lines.map(function (ln) {
                 return lc1(ln.c.name) + ' outside edge ' + first(tpw(ln.vals[0])) + ' and inside edge ' + first(tpw(ln.vals[ln.vals.length - 1]));
-            }).join('; ') }, box);
+            })).join('. ') }, box);
 
         /* roll bands (alternate rolls shaded), grid and axes */
         var bands = [];
@@ -1938,7 +1940,7 @@
             var lab = el('text', { x: mid[0], y: mid[1] + (outer ? (close ? -12 : -7) : (close ? 24 : 19)), 'text-anchor': 'middle', 'class': 'calc-halo calc-dark' }, svg);
             lab.textContent = o.name + ' ' + o.text;
             if (outer) { outerLab = lab; }
-            var tip = o.name + ' radius ' + o.text + (drawn ? '\nCurve angle not entered; drawn turning 30°' :
+            var tip = o.name + ' radius ' + o.text + (drawn ? '\nCurve angle not entered. Drawn turning 30°' :
                 '\nCurve length ' + first(dist(o.R * phi)) + ' over ' + deg(th) + '\nChord ' + first(dist(2 * o.R * Math.sin(phi / 2))) +
                 (isFinite(last.plan.sp) ? '\nAbout ' + num(Math.floor(o.R * phi / last.plan.sp + 1e-9), 0) + ' idler sets' : ''));
             hoverOn(box, el('path', { d: d, fill: 'none', stroke: 'transparent', 'stroke-width': 14 }, svg), tip);
@@ -2095,9 +2097,9 @@
         var minY = Math.min.apply(null, leads().map(function (l) { return l[l.length - 1][1]; }));
         if (minY < 16) { top += 16 - minY; H += 16 - minY; }
         var svg = el('svg', { width: Wpx, height: H, viewBox: '0 0 ' + Wpx + ' ' + H, role: 'img',
-            'aria-label': 'Idler set to scale, ' + (mir ? 'left' : 'right') + '-hand curve, ' + bankWords(d.beta) + ', with the belt position in each load case: ' + belts.map(function (b) {
+            'aria-label': 'Idler set to scale, ' + (mir ? 'left' : 'right') + '-hand curve, ' + bankWords(d.beta) + ', with the belt position in each load case: ' + capRest(belts.map(function (b) {
                 return lc1(b.c.name) + ' ' + (isFinite(b.d) ? first(driftTxt(b.d)) : isNaN(b.d) ? 'not found' : 'runs off');
-            }).join('; ') }, box);
+            })).join('. ') }, box);
 
         /* frame base, level reference and banking angle */
         var b0 = S(base[0]), b1 = S(base[1]);

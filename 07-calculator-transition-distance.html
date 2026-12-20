@@ -188,7 +188,7 @@
 
             <h3 class="h5 calc-group">Transition</h3>
             <div class="calc-row">
-                <label for="ph">Pulley height<span class="calc-hint">Full trough keeps the belt line level through a loading zone; half trough shortens the transition</span></label>
+                <label for="ph">Pulley height<span class="calc-hint">Full trough keeps the belt line level through a loading zone. Half trough shortens the transition</span></label>
                 <select class="form-select" id="ph">
                     <option value="full" selected>Full trough, flush with the centre roll</option>
                     <option value="half">Half trough, raised half the trough depth</option>
@@ -240,7 +240,7 @@
                 </select>
             </div>
             <div class="calc-row">
-                <label for="E">Belt elastic modulus<span class="calc-hint">Per unit width; about 10 times the rated breaking strength for fabric belts</span></label>
+                <label for="E">Belt elastic modulus<span class="calc-hint">Per unit width. About 10 times the rated breaking strength for fabric belts</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="E" data-kind="kNm" min="0" step="any" value="100000">
                     <span class="input-group-text" data-unit="kNm">kN/m</span>
@@ -254,7 +254,7 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="TaT">Allowable starting and stopping tension (optional)<span class="calc-hint">Per unit width; leave blank to use the working value</span></label>
+                <label for="TaT">Allowable starting and stopping tension (optional)<span class="calc-hint">Per unit width. Leave blank to use the working value</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="TaT" data-kind="kNm" min="0" step="any" value="">
                     <span class="input-group-text" data-unit="kNm">kN/m</span>
@@ -307,7 +307,7 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="gap">Roll gap<span class="calc-hint">Typically 10 to 20 mm; negative for offset sets, where the rolls overlap</span></label>
+                <label for="gap">Roll gap<span class="calc-hint">Typically 10 to 20 mm. Negative for offset sets, where the rolls overlap</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="gap" data-kind="mm" step="any" value="10">
                     <span class="input-group-text" data-unit="mm">mm</span>
@@ -356,6 +356,9 @@
 
     <section id="results">
         <h2 class="border-top pt-4 mt-5">3. Results</h2>
+        <div class="alert alert-warning mt-3" role="note">
+            <p class="mb-0"><span class="fw-semibold">Transition idlers on the belt line.</span> The strain method assumes the transition idlers follow the belt's natural line, as set out here. Check belt bending over the roll junctions and the transition idler loads separately.</p>
+        </div>
         <div class="alert alert-danger" id="resultError" role="alert" hidden></div>
         <div id="resultBody">
             <figure class="mt-4 mb-4">
@@ -461,6 +464,8 @@
    intermediate sets; the gaps between sets are kept within the carrying idler spacing. */
 (function () {
     'use strict';
+    function capS(t) { return String(t).replace(/^((?:\s|<[^>]+>)*)([a-z])/, function (m, a, b) { return a + b.toUpperCase(); }); }   /* a sentence after a full stop */
+    function capRest(a) { return a.map(function (t, i) { return i ? capS(t) : t; }); }
 
     var RAD = Math.PI / 180;
 
@@ -654,11 +659,11 @@
         $('lroll-hint').textContent = 'Leave blank for ' + (arr === 'four' ? 'a typical' : 'the standard') + ' length' + (isFinite(lStd) ? ': ' + len(lStd) : '');
         $('lroll').placeholder = isFinite(lStd) ? first(len(lStd)).replace(/ (mm|in)$/, '') : '';
         var dStd = fin('W') && si.W > 0 ? stdDia(si.W) : NaN, pStd = fin('W') && si.W > 0 ? stdPulley(si.W) : NaN;
-        $('droll-hint').textContent = 'For the drawings only; leave blank for a typical diameter' + (isFinite(dStd) ? ': ' + len(dStd) : '');
+        $('droll-hint').textContent = 'For the drawings only. Leave blank for a typical diameter' + (isFinite(dStd) ? ': ' + len(dStd) : '');
         $('droll').placeholder = isFinite(dStd) ? first(len(dStd)).replace(/ (mm|in)$/, '') : '';
-        $('Dp-hint').textContent = 'For the drawing only; leave blank for a typical diameter' + (isFinite(pStd) ? ': ' + len(pStd) : '');
+        $('Dp-hint').textContent = 'For the drawing only. Leave blank for a typical diameter' + (isFinite(pStd) ? ': ' + len(pStd) : '');
         $('Dp').placeholder = isFinite(pStd) ? first(len(pStd)).replace(/ (mm|in)$/, '') : '';
-        $('Tmin-hint').textContent = 'Anywhere across the belt. Typically ' + tpw(4.4) + '; 0 for the zero tension limit';
+        $('Tmin-hint').textContent = 'Anywhere across the belt. Typically ' + tpw(4.4) + '. 0 for the zero tension limit';
 
         /* validation */
         var errs = [];
@@ -693,7 +698,7 @@
             var ep = ptAt(P, W / 2);
             edgeH = ep.y; edgeX = ep.x;
         }
-        $('lift-hint').textContent = 'Above the top of the centre roll; a third to a half of the trough depth is typical' +
+        $('lift-hint').textContent = 'Above the top of the centre roll. A third to a half of the trough depth is typical' +
             (isFinite(edgeH) ? ': ' + first(len(edgeH / 3)) + ' to ' + len(edgeH / 2) : '');
         if (isFinite(edgeH) && !(edgeH > 1e-6)) {
             errs.push('belt width or roll length (the belt lies on the centre roll only, with no trough)');
@@ -705,7 +710,7 @@
         }
         if (errs.length) {
             $('resultError').hidden = false;
-            $('resultError').textContent = 'Check these inputs: ' + errs.join('; ') + '.';
+            $('resultError').textContent = 'Check these inputs: ' + capRest(errs).join('. ') + '.';
             $('resultBody').hidden = true;
             $('barValue').textContent = 'Check the inputs';
             last = null;
@@ -866,7 +871,7 @@
             var v = k.key === 'edge' ? w.a.hc.t : w.a.lo, good = k.key === 'edge' ? w.a.okHi : w.a.okLo;
             return [first(tpw(v)) + ' ' + (good ? ok('OK') : bad('Fails')),
                 w.c.name + ': ' + (k.key === 'edge' ? (w.a.hc.edge ? 'edge' : 'highest inner') : 'lowest') + ' tension, at the ' + where(k.key === 'edge' ? w.a.hc.s : G.lo.s) +
-                '; the ' + (k.key === 'edge' ? 'limit is ' + first(tpw(w.a.hc.lim)) : 'lowest allowed is ' + first(tpw(Tmin)))];
+                '. The ' + (k.key === 'edge' ? 'limit is ' + first(tpw(w.a.hc.lim)) : 'lowest allowed is ' + first(tpw(Tmin)))];
         }
         $('checkHead').innerHTML = head(['Check', 'Required Length'].concat(hasNom ? ['At the Design Length'] : []));
         var ckRows = checks.map(function (k) {
@@ -874,7 +879,7 @@
             if (hasNom) { cells.push(atNominal(k)); }
             return rowN(k.name, cells, k === gov ? 'fw-semibold' : '', k.key === 'edge' ? 'Highest tension across the belt' : 'Lowest tension across the belt');
         });
-        var govHint = isFinite(gov.r) ? 'Set by ' + lc1(gov.name) + ' ' + whenCase(gov.c) + '; ' + num(roundUp(gov.r) / W, 1) + ' times the belt width' :
+        var govHint = isFinite(gov.r) ? 'Set by ' + lc1(gov.name) + ' ' + whenCase(gov.c) + '. ' + capS(num(roundUp(gov.r) / W, 1)) + ' times the belt width' :
             'The ' + lc1(gov.name) + ' check cannot be met';
         var gcells = [[lenText(gov.r), govHint]];
         if (hasNom) {
@@ -890,10 +895,10 @@
             'Highest Strain at the ' + roleText + ' Length']);
         $('caseBody').innerHTML = cases.map(function (c, i) {
             var eK = checks[0], sK = checks[1], a = isFinite(Ld) ? atLen(c, Ld) : null;
-            var cells = [[force(c.T), first(tpw(c.t)) + '; ' + pct(c.t / c.Ta * 100) + ' of the ' + allowName(c)],
+            var cells = [[force(c.T), first(tpw(c.t)) + '. ' + capS(pct(c.t / c.Ta * 100)) + ' of the ' + allowName(c)],
                 [lenText(eK.per[i]), eK.per[i] > 0 && isFinite(eK.per[i]) ? (allow > 0 ? 'Up to ' + first(tpw(c.hi)) + ' at the edges and ' + first(tpw(c.Ta)) + ' elsewhere' : 'Up to the ' + allowName(c) + ', ' + first(tpw(c.Ta))) : '', eK.c === c && gov === eK ? 'fw-semibold' : ''],
                 [lenText(sK.per[i]), sK.per[i] > 0 && isFinite(sK.per[i]) ? 'Down to ' + first(tpw(Tmin)) : '', sK.c === c && gov === sK ? 'fw-semibold' : ''],
-                a ? [strain(a.eps), 'At the ' + where(G.hi.s) + '; ' + strain(a.extra) + ' from the transition'] : ['–', 'No length is enough']];
+                a ? [strain(a.eps), 'At the ' + where(G.hi.s) + '. ' + capS(strain(a.extra)) + ' from the transition'] : ['–', 'No length is enough']];
             return rowN(c.name, cells, c === gov.c && isFinite(gov.r) ? 'table-primary' : '', c.desc);
         }).join('');
 
@@ -935,7 +940,7 @@
             it2.push(idRow('First troughing idler', Ld, fullAng, 0, edgeH, 'Fully troughed', ''));
             var tab9 = lamMax <= 20 + 1e-9 ? 'none for a ' + deg(lamMax) + ' trough' : 'at least ' + nMin + ' for a ' + deg(lamMax) + ' trough';
             var setsTxt = nSets === 0 ? 'None' : nSets + ' set' + (nSets > 1 ? 's' : '') + ', ' + first(dist(gapT)) + ' apart';
-            var tr = rowN('Transition idlers', [[setsTxt, 'Handbook Table 9: ' + tab9 + '; the gaps are within the ' + first(dist(spc)) + ' carrying idler spacing']]);
+            var tr = rowN('Transition idlers', [[setsTxt, 'Handbook Table 9: ' + tab9 + '. The gaps are within the ' + first(dist(spc)) + ' carrying idler spacing']]);
             it2.push(tr.replace('<td>', '<td colspan="' + (lift > 0 ? 4 : 3) + '">'));
         }
         $('idlerBody').innerHTML = it2.join('');
@@ -946,9 +951,9 @@
         $('tenBody').innerHTML = !isFinite(Ld) ? '<tr><td colspan="3" class="text-body-secondary">No length is enough, so there is no tension to show.</td></tr>' :
             cases.map(function (c) {
                 var a = atLen(c, Ld);
-                return rowN(c.name, [[first(tpw(a.hi)) + ' ' + (a.okHi ? ok('OK') : bad('Fails')), 'At the ' + where(G.hi.s) + '; ' + pct(a.hi / c.Ta * 100) + ' of the ' + allowName(c) +
-                    (!a.okHi && Math.abs(a.hc.s - G.hi.s) > 1e-9 ? '; the ' + where(a.hc.s) + ' carry ' + first(tpw(a.hc.t)) + ', over their limit of ' + first(tpw(a.hc.lim)) : '')],
-                    [first(tpw(a.lo)) + ' ' + (a.okLo ? ok('OK') : bad('Fails')), 'At the ' + where(G.lo.s) + '; the lowest allowed is ' + first(tpw(Tmin))]]);
+                return rowN(c.name, [[first(tpw(a.hi)) + ' ' + (a.okHi ? ok('OK') : bad('Fails')), 'At the ' + where(G.hi.s) + '. ' + capS(pct(a.hi / c.Ta * 100)) + ' of the ' + allowName(c) +
+                    (!a.okHi && Math.abs(a.hc.s - G.hi.s) > 1e-9 ? '. The ' + where(a.hc.s) + ' carry ' + first(tpw(a.hc.t)) + ', over their limit of ' + first(tpw(a.hc.lim)) : '')],
+                    [first(tpw(a.lo)) + ' ' + (a.okLo ? ok('OK') : bad('Fails')), 'At the ' + where(G.lo.s) + '. The lowest allowed is ' + first(tpw(Tmin))]]);
             }).join('');
 
         /* ── Pulley height comparison ── */
@@ -970,8 +975,8 @@
         $('cmpBody').innerHTML = opts.map(function (o) {
             var s = Math.abs(o.h - lift) < 1e-12 ? main : solve(o.h), chosen = o.key === ph;
             return rowN(o.name, [[len(o.h), o.note],
-                [lenText(s.gov.r), isFinite(s.gov.r) ? (s.gov.r > 0 ? cap1(lc1(s.gov.name)) + ' ' + whenCase(s.gov.c) + '; ' + num(roundUp(s.gov.r) / W, 1) + ' times the belt width' : '') : 'The ' + lc1(s.gov.name) + ' check cannot be met'],
-                isFinite(o.t8) ? [dist(o.t8), num(o.t8 / W, 1) + ' times the belt width; ' + t8Hint] :
+                [lenText(s.gov.r), isFinite(s.gov.r) ? (s.gov.r > 0 ? cap1(lc1(s.gov.name)) + ' ' + whenCase(s.gov.c) + '. ' + capS(num(roundUp(s.gov.r) / W, 1)) + ' times the belt width' : '') : 'The ' + lc1(s.gov.name) + ' check cannot be met'],
+                isFinite(o.t8) ? [dist(o.t8), num(o.t8 / W, 1) + ' times the belt width. ' + capS(t8Hint)] :
                     [o.key === 'full' || o.key === 'half' ? '–' : '', o.key === 'full' || o.key === 'half' ? 'Table 8 covers 20 to 45° troughs' : '']],
                 chosen ? 'table-primary fw-semibold' : '', chosen ? 'Entered' : '');
         }).join('');
@@ -981,20 +986,20 @@
         info.push(row('Idler set', ARR_NAME[arr] + ', ' + (multiRoll ? deg(lamIn) + ' and ' : '') + deg(lam) + ', ' + first(len(l)) + ' rolls', '',
             fin('lroll') ? 'Entered roll length' : (arr === 'four' ? 'Typical' : 'Standard') + ' roll length for this belt width'));
         info.push(row('Trough depth', len(edgeH), '', 'Height of the belt edge above the belt centre on the troughing idlers'));
-        info.push(row('Troughed belt width', len(2 * edgeX), '', 'In plan on the troughing idlers; ' + first(len(W)) + ' flat on the pulley'));
+        info.push(row('Troughed belt width', len(2 * edgeX), '', 'In plan on the troughing idlers. ' + capS(first(len(W))) + ' flat on the pulley'));
         info.push(row('Pulley lift', len(lift), '', lift === 0 ? 'Flush with the top of the centre roll' : num(lift / edgeH * 100, 0) + '% of the trough depth, above the top of the centre roll'));
         if (isFinite(Ld)) {
             var pe = Math.sqrt(Ld * Ld + Dat(G, half)), pc = Math.sqrt(Ld * Ld + Dat(G, 0));
             info.push(row('Belt edge path longer than the centre path', len(pe - pc), '', 'Over the ' + lc1(roleText) + ' ' + first(dist(Ld)) + ' length'));
             info.push(row('Extra strain from the transition', strain(dl(G.hi.D, Ld) - meanD(G, Ld)) + ' and ' + strain(dl(G.lo.D, Ld) - meanD(G, Ld)), '',
-                'At the ' + where(G.hi.s) + ' and the ' + where(G.lo.s) + ', against the belt\'s mean strain; ' +
-                first(tpw(E * (dl(G.hi.D, Ld) - meanD(G, Ld)))) + ' and ' + first(tpw(E * (dl(G.lo.D, Ld) - meanD(G, Ld)))) + ' of tension'));
+                'At the ' + where(G.hi.s) + ' and the ' + where(G.lo.s) + ', against the belt\'s mean strain. ' +
+                capS(first(tpw(E * (dl(G.hi.D, Ld) - meanD(G, Ld))))) + ' and ' + first(tpw(E * (dl(G.lo.D, Ld) - meanD(G, Ld)))) + ' of tension'));
         }
         info.push(row('Running tension', pct(ratio * 100) + ' of the allowable working tension', '', 'The higher running tension, ' + first(tpw(Math.max(si.TrF, si.TrE) / W))));
         info.push(row('Pulley diameter', len(Dp), '', fin('Dp') ? 'Entered, for the drawing' : 'Typical for this belt width, for the drawing only'));
         info.push(row('Allowable working tension', tpw(Ta), '', 'When running'));
         if (fin('TaT')) { info.push(row('Allowable starting and stopping tension', tpw(TaT))); }
-        if (allow > 0) { info.push(row('Allowable edge tension', tpw(Ta * edgeF) + (fin('TaT') ? '; ' + first(tpw(TaT * edgeF)) : ''), '', num(allow, allow % 1 ? 1 : 0) + '% above the allowable tension' + (fin('TaT') ? '; running, then starting and stopping' : ''))); }
+        if (allow > 0) { info.push(row('Allowable edge tension', tpw(Ta * edgeF) + (fin('TaT') ? '. ' + capS(first(tpw(TaT * edgeF))) : ''), '', num(allow, allow % 1 ? 1 : 0) + '% above the allowable tension' + (fin('TaT') ? '. Running, then starting and stopping' : ''))); }
         $('infoBody').innerHTML = info.join('');
 
         /* ── Warnings ── */
@@ -1320,9 +1325,9 @@
         function X(s) { return left + (s + half) / W * pw; }
         function Y(v) { return top + ph - (fromSI('kNm', v) - dBot) / (dTop - dBot) * ph; }
         var svg = el('svg', { width: Wpx, height: H, viewBox: '0 0 ' + Wpx + ' ' + H, role: 'img',
-            'aria-label': 'Tension across the belt width at ' + lenLabel() + ': ' + lines.map(function (ln) {
+            'aria-label': 'Tension across the belt width at ' + lenLabel() + ': ' + capRest(lines.map(function (ln) {
                 return lc1(ln.c.name) + ' edge ' + first(tpw(ln.vals[0])) + ' and centre ' + first(tpw(d.tAt(G, ln.c, L, 0)));
-            }).join('; ') }, box);
+            })).join('. ') }, box);
         /* roll bands (alternate rolls shaded), grid and axes */
         var bands = [], P = d.P;
         for (var i = 0; i < sg2.length - 1; i++) {                /* a level centre roll spans the belt centre; other rolls lie on one side */

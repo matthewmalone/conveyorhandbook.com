@@ -353,7 +353,7 @@
     <section id="results">
         <h2 class="border-top pt-4 mt-5">3. Results</h2>
         <div class="alert alert-warning mt-3" role="note">
-            <p class="mb-0"><span class="fw-semibold">Check with the supplier.</span> Belt data varies between manufacturers; these results are a guide only.</p>
+            <p class="mb-0"><span class="fw-semibold">Check with the supplier.</span> Belt data varies between manufacturers. These results are a guide only.</p>
         </div>
         <div class="alert alert-danger" id="resultError" role="alert" hidden></div>
         <div id="resultBody">
@@ -457,6 +457,8 @@
    maximum belt tension over the rated working tension. */
 (function () {
     'use strict';
+    function capS(t) { return String(t).replace(/^((?:\s|<[^>]+>)*)([a-z])/, function (m, a, b) { return a + b.toUpperCase(); }); }   /* a sentence after a full stop */
+    function capRest(a) { return a.map(function (t, i) { return i ? capS(t) : t; }); }
 
     var PIW = 5.710147, KGF = 1.019716;
     /* Plain weave fabric classes with their ply counts */
@@ -471,17 +473,17 @@
     var CARC_SWC = [[630, 7.8, 4.6], [800, 9.5, 5.8], [1000, 11.1, 6.9], [1250, 11.7, 7.4], [1600, 13.3, 8.6], [1800, 14.5, 9.6], [2000, 16.0, 10.8], [2500, 18.5, 12.5]];
     /* What each carcass is: warp and weft, and its use */
     var CARC_USE = {
-        ep: 'Polyester warp, nylon weft; the standard construction, with low stretch, good impact resistance and fastener holding',
-        cf: "Polyester warp, nylon weft; the interlocking crow's foot weave resists rips and tears, for heavy duty and large lumps",
-        dw: 'Polyester warp, nylon weft; each ply is a two-layer interlocked weave, for high-abuse duty and fastener holding',
-        nn: 'Nylon warp and weft; high stretch, used for flexibility, a low modulus or high pH resistance',
-        ee: 'Polyester warp and weft; for high acid resistance, but stiffer across the belt than EP',
-        cc: 'Cotton warp and weft; low strength, for plasterboard and hot pellets; absorbs moisture and can mildew',
-        wp: 'Polyester or nylon warp held straight, nylon weft; high impact and rip resistance, low stretch',
-        ar: 'Aramid warp, nylon weft; low stretch, high strength and low mass, non-magnetic and corrosion resistant',
-        sw: 'Nylon or polyester and cotton, woven as one and PVC impregnated; cannot delaminate, fire resistant and anti-static',
-        pvg: 'Solid woven PVC carcass with nitrile rubber covers; more drive friction and abrasion resistance than PVC covers',
-        st: 'Steel wire ropes in rubber; the least stretch and the highest ratings, vulcanised splices only'
+        ep: 'Polyester warp, nylon weft. The standard construction, with low stretch, good impact resistance and fastener holding',
+        cf: "Polyester warp, nylon weft. The interlocking crow's foot weave resists rips and tears, for heavy duty and large lumps",
+        dw: 'Polyester warp, nylon weft. Each ply is a two-layer interlocked weave, for high-abuse duty and fastener holding',
+        nn: 'Nylon warp and weft. High stretch, used for flexibility, a low modulus or high pH resistance',
+        ee: 'Polyester warp and weft. For high acid resistance, but stiffer across the belt than EP',
+        cc: 'Cotton warp and weft. Low strength, for plasterboard and hot pellets. Absorbs moisture and can mildew',
+        wp: 'Polyester or nylon warp held straight, nylon weft. High impact and rip resistance, low stretch',
+        ar: 'Aramid warp, nylon weft. Low stretch, high strength and low mass, non-magnetic and corrosion resistant',
+        sw: 'Nylon or polyester and cotton, woven as one and PVC impregnated. Cannot delaminate, fire resistant and anti-static',
+        pvg: 'Solid woven PVC carcass with nitrile rubber covers. More drive friction and abrasion resistance than PVC covers',
+        st: 'Steel wire ropes in rubber. The least stretch and the highest ratings, vulcanised splices only'
     };
     /* Short grade names for the belt specification line */
     var SPEC_GRADE = ['low rolling resistance', 'Grade A (DIN W)', 'Grade N (DIN Y)', 'Grade M (DIN X)', 'cold weather', 'heat resistant', 'heat resistant (chlorobutyl)',
@@ -560,21 +562,21 @@
        service temperature [metric, imperial] and use */
     var NA = '–';
     var GRADE = [
-        [NA, NA, NA, NA, 'Lower than the standard grades; manufacturer value', ['Cold-weather versions to minus 40 deg C', 'Cold-weather versions to minus 40 deg F'], 'A manufacturer compound, mainly for the bottom cover of long horizontal conveyors'],
-        ['AS 1332 Grade A (SAR)', 'ISO 10247 Category D', 'DIN 22102 Grade W', 'No direct equivalent', '70 mm3 (Grade A), 90 mm3 (DIN W)', [-30, 70], 'Fine, sharp, sliding-abrasive material such as iron ore fines; not for heavy impact'],
+        [NA, NA, NA, NA, 'Lower than the standard grades. Manufacturer value', ['Cold-weather versions to minus 40 deg C', 'Cold-weather versions to minus 40 deg F'], 'A manufacturer compound, mainly for the bottom cover of long horizontal conveyors'],
+        ['AS 1332 Grade A (SAR)', 'ISO 10247 Category D', 'DIN 22102 Grade W', 'No direct equivalent', '70 mm3 (Grade A), 90 mm3 (DIN W)', [-30, 70], 'Fine, sharp, sliding-abrasive material such as iron ore fines. Not for heavy impact'],
         ['AS 1332 Grade N', 'ISO 10247 Category L', 'DIN 22102 Grade Y', 'RMA Grade II', '200 mm3 (Grade N), 150 mm3 (DIN Y)', [-30, 70], 'General service: coal, sand and gravel'],
         ['AS 1332 Grade M', 'ISO 10247 Category H', 'DIN 22102 Grade X', 'RMA Grade I', '125 mm3 (Grade M), 120 mm3 (DIN X)', [-30, 70], 'Impact, cut and gouge: ROM rock, primary crusher discharge, large sharp lumps'],
-        [NA, NA, NA, NA, 'To the abrasion grade specified', ['State the lowest service temperature', 'State the lowest service temperature'], 'No separate grade; specify the abrasion grade and the lowest service temperature'],
+        [NA, NA, NA, NA, 'To the abrasion grade specified', ['State the lowest service temperature', 'State the lowest service temperature'], 'No separate grade. Specify the abrasion grade and the lowest service temperature'],
         [NA, 'ISO 4195 Class 1, 2 or 3: aged at 100, 125 or 150 deg C [212, 257 or 302 deg F]', NA, NA, '200 mm3, typical', ['Continuous to 125 deg C (SBR), or 170 to 210 deg C (EPDM)', 'Continuous to 257 deg F (SBR), or 338 to 410 deg F (EPDM)'],
             'The heat class is an ageing test, not the material temperature'],
-        [NA, 'ISO 4195 Class 3: aged at 150 deg C [302 deg F]', NA, NA, 'Fair; manufacturer value', ['Continuous to 200 deg C, peaks to 250 deg C', 'Continuous to 392 deg F, peaks to 482 deg F'], 'Extreme heat; resists cracking and oxidation'],
+        [NA, 'ISO 4195 Class 3: aged at 150 deg C [302 deg F]', NA, NA, 'Fair. Manufacturer value', ['Continuous to 200 deg C, peaks to 250 deg C', 'Continuous to 392 deg F, peaks to 482 deg F'], 'Extreme heat. Resists cracking and oxidation'],
         [NA, NA, NA, NA, '150 mm3, typical', [-10, 125], 'SOR (super oil resistant): mineral oils, treated coal, petroleum coke'],
-        [NA, NA, NA, NA, 'Manufacturer value', [-10, 110], 'MOR (moderate oil resistant): vegetable and animal oils, terpenes in woodchips; also flame resistant'],
+        [NA, NA, NA, NA, 'Manufacturer value', [-10, 110], 'MOR (moderate oil resistant): vegetable and animal oils, terpenes in woodchips. Also flame resistant'],
         ['AS 1332 Grade F, with Grade E where static conducting', 'ISO 340 flame test', 'DIN 22102 Grade K', 'MSHA 2G', '200 mm3 (DIN K)',
-            ['minus 10 to 110 deg C (CR base); minus 30 to 70 deg C (SBR base)', '14 to 230 deg F (CR base); minus 22 to 158 deg F (SBR base)'], 'Fire retardant, above ground; a fire-rated compound alone does not make a fire-rated belt'],
+            ['minus 10 to 110 deg C (CR base). Minus 30 to 70 deg C (SBR base)', '14 to 230 deg F (CR base). Minus 22 to 158 deg F (SBR base)'], 'Fire retardant, above ground. A fire-rated compound alone does not make a fire-rated belt'],
         ['AS 1332 Grade S, with AS 4606 certification', NA, 'DIN 22102 Grade K, with EN 14973 certification', 'MSHA Part 14 approval', '250 mm3 (Grade S)',
-            ['minus 10 to 110 deg C (CR); minus 15 to 70 deg C (PVC)', '14 to 230 deg F (CR); 5 to 158 deg F (PVC)'], 'FRAS, underground: the whole belt is certified, and AS 4606, EN 14973 and MSHA Part 14 do not recognise each other'],
-        [NA, NA, NA, NA, 'Manufacturer value', [NA, NA], 'A manufacturer construction; no standard grade']
+            ['minus 10 to 110 deg C (CR). Minus 15 to 70 deg C (PVC)', '14 to 230 deg F (CR). 5 to 158 deg F (PVC)'], 'FRAS, underground: the whole belt is certified, and AS 4606, EN 14973 and MSHA Part 14 do not recognise each other'],
+        [NA, NA, NA, NA, 'Manufacturer value', [NA, NA], 'A manufacturer construction. No standard grade']
     ];
 
     /* ── Units: the displayed value is the stored value times f[sys] ── */
@@ -809,16 +811,16 @@
         var abr = $('abr').value, hasDuty = abr !== 'none';
         show('duty', hasDuty);
         show('brk', hasDuty && c === 'st');
-        var V = { ult: ['Breaking strength', 'kN/m', 'Also N/mm; for example 630 for EP 630 or 2,000 for ST 2000'], ultpiw: ['Breaking strength', 'PIW', 'Pounds-force per inch of width'],
+        var V = { ult: ['Breaking strength', 'kN/m', 'Also N/mm. For example 630 for EP 630 or 2,000 for ST 2000'], ultpiw: ['Breaking strength', 'PIW', 'Pounds-force per inch of width'],
             kgf: ['Breaking strength', 'kgf/cm', 'As in older JIS and DIN ratings'], wkn: ['Working tension', 'kN/m', 'At the safety factor below'],
-            wpiw: ['Working tension', 'PIW', 'At the safety factor below; the North American rating'],
-            wply: ['Working tension per ply', 'PIW', 'At the safety factor below; the older CEMA rating, times the number of plies'] }[basis];
+            wpiw: ['Working tension', 'PIW', 'At the safety factor below. The North American rating'],
+            wply: ['Working tension per ply', 'PIW', 'At the safety factor below. The older CEMA rating, times the number of plies'] }[basis];
         $('basis').querySelector('option[value="wply"]').disabled = !fab;
         if (V) { $('val-label').textContent = V[0]; $('val-unit').textContent = V[1]; $('val-hint').textContent = V[2]; }
-        $('sf-hint').textContent = c === 'st' ? '6.7 with direct-on-line starting; 5.5 or 4.5 only with controlled starting and a dynamic analysis' :
-            c === 'ar' ? '10 by the fabric convention; aramid ratings vary, so check with the supplier' : '10 for fabric and solid woven belts';
-        $('B-hint').textContent = need ? 'Needed for the class' : 'Optional; gives the totals and width checks';
-        $('T-hint').textContent = need ? 'The highest steady tension in the belt' : 'Optional; the highest steady tension, checked against the allowable';
+        $('sf-hint').textContent = c === 'st' ? '6.7 with direct-on-line starting. 5.5 or 4.5 only with controlled starting and a dynamic analysis' :
+            c === 'ar' ? '10 by the fabric convention. Aramid ratings vary, so check with the supplier' : '10 for fabric and solid woven belts';
+        $('B-hint').textContent = need ? 'Needed for the class' : 'Optional. Gives the totals and width checks';
+        $('T-hint').textContent = need ? 'The highest steady tension in the belt' : 'Optional. The highest steady tension, checked against the allowable';
         $('cond-hint').textContent = 'Lowers the allowable working tension and sets the allowable peak';
 
         /* validation */
@@ -840,7 +842,7 @@
         if (!coverAuto.cb) { req('cb', fin('cb') && si.cb >= 0, 'bottom cover'); }
         if (errs.length) {
             $('resultError').hidden = false;
-            $('resultError').textContent = 'Check these inputs: ' + errs.join('; ') + '.';
+            $('resultError').textContent = 'Check these inputs: ' + capRest(errs).join('. ') + '.';
             $('resultBody').hidden = true;
             $('barValue').textContent = 'Check the inputs';
             last = null;
@@ -866,7 +868,7 @@
         var Wr = ult / sf, Wa = Wr * fSp * fCo, Wp = Wa * peakF;
         var spl = fab && $('splice').value === 'vulc' && c !== 'wp' && c !== 'ar' && plies >= 2 ? ult * (plies - 1) / plies : NaN;   /* stepped splice estimate */
         var weak = isFinite(spl) ? spl : ult, weakName = isFinite(spl) ? 'stepped splice strength' : 'breaking strength';
-        function overWeak(x) { return x >= weak * (1 - 1e-9) ? '; ' + bad('reaches the ' + weakName) : ''; }
+        function overWeak(x) { return x >= weak * (1 - 1e-9) ? '. ' + capS(bad('reaches the ' + weakName)) : ''; }
         var tpw = T / B, hasT = isFinite(tpw), hasB = isFinite(B);
         var designation;
         var dUlt = cls ? cls[0] : ult;                            /* a matched class is named by its own strength */
@@ -874,7 +876,7 @@
         else if (isSW(c)) { designation = cls ? className(c, cls) : num(ult, 0) + ' kN/m solid woven' + (c === 'pvg' ? ' PVG' : ''); }
         else { designation = 'ST ' + dn(dUlt); }
         var stdText = need ? (above ? bad('Above the largest ' + F.name + ' class') : 'Next standard class above the ' + first(kNm(reqUlt)) + ' needed') :
-            cls ? (Math.abs(cls[0] - ult) > 1e-6 * ult ? 'Standard class, within 0.5% of the ' + first(kNm(cls[0])) + ' rating' : 'Standard class') : nxt ? 'Not a standard class; next up ' + className(c, nxt) : bad('Above the largest ' + F.name + ' class');
+            cls ? (Math.abs(cls[0] - ult) > 1e-6 * ult ? 'Standard class, within 0.5% of the ' + first(kNm(cls[0])) + ' rating' : 'Standard class') : nxt ? 'Not a standard class. Next up ' + className(c, nxt) : bad('Above the largest ' + F.name + ' class');
 
         /* ── Equivalent ratings ── */
         var eb = [];
@@ -886,20 +888,20 @@
         var hasPF = isPlied(c) && c !== 'cc', fc = fabCode(c), plyFab = hasPF ? PLY_FAB.filter(function (f) { return plies * f >= 0.93 * dUlt - 1e-9; })[0] : 0;
         if (hasPF) {
             eb.push(rowN('Ply fabric', [[plyFab ? fc + ' ' + plyFab : bad('Above ' + fc + ' 630'), plyFab ? plies + (plies === 1 ? ' ply' : ' plies') + ' of ' + fc + ' ' + plyFab + ' fabric, nominal' :
-                'Each ply needs more than the largest fabric, ' + fc + ' 630; use more plies']]));
+                'Each ply needs more than the largest fabric, ' + fc + ' 630. Use more plies']]));
         }
-        if (fab) { eb.push(rowN('Cross-direction (weft) strength', [[kNmR(0.1 * ult, 0.25 * ult), 'Typically 10% to 25% of the warp; specify a high-weft carcass for heavy sharp lumps, or fasteners at high tension']])); }
+        if (fab) { eb.push(rowN('Cross-direction (weft) strength', [[kNmR(0.1 * ult, 0.25 * ult), 'Typically 10% to 25% of the warp. Specify a high-weft carcass for heavy sharp lumps, or fasteners at high tension']])); }
         if (isSW(c) && nxt) { var swr = SW.filter(function (r) { return r[0] === nxt[1]; })[0]; eb.push(rowN('Cross-direction (weft) strength', [[kNm(swr[3]), 'Of ' + className(c, nxt) + ', ' + pct(swr[3] / swr[2] * 100) + ' of the warp']])); }
-        if (c === 'st') { eb.push(rowN('Cross-direction strength', [['None', 'A standard belt has no weft; transverse breakers add rip protection']])); }
-        eb.push(rowN('Working tension', [[kNm(Wr), 'At ' + ratio(sf) + '; ' + pct(100 / sf) + ' of the breaking strength']], 'table-primary fw-semibold'));
-        if (fab) { eb.push(rowN('North American rating', [[plies + '-ply ' + sig(ult / 10 * PIW) + ' PIW, ' + sig(ult / 10 * PIW / plies) + ' PIW per ply', 'Working tension at the 10:1 convention; the older CEMA rating is per ply']])); }
+        if (c === 'st') { eb.push(rowN('Cross-direction strength', [['None', 'A standard belt has no weft. Transverse breakers add rip protection']])); }
+        eb.push(rowN('Working tension', [[kNm(Wr), 'At ' + ratio(sf) + '. ' + capS(pct(100 / sf)) + ' of the breaking strength']], 'table-primary fw-semibold'));
+        if (fab) { eb.push(rowN('North American rating', [[plies + '-ply ' + sig(ult / 10 * PIW) + ' PIW, ' + sig(ult / 10 * PIW / plies) + ' PIW per ply', 'Working tension at the 10:1 convention. The older CEMA rating is per ply']])); }
         if (c === 'st') { eb.push(rowN('Working tension at 6.7, 5.5 and 4.5:1', [[pair(sig(ult / 6.7) + ', ' + sig(ult / 5.5) + ' and ' + sig(ult / 4.5) + ' kN/m', sig(ult / 6.7 * PIW) + ', ' + sig(ult / 5.5 * PIW) + ' and ' + sig(ult / 4.5 * PIW) + ' PIW'), 'Direct-on-line starting, then controlled starting']])); }
         var eqs = [];
         ['ep', 'sw', 'st'].forEach(function (x) {
             if (x === c || x === 'sw' && c === 'pvg') { return; }
             var r2 = nextClass(x, Wr * FAM[x].sf);
             eqs.push({ fam: x, need: Wr * FAM[x].sf, cls: r2 });
-            eb.push(rowN(cap1(FAM[x].name) + ' equivalent', [[r2 ? className(x, r2) : bad('Above the largest class'), 'Same working tension at ' + ratio(FAM[x].sf) + '; needs ' + first(kNm(Wr * FAM[x].sf)) + ' breaking strength']]));
+            eb.push(rowN(cap1(FAM[x].name) + ' equivalent', [[r2 ? className(x, r2) : bad('Above the largest class'), 'Same working tension at ' + ratio(FAM[x].sf) + '. Needs ' + first(kNm(Wr * FAM[x].sf)) + ' breaking strength']]));
         });
         $('eqBody').innerHTML = eb.join('');
 
@@ -913,15 +915,15 @@
         wRow('Allowable working tension', Wa, 'For the steady running tension' + overWeak(Wa), 'table-primary fw-semibold');
         if (c !== 'st') { wRow('Allowable peak tension', Wp, pct(peakF * 100) + ' of the allowable, on starting or braking' + overWeak(Wp), 'fw-semibold'); }
         if ((c === 'wp' || c === 'ar') && $('splice').value === 'vulc') {
-            wb.push(rowN('Splice strength', [['–', "Finger splice to the supplier's design; a stepped splice can fall below 50%"], ['', '']]));
+            wb.push(rowN('Splice strength', [['–', "Finger splice to the supplier's design. A stepped splice can fall below 50%"], ['', '']]));
         } else if (fab && $('splice').value === 'vulc') {
-            if (plies >= 2) { wRow('Stepped splice strength', ult * (plies - 1) / plies, pct((plies - 1) / plies * 100) + ' of the belt; ' + ratio(sf * (plies - 1) / plies) + ' at the working tension'); }
+            if (plies >= 2) { wRow('Stepped splice strength', ult * (plies - 1) / plies, pct((plies - 1) / plies * 100) + ' of the belt. ' + capS(ratio(sf * (plies - 1) / plies)) + ' at the working tension'); }
             else { wb.push(rowN('Stepped splice strength', [['–', 'A single-ply belt needs a finger splice'], ['', '']])); }
         }
         if (hasT && hasB) {
             var ut = tpw / Wa;
-            wb.push(rowN('Maximum belt tension', [[kNm(tpw), pct(ut * 100) + ' of the allowable' + (ut > 1 + 1e-9 ? '; ' + bad('above it') : '') +
-                (tpw >= weak * (1 - 1e-9) ? '; ' + bad('at or above the ' + weakName) : '')], [kN(T), 'Entered']], 'fw-semibold'));
+            wb.push(rowN('Maximum belt tension', [[kNm(tpw), pct(ut * 100) + ' of the allowable' + (ut > 1 + 1e-9 ? '. ' + capS(bad('above it')) : '') +
+                (tpw >= weak * (1 - 1e-9) ? '. ' + capS(bad('at or above the ' + weakName)) : '')], [kN(T), 'Entered']], 'fw-semibold'));
             wb.push(rowN('Safety factor at this tension', [[ratio(ult / tpw), 'Breaking strength over the belt tension'], ['', '']]));
         }
         if (isFinite(T) && !hasB) {
@@ -936,20 +938,20 @@
         $('pulCap').textContent = 'Minimum Pulley Diameters' + (pr ? ' for ' + (isSW(c) ? 'a ' + prName + ' Solid Woven Belt' : epUse ? designation + ', from ' + prName : prName + (c === 'cf' ? " Crow's Foot" : c === 'dw' ? ' Double Weave' : '')) : '');
         if (!PUL[c]) {
             $('pulHead').innerHTML = '<tr><th scope="col">Item</th><th scope="col">Value</th></tr>';
-            pb.push('<tr><td colspan="2" class="text-body-secondary">Not tabulated for ' + F.name + ' belts; the supplier gives them. Use parallel face pulleys.</td></tr>');
+            pb.push('<tr><td colspan="2" class="text-body-secondary">Not tabulated for ' + F.name + ' belts. The supplier gives them. Use parallel face pulleys.</td></tr>');
         } else if (!pr) {
             $('pulHead').innerHTML = '<tr><th scope="col">Item</th><th scope="col">Value</th></tr>';
             pb.push('<tr><td colspan="2" class="text-body-secondary">' + (fab && plies > 5 ? 'Tabulated up to 5 plies and ' : 'Tabulated up to ') + first(kNm(PUL[c][PUL[c].length - 1][0])) + ' for this carcass.</td></tr>');
         } else if (isSW(c)) {
             $('pulHead').innerHTML = '<tr><th scope="col">Tension Ratio</th><th scope="col">Type A, Head and Drive</th><th scope="col">Type B, Tail and Take-Up</th></tr>';
-            pb.push(rowN('All', [[pul(pr[2][0]), ''], [pul(pr[2][1]), '']], 'fw-semibold', [exact ? '' : 'From the next tabulated rating',
-                c === 'pvg' ? 'for PVC covers; rubber covers stiffen the belt, so allow larger' : ''].filter(Boolean).join('; ').replace(/^f/, 'F')));
+            pb.push(rowN('All', [[pul(pr[2][0]), ''], [pul(pr[2][1]), '']], 'fw-semibold', capRest([exact ? '' : 'From the next tabulated rating',
+                c === 'pvg' ? 'for PVC covers. Rubber covers stiffen the belt, so allow larger' : ''].filter(Boolean)).join('. ').replace(/^f/, 'F')));
         } else {
             $('pulHead').innerHTML = '<tr><th scope="col">Tension Ratio</th><th scope="col">Type A, High Tension</th><th scope="col">Type B, Low Tension</th><th scope="col">Type C, Snub and Bend</th></tr>';
             ['Above 60%', '30% to 60%', 'Below 30%'].forEach(function (lab, k) {
                 var on = k === band;
                 pb.push(rowN(lab, [[pul(pr[2][3 * k]), ''], [pul(pr[2][3 * k + 1]), ''], [pul(pr[2][3 * k + 2]), '']], on ? 'table-primary fw-semibold' : '',
-                    on ? 'This belt, at ' + pct(tpw / Wr * 100) : k === 0 && epUse ? 'The EP values; conservative for nylon and cotton' : k === 0 && !exact ? 'From ' + prName + ', the nearest tabulated class above' : ''));
+                    on ? 'This belt, at ' + pct(tpw / Wr * 100) : k === 0 && epUse ? 'The EP values. Conservative for nylon and cotton' : k === 0 && !exact ? 'From ' + prName + ', the nearest tabulated class above' : ''));
             });
         }
         $('pulBody').innerHTML = pb.join('');
@@ -970,7 +972,7 @@
                 si[id] = ac[k];
                 if (document.activeElement !== $(id)) { display($(id)); }  /* not while the box is being typed in */
             }
-            $(id + '-hint').textContent = coverAuto[id] ? ac[k + 2] + '; type over to change' : 'Entered; clear it to return to ' + first(cov(ac[k]));
+            $(id + '-hint').textContent = coverAuto[id] ? ac[k + 2] + '. Type over to change' : 'Entered. Clear it to return to ' + first(cov(ac[k]));
         });
         var cb = [], comp = COMP[parseInt($('comp').value, 10)], ctop = si.ct, cbot = si.cb, hasCov = isFinite(ctop) && isFinite(cbot);
         var cm = NaN, ctk = NaN, tm = NaN, ttk = NaN, note = '';
@@ -980,15 +982,15 @@
             var wIso = ISO251.filter(function (x) { return Math.abs(x - Bmm) < 0.5; })[0], wImp = CEMA.filter(function (x) { return Math.abs(x * 25 - Bmm) < 0.5 || Math.abs(x - Bin) < 0.05; })[0];
             var wLo = ISO251.filter(function (x) { return x < Bmm; }).pop(), wHi = ISO251.filter(function (x) { return x > Bmm; })[0];
             var wText = wIso ? 'ISO 251 standard width' + (wImp ? ', and the ' + wImp + ' in imperial width' : '') :
-                (wImp ? wImp + ' in imperial width; not an ISO 251 width' : 'Not a standard width') +
-                (wLo && wHi ? '; nearest ISO 251 widths ' + first(mm(wLo / 1000)) + ' and ' + first(mm(wHi / 1000)) : '; nearest ISO 251 width ' + first(mm((wLo || wHi) / 1000)));
-            cb.push(rowN('Belt width', [[mm(B), wText + '; tolerance plus or minus ' + first(pair(num(wTol, Math.abs(wTol - Math.round(wTol)) < 0.05 ? 0 : 1) + ' mm', num(wTol / 25.4, 2) + ' in'))]]));
+                (wImp ? wImp + ' in imperial width. Not an ISO 251 width' : 'Not a standard width') +
+                (wLo && wHi ? '. Nearest ISO 251 widths ' + first(mm(wLo / 1000)) + ' and ' + first(mm(wHi / 1000)) : '. Nearest ISO 251 width ' + first(mm((wLo || wHi) / 1000)));
+            cb.push(rowN('Belt width', [[mm(B), wText + '. Tolerance plus or minus ' + first(pair(num(wTol, Math.abs(wTol - Math.round(wTol)) < 0.05 ? 0 : 1) + ' mm', num(wTol / 25.4, 2) + ' in'))]]));
         }
         var specGrade = c === 'sw' ? 'PVC covers' : SPEC_GRADE[parseInt($('comp').value, 10)];
         function cv(x) { return sys === 'met' ? String(Number(x.toFixed(1))) : String(Number((x / 25.4).toFixed(3))); }
         if (hasCov) {
             cb.unshift(rowN('Belt specification', [[(hasB ? first(mm(B)) + ' ' : '') + designation + ', ' + cv(ctop) + ' + ' + cv(cbot) + (sys === 'met' ? ' mm' : ' in') + ', ' + specGrade +
-                (c === 'st' && hasDuty && $('brk').value === 'yes' ? ', transverse breakers' : ''), 'For the supplier enquiry' + (hasB ? '' : '; enter the belt width to complete it')]], 'table-primary fw-semibold'));
+                (c === 'st' && hasDuty && $('brk').value === 'yes' ? ', transverse breakers' : ''), 'For the supplier enquiry' + (hasB ? '' : '. Enter the belt width to complete it')]], 'table-primary fw-semibold'));
         }
         if (c === 'sw') {
             var sr = nxt ? SW.filter(function (r) { return r[0] === nxt[1]; })[0] : SW[SW.length - 1];
@@ -1000,7 +1002,7 @@
             var cg = interp(CARC_SWC, ult);
             cm = cg[0]; ctk = cg[1];
             cb.push(rowN('Carcass', [[pair(num(ctk, 1) + ' mm, ' + num(cm, 1) + ' kg/m2', num(ctk / 25.4, 2) + ' in, ' + num(cm * 0.2048161, 2) + ' lb/ft2'),
-                'Thickness and mass with its PVC impregnation; ' + (cg[2] ? 'typical' : 'outside the tabulated ratings, nearest value')]]));
+                'Thickness and mass with its PVC impregnation. ' + (capS(cg[2] ? 'typical' : 'outside the tabulated ratings, nearest value'))]]));
             if (hasCov) { ttk = ctk + ctop + cbot; tm = cm + (ctop + cbot) * comp[1]; }
         } else {
             var ci = interp(fab ? CARC_EP : CARC_ST, ult), L1 = CARC_EP[CARC_EP.length - 1], L0 = CARC_EP[CARC_EP.length - 2];
@@ -1012,14 +1014,14 @@
                 cm = L1[1] + xf * (L1[1] - L0[1]); ctk = L1[2] + xf * (L1[2] - L0[2]);
                 note = 'extrapolated beyond EP 2500' + (ult > 3150 + 1e-6 ? ', held at EP 3150' : '');
             }
-            cb.push(rowN('Carcass', [[pair(num(ctk, 1) + ' mm, ' + num(cm, 1) + ' kg/m2', num(ctk / 25.4, 2) + ' in, ' + num(cm * 0.2048161, 2) + ' lb/ft2'), 'Thickness and mass; ' + note + (c === 'nn' || c === 'ee' ? '; EP values' : '')]]));
+            cb.push(rowN('Carcass', [[pair(num(ctk, 1) + ' mm, ' + num(cm, 1) + ' kg/m2', num(ctk / 25.4, 2) + ' in, ' + num(cm * 0.2048161, 2) + ' lb/ft2'), 'Thickness and mass. ' + capS(note) + (c === 'nn' || c === 'ee' ? '. EP values' : '')]]));
             if (hasCov) { ttk = ctk + ctop + cbot; tm = cm + (ctop + cbot) * comp[1]; }
         }
         if (duty) {
             var tcClass = duty.tc < 30 - 1e-9 ? 'high-frequency, near-continuous impact' : duty.tc <= 180 + 1e-9 ? 'a standard plant conveyor' : 'low-frequency, as on overland conveyors';
-            cb.push(rowN('Cycle time', [[num(duty.tc, 0) + ' s', 'Twice the ' + first(len(si.len)) + ' centres at ' + first(speed(si.spd)) + '; ' + tcClass]]));
+            cb.push(rowN('Cycle time', [[num(duty.tc, 0) + ' s', 'Twice the ' + first(len(si.len)) + ' centres at ' + first(speed(si.spd)) + '. ' + capS(tcClass)]]));
             cb.push(rowN('Top cover range for the duty', [[covR(duty.rg[0], duty.rg[1]), cap1(ABR[abr]) + ', ' + first(mm(duty.lump / 1000)) + ' lumps' + (duty.lump > 300 + 1e-9 ? ', read at 300 mm' : '')]]));
-            cb.push(rowN('Top cover for the duty', [[cov(duty.top), 'The upper value' + (duty.adds.length ? '; ' + duty.adds.join('; ') : '') + '; rounded up to 0.5 mm']], 'fw-semibold'));
+            cb.push(rowN('Top cover for the duty', [[cov(duty.top), 'The upper value' + (duty.adds.length ? '. ' + capS(capRest(duty.adds).join('. ')) : '') + '. Rounded up to 0.5 mm']], 'fw-semibold'));
         }
         if (hasCov) {
             var cmass = (ctop + cbot) * comp[1];
@@ -1038,18 +1040,18 @@
                 return u === 'mm' ? 'plus ' + d1(t[0]) + ', minus ' + d1(t[1]) + ' mm' : 'plus ' + num(t[0] / 25.4, 3) + ', minus ' + num(t[1] / 25.4, 3) + ' in';
             };
             var hard = abr === 'heavy' || abr === 'ext';
-            cb.push(rowN('Cover tolerance', [[pair('Top ' + tolTxt(tT, 'mm') + '; bottom ' + tolTxt(tB, 'mm'), 'Top ' + tolTxt(tT, 'in') + '; bottom ' + tolTxt(tB, 'in')),
-                'Plus 1.0, minus 0.2 mm up to 4 mm, 5% when thicker; least top cover delivered ' + first(cov(ctop - tT[1])) +
+            cb.push(rowN('Cover tolerance', [[pair('Top ' + tolTxt(tT, 'mm') + '. Bottom ' + tolTxt(tB, 'mm'), 'Top ' + tolTxt(tT, 'in') + '. Bottom ' + tolTxt(tB, 'in')),
+                'Plus 1.0, minus 0.2 mm up to 4 mm, 5% when thicker. Least top cover delivered ' + first(cov(ctop - tT[1])) +
                 (hasDuty && hard ? '. For this abrasive duty, specify a zero negative cover tolerance' : '')]]));
-            if (fab && ctop / Math.max(cbot, 1e-9) > 3 + 1e-9) { cb.push(rowN('Cover ratio', [[num(ctop / Math.max(cbot, 1e-9), 1) + ':1', bad('Above 3:1; the belt can cup and lift at the edges')]])); }
+            if (fab && ctop / Math.max(cbot, 1e-9) > 3 + 1e-9) { cb.push(rowN('Cover ratio', [[num(ctop / Math.max(cbot, 1e-9), 1) + ':1', bad('Above 3:1. The belt can cup and lift at the edges')]])); }
         }
         if (c === 'st') {
             var sr2 = nxt ? ST.filter(function (r) { return r[0] === nxt[0]; })[0] : ST[ST.length - 1];
-            cb.push(rowN('Cords', [[pair(num(sr2[1], 1) + ' mm at ' + num(sr2[2], 1) + ' mm', num(sr2[1] / 25.4, 3) + ' in at ' + num(sr2[2] / 25.4, 2) + ' in'), 'Diameter and pitch' + (sr2[0] >= 7000 ? '; indicative above ST 6300' : '')]]));
-            cb.push(rowN('Least cover over the cords', [[sr2[3] ? cov(sr2[3]) : '–', sr2[3] ? 'Each side' + (hasCov && Math.min(ctop, cbot) < sr2[3] - 1e-9 ? '; ' + bad('the covers are thinner') : '') : 'Not tabulated for this class']]));
-            cb.push(rowN('Top cover for impact', [[cov(1.5 * sr2[1]), 'At least 1.5 times the cord diameter' + (hasCov && ctop < 1.5 * sr2[1] - 1e-9 ? '; ' + bad('the top cover is thinner') : '')]]));
+            cb.push(rowN('Cords', [[pair(num(sr2[1], 1) + ' mm at ' + num(sr2[2], 1) + ' mm', num(sr2[1] / 25.4, 3) + ' in at ' + num(sr2[2] / 25.4, 2) + ' in'), 'Diameter and pitch' + (sr2[0] >= 7000 ? '. Indicative above ST 6300' : '')]]));
+            cb.push(rowN('Least cover over the cords', [[sr2[3] ? cov(sr2[3]) : '–', sr2[3] ? 'Each side' + (hasCov && Math.min(ctop, cbot) < sr2[3] - 1e-9 ? '. ' + capS(bad('the covers are thinner')) : '') : 'Not tabulated for this class']]));
+            cb.push(rowN('Top cover for impact', [[cov(1.5 * sr2[1]), 'At least 1.5 times the cord diameter' + (hasCov && ctop < 1.5 * sr2[1] - 1e-9 ? '. ' + capS(bad('the top cover is thinner')) : '')]]));
         }
-        if (isPlied(c) && !STRETCH[c]) { cb.push(rowN('Elastic modulus', [[pair(sig3(10 * ult) + ' kN/m', sig3(10 * ult * PIW) + ' lbf/in'), 'About 10 times the breaking strength; 1% stretch at 10:1']])); }
+        if (isPlied(c) && !STRETCH[c]) { cb.push(rowN('Elastic modulus', [[pair(sig3(10 * ult) + ' kN/m', sig3(10 * ult * PIW) + ' lbf/in'), 'About 10 times the breaking strength. 1% stretch at 10:1']])); }
         if (STRETCH[c]) {
             var e0 = ult / 10 / (STRETCH[c][1] / 100), e1 = ult / 10 / (STRETCH[c][0] / 100);
             cb.push(rowN('Elastic modulus', [[pair(sig3(e0) + ' to ' + sig3(e1) + ' kN/m', sig3(e0 * PIW) + ' to ' + sig3(e1 * PIW) + ' lbf/in'),
@@ -1058,13 +1060,13 @@
         /* troughability */
         var ta = parseInt($('trough').value, 10), ti = ta === 20 ? 0 : ta === 35 ? 1 : 2, trMin = NaN, trNote = '';
         if (ta > 0) {
-            if (c === 'wp' || c === 'ar') { trNote = 'Not tabulated for ' + F.name + ' belts; from the supplier'; }
+            if (c === 'wp' || c === 'ar') { trNote = 'Not tabulated for ' + F.name + ' belts. From the supplier'; }
             else if (fab) { if (TR_FAB[plies]) { trMin = TR_FAB[plies][ti] / 1000; } else { trNote = 'Tabulated for 2 to 6 plies'; } }
             else if (isSW(c)) { var swc = nxt ? nxt[1] : 99999, trr = TR_SW.filter(function (r) { return swc <= r[0]; })[0]; if (trr) { trMin = trr[1][ti] / 1000; } else { trNote = 'Above the tabulated classes'; } }
             else { var trs = TR_ST.filter(function (r) { return dUlt <= r[0] * (1 + TOL); })[0]; if (trs) { trMin = trs[1][ti] / 1000; } else { trNote = 'Above the tabulated classes'; } }
-            cb.push(rowN('Least belt width to trough', [[isFinite(trMin) ? mm(trMin) : '–', isFinite(trMin) ? 'At ' + ta + ' deg; narrower belts do not touch the centre roll when empty' +
-                (c === 'pvg' ? '; PVC cover values, and rubber covers stiffen the belt' : c === 'ee' ? '; EE is stiffer across the belt than EP' : '') +
-                (hasB && B < trMin - 1e-9 ? '; ' + bad('the belt is narrower') : '') : trNote]]));
+            cb.push(rowN('Least belt width to trough', [[isFinite(trMin) ? mm(trMin) : '–', isFinite(trMin) ? 'At ' + ta + ' deg. Narrower belts do not touch the centre roll when empty' +
+                (c === 'pvg' ? '. PVC cover values, and rubber covers stiffen the belt' : c === 'ee' ? '. EE is stiffer across the belt than EP' : '') +
+                (hasB && B < trMin - 1e-9 ? '. ' + capS(bad('the belt is narrower')) : '') : trNote]]));
         }
         $('conBody').innerHTML = cb.join('');
 
@@ -1072,12 +1074,12 @@
         var ci2 = parseInt($('comp').value, 10), G = GRADE[ci2], gb = [];
         gb.push(rowN('Compound', [[comp[0], G[6]]], 'fw-semibold'));
         [['Australia', G[0]], ['International', G[1]], ['Europe', G[2]], ['North America', G[3]]].forEach(function (g) { gb.push(rowN(g[0], [[g[1], '']])); });
-        gb.push(rowN('Maximum abrasion loss', [[G[4], G[4].indexOf('mm3') >= 0 ? 'Volume loss to ISO 4649; lower is more resistant' : '']]));
+        gb.push(rowN('Maximum abrasion loss', [[G[4], G[4].indexOf('mm3') >= 0 ? 'Volume loss to ISO 4649. Lower is more resistant' : '']]));
         gb.push(rowN('Service temperature', [[degs(G[5]), '']]));
         if (duty) {
             var sg = duty.lump >= 200 - 1e-9 ? [3, 'Large lumps: impact, cut and gouge'] : (abr === 'heavy' || abr === 'ext') && duty.lump <= 50 + 1e-9 ? [1, 'Fine, sharp, sliding-abrasive material'] :
                 abr === 'heavy' || abr === 'ext' ? [3, 'Abrasion with impact'] : [2, 'General service'];
-            gb.push(rowN('Abrasion grade for the duty', [[COMP[sg[0]][0], sg[1] + (ci2 === sg[0] ? '; the compound chosen' : ci2 >= 1 && ci2 <= 3 ? '; differs from the compound chosen' : ci2 >= 5 && ci2 <= 10 ? '; heat, oil and fire needs come first' : '')]]));
+            gb.push(rowN('Abrasion grade for the duty', [[COMP[sg[0]][0], sg[1] + (ci2 === sg[0] ? '. The compound chosen' : ci2 >= 1 && ci2 <= 3 ? '. Differs from the compound chosen' : ci2 >= 5 && ci2 <= 10 ? '. Heat, oil and fire needs come first' : '')]]));
         }
         $('gradeBody').innerHTML = gb.join('');
 
@@ -1090,7 +1092,7 @@
         if (c !== 'st' && sf < 10 - 1e-9) { warn.push('The safety factor is below the 10:1 used for fabric and solid woven belts.'); }
         if (hasT && hasB && tpw > Wa * (1 + 1e-9)) { warn.push('The belt tension is ' + pct(tpw / Wa * 100) + ' of the allowable working tension.'); }
         var topA = c !== 'st' && isFinite(Wp) ? Wp : Wa;
-        if (topA >= weak * (1 - 1e-9)) { warn.push('At ' + ratio(sf) + ' the allowable ' + (topA === Wp ? 'peak' : 'working') + ' tension reaches the ' + weakName + ' of ' + first(kNm(weak)) + '; raise the safety factor.'); }
+        if (topA >= weak * (1 - 1e-9)) { warn.push('At ' + ratio(sf) + ' the allowable ' + (topA === Wp ? 'peak' : 'working') + ' tension reaches the ' + weakName + ' of ' + first(kNm(weak)) + '. Raise the safety factor.'); }
         if (hasT && hasB && tpw >= weak * (1 - 1e-9)) { warn.push('The belt tension reaches the ' + weakName + ' of ' + first(kNm(weak)) + '.'); }
         if (hasB && isFinite(trMin) && B < trMin - 1e-9) { warn.push('The belt is narrower than the ' + first(mm(trMin)) + ' needed to trough at ' + ta + ' deg.'); }
         if (c === 'st' && hasCov && nxt) {
@@ -1098,16 +1100,16 @@
             if (srw[3] && Math.min(ctop, cbot) < srw[3] - 1e-9) { warn.push('The ' + (ctop < srw[3] - 1e-9 && cbot < srw[3] - 1e-9 ? 'covers are' : ctop < srw[3] - 1e-9 ? 'top cover is' : 'bottom cover is') + ' thinner than the ' + first(cov(srw[3])) + ' least cover over the cords of ' + className('st', nxt) + '.'); }
             if (ctop < 1.5 * srw[1] - 1e-9) { warn.push('The top cover is thinner than 1.5 times the cord diameter, ' + first(cov(1.5 * srw[1])) + ', for impact.'); }
         }
-        if (fab && hasCov && ctop / Math.max(cbot, 1e-9) > 3 + 1e-9) { warn.push('The top cover is more than 3 times the bottom cover; the belt can cup and lift at the edges.'); }
+        if (fab && hasCov && ctop / Math.max(cbot, 1e-9) > 3 + 1e-9) { warn.push('The top cover is more than 3 times the bottom cover. The belt can cup and lift at the edges.'); }
         if (fab && plies === 2 && ult > 400 + 1e-9 && c === 'ep') { warn.push('A two-ply plain weave belt above EP 400 is not a standard construction.'); }
-        if (c === 'ep' && dUlt > 1600 * (1 + 1e-6)) { warn.push("Plain weave fabric is not generally made above EP 1600; EP 2000 and above are usually crow's foot or straight-warp."); }
-        if (hasPF && !plyFab) { warn.push('Each ply would need more than ' + fc + ' 630 fabric; use more plies.'); }
+        if (c === 'ep' && dUlt > 1600 * (1 + 1e-6)) { warn.push("Plain weave fabric is not generally made above EP 1600. EP 2000 and above are usually crow's foot or straight-warp."); }
+        if (hasPF && !plyFab) { warn.push('Each ply would need more than ' + fc + ' 630 fabric. Use more plies.'); }
         if (c === 'sw' && hasCov && (ctop > 3 + 1e-9 || cbot > 3 + 1e-9)) {
             warn.push(ctop <= 6 + 1e-9 && cbot <= 2 + 1e-9 ? 'Covers over 3 mm on a solid woven belt need rubber covers: choose PVG.' :
                 'The covers are thicker than solid woven belts are made: PVC up to 3 mm a side, rubber (PVG) up to 6 mm top and 2 mm bottom.');
         }
         if (c === 'pvg' && hasCov && (ctop > 6 + 1e-9 || cbot > 2 + 1e-9)) { warn.push('Rubber covers on a solid woven belt (PVG) are made up to 6 mm top and 2 mm bottom.'); }
-        if (duty && duty.lump > 300 + 1e-9) { warn.push('Lumps over 300 mm are beyond the top cover table; the range is read at 300 mm.'); }
+        if (duty && duty.lump > 300 + 1e-9) { warn.push('Lumps over 300 mm are beyond the top cover table. The range is read at 300 mm.'); }
         if (duty && duty.drop > 1.5 + 1e-9) { warn.push('The drop onto the belt is over 1.5 m: 25% is added to the top cover. Add up to 50%, or fit an impact bed in the loading zone.'); }
         $('warnList').innerHTML = warn.map(function (t) { return '<li>' + t + '</li>'; }).join('');
         $('warnBox').hidden = !warn.length;
@@ -1149,7 +1151,7 @@
         if (Math.abs(d.Wa - d.Wr) > 1e-9) { list.push({ label: 'Allowable working tension', v: d.Wa, fill: BLUE, line: BLUE_LINE }); }
         if (isFinite(d.Wp)) { list.push({ label: 'Allowable peak tension', v: d.Wp, fill: '#cfe2ff', line: BLUE_LINE }); }
         if (isFinite(d.tpw)) { list.push({ label: 'Maximum belt tension', v: d.tpw, fill: GREY, line: GREY_LINE, over: d.tpw > d.Wa * (1 + 1e-9) }); }
-        note(box, 'Breaking strength ' + first(kNm(d.ult)) + ', ' + num(d.sf, d.sf % 1 ? 1 : 0) + ' times the rated working tension; ratings in blue, the entered tension in grey');
+        note(box, 'Breaking strength ' + first(kNm(d.ult)) + ', ' + num(d.sf, d.sf % 1 ? 1 : 0) + ' times the rated working tension. Ratings in blue, the entered tension in grey');
         var Wpx = Math.max(280, box.clientWidth), valW = 110, barMax = Wpx - valW, rowH = 36, H = list.length * rowH + 4, vMax = 0;
         list.forEach(function (it) { vMax = Math.max(vMax, it.v); });
         var svg = el('svg', { width: Wpx, height: H, viewBox: '0 0 ' + Wpx + ' ' + H, role: 'img', 'aria-label': 'Working tension ' + first(kNm(d.Wr)) + ', allowable ' + first(kNm(d.Wa)) }, box);
@@ -1175,7 +1177,7 @@
             { fam: 'st', label: 'Steel cord (ST)', list: ST.map(function (r) { return [r[0], 'ST ' + r[0]]; }) }
         ];
         var own = isFabric(d.c) ? 'ep' : isSW(d.c) ? 'sw' : d.c;
-        note(box, 'Each class as a tick, labelled with its breaking strength in kN/m; this belt in black and the same working tension in the other carcasses in blue');
+        note(box, 'Each class as a tick, labelled with its breaking strength in kN/m. This belt in black and the same working tension in the other carcasses in blue');
         var marks = [{ fam: own, v: d.ult, self: true }].concat(d.eqs.map(function (e) { return { fam: e.fam, v: e.need, self: false }; }));
         var picked = {};                                          /* the class ticks to stand out: this belt's class and each equivalent */
         picked[own] = d.ownClass;
