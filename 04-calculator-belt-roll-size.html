@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-23T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-11-23T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-20T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-23",
-                "dateModified": "2026-11-23",
+                "dateModified": "2026-12-20",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/04-calculator-belt-roll-size.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -298,7 +298,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-23">23 November 2026</time><br>
-        Updated <time datetime="2026-11-23">23 November 2026</time><br>
+        Updated <time datetime="2026-12-20">20 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -345,6 +345,10 @@
     function first(text) { return text.split(' [')[0]; }
     function dim(m) { return pair(num(m, 2) + ' m', num(m / 0.3048, 2) + ' ft'); }
     function blen(m) { return pair(num(m, 0) + ' m', num(m / 0.3048, 0) + ' ft'); }
+    function upTo(x, dp) { var f = Math.pow(10, dp); return Math.ceil(x * f - 1e-6) / f; }
+    function downTo(x, dp) { var f = Math.pow(10, dp); return Math.floor(x * f + 1e-6) / f; }
+    function dimUp(m) { return pair(num(upTo(m, 2), 2) + ' m', num(upTo(m / 0.3048, 2), 2) + ' ft'); }       /* a minimum, so the shown value works */
+    function blenDown(m) { return pair(num(downTo(m, 0), 0) + ' m', num(downTo(m / 0.3048, 0), 0) + ' ft'); }  /* a maximum, likewise */
     function mass(kg) { return pair(num(kg / 1000, 2) + ' t', num(kg / 1000 * 1.1023113, 2) + ' st'); }
     function count(n) { return num(n, 0); }
 
@@ -432,7 +436,7 @@
             $('Cr-hint').textContent = 'Set to suit the maximum roll height; type a value to override';
         } else {
             $('Cr-hint').textContent = 'Entered; clear the field to set it to suit the maximum roll height';
-            need('Cr', fin('Cr') && si.Cr >= 0, 'racetrack core centre distance');
+            need('Cr', fin('Cr') && si.Cr >= 0 && (!fin('d') || si.Cr >= si.d - 1e-9), 'racetrack core centre distance (at least the core diameter, so the cores do not overlap)');
         }
         if (errs.length) {
             $('resultError').hidden = false;
@@ -463,7 +467,7 @@
         var verdict;
         if (circFitsH) { verdict = 'Fits as a circular roll, ' + first(dim(hc)) + ' high'; }
         else if (raceFitsH) { verdict = 'Fits as a racetrack (figure 8) roll, cores ' + first(dim(Cr)) + ' apart'; }
-        else { verdict = 'Fits as a racetrack (figure 8) roll with cores at least ' + first(dim(Cmin)) + ' apart'; }
+        else { verdict = 'Fits as a racetrack (figure 8) roll with cores at least ' + first(dimUp(Math.max(Cmin, d))) + ' apart'; }
 
         /* roll sizes */
         var r = [];
@@ -482,17 +486,18 @@
 
         /* truck limits */
         var tr = [];
-        tr.push(row('Longest belt in a circular roll', blen(LcMax), '', 'Within the maximum roll height'));
+        tr.push(row('Longest belt in a circular roll', blenDown(LcMax), '', 'Within the maximum roll height'));
         if (!cAuto) {
-            tr.push(row('Smallest racetrack core centre distance for the maximum roll height', Cmin > 0 ? dim(Cmin) : 'Not needed', '',
-                Cmin > 0 ? 'Roll ' + first(dim(Cmin + H)) + ' long' : 'The circular roll fits within the maximum roll height'));
+            var Cfit = Math.max(Cmin, d);
+            tr.push(row('Smallest racetrack core centre distance for the maximum roll height', Cmin > 0 ? dimUp(Cfit) : 'Not needed', '',
+                Cmin > 0 ? 'Roll ' + first(dimUp(Cfit + H)) + ' long' : 'The circular roll fits within the maximum roll height'));
         }
         $('truckBody').innerHTML = tr.join('');
 
         /* warnings and the result bar */
         var warn = [];
         if (!raceFitsH) {
-            warn.push('The racetrack roll on ' + first(dim(Cr)) + ' core centres is too high. Increase the core centre distance to at least ' + dim(Cmin) + '.');
+            warn.push('The racetrack roll on ' + first(dim(Cr)) + ' core centres is too high. Increase the core centre distance to at least ' + dimUp(Math.max(Cmin, d)) + '.');
         }
         if (d < 0.3 - 1e-9) { warn.push('The core diameter is below the typical minimum of ' + first(pair('300 mm', '12 in')) + '.'); }
         $('warnList').innerHTML = warn.map(function (t) { return '<li>' + t + '</li>'; }).join('');

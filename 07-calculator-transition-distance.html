@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-24T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-11-24T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-20T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-24",
-                "dateModified": "2026-11-24",
+                "dateModified": "2026-12-20",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/07-calculator-transition-distance.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -439,7 +439,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-24">24 November 2026</time><br>
-        Updated <time datetime="2026-11-24">24 November 2026</time><br>
+        Updated <time datetime="2026-12-20">20 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -701,7 +701,7 @@
         }
         if (ph === 'lift') {
             need('lift', fin('lift') && si.lift >= 0 && (!isFinite(edgeH) || si.lift <= edgeH + 1e-9),
-                'pulley lift (0 to the trough depth' + (isFinite(edgeH) ? ', ' + first(len(edgeH)) : '') + ')');
+                'pulley lift (0 to the trough depth' + (isFinite(edgeH) ? ', ' + first(pair(num(Math.floor(edgeH * 1000 + 1e-9), 0) + ' mm', num(Math.floor(edgeH / 0.0254 * 10 + 1e-9) / 10, 1) + ' in')) : '') + ')');
         }
         if (errs.length) {
             $('resultError').hidden = false;
@@ -758,13 +758,15 @@
                     nodes.push({ D: Dseg(sg, a + j * hh), w: w * hh / 3 / half });
                 }
             }
-            var mx = null, mn = null;
+            var mx = null, mn = null, ed = null, inr = null;
             cand.forEach(function (cd) {
                 cd.D = Dseg(cd.sg, cd.s);
                 if (!mx || cd.D > mx.D + 1e-15 || Math.abs(cd.D - mx.D) <= 1e-15 && cd.s > mx.s) { mx = cd; }
                 if (!mn || cd.D < mn.D - 1e-15 || Math.abs(cd.D - mn.D) <= 1e-15 && cd.s < mn.s) { mn = cd; }
+                if (cd.s >= half - 1e-9) { ed = cd; }
+                else if (!inr || cd.D > inr.D + 1e-15 || Math.abs(cd.D - inr.D) <= 1e-15 && cd.s > inr.s) { inr = cd; }
             });
-            return { lift: lv, segs: segs, nodes: nodes, hi: mx, lo: mn };
+            return { lift: lv, segs: segs, nodes: nodes, hi: mx, lo: mn, ed: ed, inr: inr };
         }
         function Dseg(sg, s) { var u = s - sg.a, p = sg.A1 + sg.B1 * u, q = sg.A2 + sg.B2 * u; return p * p + q * q; }
         function Dat(G, s) {
@@ -774,6 +776,16 @@
         function dl(D, L) { var x = D / (L * L); return x / (Math.sqrt(1 + x) + 1); }        /* sqrt(1 + x) - 1 without round-off */
         function meanD(G, L) { var sum = 0; G.nodes.forEach(function (n) { sum += n.w * dl(n.D, L); }); return sum; }
         function tHi(G, c, L) { return c.t + E * (dl(G.hi.D, L) - meanD(G, L)); }
+        function hiChk(G, c, L) {                                 /* the high point nearest its limit: the edge (edge allowance) or the inner strips */
+            var mD = meanD(G, L), w = null;
+            [[G.ed, c.hi, true], [G.inr, c.Ta, false]].forEach(function (q) {
+                if (!q[0]) { return; }
+                var t = c.t + E * (dl(q[0].D, L) - mD), m = q[1] - t;
+                if (!w || m < w.m) { w = { t: t, lim: q[1], m: m, s: q[0].s, edge: q[2] }; }
+            });
+            return w;
+        }
+        function hiLimName(c, edge) { return edge && allow > 0 ? 'allowable edge tension' : allowName(c); }
         function tLo(G, c, L) { return c.t + E * (dl(G.lo.D, L) - meanD(G, L)); }
         function tAt(G, c, L, s) { return c.t + E * (dl(Dat(G, s), L) - meanD(G, L)); }
         function needL(okAt) {                                    /* the shortest length that passes; the strains fall as the length grows */
@@ -790,7 +802,7 @@
                 per.forEach(function (r, i) { if (r > per[gi]) { gi = i; } });
                 return { key: key, name: name, per: per, r: per[gi], c: cases[gi] };
             }
-            var edge = mk('edge', 'Edge tension', cases.map(function (c) { return needL(function (L) { return tHi(G, c, L) <= c.hi * (1 + 1e-12); }); }));
+            var edge = mk('edge', 'Edge tension', cases.map(function (c) { return needL(function (L) { return hiChk(G, c, L).m >= -1e-12 * c.hi; }); }));
             var slack = mk('slack', 'Centre slack', cases.map(function (c) { return needL(function (L) { return tLo(G, c, L) >= Tmin - 1e-12; }); }));
             var gov = edge.r >= slack.r ? edge : slack;
             return { G: G, checks: [edge, slack], gov: gov };
@@ -821,8 +833,8 @@
             return SEG_NAME[arr][segIdx(P, s)] + 's, ' + first(len(s)) + ' from the belt centre';
         }
         function atLen(c, L) {                                    /* highest and lowest tension, and the highest strain, at length L */
-            var th = tHi(G, c, L), tl = tLo(G, c, L);
-            return { hi: th, lo: tl, okHi: th <= c.hi * (1 + 1e-9), okLo: tl >= Tmin - 1e-9, eps: th / E, extra: dl(G.hi.D, L) - meanD(G, L) };
+            var th = tHi(G, c, L), tl = tLo(G, c, L), hc = hiChk(G, c, L);
+            return { hi: th, lo: tl, okHi: hc.m >= -1e-9 * c.hi, okLo: tl >= Tmin - 1e-9, eps: th / E, extra: dl(G.hi.D, L) - meanD(G, L), hc: hc };
         }
         var nomOK = hasNom ? cases.every(function (c) { var a = atLen(c, Ln); return a.okHi && a.okLo; }) : null;
 
@@ -834,8 +846,13 @@
         function checkHint(k) {
             var c = k.c;
             if (k.key === 'edge') {
-                if (!isFinite(k.r)) { return c.name + ': the belt tension, ' + first(tpw(c.t)) + ', is above the ' + hiName(c) + ' of ' + first(tpw(c.hi)); }
-                return c.name + ': the highest tension, at the ' + where(G.hi.s) + ', reaches the ' + hiName(c) + ' of ' + first(tpw(c.hi));
+                if (!isFinite(k.r)) {
+                    var inn = c.t >= c.Ta * (1 - 1e-9);
+                    return c.name + ': the belt tension, ' + first(tpw(c.t)) + ', is ' + (inn ? 'at or above the ' + allowName(c) + ' of ' + first(tpw(c.Ta)) + ', so any transition takes the inner strips over it'
+                        : 'above the ' + hiLimName(c, true) + ' of ' + first(tpw(c.hi)));
+                }
+                var hk = hiChk(G, c, k.r);
+                return c.name + ': the ' + (hk.edge ? 'edge' : 'highest inner') + ' tension, at the ' + where(hk.s) + ', reaches the ' + hiLimName(c, hk.edge) + ' of ' + first(tpw(hk.lim));
             }
             if (!isFinite(k.r)) { return c.name + ': the belt tension, ' + first(tpw(c.t)) + ', is not above the minimum belt tension of ' + first(tpw(Tmin)); }
             return c.name + ': the lowest tension, at the ' + where(G.lo.s) + ', falls to the minimum belt tension of ' + first(tpw(Tmin));
@@ -843,13 +860,13 @@
         function atNominal(k) {
             var w = null;
             cases.forEach(function (c) {
-                var a = atLen(c, Ln), m = k.key === 'edge' ? c.hi - a.hi : a.lo - Tmin;
+                var a = atLen(c, Ln), m = k.key === 'edge' ? a.hc.m : a.lo - Tmin;
                 if (!w || m < w.m) { w = { m: m, c: c, a: a }; }
             });
-            var v = k.key === 'edge' ? w.a.hi : w.a.lo, good = k.key === 'edge' ? w.a.okHi : w.a.okLo;
+            var v = k.key === 'edge' ? w.a.hc.t : w.a.lo, good = k.key === 'edge' ? w.a.okHi : w.a.okLo;
             return [first(tpw(v)) + ' ' + (good ? ok('OK') : bad('Fails')),
-                w.c.name + ': ' + (k.key === 'edge' ? 'highest' : 'lowest') + ' tension, at the ' + where(k.key === 'edge' ? G.hi.s : G.lo.s) +
-                '; the ' + (k.key === 'edge' ? 'limit is ' + first(tpw(w.c.hi)) : 'lowest allowed is ' + first(tpw(Tmin)))];
+                w.c.name + ': ' + (k.key === 'edge' ? (w.a.hc.edge ? 'edge' : 'highest inner') : 'lowest') + ' tension, at the ' + where(k.key === 'edge' ? w.a.hc.s : G.lo.s) +
+                '; the ' + (k.key === 'edge' ? 'limit is ' + first(tpw(w.a.hc.lim)) : 'lowest allowed is ' + first(tpw(Tmin)))];
         }
         $('checkHead').innerHTML = head(['Check', 'Required Length'].concat(hasNom ? ['At the Design Length'] : []));
         var ckRows = checks.map(function (k) {
@@ -874,7 +891,7 @@
         $('caseBody').innerHTML = cases.map(function (c, i) {
             var eK = checks[0], sK = checks[1], a = isFinite(Ld) ? atLen(c, Ld) : null;
             var cells = [[force(c.T), first(tpw(c.t)) + '; ' + pct(c.t / c.Ta * 100) + ' of the ' + allowName(c)],
-                [lenText(eK.per[i]), eK.per[i] > 0 && isFinite(eK.per[i]) ? 'Up to the ' + hiName(c) + ', ' + first(tpw(c.hi)) : '', eK.c === c && gov === eK ? 'fw-semibold' : ''],
+                [lenText(eK.per[i]), eK.per[i] > 0 && isFinite(eK.per[i]) ? (allow > 0 ? 'Up to ' + first(tpw(c.hi)) + ' at the edges and ' + first(tpw(c.Ta)) + ' elsewhere' : 'Up to the ' + allowName(c) + ', ' + first(tpw(c.Ta))) : '', eK.c === c && gov === eK ? 'fw-semibold' : ''],
                 [lenText(sK.per[i]), sK.per[i] > 0 && isFinite(sK.per[i]) ? 'Down to ' + first(tpw(Tmin)) : '', sK.c === c && gov === sK ? 'fw-semibold' : ''],
                 a ? [strain(a.eps), 'At the ' + where(G.hi.s) + '; ' + strain(a.extra) + ' from the transition'] : ['–', 'No length is enough']];
             return rowN(c.name, cells, c === gov.c && isFinite(gov.r) ? 'table-primary' : '', c.desc);
@@ -929,7 +946,8 @@
         $('tenBody').innerHTML = !isFinite(Ld) ? '<tr><td colspan="3" class="text-body-secondary">No length is enough, so there is no tension to show.</td></tr>' :
             cases.map(function (c) {
                 var a = atLen(c, Ld);
-                return rowN(c.name, [[first(tpw(a.hi)) + ' ' + (a.okHi ? ok('OK') : bad('Fails')), 'At the ' + where(G.hi.s) + '; ' + pct(a.hi / c.Ta * 100) + ' of the ' + allowName(c)],
+                return rowN(c.name, [[first(tpw(a.hi)) + ' ' + (a.okHi ? ok('OK') : bad('Fails')), 'At the ' + where(G.hi.s) + '; ' + pct(a.hi / c.Ta * 100) + ' of the ' + allowName(c) +
+                    (!a.okHi && Math.abs(a.hc.s - G.hi.s) > 1e-9 ? '; the ' + where(a.hc.s) + ' carry ' + first(tpw(a.hc.t)) + ', over their limit of ' + first(tpw(a.hc.lim)) : '')],
                     [first(tpw(a.lo)) + ' ' + (a.okLo ? ok('OK') : bad('Fails')), 'At the ' + where(G.lo.s) + '; the lowest allowed is ' + first(tpw(Tmin))]]);
             }).join('');
 
@@ -988,7 +1006,7 @@
             k.per.forEach(function (r, i) {
                 if (isFinite(r)) { return; }
                 var c = cases[i];
-                warn.push(k.key === 'edge' ? c.name + ': the belt tension, ' + first(tpw(c.t)) + ', is above the ' + hiName(c) + ', so no transition length is enough.'
+                warn.push(k.key === 'edge' ? c.name + ': the belt tension, ' + first(tpw(c.t)) + ', is ' + (c.t >= c.Ta * (1 - 1e-9) ? 'at or above the ' + allowName(c) : 'above the ' + hiLimName(c, true)) + ', so no transition length is enough.'
                     : c.name + ': the belt tension, ' + first(tpw(c.t)) + ', is not above the minimum belt tension, so no transition length keeps the belt in tension. Raise the take-up tension.');
             });
         });

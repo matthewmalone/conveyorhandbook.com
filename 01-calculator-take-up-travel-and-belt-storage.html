@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-22T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-11-23T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-20T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-22",
-                "dateModified": "2026-11-23",
+                "dateModified": "2026-12-20",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/01-calculator-take-up-travel-and-belt-storage.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -239,6 +239,13 @@
                 <label for="C">Conveyor centre distance<span class="calc-hint">Along the belt path, including rises and falls</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="C" data-kind="m" min="0" step="any" value="500">
+                    <span class="input-group-text" data-unit="m">m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="Lbelt">Belt circuit length (optional)<span class="calc-hint">Leave blank for twice the centre distance. Enter the installed length to include pulley wraps, take-up loops and belt held in storage.</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Lbelt" data-kind="m" min="0" step="any" value="">
                     <span class="input-group-text" data-unit="m">m</span>
                 </div>
             </div>
@@ -461,7 +468,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-22">22 November 2026</time><br>
-        Updated <time datetime="2026-11-23">23 November 2026</time><br>
+        Updated <time datetime="2026-12-20">20 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -716,6 +723,7 @@
             need('tresp', blank('tresp') || fin('tresp') && si.tresp >= 0, 'response time');
         }
         need('C', fin('C') && si.C > 0, 'conveyor centre distance');
+        need('Lbelt', blank('Lbelt') || fin('Lbelt') && fin('C') && si.Lbelt >= 2 * si.C * (1 - 1e-9), 'belt circuit length (at least twice the centre distance)');
         need('tuperm', blank('tuperm') || fin('tuperm') && si.tuperm >= 0, 'permanent elongation travel override');
         need('eperm', fin('eperm') && si.eperm >= 0 && si.eperm <= 10, 'permanent elongation (0% to 10%)');
         need('eelas', fin('eelas') && si.eelas >= 0 && si.eelas <= 10, 'elastic elongation (0% to 10%)');
@@ -735,7 +743,7 @@
         need('nrep', isInt('nrep') && si.nrep >= 0, 'planned replacement splices (a whole number)');
         if (bsu && smode === 'advance') {
             need('Radv', fin('Radv') && si.Radv >= 0, 'face advance per maintenance window');
-            need('nw', fin('nw') && si.nw >= 0, 'maintenance windows');
+            need('nw', isInt('nw') && si.nw >= 0, 'maintenance windows (a whole number)');
         }
         if (bsu && smode === 'enter') { need('BSCd', fin('BSCd') && si.BSCd >= 0, 'stored belt length'); }
         need('dret', fin('dret') && si.dret >= 0, 'fixed side end safety buffer');
@@ -758,7 +766,7 @@
         /* calculation, all in SI */
         var N = bsu ? si.strands : 2;
         var C = si.C;
-        var L = 2 * C;
+        var Lover = fin('Lbelt'), L = Lover ? si.Lbelt : 2 * C;
         var dLel = si.eelas / 100 * si.rT * L;
         var dLpm = si.eperm / 100 * L;
         var kb = parseFloat($('bias').value);
@@ -814,7 +822,7 @@
 
         /* other results and checks */
         var o = [], warn = [];
-        o.push(row('Belt circuit length', len(L), '', '2 × centre distance'));
+        o.push(row('Belt circuit length', len(L), '', Lover ? 'Entered' : '2 × centre distance'));
         o.push(row('Belt strands at the carriage', String(N)));
         o.push(row('Belt length consumed per splice', len(Lsp), '', spliceText));
         o.push(row('Belt consumed by planned splicing', len(dLsp), '', num(nEq, 0) + ' splice lengths'));

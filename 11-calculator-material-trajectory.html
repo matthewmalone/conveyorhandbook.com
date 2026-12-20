@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-12-12T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-13T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-20T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-12-12",
-                "dateModified": "2026-12-13",
+                "dateModified": "2026-12-20",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/11-calculator-material-trajectory.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -400,7 +400,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-12-12">12 December 2026</time><br>
-        Updated <time datetime="2026-12-13">13 December 2026</time><br>
+        Updated <time datetime="2026-12-20">20 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -415,10 +415,11 @@
    strip of belt beneath it: on a roll at angle lambda its depth on the flat belt is its height times cos(lambda), which keeps
    the cross-section. That flat-belt profile gives the depth at the belt centre and the height of the centre of mass.
    A raised pulley (a share of the trough height: 0% full trough, 50% half trough) lifts the belt over the distance from
-   the last idler set, so the belt meets the pulley at the conveyor incline plus that rise. The load turns with the pulley at the belt's angular speed w, so a layer at radius R
-   leaves at the tangent point when w^2 R / g reaches cos(belt angle), and otherwise where w^2 R / g = cos(angle past the
-   top): the upper surface first, the belt side last. Each layer then follows a free-fall parabola. Air drag, adhesion and
-   cohesion are not included. */
+   the last idler set, so the belt meets the pulley at the conveyor incline plus that rise. As CEMA, a layer at radius R leaves at
+   the tangent point at belt speed when v^2 / (g R) reaches cos(belt angle); otherwise it turns with the pulley at the belt's
+   angular speed w and leaves where w^2 R / g = cos(angle past the top), or at once at sqrt(g R cos) where that is already
+   reached at the tangent point: the upper surface first, the belt side last. Each layer then follows a free-fall parabola.
+   Air drag, adhesion and cohesion are not included. */
 (function () {
     'use strict';
     var G = 9.81;
@@ -852,14 +853,18 @@
         var c = edgeFor(p.bs, A, p.B), b = p.B - 2 * c, sh = loadShape(p, A, c), h = sh.h;
         var Rc = Rb + sh.ycg, Ru = Rb + h, w = v / Rb;
         var a = p.alphaEff * Math.PI / 180, ca = Math.cos(a), yr = -p.H;
-        /* a layer at radius R moves at w R, so its v^2 / (g R) is w^2 R / g: it leaves at the tangent point once that reaches
-           cos(incline), and otherwise where it equals the cosine of the angle past the top. Outer layers leave first. */
+        /* As CEMA: a layer arriving at belt speed v leaves at the tangent point, at belt speed, once v^2 / (g R) reaches cos(incline).
+           Otherwise it turns with the pulley at w R and leaves where w^2 R / g equals the cosine of the angle past the top; where
+           turning would already throw it off at the tangent point, it leaves there at the speed that just holds it, sqrt(g R cos).
+           Outer layers leave first. */
         function release(R) {
-            var q = w * w * R / G;
-            return q >= ca - 1e-12 ? { tangent: true, phi: -a, ratio: q } : { tangent: false, phi: Math.acos(Math.min(1, q)), ratio: q };
+            var qT = v * v / (G * R), q = w * w * R / G;
+            if (qT >= ca - 1e-12) { return { tangent: true, phi: -a, ratio: qT, sp: v }; }
+            if (q >= ca - 1e-12) { return { tangent: true, phi: -a, ratio: qT, sp: Math.sqrt(G * R * ca) }; }
+            return { tangent: false, phi: Math.acos(Math.min(1, q)), ratio: qT, sp: w * R };
         }
         function layer(R) {
-            var rl = release(R), f = rl.phi, sp = w * R;
+            var rl = release(R), f = rl.phi, sp = rl.sp;
             var l = { R: R, sp: sp, phi: f, tangent: rl.tangent, ratio: rl.ratio,
                       x0: R * Math.sin(f), y0: R * Math.cos(f), vx: sp * Math.cos(f), vy: -sp * Math.sin(f) };
             l.tEnd = (l.vy + Math.sqrt(l.vy * l.vy + 2 * G * (l.y0 - yr))) / G;
@@ -873,7 +878,7 @@
             return l;
         }
         var L = { up: layer(Ru), cg: layer(Rc), lo: layer(Rb) };
-        return { v: v, Rp: Rp, Rb: Rb, Aq: Aq, A: A, spill: spill, c: c, b: b, h: h, sh: sh, Rc: Rc, Ru: Ru, w: w, vc: w * Rc,
+        return { v: v, Rp: Rp, Rb: Rb, Aq: Aq, A: A, spill: spill, c: c, b: b, h: h, sh: sh, Rc: Rc, Ru: Ru, w: w, vc: L.cg.sp,
                  ratio: L.cg.ratio, a: a, ca: ca, tangent: L.cg.tangent, phi: L.cg.phi, phiC: -a, yr: yr, L: L };
     }
     /* lowest belt speed at which a condition holds, by bisection (the condition must hold at the top of the range) */
@@ -970,7 +975,7 @@
         function fin(id) { return isFinite(si[id]); }
         function need(id, ok, label) { if (!ok) { $(id).classList.add('is-invalid'); bad.push(label); } }
         /* within a range, allowing for the limits being shown rounded in the other unit system */
-        function within(id, lo, hi) { var v = si[id], tol = 5e-4 * (hi - lo); return isFinite(v) && v >= lo - tol && v <= hi + tol; }
+        function within(id, lo, hi) { var v = si[id], tol = 5e-4 * (hi - lo); return isFinite(v) && v >= (lo === 0 ? 0 : lo - tol) && v <= hi + tol; }   /* no slack below a zero limit */
         need('v', within('v', 0.1, 15), 'belt speed (' + first(speed(0.1)) + ' to ' + first(speed(15)) + ')');
         need('B', within('B', 0.3, 4), 'belt width (' + first(mm(0.3)) + ' to ' + first(mm(4)) + ')');
         need('thick', within('thick', 0, 0.08), 'belt thickness (0 to ' + first(mm(0.08)) + ')');
@@ -1071,7 +1076,8 @@
         d.push(row('Position of the centre of mass at discharge', mm(Math.abs(L.cg.x0)) + (L.cg.x0 < -5e-4 ? ' behind, ' : ' ahead, ') + mm(L.cg.y0) + ' above', '',
             'From the pulley centre'));
         d.push(row('Radius to the centre of mass', mm(r.Rc), '', 'Pulley radius ' + mm(r.Rp) + ', belt ' + mm(p.t) + ', centre of mass ' + mm(r.sh.ycg) + ' above the belt'));
-        d.push(row('Speed of the centre of mass', speed(r.vc), '', 'The belt speed at the belt surface, scaled up by the radius'));
+        d.push(row('Speed of the centre of mass', speed(r.vc), '', !L.cg.tangent ? 'The belt speed at the belt surface, scaled up by the radius, as the load turns with the pulley'
+            : Math.abs(r.vc - r.v) < 1e-9 ? 'The belt speed: the load leaves before it turns with the pulley' : 'The speed that just holds the load to the belt at the tangent point'));
         $('disBody').innerHTML = d.join('');
 
         /* the stream: upper surface, centre of mass and belt side */

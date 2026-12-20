@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-23T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-11-24T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-20T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-23",
-                "dateModified": "2026-11-24",
+                "dateModified": "2026-12-20",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/05-calculator-vertical-curve-radius.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -476,7 +476,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-23">23 November 2026</time><br>
-        Updated <time datetime="2026-11-24">24 November 2026</time><br>
+        Updated <time datetime="2026-12-20">20 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -809,12 +809,24 @@
         var CHECKS = conc ? [{ key: 'lift', name: 'Lift-off' }, { key: 'edge', name: 'Edge buckling', falls: true }, { key: 'cent', name: 'Centre tension' }]
                           : [{ key: 'edge', name: 'Edge tension' }, { key: 'cent', name: 'Centre tension', falls: true }];
         if (!conc && mm > 0) { CHECKS.push({ key: 'mat', name: 'Material stability' }); }
+        var idlOn = !conc && fin('sp') && isFinite(rating);           /* convex idler load against the set rating, where both are entered */
+        if (idlOn) { CHECKS.push({ key: 'idl', name: 'Idler load' }); }
+        function setW(c) { return c.w * G / 1000 * si.sp; }            /* belt and material weight on one idler set, kN */
+        function baseFail(c) {                                     /* the belt tension itself, before any curve, outside its limits */
+            return c.t > c.Ta * (1 + 1e-9) ? 'high' : c.t < Tmin * (1 - 1e-9) ? 'low' : '';
+        }
+        function baseText(c) {
+            return c.name + ': the tension per unit width, ' + first(tpw(c.t)) + ', is ' + (baseFail(c) === 'high' ? 'above the ' + limName(c, false) + ' of ' + first(tpw(c.Ta))
+                : 'below the minimum edge and centre tension of ' + first(tpw(Tmin))) + ' before any curve';
+        }
         var vBelt = mm > 0 ? si.v : 0, matR = vBelt * vBelt / (G * cosS);   /* radius where the pull over the crest at belt speed equals the weight holding the load down */
         function shiftOf(k, t) { return k.key === 'edge' ? t.de : t.dc; }
         function limitOf(k, c) { return k.falls ? Tmin : k.key === 'edge' ? c.TaE : c.Ta; }
         function passes(k, c, t, R) {                             /* the check at radius R */
             if (k.key === 'mat') { return !c.loaded || R >= matR * (1 - 1e-12); }
             if (k.key === 'lift') { return Fl * c.T <= R * c.wh * G / 1000 * cosS * (1 + 1e-12); }
+            if (k.key === 'idl') { return setW(c) + c.T * si.sp / R <= rating * (1 + 1e-9); }
+            if (baseFail(c)) { return false; }
             if (t.flat) { return true; }
             var sh = E * shiftOf(k, t) / R;
             return k.falls ? c.t - sh >= Tmin - 1e-9 : c.t + sh <= limitOf(k, c) + 1e-9;
@@ -822,6 +834,8 @@
         function req(k, c, t) {                                   /* required radius for one check in one load case */
             if (k.key === 'mat') { return c.loaded ? matR : 0; }
             if (k.key === 'lift') { return Fl * c.T / (c.wh * G / 1000 * cosS); }
+            if (k.key === 'idl') { return rating > setW(c) ? c.T * si.sp / (rating - setW(c)) : Infinity; }
+            if (baseFail(c)) { return Infinity; }
             if (t.flat) { return 0; }
             var margin = k.falls ? c.t - Tmin : limitOf(k, c) - c.t;
             return margin > 0 ? E * shiftOf(k, t) / margin : Infinity;
@@ -854,6 +868,11 @@
                 return k.r > 0 ? k.c.name + ': the load starts to lift off the belt over the crest at ' + first(speedText(vBelt)) + ' below this radius; allow a margin' : 'The belt is empty in every load case';
             }
             var c = k.c, who = k.key === 'edge' ? 'edge' : 'centre', R = k.r;
+            if (k.key === 'idl') {
+                return c.name + ': ' + first(force(c.T)) + ' tension and ' + first(force(setW(c))) + ' of ' + (c.loaded ? 'belt and material' : 'belt') +
+                    ' on each set at ' + first(spacingText(si.sp)) + ' spacing, against the ' + first(force(rating)) + ' rating';
+            }
+            if (!isFinite(R) && baseFail(c)) { return baseText(c); }
             if (k.key === 'lift') {
                 return c.name + ': ' + beltDesc(c) + ', ' + first(force(c.T)) + ' tension' + factorText +
                     (steep > 0 ? ', on the steeper slope of ' + deg(steep) : '');
@@ -877,6 +896,8 @@
             cases.forEach(function (c) {
                 var v;
                 if (k.key === 'lift') { v = -Fl * c.T / (Rn * c.wh * G / 1000 * cosS); }
+                else if (k.key === 'idl') { v = rating - setW(c) - c.T * si.sp / Rn; }
+                else if (baseFail(c)) { v = -Infinity; }
                 else if (!tr.flat) { var sh = E * shiftOf(k, tr) / Rn; v = k.falls ? c.t - sh - Tmin : limitOf(k, c) - (c.t + sh); }
                 else { v = 0; }
                 if (!worst || v < worstV) { worst = c; worstV = v; }
@@ -889,6 +910,12 @@
                     ', ' + pct(cw.T / hold * 100) + ' of it' + (Fl !== 1 ? ', or ' + pct(Fl * cw.T / hold * 100) + ' with the lift-off design factor of ' + num(Fl, 2) : '') +
                     (good ? '' : lift > 0 ? '. The belt would rise about ' + first(len(lift)) + ' off the idlers at the middle of the curve' : '. It stays on the idlers without the design factor')];
             }
+            if (k.key === 'idl') {
+                var ld = setW(cw) + cw.T * si.sp / Rn;
+                return [first(force(ld)) + ' ' + (passes(k, cw, tr, Rn) ? ok('OK') : bad('Over rating')), cw.name + ': ' + first(force(setW(cw))) + ' of weight plus ' +
+                    first(force(cw.T * si.sp / Rn)) + ' from the belt tension; the rating is ' + first(force(rating))];
+            }
+            if (baseFail(cw)) { return [first(tpw(cw.t)) + ' ' + bad('Fails'), baseText(cw)]; }
             if (tr.flat) { return ['No limit', FLAT]; }
             var vw = cw.t + (k.falls ? -1 : 1) * E * shiftOf(k, tr) / Rn, lim = limitOf(k, cw);
             return [first(tpw(vw)) + ' ' + (passes(k, cw, tr, Rn) ? ok('OK') : bad('Fails')),
@@ -1016,9 +1043,11 @@
 
         /* warnings */
         var warn = [];
+        cases.forEach(function (c) { if (baseFail(c)) { warn.push(baseText(c) + ', so no radius is enough.'); } });
         checks.forEach(function (k) {
             cases.forEach(function (c, i) {
-                if (isFinite(k.per[i])) { return; }
+                if (isFinite(k.per[i]) || (baseFail(c) && (k.key === 'edge' || k.key === 'cent'))) { return; }
+                if (k.key === 'idl') { warn.push(c.name + ': the weight on each idler set alone reaches the load rating, so no radius is enough. Close up the idler spacing.'); return; }
                 warn.push(c.name + ': the tension per unit width is ' + (k.falls ? 'at or below the minimum edge and centre tension' : 'at or above the ' + limName(c, k.key === 'edge')) +
                     ', so no radius keeps the belt ' + (k.key === 'edge' ? 'edge' : 'centre') + (k.falls ? ' above it. Raise the take-up tension.' : ' within it.'));
             });

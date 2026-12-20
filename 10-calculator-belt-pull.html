@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-25T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-11-25T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-20T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-25",
-                "dateModified": "2026-11-25",
+                "dateModified": "2026-12-20",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/10-calculator-belt-pull.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -560,7 +560,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-25">25 November 2026</time><br>
-        Updated <time datetime="2026-11-25">25 November 2026</time><br>
+        Updated <time datetime="2026-12-20">20 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -905,7 +905,7 @@
                 if (firstOne || Math.abs(b) > Math.abs(fb)) { fb = b; }
                 firstOne = false;
             });
-            return { x: x, R: fr, B: fb, size: winchFor(Math.abs(fb) * (1 + P.wm / 100)) };
+            return { x: x, R: fr, B: fb, size: winchFor(Math.max(Math.abs(fr), Math.abs(fb)) * (1 + P.wm / 100)) };   /* running or breakaway, whichever is larger */
         });
         /* highest and least belt tension, and the least back tension (the tension is a * T0 + b everywhere) */
         var hi = -Infinity, lo = { T: Infinity }, needRA = 0, needSag = 0;
@@ -1065,12 +1065,15 @@
             mRc: hasCarry ? (blank('mRc') ? estC : si.mRc) : 0, mRr: hasRet ? (blank('mRr') ? estR : si.mRr) : 0,
             hc: si.hc, fi: si.fi, bf: si.bf, T0: si.T0, sag: si.sag, npl: nP, ppos: ppos, plist: si.plist, wm: si.wm,
             wrap: drive ? si.wrap : 0, mud: drive ? si.mud : 0, vp: si.vp };
-        var R = solve(P), rt = R.rt, T0 = P.T0, nb = Math.round(si.nb), staged = R.xs.length > 0, dev = drive ? 'drive' : 'winch';
+        var R = solve(P), T0 = P.T0, low = T0 < R.Tmin - 1e-9;
+        if (low) { R = solve(Object.assign({}, P, { T0: R.Tmin })); }    /* too little back tension: size everything at the least back tension instead */
+        var Tu = low ? R.Tmin : T0, rt = R.rt, nb = Math.round(si.nb), staged = R.xs.length > 0, dev = drive ? 'drive' : 'winch';
+        var atLeast = low ? '; at the least back tension, ' + first(kN(Tu)) : '';
 
         /* ── Section table: the build-up along the route, without the pullers ── */
-        var sb = [], prevR = T0;
+        var sb = [], prevR = Tu;
         rt.sections.forEach(function (sc, n) {
-            var ex = sc.kind === 'leg', endR = tensionAt(R.base, sc.s1, sc.s1, false, ex, T0), endB = tensionAt(R.base, sc.s1, sc.s1, true, ex, T0), hint = '';
+            var ex = sc.kind === 'leg', endR = tensionAt(R.base, sc.s1, sc.s1, false, ex, Tu), endB = tensionAt(R.base, sc.s1, sc.s1, true, ex, Tu), hint = '';
             if (sc.kind === 'start') { hint = off ? 'Hold-back on the free end' : 'Hold-back at the trailing end'; }
             else if (sc.kind === 'pul') { hint = sc.n + (sc.n === 1 ? ' pulley' : ' pulleys') + ' at ' + trim(P.pf) + '% each'; }
             else {
@@ -1105,7 +1108,7 @@
         }
         if (staged) {
             R.pullers.forEach(function (pk, k) {
-                stb.push(rowN('Puller ' + (k + 1), [[kN(pk.R), pk.B < -1e-9 ? bad('Holds the belt back') : ''], [kN(pk.B), pk.size ? tsize(pk.size) + ' puller with the margin' : bad('Above 200 t')]], '',
+                stb.push(rowN('Puller ' + (k + 1), [[kN(pk.R), pk.R < -1e-9 || pk.B < -1e-9 ? bad('Holds the belt back') : ''], [kN(pk.B), pk.size ? tsize(pk.size) + ' puller with the margin' : bad('Above 200 t')]], '',
                     describe(pk.x, rt, P) + stepNote(pk.x) + (loop ? ', ' + first(len(pk.x)) + ' along the route' : '')));
             });
             stb.push(rowN(cap1(dev), [[kN(R.peakR.T), ''], [kN(R.peakB.T), '']], 'table-primary fw-semibold', 'Peak over the pull, with the pullers'));
@@ -1118,7 +1121,7 @@
         var need = R.peakB.T * (1 + P.wm / 100), wt = winchFor(need), wb = [], allow = fin('R') ? si.R * P.B / 10 : NaN;
         var mins = rt.total / P.vp, timeHint = first(len(rt.total)) + ' at ' + first(speed(P.vp)) + ', without stops to re-rig or add rolls';
         wb.push(rowN('Peak running pull', [[kN(R.peakR.T), (drive ? 'Tight side at the drive pulley, belt moving' : 'Belt moving') + (staged ? ', with the pullers' : '')]]));
-        wb.push(rowN('Peak breakaway pull', [[kN(R.peakB.T), 'Restarting a stopped pull, friction times ' + trim(P.bf)]], 'fw-semibold'));
+        wb.push(rowN('Peak breakaway pull', [[kN(R.peakB.T), 'Restarting a stopped pull, friction times ' + trim(P.bf) + atLeast]], 'fw-semibold'));
         if (!drive) {
             wb.push(rowN('Winch pull needed', [[kN(need), 'Breakaway peak plus ' + pct(P.wm)]], 'table-primary fw-semibold'));
             wb.push(rowN('Winch size', [[wt ? pair(tsize(wt) + ' (' + sig(wt * TF) + ' kN)', tsize(wt) + ' (' + sig(wt * TF * 224.80894) + ' lbf)') : bad('Above 200 t'),
@@ -1140,7 +1143,7 @@
         $('winCap').textContent = drive ? 'Drive' : 'Winch';
 
         /* ── Back tension and let-off stand ── */
-        var bt = [], spc = [], low = T0 < R.Tmin - 1e-9, tRoll = NaN;
+        var bt = [], spc = [], tRoll = NaN;
         if (hasCarry) { spc.push(first(len(P.ac)) + ' carry'); }
         if (hasRet) { spc.push(first(len(P.ar)) + ' return'); }
         if (off) {
@@ -1167,9 +1170,9 @@
         $('btCap').textContent = off ? 'Back Tension' : 'Back Tension and Let-Off Stand';
 
         /* ── Clamps ── */
-        var hold = [R.peakR.T, Math.max(T0, R.needRA)], cb = [];
+        var brkHold = R.peakB.T >= R.peakR.T, hold = [Math.max(R.peakR.T, R.peakB.T), Math.max(Tu, R.needRA)], cb = [];   /* the clamp sees a restart too */
         var dsg = hold.map(function (h) { return h * si.ksf; }), nrm = dsg.map(function (d) { return d / (2 * si.muk); });
-        cb.push(rowN('Belt load held', [[kN(hold[0]), 'The peak running pull'], [kN(hold[1]), R.needRA > T0 + 1e-9 ? 'The hold that stops the belt running ' + (off ? 'away' : 'ahead') : 'The back tension']]));
+        cb.push(rowN('Belt load held', [[kN(hold[0]), brkHold ? 'The peak pull, at breakaway' : 'The peak running pull'], [kN(hold[1]), R.needRA > Tu + 1e-9 ? 'The hold that stops the belt running ' + (off ? 'away' : 'ahead') : 'The back tension']]));
         cb.push(rowN('Design load', [[kN(dsg[0]), 'Times ' + trim(si.ksf)], [kN(dsg[1]), '']], 'fw-semibold'));
         cb.push(rowN('Clamping force', [[kN(nrm[0]), 'Through two faces at ' + trim(si.muk) + ' friction'], [kN(nrm[1]), '']], 'table-primary fw-semibold'));
         cb.push(rowN('Per bolt', [[kN(nrm[0] / nb), plural(nb, 'bolt', 'bolts')], [kN(nrm[1] / nb), '']]));
@@ -1202,8 +1205,7 @@
         if (P.hc > 0) { sug.push('On horizontal curves the empty belt is drawn against the inner wing rolls; intermediate pullers limit the build-up.'); }
         if (rt.total > 2000 && !staged) { warn.push('Over 2 km of pull: consider staged pulling, with intermediate pullers or tugger winches along the route.'); }
         if (low) {                                                 /* what the pull needs once the back tension is raised */
-            var Qn = solve(Object.assign({}, P, { T0: R.Tmin }), true), wn = winchFor(Qn.peakB.T * (1 + P.wm / 100));
-            var then = ' The peak pull is then ' + first(kN(Qn.peakB.T)) + (drive ? ', with a slack side of ' + first(kN(Qn.T2)) : wn ? (String(wn).charAt(0) === '8' ? ', an ' : ', a ') + tsize(wn) + ' winch' : ', above a 200 t winch') + '.';
+            var then = ' The results use it.';
             if (off) { warn.push('The belt runs away downhill as it comes off: hold the free end with at least ' + first(kN(R.Tmin)) + '.' + then); }
             else if (R.needRA > T0 + 1e-9) { warn.push('The belt runs ahead on the downhill section: set the back tension to at least ' + first(kN(R.Tmin)) + '.' + then); }
             else { warn.push('The back tension is below the ' + first(kN(R.needSag)) + ' that holds the sag to ' + pct(P.sag) + '; the belt may bunch or wander.' + then); }
@@ -1211,7 +1213,7 @@
         if (isFinite(allow) && R.hiB > allow + 1e-9) { warn.push('The highest belt tension is above the belt working tension; stage the pull or ease the resistance.'); }
         if (!drive && !wt) { warn.push('The pull needs more than a 200 t winch; stage the pull with intermediate pullers.'); }
         if (staged && R.pullers.some(function (p) { return !p.size; })) { warn.push('A puller needs more than 200 t; add pullers or move them.'); }
-        if (staged && R.pullers.some(function (p) { return p.B < -1e-9; })) { warn.push('A puller after a downhill run would have to hold the belt back; move it further along the route.'); }
+        if (staged && R.pullers.some(function (p) { return p.R < -1e-9 || p.B < -1e-9; })) { warn.push('A puller after a downhill run would have to hold the belt back; move it further along the route.'); }
         if (!off && (tRoll < 0.005 || tRoll > 0.06)) { warn.push('The roll diameters and belt on each roll imply a ' + first(mmF(tRoll)) + ' thick belt; check them.'); }
         if (P.fi >= 0.1) { warn.push('An idler friction factor of 0.1 or more suggests stiff or seized idlers; free them before the pull.'); }
         $('sugList').innerHTML = sug.map(function (t) { return '<li>' + t + '</li>'; }).join('');
@@ -1223,7 +1225,7 @@
         $('barValue').textContent = drive ? 'Pull ' + first(kN(R.peakB.T)) + ', slack side ' + first(kN(R.T2)) + ', clamp ' + first(kN(dsg[0])) + (low ? '; raise the back tension' : '') :
             (wt ? tsize(wt) + ' winch' : 'Above 200 t') + ', peak ' + first(kN(R.peakB.T)) + ', clamp ' + first(kN(dsg[0])) + (low ? '; raise the back tension' : '');
         $('chartCap').textContent = (drive ? 'Drive' : 'Winch') + ' Pull' + (off ? ' as the Belt Comes Off' : ' Along the Route');
-        last = { P: P, R: R, T0: T0, dsg: dsg };
+        last = { P: P, R: R, T0: Tu, dsg: dsg };
         renderAll();
     }
 

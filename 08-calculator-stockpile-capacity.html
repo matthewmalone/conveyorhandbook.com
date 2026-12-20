@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-24T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-11-24T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-20T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-24",
-                "dateModified": "2026-11-24",
+                "dateModified": "2026-12-20",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/08-calculator-stockpile-capacity.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -400,7 +400,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-24">24 November 2026</time><br>
-        Updated <time datetime="2026-11-24">24 November 2026</time><br>
+        Updated <time datetime="2026-12-20">20 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -415,7 +415,7 @@
    an arc, a circle or a line against a wall); for the dozed pile it is a rectangle shrinking by z / tan(slope) on each side.
    Live capacity: each feeder opening (a rectangle at the base under the ridge) draws down a crater whose surface rises from the edge
    of the opening at the draw-down angle. Material above the lowest crater surface drains to the feeders; the rest is dead. The live
-   volume is the integral over the plan of max(0, pile height - crater height), taken on a fine grid by the midpoint rule.
+   volume is the integral over the plan of max(0, pile height - crater height), taken by the midpoint rule on a fine grid over the patch each crater can reach.
    Times: the capacity over the stacking rate, and the live and total capacity over the plant feed (reclaim) rate. */
 (function () {
     'use strict';
@@ -728,19 +728,34 @@
         }
         return Math.sqrt(best) * td;
     }
-    function integrate(g, fs, td, N) {                            /* pile and live volume on an N-cell grid (midpoint rule) */
-        var bb = g.bbox, wd = bb[1] - bb[0], ht = bb[3] - bb[2], c = Math.max(wd, ht) / N, nx = Math.max(1, Math.ceil(wd / c)), ny = Math.max(1, Math.ceil(ht / c));
-        var cx = wd / nx, cy = ht / ny, tot = 0, live = 0;
-        for (var j = 0; j < ny; j++) {
-            var y = bb[2] + (j + 0.5) * cy;
-            for (var i = 0; i < nx; i++) {
-                var x = bb[0] + (i + 0.5) * cx, hh = g.h(x, y);
-                if (hh <= 0) { continue; }
-                tot += hh;
-                if (fs.length) { var d = craterAt(fs, td, x, y); if (d < hh) { live += hh - d; } }
+    /* Live volume feeder by feeder: each crater reaches at most the pile height over the draw-down slope from its opening, so a fine
+       K by K grid over that patch resolves small openings on large piles; each point counts once, for the feeder with the lowest crater */
+    function liveVolume(g, fs, td, H, K) {
+        var R = H / td, live = 0;
+        for (var i = 0; i < fs.length; i++) {
+            var f = fs[i], ea = f.a / 2 + R, ec = f.w / 2 + R, ca = 2 * ea / K, cc = 2 * ec / K, sum = 0, near = [];
+            fs.forEach(function (q, o) {                          /* only feeders whose patches can overlap this one */
+                if (o !== i && Math.hypot(q.x - f.x, q.y - f.y) < Math.hypot(ea, ec) + Math.hypot(q.a / 2 + R, q.w / 2 + R)) { near.push(o); }
+            });
+            for (var j = 0; j < K; j++) {
+                var u = -ea + (j + 0.5) * ca;
+                for (var k = 0; k < K; k++) {
+                    var v = -ec + (k + 0.5) * cc, x = f.x + u * f.tx - v * f.ty, y = f.y + u * f.ty + v * f.tx, hh = g.h(x, y);
+                    if (hh <= 0) { continue; }
+                    var al = Math.abs(u) - f.a / 2, ac = Math.abs(v) - f.w / 2, dx = al > 0 ? al : 0, dy = ac > 0 ? ac : 0, di = Math.sqrt(dx * dx + dy * dy) * td;
+                    if (di >= hh) { continue; }
+                    var mine = true;
+                    for (var n = 0; n < near.length && mine; n++) {
+                        var o = near[n], q = fs[o], px = x - q.x, py = y - q.y, bl = Math.abs(px * q.tx + py * q.ty) - q.a / 2, bc = Math.abs(-px * q.ty + py * q.tx) - q.w / 2;
+                        var ex = bl > 0 ? bl : 0, ey = bc > 0 ? bc : 0, dO = Math.sqrt(ex * ex + ey * ey) * td;
+                        if (dO < di - 1e-12 || Math.abs(dO - di) <= 1e-12 && o < i) { mine = false; }
+                    }
+                    if (mine) { sum += hh - di; }
+                }
             }
+            live += sum * ca * cc;
         }
-        return { tot: tot * cx * cy, live: live * cx * cy };
+        return live;
     }
 
     /* ── Main calculation ── */
@@ -818,8 +833,7 @@
         var sp = nf > 1 ? si.fsp : 0, fa = si.fa, fw = si.fw, delta = si.delta, td = nf > 0 ? Math.tan(delta * RAD) : 0;
         var fs = nf > 0 ? mkFeeders(g, nf, sp, fa, fw) : [];
         var Vt = g.V, Mt = Vt * rhoT;
-        var grid = nf > 0 ? integrate(g, fs, td, 520) : null;
-        var Vl = grid ? Math.min(grid.live * Vt / grid.tot, Vt) : NaN;   /* scaled by the exact volume over the grid's */
+        var Vl = nf > 0 ? Math.min(liveVolume(g, fs, td, H, 240), Vt) : NaN;
         var Ml = Vl * rhoT, Vd = Vt - (nf > 0 ? Vl : 0), Md = Vd * rhoT, share = Vl / Vt;
 
         /* ── Capacity ── */
@@ -893,7 +907,7 @@
             for (var k = minN; k <= maxN; k++) {
                 var lv, fk = k === nf ? fs : mkFeeders(g, k, spC, fa, fw);
                 if (k === nf) { lv = Vl; }
-                else { var gr = integrate(g, fk, td, 240); lv = Math.min(gr.live * Vt / gr.tot, Vt); }
+                else { lv = Math.min(liveVolume(g, fk, td, H, 160), Vt); }
                 var on = k === nf, outK = fk.filter(function (f) { return !(g.hRaw(f.x, f.y) > 1e-9); }).length;   /* centred, so the outer ones can run off the pile */
                 cmpRows.push(rowN(String(k), [[tonnes(lv * rhoT), (on ? 'Entered' : '') + (outK ? (on ? '; ' : '') + (outK === k ? 'all' : outK) + ' outside the pile' : '')],
                     [pct(lv / Vt * 100), ''], [hrs(lv * rhoT / Qp), '']], on ? 'table-primary fw-semibold' : '',
@@ -908,7 +922,7 @@
         /* ── Warnings ── */
         var warn = [];
         if (nf > 0) {
-            if (delta <= alpha + 1e-9) { warn.push('The draw-down angle is not steeper than the ' + (isDozed ? 'side slope' : 'angle of repose') + ', so the craters run out to the toe of the pile.'); }
+            if (delta <= alpha + 1e-9) { warn.push('The draw-down angle is not steeper than the ' + (isDozed ? 'side slope' : 'angle of repose') + '; draw-down angles are typically 50 to 70 deg, so check the value.'); }
             var outside = fs.filter(function (f) { return !(g.hRaw(f.x, f.y) > 1e-9); }).length;
             if (outside) { warn.push((outside === nf ? 'Every feeder lies' : outside + ' of the ' + nf + ' feeders lie') + ' outside the pile footprint; reduce the spacing or the number of feeders.'); }
             if (nf > 1 && sp < fa - 1e-9) { warn.push('The feeder openings overlap: the spacing is less than the opening length.'); }

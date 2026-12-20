@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-24T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-11-25T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-20T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-24",
-                "dateModified": "2026-11-25",
+                "dateModified": "2026-12-20",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/09-calculator-belt-rating-converter.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -439,7 +439,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-24">24 November 2026</time><br>
-        Updated <time datetime="2026-11-25">25 November 2026</time><br>
+        Updated <time datetime="2026-12-20">20 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -827,7 +827,7 @@
         function req(id, okv, text) { if (!okv) { errs.push(text); $(id).classList.add('is-invalid'); } }
         if (!need) { req('val', fin('val') && si.val > 0, (V ? V[0].toLowerCase() : 'rating') + ' (above 0)'); }
         if (fab && !need) { req('plies', fin('plies') && si.plies >= 1 && si.plies <= 10 && Math.abs(si.plies - Math.round(si.plies)) < 1e-9, 'number of plies (a whole number, 1 to 10)'); }
-        req('sf', fin('sf') && si.sf >= 1 && si.sf <= 20, 'safety factor (1 to 20)');
+        req('sf', fin('sf') && si.sf >= 3 && si.sf <= 20, 'safety factor (3 to 20)');
         req('B', need ? fin('B') && si.B > 0 : blank('B') || fin('B') && si.B > 0, 'belt width' + (need ? ' (needed for the class)' : ''));
         req('T', need ? fin('T') && si.T > 0 : blank('T') || fin('T') && si.T > 0, 'maximum belt tension' + (need ? ' (needed for the class)' : ''));
         if (hasDuty) {
@@ -864,6 +864,9 @@
         }
         var nxt = cls || nextClass(c, ult);                       /* the standard class used for the tables */
         var Wr = ult / sf, Wa = Wr * fSp * fCo, Wp = Wa * peakF;
+        var spl = fab && $('splice').value === 'vulc' && c !== 'wp' && c !== 'ar' && plies >= 2 ? ult * (plies - 1) / plies : NaN;   /* stepped splice estimate */
+        var weak = isFinite(spl) ? spl : ult, weakName = isFinite(spl) ? 'stepped splice strength' : 'breaking strength';
+        function overWeak(x) { return x >= weak * (1 - 1e-9) ? '; ' + bad('reaches the ' + weakName) : ''; }
         var tpw = T / B, hasT = isFinite(tpw), hasB = isFinite(B);
         var designation;
         var dUlt = cls ? cls[0] : ult;                            /* a matched class is named by its own strength */
@@ -907,8 +910,8 @@
         wRow('Rated working tension', Wr, 'Breaking strength over ' + ratio(sf));
         if (fab) { wRow('Splice', Wr * fSp, fSp < 1 ? 'Mechanical fasteners: 75% of the vulcanised rating' : 'Vulcanised: full rating'); }
         if (c !== 'st') { wRow('Operating conditions', Wr * fSp * fCo, cap1(cd[2]) + ': ' + pct(fCo * 100) + (fCo < 1 ? ' of the rating' : ', no reduction')); }
-        wRow('Allowable working tension', Wa, 'For the steady running tension', 'table-primary fw-semibold');
-        if (c !== 'st') { wRow('Allowable peak tension', Wp, pct(peakF * 100) + ' of the allowable, on starting or braking', 'fw-semibold'); }
+        wRow('Allowable working tension', Wa, 'For the steady running tension' + overWeak(Wa), 'table-primary fw-semibold');
+        if (c !== 'st') { wRow('Allowable peak tension', Wp, pct(peakF * 100) + ' of the allowable, on starting or braking' + overWeak(Wp), 'fw-semibold'); }
         if ((c === 'wp' || c === 'ar') && $('splice').value === 'vulc') {
             wb.push(rowN('Splice strength', [['–', "Finger splice to the supplier's design; a stepped splice can fall below 50%"], ['', '']]));
         } else if (fab && $('splice').value === 'vulc') {
@@ -917,7 +920,8 @@
         }
         if (hasT && hasB) {
             var ut = tpw / Wa;
-            wb.push(rowN('Maximum belt tension', [[kNm(tpw), pct(ut * 100) + ' of the allowable' + (ut > 1 + 1e-9 ? '; ' + bad('above it') : '')], [kN(T), 'Entered']], 'fw-semibold'));
+            wb.push(rowN('Maximum belt tension', [[kNm(tpw), pct(ut * 100) + ' of the allowable' + (ut > 1 + 1e-9 ? '; ' + bad('above it') : '') +
+                (tpw >= weak * (1 - 1e-9) ? '; ' + bad('at or above the ' + weakName) : '')], [kN(T), 'Entered']], 'fw-semibold'));
             wb.push(rowN('Safety factor at this tension', [[ratio(ult / tpw), 'Breaking strength over the belt tension'], ['', '']]));
         }
         if (isFinite(T) && !hasB) {
@@ -1085,6 +1089,9 @@
         if (c === 'st' && sf < 6.7 - 1e-9) { warn.push('A steel cord safety factor below 6.7:1 needs controlled soft-start drives, a dynamic analysis of starting and stopping, and a splice checked for the peak tension.'); }
         if (c !== 'st' && sf < 10 - 1e-9) { warn.push('The safety factor is below the 10:1 used for fabric and solid woven belts.'); }
         if (hasT && hasB && tpw > Wa * (1 + 1e-9)) { warn.push('The belt tension is ' + pct(tpw / Wa * 100) + ' of the allowable working tension.'); }
+        var topA = c !== 'st' && isFinite(Wp) ? Wp : Wa;
+        if (topA >= weak * (1 - 1e-9)) { warn.push('At ' + ratio(sf) + ' the allowable ' + (topA === Wp ? 'peak' : 'working') + ' tension reaches the ' + weakName + ' of ' + first(kNm(weak)) + '; raise the safety factor.'); }
+        if (hasT && hasB && tpw >= weak * (1 - 1e-9)) { warn.push('The belt tension reaches the ' + weakName + ' of ' + first(kNm(weak)) + '.'); }
         if (hasB && isFinite(trMin) && B < trMin - 1e-9) { warn.push('The belt is narrower than the ' + first(mm(trMin)) + ' needed to trough at ' + ta + ' deg.'); }
         if (c === 'st' && hasCov && nxt) {
             var srw = ST.filter(function (r) { return r[0] === nxt[0]; })[0];
@@ -1249,7 +1256,7 @@
         var nb = this.value;
         if (prevBasis !== 'need' && nb !== 'need' && isFinite(si.val) && si.val > 0 && isFinite(si.sf) && si.sf > 0) {
             var nv = fromUlt(nb, toUlt(prevBasis, si.val, si.sf), si.sf);
-            setSI('val', Math.round(nv * 100) / 100);
+            setSI('val', nv);                                    /* kept unrounded, so switching back gives the same belt */
         }
         prevBasis = nb;
         compute();
