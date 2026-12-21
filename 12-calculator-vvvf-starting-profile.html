@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-12-15T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-20T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-22T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-12-15",
-                "dateModified": "2026-12-20",
+                "dateModified": "2026-12-22",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/12-calculator-vvvf-starting-profile.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -506,7 +506,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-12-15">15 December 2026</time><br>
-        Updated <time datetime="2026-12-20">20 December 2026</time><br>
+        Updated <time datetime="2026-12-22">22 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -546,10 +546,12 @@
         wp: { name: 'straight-warp fabric', st: 1.0, sf: 10, low: true }, ar: { name: 'aramid', st: 0.40, sf: 10, low: false },
         sw: { name: 'solid woven', st: 2.0, sf: 10, low: true }, st: { name: 'steel cord', st: 0.20, sf: 6.7, low: false }
     };
-    /* Carcass mass kg/m2 and thickness mm against breaking strength: fabric and steel cord */
+    /* Carcass mass kg/m2 and thickness mm against breaking strength: fabric and steel cord. Steel cord is the cord layer alone, which is the standard base belt less its minimum covers, and the cord diameter */
     var CARC_EP = [[250, 2.8, 2.2], [400, 4.4, 3.3], [630, 5.1, 3.9], [800, 6.8, 5.3], [1000, 7.7, 6.1], [1250, 9.6, 7.8], [1600, 11.9, 9.3], [2000, 14.5, 11.0], [2500, 18.0, 13.5]];
-    var CARC_ST = [[500, 8.0, 4.0], [800, 11.0, 4.5], [1000, 14.0, 5.5], [1250, 16.0, 6.0], [1600, 18.0, 6.5], [2000, 20.0, 7.0], [2500, 23.0, 8.0], [3150, 27.0, 9.0], [3500, 29.0, 9.5],
-        [4000, 32.0, 10.5], [4500, 36.0, 11.5], [5400, 42.0, 13.0], [6300, 47.0, 14.5], [7000, 52.0, 16.0], [7500, 56.0, 17.5], [8000, 60.0, 19.0], [10000, 65.0, 21.0]];
+    var CARC_ST = [[500, 5.2, 2.6], [560, 5.8, 2.8], [630, 6.3, 3.0], [710, 6.6, 3.1], [800, 7.5, 3.4], [900, 8.3, 3.8], [1000, 9.0, 4.0], [1120, 9.5, 4.2], [1250, 10.7, 4.5],
+        [1400, 11.6, 4.8], [1600, 13.3, 5.5], [1800, 14.8, 6.0], [2000, 16.1, 6.4], [2240, 17.7, 6.8], [2500, 19.1, 7.4], [2800, 21.0, 8.0], [3150, 23.5, 8.6], [3500, 25.4, 9.1],
+        [3550, 25.8, 9.2], [4000, 28.2, 9.8], [4500, 30.9, 10.4], [5000, 33.4, 11.0], [5400, 36.1, 11.6], [5600, 37.4, 11.8], [6300, 41.1, 12.8], [7000, 44.4, 13.5], [7500, 47.2, 14.0],
+        [8000, 50.5, 14.8], [8500, 53.2, 15.2], [9000, 56.2, 15.8], [10000, 62.2, 17.0]];
     /* Standard classes. Plain weave fabric, straight-warp and aramid: [breaking strength kN/m, plies] */
     var EP4 = [[315, 2], [400, 2], [500, 3], [630, 3], [800, 4], [1000, 4], [1250, 5], [1600, 5], [2000, 5], [2500, 5], [3150, 5]];
     var WP = [[630, 1], [800, 1], [1000, 1], [1250, 1], [1600, 1], [1600, 2], [2000, 2], [2500, 2], [3150, 2]];

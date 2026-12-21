@@ -1,4 +1,4 @@
-/* handbook.js – Google Tag Manager, sidebar search, calculator share link, mobile sidebar, chapter and calculator menu toggles, scrollspy */
+/* handbook.js – Google Tag Manager, sidebar search, calculator share link, mobile sidebar, chapter and calculator menu toggles, sidebar scroll position, scrollspy */
 
 /* ── Google Tag Manager on every page (not loaded when a page is opened from a local file) ── */
 window.dataLayer = window.dataLayer || [];
@@ -620,6 +620,44 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
             try { localStorage.setItem(m[2], open ? 'open' : 'closed'); } catch (e) { /* ignore */ }
         });
     });
+
+    /* ── Sidebar scroll position: kept from page to page, and the current page's entry kept in view ── */
+    if (sidebar) {
+        var SCROLL_KEY = 'handbook.sidebarScroll';
+        var keepScroll = function () {
+            try { sessionStorage.setItem(SCROLL_KEY, String(Math.round(sidebar.scrollTop))); } catch (e) { /* storage unavailable */ }
+        };
+        var showCurrent = function () {
+            var cur = sidebar.querySelector('.chapter-menu.open a.chapter-active');
+            if (!cur) { return; }
+            var box = sidebar.getBoundingClientRect(), r = cur.getBoundingClientRect();
+            if (r.top < box.top + 8 || r.bottom > box.bottom - 8) {
+                sidebar.scrollTop += (r.top + r.bottom) / 2 - (box.top + box.bottom) / 2;
+            }
+        };
+        var keptScroll = null;
+        try { keptScroll = sessionStorage.getItem(SCROLL_KEY); } catch (e) { /* storage unavailable */ }
+        if (keptScroll !== null && isFinite(+keptScroll)) {
+            /* A page with a shorter contents list cannot scroll as far, so a spacer holds the position. It closes up as the reader scrolls back */
+            var reach = sidebar.scrollHeight - sidebar.clientHeight, spare = +keptScroll - reach;
+            if (spare > 0) {
+                var spacer = document.createElement('div');
+                spacer.setAttribute('aria-hidden', 'true');
+                spacer.style.height = spare + 'px';
+                sidebar.appendChild(spacer);
+                sidebar.addEventListener('scroll', function () {
+                    spare = Math.max(0, Math.min(spare, sidebar.scrollTop - reach));
+                    spacer.style.height = spare + 'px';
+                }, { passive: true });
+            }
+            sidebar.scrollTop = +keptScroll;
+        }
+        showCurrent();
+        sidebar.addEventListener('click', function (e) {
+            if (e.target.closest('a[href]')) { keepScroll(); }
+        });
+        window.addEventListener('pagehide', keepScroll);
+    }
 
     /* ── Scrollspy ── */
     var sections = document.querySelectorAll('section[id]');

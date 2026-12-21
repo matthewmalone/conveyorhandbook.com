@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-24T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-20T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-22T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-24",
-                "dateModified": "2026-12-20",
+                "dateModified": "2026-12-22",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/08-calculator-stockpile-capacity.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -403,7 +403,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-24">24 November 2026</time><br>
-        Updated <time datetime="2026-12-20">20 December 2026</time><br>
+        Updated <time datetime="2026-12-22">22 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -847,9 +847,10 @@
         var cb = [];
         cb.push(rowN('Capacity', [[tonnes(Mt), 'At ' + first(dens(si.rho))], [vol(Vt), '']], 'table-primary fw-semibold'));
         if (nf > 0) {
-            cb.push(rowN('Live capacity', [[tonnes(Ml), pct(share * 100) + ' of the capacity. Drains to the ' + (nf === 1 ? 'feeder' : nf + ' feeders')], [vol(Vl), '']], 'fw-semibold'));
+            var nIn = fs.filter(function (f) { return g.hRaw(f.x, f.y) > 1e-9; }).length;   /* feeders under the pile: the others draw nothing */
+            cb.push(rowN('Live capacity', [[tonnes(Ml), pct(share * 100) + ' of the capacity. ' + (nIn === 0 ? 'No feeder lies under the pile' : 'Drains to the ' + (nIn === 1 ? 'feeder' : nIn + ' feeders') + (nIn < nf ? ' under the pile' : ''))], [vol(Vl), '']], 'fw-semibold'));
             cb.push(rowN('Dead capacity', [[tonnes(Md), pct((1 - share) * 100) + ' of the capacity. Stays outside the draw-down craters'], [vol(Vd), '']]));
-            cb.push(rowN('Live capacity per feeder', [[tonnes(Ml / nf), 'Average'], [vol(Vl / nf), '']]));
+            if (nIn > 0) { cb.push(rowN('Live capacity per feeder', [[tonnes(Ml / nIn), nIn < nf ? 'Average of the ' + nIn + ' under the pile' : 'Average'], [vol(Vl / nIn), '']])); }
         } else {
             cb.push(rowN('Live capacity', [['–', 'No reclaim feeders entered'], ['–', '']]));
         }
