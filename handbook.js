@@ -1,4 +1,4 @@
-/* handbook.js – Google Tag Manager, sidebar search, mobile sidebar, chapter and calculator menu toggles, scrollspy */
+/* handbook.js – Google Tag Manager, sidebar search, calculator share link, mobile sidebar, chapter and calculator menu toggles, scrollspy */
 
 /* ── Google Tag Manager on every page (not loaded when a page is opened from a local file) ── */
 window.dataLayer = window.dataLayer || [];
@@ -398,6 +398,155 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
         input.focus();
         input.select();
     });
+})();
+
+/* ── Calculator pages: share link, print and reset, with the values kept in this browser ──
+   Every input and select on a calculator page is read by its id. The link carries the values in the address. The last
+   values are also kept in this browser for the page, until the page is updated. On opening, the values in a link come
+   first, then the kept values. They go in after the page's own script has set its example values: the units first, then
+   the other selects, then the remaining inputs, each with the events the page listens for. */
+(function () {
+    var form = document.getElementById('calcForm'), results = document.getElementById('results'), main = document.getElementById('main');
+    if (!form || !results || !main) { return; }
+    var KEY = 'calc:' + (location.pathname.split('/').pop() || 'index.html');
+    var meta = document.querySelector('meta[property="article:modified_time"]');
+    var VER = meta ? String(meta.getAttribute('content')).slice(0, 10) : '';
+    var NOTE = 'The link opens this page with the same values. Your settings are kept in this browser.';
+
+    /* the section goes in now, so that the contents list and its highlighting below include it */
+    var toc = document.querySelector('.sidebar .toc');
+    var heading = (toc ? toc.querySelectorAll('a').length + 1 : 4) + '. Share';
+    var sec = document.createElement('section');
+    sec.id = 'share';
+    sec.className = 'd-print-none';
+    sec.innerHTML = '<h2 class="border-top pt-4 mt-5">' + heading + '</h2>' +
+        '<div class="d-flex flex-wrap gap-2 mt-3">' +
+        '<button type="button" class="btn btn-primary" id="shareCopy">Copy link</button>' +
+        '<button type="button" class="btn btn-outline-primary" id="sharePrint">Print</button>' +
+        '<button type="button" class="btn btn-outline-secondary" id="shareReset">Reset to defaults</button>' +
+        '</div>' +
+        '<p class="text-body-secondary small mt-3 mb-0" id="shareNote" role="status">' + NOTE + '</p>';
+    results.parentNode.insertBefore(sec, results.nextSibling);
+    if (toc) {
+        var tocLink = document.createElement('a');
+        tocLink.href = '#share';
+        tocLink.textContent = heading;
+        toc.appendChild(tocLink);
+    }
+    var note = document.getElementById('shareNote'), copyBtn = document.getElementById('shareCopy');
+
+    function fields() {
+        return Array.prototype.filter.call(main.querySelectorAll('input[id], select[id]'), function (el) {
+            return !sec.contains(el) && el.type !== 'button' && el.type !== 'submit' && el.type !== 'file';
+        });
+    }
+    function ticked(el) { return el.type === 'checkbox' || el.type === 'radio'; }
+    function valueOf(el) { return ticked(el) ? (el.checked ? '1' : '0') : el.value; }
+    function state() {
+        var s = {};
+        fields().forEach(function (el) { s[el.id] = valueOf(el); });
+        return s;
+    }
+    function fire(el, type) { el.dispatchEvent(new Event(type, { bubbles: true })); }
+    function put(el, v) {
+        if (el.tagName === 'SELECT') {
+            if (!Array.prototype.some.call(el.options, function (o) { return o.value === v; })) { return; }   /* an option the page no longer has */
+            el.value = v;
+            fire(el, 'change');
+        } else if (ticked(el)) {
+            el.checked = v === '1';
+            fire(el, 'input');
+            fire(el, 'change');
+        } else {
+            el.value = v;
+            fire(el, 'input');
+            fire(el, 'change');
+        }
+    }
+    /* A select can reset other fields, so the values go in more than once until nothing more changes */
+    function apply(s) {
+        for (var pass = 0; pass < 3; pass++) {
+            var units = [], selects = [], rest = [], changed = false;
+            fields().forEach(function (el) {
+                if (!Object.prototype.hasOwnProperty.call(s, el.id)) { return; }
+                (el.id === 'units' ? units : el.tagName === 'SELECT' ? selects : rest).push(el.id);
+            });
+            units.concat(selects, rest).forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el && valueOf(el) !== s[id]) { put(el, s[id]); changed = true; }
+            });
+            if (!changed) { break; }
+        }
+    }
+
+    var timer = null, resetting = false;
+    function save() {
+        clearTimeout(timer);
+        timer = null;
+        if (resetting) { return; }
+        try { localStorage.setItem(KEY, JSON.stringify({ v: VER, s: state() })); } catch (e) { /* storage is off or full */ }
+    }
+    function queue() { clearTimeout(timer); timer = setTimeout(save, 250); }
+    main.addEventListener('input', queue);
+    main.addEventListener('change', queue);
+    window.addEventListener('pagehide', function () { if (timer) { save(); } });
+
+    function link() {
+        var s = state(), q = ['_v=' + encodeURIComponent(VER)];
+        Object.keys(s).forEach(function (id) { q.push(encodeURIComponent(id) + '=' + encodeURIComponent(s[id])); });
+        return location.href.split(/[?#]/)[0] + '?' + q.join('&');
+    }
+    function restore() {
+        var known = {}, fromLink = null, linkVer = null;
+        fields().forEach(function (el) { known[el.id] = true; });
+        if (location.search.length > 1 && window.URLSearchParams) {
+            new URLSearchParams(location.search).forEach(function (val, id) {
+                if (id === '_v') { linkVer = val; }
+                if (known[id]) { fromLink = fromLink || {}; fromLink[id] = val; }
+            });
+        }
+        if (fromLink) {
+            apply(fromLink);
+            if (linkVer !== null && linkVer !== VER) { note.textContent = 'This link was made on an earlier version of this page. Check the values.'; }
+            save();
+            try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* the address keeps the link */ }
+            return;
+        }
+        var kept = null;
+        try { kept = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* nothing kept */ }
+        if (kept && kept.v === VER && kept.s) { apply(kept.s); }
+    }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', restore); } else { setTimeout(restore, 0); }
+
+    copyBtn.addEventListener('click', function () {
+        var url = link();
+        function done(ok) {
+            if (!ok) { note.textContent = 'Copy this link: ' + url; return; }
+            copyBtn.textContent = 'Link copied';
+            setTimeout(function () { copyBtn.textContent = 'Copy link'; }, 2000);
+        }
+        function byHand() {
+            var ta = document.createElement('textarea'), ok = false;
+            ta.value = url;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            done(ok);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(function () { done(true); }, byHand); } else { byHand(); }
+    });
+    document.getElementById('sharePrint').addEventListener('click', function () { window.print(); });
+    document.getElementById('shareReset').addEventListener('click', function () {
+        resetting = true;
+        clearTimeout(timer);
+        try { localStorage.removeItem(KEY); } catch (e) { /* nothing kept */ }
+        if (location.search || location.hash) { location.href = location.href.split(/[?#]/)[0]; } else { location.reload(); }
+    });
+    if (window.Handbook) { window.Handbook.calcLink = link; }
 })();
 
 (function () {
