@@ -264,10 +264,17 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="edgeA">Edge tension allowance (optional)<span class="calc-hint">How far the belt edge may exceed the allowable tension</span></label>
+                <label for="edgeA">Edge tension allowance (optional)<span class="calc-hint">How far the belt edge may exceed the allowable tension. Typically 15%, an edge limit of 115%. Leave blank for none</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="edgeA" data-kind="pct" min="0" step="any" value="">
                     <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="edgeB">
+                <label for="edgeB">Width of the edge allowance<span class="calc-hint">Needed with an allowance. Measured in from each belt edge. The ordinary limit applies to the rest of the belt</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="edgeB" data-kind="mm" min="0" step="any" value="">
+                    <span class="input-group-text" data-unit="mm">mm</span>
                 </div>
             </div>
             <div class="calc-row">
@@ -317,6 +324,13 @@
                 </div>
             </div>
             <div class="calc-row">
+                <label for="ovh">Permitted belt overhang past the rolls (optional)<span class="calc-hint">On each side. Leave blank for none, so the rolls must reach the belt edges</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="ovh" data-kind="mm" min="0" step="any" value="">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row">
                 <label for="droll">Roll diameter (optional)<span class="calc-hint" id="droll-hint"></span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="droll" data-kind="mm" min="0" step="any" value="">
@@ -360,7 +374,7 @@
     <section id="results">
         <h2 class="border-top pt-4 mt-5">3. Results</h2>
         <div class="alert alert-warning mt-3" role="note">
-            <p class="mb-0"><span class="fw-semibold">Transition idlers on the belt line.</span> The strain method assumes the transition idlers follow the belt's natural line, as set out here. Check belt bending over the roll junctions and the transition idler loads separately.</p>
+            <p class="mb-0"><span class="fw-semibold">Transition idlers on the belt line.</span> The edge tension and centre slack checks take each strip of belt in a straight line from the pulley to the trough. The third check lays the belt on the transition idlers as set out here. Check belt bending over the roll junctions and the transition idler loads separately.</p>
         </div>
         <div class="alert alert-danger" id="resultError" role="alert" hidden></div>
         <div id="resultBody">
@@ -443,9 +457,10 @@
             <ul>
                 <li>Between the last troughed idler and the terminal pulley each strip of belt runs straight from its place on the idler rolls to its place on the flat pulley face. The edge strips travel further than the centre, so they stretch more.</li>
                 <li>The belt tension is shared across the width. Each strip carries the mean tension plus the belt modulus times the difference between its strain and the mean strain.</li>
-                <li>The edge tension check keeps the highest strip tension within the allowable tension, with any edge allowance. The centre slack check keeps the lowest strip tension at or above the minimum tension. The required length is the shortest that passes both in every load case.</li>
+                <li>The edge tension check keeps the highest strip tension within the allowable tension. An edge allowance applies to a band of the entered width at each belt edge, and the ordinary limit to the rest. The mean tension must be within the ordinary limit before any transition. The centre slack check keeps the lowest strip tension at or above the minimum tension. The required length is the shortest that passes every check in every load case.</li>
                 <li>Raising the pulley above the centre roll shortens the edge paths and lengthens the centre path. Full trough, half trough, the entered lift and the lift that gives the shortest transition are compared.</li>
-                <li>Transition idlers are set on the straight belt paths, so they carry the belt without changing the strains. Their roll angles and heights follow from their position along the transition.</li>
+                <li>Transition idlers take the roll angles of the straight belt paths. The belt keeps its full width on their rolls, so its edge sits a little off the straight path and each strip is slightly longer. The tensions are found again with the strips running from set to set, and that is a check of its own.</li>
+                <li>The rolls must reach the belt edges unless an overhang is entered. An overhang is taken in line with the outer roll.</li>
             </ul>
         </details>
     </section>
@@ -497,7 +512,7 @@
                 <div class="eq-name">Edge tension check</div>
                 <div class="eq-body">
                     <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>t</mi><mrow><mtext>max</mtext></mrow></msub><mo>≤</mo><msub><mi>t</mi><mrow><mtext>a</mtext></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>100</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
-                    <p class="eq-note">The allowance applies at the belt edges only</p>
+                    <p class="eq-note">With the allowance within its width from each belt edge. <math display="inline"><mrow><mi>a</mi></mrow></math> is zero for the rest of the belt</p>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>max</mtext></mrow></msub></mrow></math></th><td>Highest strip tension</td><td>kN/m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Allowable tension per unit width</td><td>kN/m</td></tr>
@@ -512,6 +527,20 @@
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>low</mtext></mrow></msub></mrow></math></th><td>Lowest strip tension</td><td>kN/m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>min</mtext></mrow></msub></mrow></math></th><td>Minimum belt tension per unit width</td><td>kN/m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Strain on the transition idlers</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>ε</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>L</mi></mrow></mfrac><mo>∑</mo><msqrt><mrow><msup><mi>g</mi><mn>2</mn></msup><mo>+</mo><mi>Δ</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>Δ</mi><msup><mi>y</mi><mn>2</mn></msup></mrow></msqrt><mo>−</mo><mn>1</mn></mrow></math></span></div>
+                    <p class="eq-note">Over each gap from the pulley to the first troughing idler, with the belt at its full width on every set. The tension and both checks follow in the same way</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>ε</mi></mrow></math></th><td>Strain of the strip from the transition</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Transition length</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gap between sets through the transition</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Δ</mi><mi>x</mi></mrow></math></th><td>Sideways movement of the strip from one set to the next</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Δ</mi><mi>y</mi></mrow></math></th><td>Vertical movement of the strip from one set to the next</td><td>m</td></tr>
                     </tbody></table>
                 </div>
             </div>
@@ -787,6 +816,7 @@
         function blank(id) { return $(id).value.trim() === ''; }
         show('inner', multiRoll);
         show('lift', ph === 'lift');
+        show('edgeB', fin('edgeA') && si.edgeA > 0);
         $('lam-hint').textContent = ARR_HINT[arr];
         if (multiRoll) { $('lamIn-hint').textContent = INNER_HINT[arr]; }
         $('lam-label').textContent = multiRoll ? 'Outer roll angle' : 'Troughing angle';
@@ -809,6 +839,7 @@
         need('Ta', fin('Ta') && si.Ta > 0, 'allowable working tension');
         need('TaT', blank('TaT') || fin('TaT') && si.TaT > 0, 'allowable starting and stopping tension');
         need('edgeA', blank('edgeA') || fin('edgeA') && si.edgeA >= 0 && si.edgeA <= 100, 'edge tension allowance (0 to 100%)');
+        need('edgeB', !(fin('edgeA') && si.edgeA > 0) || fin('edgeB') && si.edgeB > 0 && (!fin('W') || si.edgeB <= si.W / 2), 'width of the edge allowance (needed with an edge tension allowance, above 0 and up to half the belt width)');
         need('Tmin', fin('Tmin') && si.Tmin >= 0, 'minimum belt tension');
         need('lam', fin('lam') && si.lam > 0 && si.lam < 80, (multiRoll ? 'outer roll angle' : 'troughing angle') + ' (above 0 and below 80 deg)');
         if (multiRoll) { need('lamIn', fin('lamIn') && si.lamIn > 0 && si.lamIn < 80, 'inner roll angle (above 0 and below 80 deg)'); }
@@ -816,6 +847,7 @@
         var lChk = fin('lroll') ? si.lroll : lStd;
         need('gap', fin('gap') && (!isFinite(lChk) || (arr === 'two' ? si.gap >= 0 : si.gap > -lChk / 2) && si.gap < lChk),
             arr === 'two' ? 'roll gap (zero or more for a 2-roll set)' : 'roll gap (more than minus half the roll length)');
+        need('ovh', blank('ovh') || fin('ovh') && si.ovh >= 0, 'permitted belt overhang');
         need('droll', blank('droll') || fin('droll') && si.droll > 0, 'roll diameter');
         need('Dp', blank('Dp') || fin('Dp') && si.Dp > 0, 'pulley diameter');
         need('Ln', blank('Ln') || fin('Ln') && si.Ln > 0, 'design transition length');
@@ -833,9 +865,15 @@
             var ep = ptAt(P, W / 2);
             edgeH = ep.y; edgeX = ep.x;
         }
+        /* the belt must lie on the rolls that the profile is taken from */
+        var ovh = fin('ovh') ? si.ovh : 0, over = P ? W / 2 - P.end : NaN;
+        if (P) {
+            need('lroll', arr === 'two' || W / 2 > P.junc[P.junc.length - 1] + Math.max(0, g) / 2 + 1e-9, 'roll length (the belt does not reach the outer rolls, so it does not trough. Use shorter rolls)');
+            need('lroll', over <= ovh + 1e-9, 'roll length (the belt overhangs the rolls by ' + first(len(over)) + ' on each side' + (ovh > 0 ? ', more than the ' + first(len(ovh)) + ' permitted' : '') + '. Use longer rolls, or enter a permitted overhang)');
+        }
         $('lift-hint').textContent = 'Above the top of the centre roll. A third to a half of the trough depth is typical' +
             (isFinite(edgeH) ? ': ' + first(len(edgeH / 3)) + ' to ' + len(edgeH / 2) : '');
-        if (isFinite(edgeH) && !(edgeH > 1e-6)) {
+        if (!errs.length && isFinite(edgeH) && !(edgeH > 1e-6)) {
             errs.push('belt width or roll length (the belt lies on the centre roll only, with no trough)');
             $('W').classList.add('is-invalid'); $('lroll').classList.add('is-invalid');
         }
@@ -858,7 +896,10 @@
         var Ln = fin('Ln') ? si.Ln : NaN, hasNom = isFinite(Ln), spc = si.spc, half = W / 2;
         var dRoll = fin('droll') ? si.droll : dStd, Dp = fin('Dp') ? si.Dp : pStd;
         var lift = ph === 'full' ? 0 : ph === 'half' ? edgeH / 2 : si.lift;
-        var lamMax = Math.max(lam, lamIn);
+        var lamMax = Math.max(lam, lamIn), nMin = Math.max(0, Math.ceil(lamMax / 20 - 1e-9) - 1);      /* the steepest roll, and the fewest transition sets for it */
+        function setCount(L) { return Math.max(nMin, Math.ceil(L / spc - 1e-9) - 1); }
+        /* the edge allowance covers a band at each edge, from bandS out. The ordinary limit applies from there to the belt centre */
+        var bandS = allow > 0 ? Math.max(0, half - si.edgeB) : P.junc.length ? P.junc[P.junc.length - 1] : 0;
 
         /* load cases: each belt tension with its allowable tension */
         function mkCase(key, name, short, T, transient, desc) {
@@ -887,6 +928,7 @@
                 var sg = { a: a, b: b, k: k, A1: a - pa.x, B1: 1 - Math.cos(ang), A2: pa.y - lv, B2: Math.sin(ang) };
                 segs.push(sg);
                 cand.push({ s: a, sg: sg }, { s: b, sg: sg });
+                if (bandS > a + 1e-9 && bandS < b - 1e-9) { cand.push({ s: bandS, sg: sg }); }
                 var den = sg.B1 * sg.B1 + sg.B2 * sg.B2;
                 if (den > 0) {
                     var u = -(sg.A1 * sg.B1 + sg.A2 * sg.B2) / den;
@@ -895,7 +937,7 @@
                 var m = 16, hh = (b - a) / m;
                 for (var j = 0; j <= m; j++) {
                     var w = j === 0 || j === m ? 1 : j % 2 ? 4 : 2;
-                    nodes.push({ D: Dseg(sg, a + j * hh), w: w * hh / 3 / half });
+                    nodes.push({ s: a + j * hh, D: Dseg(sg, a + j * hh), w: w * hh / 3 / half });
                 }
             }
             var mx = null, mn = null, ed = null, inr = null;
@@ -903,8 +945,8 @@
                 cd.D = Dseg(cd.sg, cd.s);
                 if (!mx || cd.D > mx.D + 1e-15 || Math.abs(cd.D - mx.D) <= 1e-15 && cd.s > mx.s) { mx = cd; }
                 if (!mn || cd.D < mn.D - 1e-15 || Math.abs(cd.D - mn.D) <= 1e-15 && cd.s < mn.s) { mn = cd; }
-                if (cd.s >= half - 1e-9) { ed = cd; }
-                else if (!inr || cd.D > inr.D + 1e-15 || Math.abs(cd.D - inr.D) <= 1e-15 && cd.s > inr.s) { inr = cd; }
+                if (cd.s > bandS + 1e-9 && (!ed || cd.D > ed.D)) { ed = cd; }
+                if (cd.s <= bandS + 1e-9 && (!inr || cd.D > inr.D + 1e-15 || Math.abs(cd.D - inr.D) <= 1e-15 && cd.s > inr.s)) { inr = cd; }
             });
             return { lift: lv, segs: segs, nodes: nodes, hi: mx, lo: mn, ed: ed, inr: inr };
         }
@@ -916,7 +958,7 @@
         function dl(D, L) { var x = D / (L * L); return x / (Math.sqrt(1 + x) + 1); }        /* sqrt(1 + x) - 1 without round-off */
         function meanD(G, L) { var sum = 0; G.nodes.forEach(function (n) { sum += n.w * dl(n.D, L); }); return sum; }
         function tHi(G, c, L) { return c.t + E * (dl(G.hi.D, L) - meanD(G, L)); }
-        function hiChk(G, c, L) {                                 /* the high point nearest its limit: the edge (edge allowance) or the inner strips */
+        function hiChk(G, c, L) {                                 /* the high point nearest its limit: the edge band (edge allowance) or the strips inside it */
             var mD = meanD(G, L), w = null;
             [[G.ed, c.hi, true], [G.inr, c.Ta, false]].forEach(function (q) {
                 if (!q[0]) { return; }
@@ -926,6 +968,44 @@
             return w;
         }
         function hiLimName(c, edge) { return edge && allow > 0 ? 'allowable edge tension' : allowName(c); }
+        /* The belt laid on the transition idlers at its full width: each set has its rolls at the angles of the straight paths, so between the pulley and the
+           troughing idler every strip runs in short straight lines from set to set, a little longer than one straight line */
+        function onRolls(G, L) {
+            if (G.memo && G.memo.L === L) { return G.memo; }
+            var n = Math.min(60, setCount(L)), gp = L / (n + 1), sets0 = [], e = [], m = 0, hiB = null, hiI = null, lo = null;
+            for (var i = 0; i <= n + 1; i++) {
+                var a = i / (n + 1);
+                sets0.push({ cl: (1 - a) * G.lift, r: P.segs.map(function (sg) { var q = lineAngle(sg[1], a) * RAD; return [Math.cos(q), Math.sin(q)]; }) });
+            }
+            function at(st, s) {
+                var x = 0, y = st.cl;
+                for (var k = 0; k < P.n; k++) { var u = Math.min(s, k === P.n - 1 ? Infinity : P.v[k + 1].s) - P.v[k].s; if (u <= 0) { break; } x += u * st.r[k][0]; y += u * st.r[k][1]; }
+                return [x, y];
+            }
+            function extra(s) {                                   /* the strip's length over the transition, less the transition length, over that length */
+                var sum = 0, p = at(sets0[0], s);
+                for (var j = 1; j < sets0.length; j++) { var q = at(sets0[j], s), dd = (q[0] - p[0]) * (q[0] - p[0]) + (q[1] - p[1]) * (q[1] - p[1]); sum += dd / (Math.sqrt(gp * gp + dd) + gp); p = q; }
+                return sum / L;
+            }
+            G.nodes.forEach(function (nd) { var v = extra(nd.s); e.push([nd.s, v]); m += nd.w * v; });
+            e.push([bandS, extra(bandS)]);
+            e.forEach(function (q) {
+                if (q[0] <= bandS + 1e-9) { if (!hiI || q[1] > hiI[1]) { hiI = q; } } else if (!hiB || q[1] > hiB[1]) { hiB = q; }
+                if (!lo || q[1] < lo[1]) { lo = q; }
+            });
+            G.memo = { L: L, m: m, hiB: hiB, hiI: hiI, lo: lo };
+            return G.memo;
+        }
+        function rollChk(G, c, L) {                               /* the strip nearest a limit with the belt on the transition idlers */
+            var o = onRolls(G, L), w = null;
+            [[o.hiB, c.hi, 'edge'], [o.hiI, c.Ta, 'inner'], [o.lo, Tmin, 'lo']].forEach(function (q) {
+                if (!q[0]) { return; }
+                var t = c.t + E * (q[0][1] - o.m), mg = q[2] === 'lo' ? t - q[1] : q[1] - t;
+                if (!w || mg < w.m) { w = { t: t, lim: q[1], m: mg, s: q[0][0], kind: q[2] }; }
+            });
+            return w;
+        }
+        function baseHigh(c) { return c.t > c.Ta * (1 + 1e-9); }     /* the mean tension itself over the ordinary limit: no length helps */
         function tLo(G, c, L) { return c.t + E * (dl(G.lo.D, L) - meanD(G, L)); }
         function tAt(G, c, L, s) { return c.t + E * (dl(Dat(G, s), L) - meanD(G, L)); }
         function needL(okAt) {                                    /* the shortest length that passes; the strains fall as the length grows */
@@ -935,22 +1015,36 @@
             for (var i = 0; i < 50; i++) { var m = (lo + hi) / 2; if (okAt(Math.exp(m))) { hi = m; } else { lo = m; } }
             return Math.exp(hi);
         }
-        function solve(lv) {                                      /* both checks for every load case at a pulley lift of lv */
+        function solve(lv, quick) {                               /* every check for every load case at a pulley lift of lv. quick: the straight paths only */
             var G = geom(lv);
             function mk(key, name, per) {
                 var gi = 0;
                 per.forEach(function (r, i) { if (r > per[gi]) { gi = i; } });
                 return { key: key, name: name, per: per, r: per[gi], c: cases[gi] };
             }
-            var edge = mk('edge', 'Edge tension', cases.map(function (c) { return needL(function (L) { return hiChk(G, c, L).m >= -1e-12 * c.hi; }); }));
+            var edge = mk('edge', 'Edge tension', cases.map(function (c) { return baseHigh(c) ? Infinity : needL(function (L) { return hiChk(G, c, L).m >= -1e-12 * c.hi; }); }));
             var slack = mk('slack', 'Centre slack', cases.map(function (c) { return needL(function (L) { return tLo(G, c, L) >= Tmin - 1e-12; }); }));
             var gov = edge.r >= slack.r ? edge : slack;
-            return { G: G, checks: [edge, slack], gov: gov };
+            if (quick) { return { G: G, checks: [edge, slack], gov: gov }; }
+            var rolls = mk('rolls', 'Tension on the transition idlers', cases.map(function (c, i) {
+                var r0 = Math.max(edge.per[i], slack.per[i]);
+                if (!isFinite(r0)) { return Infinity; }
+                function okR(L) { return rollChk(G, c, L).m >= -1e-9; }
+                var lo = Math.max(r0 * 0.8, 1e-4), hi = lo, j;
+                if (okR(lo)) { return lo <= 1e-4 ? 0 : lo; }
+                for (j = 0; j < 60 && !okR(hi); j++) { lo = hi; hi *= 1.1; }
+                if (j === 60) { return Infinity; }
+                for (j = 0; j < 40; j++) { var m = (lo + hi) / 2; if (okR(m)) { hi = m; } else { lo = m; } }
+                for (j = 0; j < 400 && !okR(roundUp(hi)); j++) { hi = roundUp(hi) + 0.005; }      /* the number of sets steps with the length, so the shown value is tested as well */
+                return hi;
+            }));
+            if (rolls.r > gov.r) { gov = rolls; }
+            return { G: G, checks: [edge, slack, rolls], gov: gov };
         }
         var main = solve(lift), G = main.G, checks = main.checks, gov = main.gov;
 
         /* the pulley lift giving the shortest transition, from 0 to the trough depth */
-        function govAt(lv) { return solve(lv).gov.r; }
+        function govAt(lv) { return solve(lv, true).gov.r; }
         var best = { h: 0, r: Infinity }, NS = 40;
         for (var i = 0; i <= NS; i++) { var hv = edgeH * i / NS, rv = govAt(hv); if (rv < best.r) { best = { h: hv, r: rv, i: i }; } }
         if (isFinite(best.r)) {
@@ -974,9 +1068,10 @@
         }
         function atLen(c, L) {                                    /* highest and lowest tension, and the highest strain, at length L */
             var th = tHi(G, c, L), tl = tLo(G, c, L), hc = hiChk(G, c, L);
-            return { hi: th, lo: tl, okHi: hc.m >= -1e-9 * c.hi, okLo: tl >= Tmin - 1e-9, eps: th / E, extra: dl(G.hi.D, L) - meanD(G, L), hc: hc };
+            var rk = rollChk(G, c, L);
+            return { hi: th, lo: tl, rk: rk, okRolls: !baseHigh(c) && rk.m >= -1e-6, okHi: !baseHigh(c) && hc.m >= -1e-9 * c.hi, okLo: tl >= Tmin - 1e-9, eps: th / E, extra: dl(G.hi.D, L) - meanD(G, L), hc: hc };
         }
-        var nomOK = hasNom ? cases.every(function (c) { var a = atLen(c, Ln); return a.okHi && a.okLo; }) : null;
+        var nomOK = hasNom ? cases.every(function (c) { var a = atLen(c, Ln); return a.okHi && a.okLo && a.okRolls; }) : null;
 
         /* ── Required length by check ── */
         var setText = ARR_NAME[arr] + ' ' + (multiRoll ? deg(lamIn) + ' and ' : '') + deg(lam) + ' idlers';
@@ -994,11 +1089,23 @@
                 var hk = hiChk(G, c, k.r);
                 return c.name + ': the ' + (hk.edge ? 'edge' : 'highest inner') + ' tension, at the ' + where(hk.s) + ', reaches the ' + hiLimName(c, hk.edge) + ' of ' + first(tpw(hk.lim));
             }
+            if (k.key === 'rolls') {
+                if (!isFinite(k.r)) { return c.name + ': no length is enough on straight belt paths either'; }
+                var rk = rollChk(G, c, k.r);
+                return c.name + ': the ' + rollWords(rk) + ', at the ' + where(rk.s) + ', ' + (rk.kind === 'lo' ? 'falls to the minimum belt tension of ' : 'reaches the ' + hiLimName(c, rk.kind === 'edge') + ' of ') + first(tpw(rk.lim));
+            }
             if (!isFinite(k.r)) { return c.name + ': the belt tension, ' + first(tpw(c.t)) + ', is not above the minimum belt tension of ' + first(tpw(Tmin)); }
             return c.name + ': the lowest tension, at the ' + where(G.lo.s) + ', falls to the minimum belt tension of ' + first(tpw(Tmin));
         }
+        function rollWords(rk) { return rk.kind === 'lo' ? 'lowest tension' : rk.kind === 'edge' ? 'edge tension' : 'highest inner tension'; }
         function atNominal(k) {
-            var w = null;
+            var w = null, high = k.key === 'slack' ? null : cases.filter(baseHigh)[0];
+            if (high) { return [first(tpw(high.t)) + ' ' + bad('Fails'), high.name + ': the belt tension before any transition. The limit is ' + first(tpw(high.Ta))]; }
+            if (k.key === 'rolls') {
+                cases.forEach(function (c) { var a = atLen(c, Ln); if (!w || a.rk.m < w.a.rk.m) { w = { c: c, a: a }; } });
+                return [first(tpw(w.a.rk.t)) + ' ' + (cases.every(function (c) { return atLen(c, Ln).okRolls; }) ? ok('OK') : bad('Fails')), w.c.name + ': ' + rollWords(w.a.rk) + ', at the ' + where(w.a.rk.s) + '. The ' +
+                    (w.a.rk.kind === 'lo' ? 'lowest allowed' : 'limit') + ' is ' + first(tpw(w.a.rk.lim))];
+            }
             cases.forEach(function (c) {
                 var a = atLen(c, Ln), m = k.key === 'edge' ? a.hc.m : a.lo - Tmin;
                 if (!w || m < w.m) { w = { m: m, c: c, a: a }; }
@@ -1012,7 +1119,7 @@
         var ckRows = checks.map(function (k) {
             var cells = [[lenText(k.r), checkHint(k)]];
             if (hasNom) { cells.push(atNominal(k)); }
-            return rowN(k.name, cells, k === gov ? 'fw-semibold' : '', k.key === 'edge' ? 'Highest tension across the belt' : 'Lowest tension across the belt');
+            return rowN(k.name, cells, k === gov ? 'fw-semibold' : '', k.key === 'edge' ? 'Highest tension, on straight belt paths' : k.key === 'slack' ? 'Lowest tension, on straight belt paths' : 'Highest and lowest, the belt at full width on the rolls');
         });
         var govHint = isFinite(gov.r) ? 'Set by ' + lc1(gov.name) + ' ' + whenCase(gov.c) + '. ' + capS(num(roundUp(gov.r) / W, 1)) + ' times the belt width' :
             'The ' + lc1(gov.name) + ' check cannot be met';
@@ -1026,26 +1133,32 @@
         $('checkBody').innerHTML = ckRows.join('');
 
         /* ── Load cases ── */
-        $('caseHead').innerHTML = head(['Load Case', 'Belt Tension', 'Length for Edge Tension', 'Length for Centre Slack',
+        $('caseHead').innerHTML = head(['Load Case', 'Belt Tension', 'Length for Edge Tension', 'Length for Centre Slack', 'Length on the Transition Idlers',
             'Highest Strain at the ' + roleText + ' Length']);
         $('caseBody').innerHTML = cases.map(function (c, i) {
             var eK = checks[0], sK = checks[1], a = isFinite(Ld) ? atLen(c, Ld) : null;
             var cells = [[force(c.T), first(tpw(c.t)) + '. ' + capS(pct(c.t / c.Ta * 100)) + ' of the ' + allowName(c)],
-                [lenText(eK.per[i]), eK.per[i] > 0 && isFinite(eK.per[i]) ? (allow > 0 ? 'Up to ' + first(tpw(c.hi)) + ' at the edges and ' + first(tpw(c.Ta)) + ' elsewhere' : 'Up to the ' + allowName(c) + ', ' + first(tpw(c.Ta))) : '', eK.c === c && gov === eK ? 'fw-semibold' : ''],
+                [lenText(eK.per[i]), eK.per[i] > 0 && isFinite(eK.per[i]) ? (allow > 0 ? 'Up to ' + first(tpw(c.hi)) + ' within ' + first(len(half - bandS)) + ' of the edges and ' + first(tpw(c.Ta)) + ' elsewhere' : 'Up to the ' + allowName(c) + ', ' + first(tpw(c.Ta))) : '', eK.c === c && gov === eK ? 'fw-semibold' : ''],
                 [lenText(sK.per[i]), sK.per[i] > 0 && isFinite(sK.per[i]) ? 'Down to ' + first(tpw(Tmin)) : '', sK.c === c && gov === sK ? 'fw-semibold' : ''],
+                [lenText(checks[2].per[i]), '', checks[2].c === c && gov === checks[2] ? 'fw-semibold' : ''],
                 a ? [strain(a.eps), 'At the ' + where(G.hi.s) + '. ' + capS(strain(a.extra)) + ' from the transition'] : ['–', 'No length is enough']];
             return rowN(c.name, cells, c === gov.c && isFinite(gov.r) ? 'table-primary' : '', c.desc);
         }).join('');
 
         /* ── Transition idlers at the laid-out length ── */
-        var nMin = Math.max(0, Math.ceil(lamMax / 20 - 1e-9) - 1), sets = [], nSets = 0, gapT = NaN;
+        var sets = [], nSets = 0, gapT = NaN;
         if (isFinite(Ld)) {
-            nSets = Math.max(nMin, Math.ceil(Ld / spc - 1e-9) - 1);
+            nSets = setCount(Ld);
             gapT = Ld / (nSets + 1);
             for (var si2 = 1; si2 <= nSets; si2++) {
                 var dd = si2 * gapT, fa = dd / Ld;
-                sets.push({ n: si2, d: dd, a: fa, angs: P.segs.map(function (sg) { return lineAngle(sg[1], fa); }), cl: (1 - fa) * lift, eh: fa * edgeH + (1 - fa) * lift });
+                sets.push({ n: si2, d: dd, a: fa, angs: P.segs.map(function (sg) { return lineAngle(sg[1], fa); }), cl: (1 - fa) * lift, eh: (1 - fa) * lift + rollRise(fa) });
             }
+        }
+        function rollRise(fa) {                                   /* the belt edge above the centre roll of a set, with the belt lying on the rolls at its full width */
+            var y = 0;
+            P.segs.forEach(function (sg, k) { var u = Math.min(half, k === P.n - 1 ? Infinity : P.v[k + 1].s) - P.v[k].s; if (u > 0) { y += u * Math.sin(lineAngle(sg[1], fa) * RAD); } });
+            return y;
         }
         function angText(angs, short) {
             var f = function (v) { return num(v, short ? 0 : 1) + '°'; };
@@ -1070,25 +1183,26 @@
             }
             it2.push(idRow('Pulley', 0, null, lift, lift, 'The belt lies flat on the pulley', 'Above the troughing idlers\' centre roll'));
             sets.forEach(function (st) {
-                it2.push(idRow('Transition idler ' + st.n, st.d, st.angs, st.cl, st.eh, 'On the straight-line belt path', ''));
+                it2.push(idRow('Transition idler ' + st.n, st.d, st.angs, st.cl, st.eh, 'Angle on the straight belt path', ''));
             });
             it2.push(idRow('First troughing idler', Ld, fullAng, 0, edgeH, 'Fully troughed', ''));
             var tab9 = lamMax <= 20 + 1e-9 ? 'none for a ' + deg(lamMax) + ' trough' : 'at least ' + nMin + ' for a ' + deg(lamMax) + ' trough';
             var setsTxt = nSets === 0 ? 'None' : nSets + ' set' + (nSets > 1 ? 's' : '') + ', ' + first(dist(gapT)) + ' apart';
-            var tr = rowN('Transition idlers', [[setsTxt, 'Handbook Table 9: ' + tab9 + '. The gaps are within the ' + first(dist(spc)) + ' carrying idler spacing']]);
+            var tr = rowN('Transition idlers', [[setsTxt, 'Handbook Table 9: ' + tab9 + '. The gaps are within the ' + first(dist(spc)) + ' carrying idler spacing. The edge heights are with the belt lying on the rolls at its full width']]);
             it2.push(tr.replace('<td>', '<td colspan="' + (lift > 0 ? 4 : 3) + '">'));
         }
         $('idlerBody').innerHTML = it2.join('');
 
         /* ── Tension at the laid-out length ── */
         $('tenCap').textContent = 'Belt Tension at the ' + roleText + ' Length';
-        $('tenHead').innerHTML = head(['Load Case', 'Highest Tension', 'Lowest Tension']);
-        $('tenBody').innerHTML = !isFinite(Ld) ? '<tr><td colspan="3" class="text-body-secondary">No length is enough, so there is no tension to show.</td></tr>' :
+        $('tenHead').innerHTML = head(['Load Case', 'Highest Tension, Straight Paths', 'Lowest Tension, Straight Paths', 'Nearest a Limit on the Transition Idlers']);
+        $('tenBody').innerHTML = !isFinite(Ld) ? '<tr><td colspan="4" class="text-body-secondary">No length is enough, so there is no tension to show.</td></tr>' :
             cases.map(function (c) {
                 var a = atLen(c, Ld);
                 return rowN(c.name, [[first(tpw(a.hi)) + ' ' + (a.okHi ? ok('OK') : bad('Fails')), 'At the ' + where(G.hi.s) + '. ' + capS(pct(a.hi / c.Ta * 100)) + ' of the ' + allowName(c) +
                     (!a.okHi && Math.abs(a.hc.s - G.hi.s) > 1e-9 ? '. The ' + where(a.hc.s) + ' carry ' + first(tpw(a.hc.t)) + ', over their limit of ' + first(tpw(a.hc.lim)) : '')],
-                    [first(tpw(a.lo)) + ' ' + (a.okLo ? ok('OK') : bad('Fails')), 'At the ' + where(G.lo.s) + '. The lowest allowed is ' + first(tpw(Tmin))]]);
+                    [first(tpw(a.lo)) + ' ' + (a.okLo ? ok('OK') : bad('Fails')), 'At the ' + where(G.lo.s) + '. The lowest allowed is ' + first(tpw(Tmin))],
+                    [first(tpw(a.rk.t)) + ' ' + (a.okRolls ? ok('OK') : bad('Fails')), capS(rollWords(a.rk)) + ', at the ' + where(a.rk.s) + '. The ' + (a.rk.kind === 'lo' ? 'lowest allowed' : 'limit') + ' is ' + first(tpw(a.rk.lim))]]);
             }).join('');
 
         /* ── Pulley height comparison ── */
@@ -1135,14 +1249,20 @@
         info.push(row('Allowable working tension', tpw(Ta), '', 'When running'));
         if (fin('TaT')) { info.push(row('Allowable starting and stopping tension', tpw(TaT))); }
         if (allow > 0) { info.push(row('Allowable edge tension', tpw(Ta * edgeF) + (fin('TaT') ? '. ' + capS(first(tpw(TaT * edgeF))) : ''), '', num(allow, allow % 1 ? 1 : 0) + '% above the allowable tension' + (fin('TaT') ? '. Running, then starting and stopping' : ''))); }
+        if (allow > 0) { info.push(row('Width of the edge allowance', len(half - bandS), '', 'In from each belt edge. The ordinary limit applies to the rest')); }
+        if (over > 1e-9) { info.push(row('Belt overhang past the rolls', len(over), '', 'Each side, within the permitted overhang. The overhang is taken in line with the outer roll')); }
         $('infoBody').innerHTML = info.join('');
 
         /* ── Warnings ── */
         var warn = [];
         if (lift > edgeH / 2 + 1e-9) {
-            warn.push('The pulley lift is more than half the trough depth, which reverses the strain: the belt centre carries more tension than the edges and bears on the centre rolls of the last troughing idlers, and the slack edges can buckle.');
+            warn.push('The pulley lift is more than half the trough depth, the usual greatest lift.');
+        }
+        if (Dat(G, 0) > Dat(G, half) * (1 + 1e-9)) {               /* the longer path carries more tension */
+            warn.push('At this pulley lift the belt centre has a longer path than the edges, which reverses the strain. The centre carries more tension than the edges and bears on the centre rolls of the last troughing idlers, and the slack edges can buckle.');
         }
         checks.forEach(function (k) {
+            if (k.key === 'rolls') { return; }
             k.per.forEach(function (r, i) {
                 if (isFinite(r)) { return; }
                 var c = cases[i];
@@ -1172,7 +1292,7 @@
             cases: cases, govCase: isFinite(gov.r) ? gov.c : null,
             geo: { P: P, W: W, rolls: rolls, dRoll: dRoll, Dp: Dp, edgeH: edgeH, lift: lift, sets: sets, spc: spc, bpS: bpS, arr: arr,
                    angText: angText, fullAng: P.segs.map(function (sg) { return sg[1]; }) },
-            ten: { G: G, tAt: tAt, W: W, Ta: Ta, TaT: TaT, hasTaT: fin('TaT'), edgeF: edgeF, allow: allow, Tmin: Tmin, P: P, arr: arr } };
+            ten: { G: G, tAt: tAt, W: W, Ta: Ta, TaT: TaT, hasTaT: fin('TaT'), edgeF: edgeF, allow: allow, band: allow > 0 ? half - bandS : 0, Tmin: Tmin, P: P, arr: arr } };
         renderAll();
     }
 
@@ -1490,7 +1610,10 @@
         /* limits dashed, each load case as a line (the case that sets the required length in dark grey); names in the right margin */
         var labels = [];
         limits.concat([[d.Tmin, 'Minimum allowed', '#6c757d']]).forEach(function (lm) {
-            el('line', { x1: left, x2: left + pw, y1: Y(lm[0]), y2: Y(lm[0]), stroke: lm[2], 'stroke-width': 1.25, 'stroke-dasharray': '5 4' }, svg);
+            var edge = lm[1].indexOf('Edge') === 0, ord = lm[1].indexOf('Allowable') === 0, on = d.band > 0 && d.band < half;       /* with an edge allowance each limit is drawn over its own part of the belt */
+            (on && edge ? [[-half, d.band - half], [half - d.band, half]] : on && ord ? [[d.band - half, half - d.band]] : [[-half, half]]).forEach(function (p) {
+                el('line', { x1: X(p[0]), x2: X(p[1]), y1: Y(lm[0]), y2: Y(lm[0]), stroke: lm[2], 'stroke-width': 1.25, 'stroke-dasharray': '5 4' }, svg);
+            });
             labels.push({ y: Y(lm[0]), text: lm[1], cls: '' });
         });
         function line(vals) { return sg2.map(function (s, n) { return X(s).toFixed(1) + ',' + Y(vals[n]).toFixed(1); }).join(' '); }
@@ -1550,6 +1673,9 @@
         compute();
     });
 
+    /* The values at full precision and the inputs the page sets itself, for the share link and the kept settings (handbook.js) */
+    form.calcModel = { si: si, toSI: toSI, compute: compute };
+
     /* The bottom result bar hides while the results are on screen */
     var bar = $('calcBar');
     if ('IntersectionObserver' in window) {
@@ -1572,7 +1698,7 @@
 })();
 </script>
 
-<script src="handbook.js?v=5f7654b74f5e30055a52228f21fbca3c"></script>
+<script src="handbook.js?v=023514546f20527cdfdda7f9ca17fa74"></script>
 
 </body>
 </html>

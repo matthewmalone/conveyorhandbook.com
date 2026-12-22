@@ -437,7 +437,7 @@
                 </div>
             </div>
             <div class="calc-row" data-show="curve">
-                <label for="Tcs">Starting tension in the curve (optional)<span class="calc-hint">The highest belt tension at the curve, taken with the belt at rest. Used for the radius that holds the belt down. Leave blank to use the running tension</span></label>
+                <label for="Tcs">Starting tension in the curve (optional)<span class="calc-hint">The highest belt tension at the curve, taken with the belt at rest. Used for the radius that holds the belt down. Leave blank to use the running tension, also at rest</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="Tcs" data-kind="force" min="0" step="any" value="">
                     <span class="input-group-text" data-unit="force">kN</span>
@@ -1001,12 +1001,14 @@
             <ul>
                 <li>The load cross-section on the idler set gives the capacity. Each roll then takes the material standing above it and the belt lying on it, over one idler spacing, with the lump factor on the material and the dynamic factor on a return belt.</li>
                 <li>Belt tension adds load where the idler sits high or low against its neighbours, and in a vertical curve, where the belt presses on the idlers in a convex curve and lifts in a concave curve.</li>
-                <li>An inclined roll takes the force normal to it and a share of the load down its slope as an axial load on its fixed bearing. Its own weight is split the same way.</li>
+                <li>An inclined roll takes the force normal to it and a share of the load down its slope as an axial load on its fixed bearing. That load acts at the roll surface, so it also shifts load from the upper bearing to the lower one. The weight of the roll acts at its axis. The share the roll does not take pushes its brackets outwards.</li>
                 <li>The load on a roll is split between its two bearings by where it acts along the roll. Bearing life follows from the equivalent load, the basic rating and the roll speed, and the static safety from the static rating.</li>
                 <li>The shaft is a beam on the frame slots carrying the two bearing loads. The shell is a tube on the two bearings under the roll load. The bearing misalignment is the greater of the shaft slope and its difference from the shell slope.</li>
-                <li>The base member is a beam on its mounting centres with a point load at each shaft support. A seized roll adds belt drag, which bends the member sideways and twists it.</li>
-                <li>At a loading point the falling stream pushes down with its mass flow times its landing speed, and a lump lands with a force found from the energy it gives up to the spring of the shell, shaft, base member and any rubber discs.</li>
-                <li>Sizing picks the smallest bearing, shaft and base member that pass the design load, the flooded belt, the curve, the lump and one seized roll.</li>
+                <li>The base member is a beam on its mounting centres with a point load at each shaft support. A seized roll adds belt drag from the force that presses the belt on it. The drag bends the member sideways and twists it, and loads the bearings and shaft at right angles to their other loads.</li>
+                <li>At a loading point the falling stream pushes down with its mass flow times its landing speed, and a lump lands with a force found from the energy it gives up to the spring of the shell, shaft, base member and any rubber discs. Where the discs run out of room they are taken as solid, which gives an upper bound, and every part is checked at that force.</li>
+                <li>The bearing type and size, bearing centre, span, roll and shell are as entered. The page looks for the smallest shaft body and the lightest base member that pass the design load, the flooded belt, the curve, the lump and one seized roll. Where nothing in the search passes it says so and shows the last one tried.</li>
+                <li>The wear allowance runs to a quarter of the shell wall, or to where the worn roll fails a check that the new roll passes. The shell stress, bearing misalignment, critical speed and bearing life are worked again at the worn diameter and speed.</li>
+                <li>A throughput that no load section on the belt can carry is not sized.</li>
             </ul>
         </details>
     </section>
@@ -1096,7 +1098,8 @@
             <div class="eq-row">
                 <div class="eq-name">Inclined roll</div>
                 <div class="eq-body">
-                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>N</mi><mo>=</mo><mfrac><mrow><mi>W</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>f</mi><mrow><mtext>a</mtext></mrow></msub><msup><mi>sin</mi><mn>2</mn></msup><mi>α</mi><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow><mrow><mi>cos</mi><mi>α</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>a</mtext></mrow></msub><mo>=</mo><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msub><mi>f</mi><mrow><mtext>a</mtext></mrow></msub><mi>W</mi><mo>+</mo><msub><mi>m</mi><mrow><mtext>r</mtext></mrow></msub><mi>g</mi><msub><mi>K</mi><mrow><mtext>d</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mi>sin</mi><mi>α</mi></mrow></math></span></div>
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>N</mi><mo>=</mo><mfrac><mrow><mi>W</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>f</mi><mrow><mtext>a</mtext></mrow></msub><msup><mi>sin</mi><mn>2</mn></msup><mi>α</mi><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow><mrow><mi>cos</mi><mi>α</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>a</mtext></mrow></msub><mo>=</mo><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msub><mi>f</mi><mrow><mtext>a</mtext></mrow></msub><mi>W</mi><mo>+</mo><msub><mi>m</mi><mrow><mtext>r</mtext></mrow></msub><mi>g</mi><msub><mi>K</mi><mrow><mtext>d</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mi>sin</mi><mi>α</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>M</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>f</mi><mrow><mtext>a</mtext></mrow></msub><mi>W</mi><mi>D</mi><mi>sin</mi><mi>α</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>H</mi><mrow><mtext>b</mtext></mrow></msub><mo>=</mo><mi>W</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>f</mi><mrow><mtext>a</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mi>tan</mi><mi>α</mi></mrow></math></span></div>
+                    <p class="eq-note"><math display="inline"><mrow><msub><mi>M</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math> is the couple of the downslope load about the roll axis and <math display="inline"><mrow><msub><mi>H</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math> the sideways load on the brackets</p>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><mi>N</mi></mrow></math></th><td>Force normal to the roll</td><td>N</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>W</mi></mrow></math></th><td>Vertical load on the roll</td><td>N</td></tr>
@@ -1106,6 +1109,9 @@
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Rotating mass of the roll</td><td>kg</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>K</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Dynamic factor, 1 on the carry side</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>M</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Couple of the downslope load about the roll axis</td><td>N m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>D</mi></mrow></math></th><td>Roll diameter</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>H</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Sideways load on the brackets of a roll</td><td>N</td></tr>
                     </tbody></table>
                 </div>
             </div>
@@ -1159,7 +1165,7 @@
                 <div class="eq-name">Lump with the discs solid</div>
                 <div class="eq-body">
                     <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>u</mtext></mrow></msub><mo>=</mo><msub><mi>F</mi><mrow><mtext>b</mtext></mrow></msub><mo>+</mo><msub><mi>k</mi><mrow><mtext>s</mtext></mrow></msub><msub><mi>x</mi><mrow><mtext>u</mtext></mrow></msub></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mfrac><mrow><msub><mi>F</mi><mrow><mtext>b</mtext></mrow></msub><msub><mi>x</mi><mrow><mtext>b</mtext></mrow></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><msub><mi>F</mi><mrow><mtext>b</mtext></mrow></msub><msub><mi>x</mi><mrow><mtext>u</mtext></mrow></msub><mo>+</mo><mfrac><mrow><msub><mi>k</mi><mrow><mtext>s</mtext></mrow></msub><msubsup><mi>x</mi><mrow><mtext>u</mtext></mrow><mn>2</mn></msubsup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><msub><mi>W</mi><mrow><mtext>l</mtext></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mi>h</mi><mo>+</mo><msub><mi>x</mi><mrow><mtext>b</mtext></mrow></msub><mo>+</mo><msub><mi>x</mi><mrow><mtext>u</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
-                    <p class="eq-note">Where the discs run out of room at the force <math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math>. The rest of the energy goes into the steel alone. An upper bound</p>
+                    <p class="eq-note">Where the discs run out of room at the force <math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math>. The rest of the energy goes into the steel alone. An upper bound, used for every check in that case</p>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>u</mtext></mrow></msub></mrow></math></th><td>Force of the lump with the discs solid</td><td>N</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Force that closes the discs</td><td>N</td></tr>
@@ -1175,7 +1181,7 @@
                 <div class="eq-name">Vertical curve</div>
                 <div class="eq-body">
                     <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msub><mi>T</mi><mrow><mtext>c</mtext></mrow></msub><mo>−</mo><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mi>sin</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><msub><mi>s</mi><mrow><mtext>c</mtext></mrow></msub></mrow><mrow><mn>2</mn><mi>R</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mrow><mtext>l</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mo>max</mo><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>,</mo><msub><mi>T</mi><mrow><mtext>s</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow><mrow><mi>m</mi><mi>g</mi><mi>cos</mi><mi>δ</mi></mrow></mfrac></mrow></math></span></div>
-                    <p class="eq-note">Added in a convex curve and taken off in a concave curve. <math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math> uses the whole belt tension and mass</p>
+                    <p class="eq-note">Added in a convex curve and taken off in a concave curve. <math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math> uses the whole belt tension and mass, for the empty and the loaded belt. <math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math> is the running tension where no starting tension is entered</p>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Load on a roll from the curve</td><td>N</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Belt tension over the roll in the curve</td><td>N</td></tr>
@@ -1206,12 +1212,14 @@
             <div class="eq-row">
                 <div class="eq-name">Radial loads</div>
                 <div class="eq-body">
-                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mo>∑</mo><msub><mi>W</mi><mrow><mtext>i</mtext></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msub><mi>u</mi><mrow><mtext>i</mtext></mrow></msub><mo>−</mo><msub><mi>e</mi><mrow><mtext>b</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>L</mi><mrow><mtext>b</mtext></mrow></msub></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mo>∑</mo><msub><mi>W</mi><mrow><mtext>i</mtext></mrow></msub><mo>−</mo><msub><mi>R</mi><mn>2</mn></msub></mrow></math></span></div>
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mo>∑</mo><msub><mi>W</mi><mrow><mtext>i</mtext></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msub><mi>u</mi><mrow><mtext>i</mtext></mrow></msub><mo>−</mo><msub><mi>e</mi><mrow><mtext>b</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>M</mi><mrow><mtext>c</mtext></mrow></msub></mrow><mrow><msub><mi>L</mi><mrow><mtext>b</mtext></mrow></msub></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mo>∑</mo><msub><mi>W</mi><mrow><mtext>i</mtext></mrow></msub><mo>−</mo><msub><mi>R</mi><mn>2</mn></msub></mrow></math></span></div>
+                    <p class="eq-note">Bearing 1 is the lower one on an inclined roll</p>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Radial load on the outer bearing</td><td>N</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>W</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math></th><td>Each load on the roll, with the rotating weight</td><td>N</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>u</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math></th><td>Distance of the load along the roll</td><td>m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>e</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Distance of the first bearing along the roll</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>M</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Couple of the downslope load about the roll axis</td><td>N m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Distance between the bearings</td><td>m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Radial load on the inner bearing</td><td>N</td></tr>
                     </tbody></table>
@@ -1445,12 +1453,14 @@
                 <div class="eq-name">Shell stress</div>
                 <div class="eq-body">
                     <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>σ</mi><mo>=</mo><mfrac><mrow><mi>M</mi></mrow><mrow><msub><mi>Z</mi><mrow><mtext>s</mtext></mrow></msub></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>Z</mi><mrow><mtext>s</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>π</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msubsup><mi>D</mi><mrow><mtext>o</mtext></mrow><mn>4</mn></msubsup><mo>−</mo><msubsup><mi>D</mi><mrow><mtext>i</mtext></mrow><mn>4</mn></msubsup><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow><mrow><mn>32</mn><msub><mi>D</mi><mrow><mtext>o</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">The couple <math display="inline"><mrow><msub><mi>M</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math> is spread along the shell with the load. A worn shell keeps <math display="inline"><mrow><msub><mi>D</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math> and loses <math display="inline"><mrow><msub><mi>D</mi><mrow><mtext>o</mtext></mrow></msub></mrow></math></p>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><mi>σ</mi></mrow></math></th><td>Bending stress</td><td>MPa</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Bending moment</td><td>N mm</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>Z</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Section modulus of the shell</td><td>mm3</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>D</mi><mrow><mtext>o</mtext></mrow></msub></mrow></math></th><td>Outside diameter of the shell</td><td>mm</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>D</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math></th><td>Inside diameter of the shell</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>M</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Couple of the downslope load about the roll axis</td><td>N m</td></tr>
                     </tbody></table>
                 </div>
             </div>
@@ -1488,7 +1498,7 @@
                 <div class="eq-name">Wear life</div>
                 <div class="eq-body">
                     <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>L</mi><mrow><mtext>w</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>1000</mn><msub><mi>w</mi><mrow><mtext>a</mtext></mrow></msub></mrow><mrow><msub><mi>w</mi><mrow><mtext>r</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
-                    <p class="eq-note">The shell wears to a quarter of its wall, or to the wall where the bending stress reaches its limit</p>
+                    <p class="eq-note">The shell wears to a quarter of its wall, or to where the worn roll reaches the limit of its bending stress, bearing misalignment or critical speed</p>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>w</mtext></mrow></msub></mrow></math></th><td>Wear life</td><td>h</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>w</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Allowable wear</td><td>mm</td></tr>
@@ -1527,6 +1537,23 @@
                 </div>
             </div>
             <div class="eq-row">
+                <div class="eq-name">Sideways load on the brackets</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>M</mi><mrow><mtext>b</mtext></mrow></msub><mo>=</mo><msub><mi>H</mi><mrow><mtext>e</mtext></mrow></msub><msub><mi>h</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>σ</mi><mo>=</mo><mfrac><mrow><mi>M</mi></mrow><mrow><mi>Z</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mo>∑</mo><msub><mi>H</mi><mrow><mtext>e</mtext></mrow></msub></mrow><mrow><mi>A</mi></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">Only where the roll takes less than all of the downslope load. <math display="inline"><mrow><msub><mi>H</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math> is the part of <math display="inline"><mrow><msub><mi>H</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math> at one shaft support. The couple <math display="inline"><mrow><msub><mi>M</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math> acts on the member at that bracket, and the tension lies between the two sides</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>M</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Couple on the member at a bracket</td><td>N m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>H</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Sideways load at one shaft support</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>h</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Height of the shaft above the middle of the member</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>σ</mi></mrow></math></th><td>Bending stress</td><td>MPa</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Bending moment</td><td>N mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Z</mi></mrow></math></th><td>Section modulus</td><td>mm3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>A</mi></mrow></math></th><td>Section area</td><td>mm2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>H</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Sideways load on the brackets of a roll</td><td>N</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
                 <div class="eq-name">Stress and deflection</div>
                 <div class="eq-body">
                     <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>σ</mi><mo>=</mo><mfrac><mrow><mi>M</mi></mrow><mrow><mi>Z</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>σ</mi><mrow><mtext>a</mtext></mrow></msub><mo>=</mo><mn>0.66</mn><msub><mi>f</mi><mrow><mtext>y</mtext></mrow></msub></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>=</mo><mo>−</mo><mfrac><mrow><mi>M</mi></mrow><mrow><msub><mi>E</mi><mrow><mtext>m</mtext></mrow></msub><msub><mi>I</mi><mrow><mtext>m</mtext></mrow></msub></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>y</mi><mo>≤</mo><mfrac><mrow><msub><mi>L</mi><mrow><mtext>m</mtext></mrow></msub></mrow><mrow><msub><mi>k</mi><mrow><mtext>y</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
@@ -1561,24 +1588,28 @@
             <div class="eq-row">
                 <div class="eq-name">Belt drag on a seized roll</div>
                 <div class="eq-body">
-                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>d</mtext></mrow></msub><mo>=</mo><msub><mi>μ</mi><mrow><mtext>s</mtext></mrow></msub><mi>N</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>P</mi><mrow><mtext>h</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mrow><mtext>d</mtext></mrow></msub><mi>v</mi></mrow><mrow><mn>1000</mn></mrow></mfrac></mrow></math></span></div>
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>d</mtext></mrow></msub><mo>=</mo><msub><mi>μ</mi><mrow><mtext>s</mtext></mrow></msub><mi>N</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>P</mi><mrow><mtext>h</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mrow><mtext>d</mtext></mrow></msub><mi>v</mi></mrow><mrow><mn>1000</mn></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>rz</mtext></mrow></msub><mo>=</mo><msqrt><mrow><msubsup><mi>F</mi><mrow><mtext>r</mtext></mrow><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>F</mi><mrow><mtext>db</mtext></mrow><mn>2</mn></msubsup></mrow></msqrt></mrow></math></span></div>
+                    <p class="eq-note"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>db</mtext></mrow></msub></mrow></math> is the share of the drag at a bearing and <math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>rz</mtext></mrow></msub></mrow></math> its radial load with the roll seized</p>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Belt drag on a seized roll</td><td>N</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Friction on a seized roll</td><td>-</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>N</mi></mrow></math></th><td>Force normal to the roll</td><td>N</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>P</mi><mrow><mtext>h</mtext></mrow></msub></mrow></math></th><td>Heat at the belt</td><td>kW</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>rz</mtext></mrow></msub></mrow></math></th><td>Radial load on a bearing of a seized roll</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Radial load on the bearing</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>db</mtext></mrow></msub></mrow></math></th><td>Belt drag at a bearing</td><td>N</td></tr>
                     </tbody></table>
                 </div>
             </div>
             <div class="eq-row">
                 <div class="eq-name">Seized roll: shaft</div>
                 <div class="eq-body">
-                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>σ</mi><mrow><mtext>z</mtext></mrow></msub><mo>=</mo><msub><mi>σ</mi><mrow><mtext>b</mtext></mrow></msub><msqrt><mrow><mn>1</mn><mo>+</mo><msubsup><mi>μ</mi><mrow><mtext>s</mtext></mrow><mn>2</mn></msubsup></mrow></msqrt><mo>+</mo><msub><mi>σ</mi><mrow><mtext>x</mtext></mrow></msub></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>τ</mi><mo>=</mo><mfrac><mrow><mn>16</mn><msub><mi>F</mi><mrow><mtext>d</mtext></mrow></msub><mo stretchy="false">(</mo><mn>1000</mn><mi>D</mi><mo>/</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><mrow><mi>π</mi><msup><mi>d</mi><mn>3</mn></msup></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>σ</mi><mrow><mtext>e</mtext></mrow></msub><mo>=</mo><msqrt><mrow><msubsup><mi>σ</mi><mrow><mtext>z</mtext></mrow><mn>2</mn></msubsup><mo>+</mo><mn>3</mn><msup><mi>τ</mi><mn>2</mn></msup></mrow></msqrt></mrow></math></span></div>
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>σ</mi><mrow><mtext>z</mtext></mrow></msub><mo>=</mo><msqrt><mrow><msubsup><mi>σ</mi><mrow><mtext>b</mtext></mrow><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mrow><mtext>d</mtext></mrow><mn>2</mn></msubsup></mrow></msqrt><mo>+</mo><msub><mi>σ</mi><mrow><mtext>x</mtext></mrow></msub></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>τ</mi><mo>=</mo><mfrac><mrow><mn>16</mn><msub><mi>F</mi><mrow><mtext>d</mtext></mrow></msub><mo stretchy="false">(</mo><mn>1000</mn><mi>D</mi><mo>/</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><mrow><mi>π</mi><msup><mi>d</mi><mn>3</mn></msup></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>σ</mi><mrow><mtext>e</mtext></mrow></msub><mo>=</mo><msqrt><mrow><msubsup><mi>σ</mi><mrow><mtext>z</mtext></mrow><mn>2</mn></msubsup><mo>+</mo><mn>3</mn><msup><mi>τ</mi><mn>2</mn></msup></mrow></msqrt></mrow></math></span></div>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>σ</mi><mrow><mtext>z</mtext></mrow></msub></mrow></math></th><td>Shaft stress with a seized roll</td><td>MPa</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>σ</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Shaft bending stress</td><td>MPa</td></tr>
-                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Friction on a seized roll</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>σ</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Shaft bending stress from the drag</td><td>MPa</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>σ</mi><mrow><mtext>x</mtext></mrow></msub></mrow></math></th><td>Shaft axial stress</td><td>MPa</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>τ</mi></mrow></math></th><td>Torsional stress in the shaft journal</td><td>MPa</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Belt drag on a seized roll</td><td>N</td></tr>
@@ -1626,7 +1657,7 @@
 </main>
 
 <script src="chapters.js?v=038fb008bf58a14de3fced74e6ec7175"></script>
-<script src="handbook.js?v=5f7654b74f5e30055a52228f21fbca3c"></script>
+<script src="handbook.js?v=023514546f20527cdfdda7f9ca17fa74"></script>
 <script>
 /* Calculator 13 Idler Design. Plain JavaScript; every value is held in SI units (m, m/s, kg, kg/m, kg/m3, t/h, kN, MPa, deg).
    Capacity: the load cross-section follows Calculator 3, a polygon on the idler profile topped by a parabolic surcharge.
@@ -2336,19 +2367,23 @@
        Bending moment (N m, sagging positive) and deflection (mm, down positive) along the member, at x from its centre (m).
        The supports are at the mounting centres and loads may sit outside them. RA and RB are the support loads (N). The member's own weight acts over its whole
        length, out to the outermost load. Between any two points the moment is a parabola, so each step is integrated exactly. */
-    function beamCurve(loads, wSelf, Lm, I6) {
+    function beamCurve(loads, wSelf, Lm, I6, couples) {       /* couples: [x (m), clockwise couple (N m)] on the member */
+        var cpl = (couples || []).map(function (q) { return [q[0] * 1000, q[1] * 1000]; });
         var L = Lm * 1000, EI = E_STEEL * I6 * 1e6, w = wSelf / 1000, all = [-L / 2, 0, L / 2], lo = -L / 2, hi = L / 2, i;
         var P = loads.map(function (q) { return [q[0] * 1000, q[1]]; });
         P.forEach(function (p) { all.push(p[0]); lo = Math.min(lo, p[0]); hi = Math.max(hi, p[0]); });
         for (i = 0; i <= 160; i++) { all.push(lo + (hi - lo) * i / 160); }
+        cpl.forEach(function (p) { all.push(p[0], p[0] + 1e-3); });
         all.sort(function (a, b) { return a - b; });
         var xs = all.filter(function (x, j) { return j === 0 || x - all[j - 1] > 1e-6; });
         var tot = w * (hi - lo), RB = w * (hi - lo) * ((lo + hi) / 2 + L / 2) / L;
         P.forEach(function (p) { RB += p[1] * (p[0] + L / 2) / L; tot += p[1]; });
+        cpl.forEach(function (p) { RB += p[1] / L; });
         var RA = tot - RB;
         function M(x) {                      /* from everything to the left of x. Just right of a point load it is unchanged */
             var s = x - lo, mo = RA * Math.max(0, x + L / 2) + RB * Math.max(0, x - L / 2) - w * s * s / 2;
             P.forEach(function (p) { if (p[0] < x) { mo -= p[1] * (x - p[0]); } });
+            cpl.forEach(function (p) { if (p[0] < x) { mo += p[1]; } });
             return mo;
         }
         var Mx = xs.map(M), th = 0, y = 0, ys = [0];
@@ -2364,15 +2399,15 @@
         ys = ys.map(function (v, j) { return v - yA - (yB - yA) * (xs[j] - xs[iA]) / L; });
         var out = { RA: RA, RB: RB, x: xs.map(function (x) { return x / 1000; }), M: Mx.map(function (v) { return v / 1000; }), y: ys, Mabs: 0, Mmid: Mx[at(0)] / 1000, ymid: ys[at(0)], yabs: 0, ydef: 0, xdef: 0,
                     at: function (xm) { return ys[at(xm * 1000)]; } };
-        out.M.forEach(function (v) { out.Mabs = Math.max(out.Mabs, Math.abs(v)); });
+        out.M.forEach(function (v, j) { if (Math.abs(v) > out.Mabs) { out.Mabs = Math.abs(v); out.xM = out.x[j]; } });
         ys.forEach(function (v, j) { if (Math.abs(v) > out.yabs) { out.yabs = Math.abs(v); out.ydef = v; out.xdef = xs[j] / 1000; } });
         return out;
     }
     /* The checks on the member from its curve: greatest moment (N m) and stress (MPa) anywhere along it, and the greatest
        deflection anywhere (m, down positive), which sits at mid-span unless loads overhang the mounting centres */
-    function beam(loads, wSelf, Lm, I6, Z3) {
-        var cv = beamCurve(loads, wSelf, Lm, I6);
-        return { M: cv.Mabs, Mmid: cv.Mmid, stress: cv.Mabs * 1000 / (Z3 * 1000), defl: cv.ydef / 1000, ymid: cv.ymid / 1000, xdef: cv.xdef, cv: cv };
+    function beam(loads, wSelf, Lm, I6, Z3, side) {           /* side: the sideways loads on the brackets, { c: couples, N: tension (N), A: area (mm2) } */
+        var cv = beamCurve(loads, wSelf, Lm, I6, side ? side.c : null);
+        return { M: cv.Mabs, xM: cv.xM || 0, Mmid: cv.Mmid, stress: cv.Mabs * 1000 / (Z3 * 1000) + (side ? Math.abs(side.N) / side.A : 0), defl: cv.ydef / 1000, ymid: cv.ymid / 1000, xdef: cv.xdef, cv: cv };
     }
     /* Torsion of a member held against twist at both mounting points, from torques [x from the centre (m), torque (N m)] of one sign.
        Returns the greatest torque in the member (N m), the greatest twist against the mounting points (rad) and the torque
@@ -2717,8 +2752,18 @@
             return section(B, arr, lam, lamIn, lc, lw, g, tk, (lo + hi) / 2, beta);
         }
         var sd = carry ? (fin('qreq') ? loadFor(q / (3.6 * v * rho)) : s) : null;
-        var overFlood = carry && !sd;
-        if (overFlood) { sd = sf; }
+        if (carry && !(sd && q > 0)) {      /* no section on this belt carries the load, so nothing is sized on a load that is not there */
+            var none = !(sf.A * kf > 1e-9);
+            $(none ? (arr === 'flat' && beta <= 0 ? 'beta' : 'delta') : fin('qreq') ? 'qreq' : 'clear').classList.add('is-invalid');
+            $('resultError').hidden = false;
+            $('resultError').textContent = none ? 'The belt carries no load. ' + (arr === 'flat' ? 'On a flat belt all of the load sits in the surcharge heap, so it needs a surcharge angle above the incline.' : 'Check the roll angles, surcharge angle and incline.') + ' No idler is sized.'
+                : !fin('qreq') ? 'The belt carries no load at this edge clearance. Reduce the clearance or enter the design throughput. No idler is sized.'
+                : 'The design throughput is above the flooded capacity of ' + first(qm(Qmf)) + ', so the belt cannot carry it at this speed. No idler is sized. Raise the speed, the belt width or the trough angle, or lower the throughput.';
+            $('resultBody').hidden = true;
+            $('barValue').textContent = none ? 'No load on the belt' : 'Above the belt capacity';
+            last = null;
+            return;
+        }
         var mmat = carry ? q / (3.6 * v) : 0, mflood = carry ? Math.max(mmat, sf.A * kf * rho) : 0;
 
         /* ── Loads on the set (N) ──
@@ -2734,6 +2779,9 @@
         var D = si.D, dT = dTnow, tsh = tNow, di = dT - 2 * tsh, n = v * 60 / (Math.PI * D);
         var shI = Math.PI * (Math.pow(dT * 1000, 4) - Math.pow(di * 1000, 4)) / 64, shZ = shI / (dT * 500), shA = Math.PI * (dT * dT - di * di) / 4;   /* mm4, mm3, m2 */
         var depth = (D - dT) / 2, cover = disc ? si.dcov / 100 : 0, discLin = disc ? Math.PI / 4 * (D * D - dT * dT) * cover * RHO_RUBBER : 0;   /* disc depth (m), rubber (kg/m) */
+        /* whether a listed bearing fits: 10 mm between it and the inside of the shell or tube, the two bearings clear of each other, and neither standing out of the roll.
+           eb: the bearing centre from the end of the roll (m). The selected bearing and the alternatives use the same checks. */
+        function fitOf(bg, l, eb) { return bg[2] / 1000 > di - 0.01 + 1e-9 ? 'big' : eb < bg[3] / 2000 - 1e-9 ? 'end' : l - 2 * eb < bg[3] / 1000 - 1e-9 ? 'apart' : ''; }
         function kind(p, l, label) {
             var bt = btype(p), dj = si[p + 'bore'], a = fin(p + 'abrg') ? si[p + 'abrg'] : std[p].a, Ls = fin(p + 'span') ? si[p + 'span'] : l + 0.024;
             var es = (Ls - l) / 2, eb = a - es, tubeM = shA * l * smat.rho, discM = discLin * l, shellM = tubeM + discM;
@@ -2745,8 +2793,8 @@
             /* what cannot be built: a rotating mass below that of the tube it is made of, a bearing too large for the tube, bearings
                that overlap or stand out of the roll */
             if (fin(p + 'mrot') && rot < shellM * (1 - 1e-9)) { bad = [p + 'mrot', 'roll rotating mass (the ' + (disc ? 'tube and discs alone come to ' : 'shell alone comes to ') + first(kg(shellM)) + ')']; }
-            else if (bg && bg[2] / 1000 > di - 0.01 + 1e-9) { bad = [p + 'brg', 'bearing (the ' + bg[0] + ' is ' + bg[2] + ' mm outside diameter. It needs a ' + (disc ? 'tube' : 'shell') + ' at least ' + first(mm(bg[2] / 1000 + 0.01)) + ' inside, and this one is ' + first(mm1(di)) + ')']; }
-            else if (bg && (l - 2 * eb < bg[3] / 1000 - 1e-9 || eb < bg[3] / 2000 - 1e-9)) { bad = [p + 'abrg', 'bearing centre to shaft support (the ' + bg[0] + ' is ' + bg[3] + ' mm wide. The two bearings must clear each other and sit inside the roll)']; }
+            else if (bg && fitOf(bg, l, eb) === 'big') { bad = [p + 'brg', 'bearing (the ' + bg[0] + ' is ' + bg[2] + ' mm outside diameter. It needs a ' + (disc ? 'tube' : 'shell') + ' at least ' + first(mm(bg[2] / 1000 + 0.01)) + ' inside, and this one is ' + first(mm1(di)) + ')']; }
+            else if (bg && fitOf(bg, l, eb)) { bad = [p + 'abrg', 'bearing centre to shaft support (the ' + bg[0] + ' is ' + bg[3] + ' mm wide. The two bearings must clear each other and sit inside the roll)']; }
             /* for the axial load factors a ball bearing with no listed static rating uses its dynamic rating, and one with no listed
                factor f0 uses 12.3. Both read the axial factor a little high */
             var fac = { kind: bt.ax, C0: isFinite(c0) ? c0 : Cd, f0: bg && bg[7] ? bg[7] : F0_MIN, e: bg && bg[6] ? bg[6] : bt.e, c0Est: bt.ax === 'dg' && !isFinite(c0), eEst: bt.ax !== 'dg' && !(bg && bg[6]) };
@@ -2789,13 +2837,17 @@
             else if (msC < 1 - 1e-12) { strShare = msAll.map(function (o, i) { return rolls[i].centre ? fc : (1 - fc) * o.matShare / (1 - msC); }); }
             else { strShare = msAll.map(function (o, i) { return rolls[i].centre ? fc : i === 1 ? (1 - fc) / 2 : 0; }); strBeside = fc < 1 - 1e-12; }
         }
-        function bearingLoads(L, K, r) {     /* radial loads on the [inner bearing, outer bearing], with the rotating mass at mid-length */
-            var tot = K.rot * G * Kd * r.kc, mom = tot * (K.l / 2 - K.eb);
-            L.list.forEach(function (w) { tot += w[0] * r.kn; mom += w[0] * r.kn * (w[1] - K.eb); });
+        /* The belt pushes an inclined roll down its slope at the roll surface, and the fixed bearing holds it at the axis. That couple, the
+           downslope force times the roll radius, adds load to the lower (inner) bearing and takes it off the upper one. The weight of the roll acts at its axis.
+           g: a worn roll, with its rotating mass (rot, kg) and radius (rad, m). */
+        function bearingLoads(L, K, r, g) {  /* radial loads on the [inner bearing, outer bearing], with the rotating mass at mid-length */
+            var tot = (g ? g.rot : K.rot) * G * Kd * r.kc, mom = tot * (K.l / 2 - K.eb), W = 0;
+            L.list.forEach(function (w) { W += w[0]; tot += w[0] * r.kn; mom += w[0] * r.kn * (w[1] - K.eb); });
+            mom -= fax * Math.max(0, W) * r.sn * (g ? g.rad : D / 2);
             var R2 = mom / K.Lb;
             return [tot - R2, R2];
         }
-        function axialOn(r, K, W) { return r.sn * (fax * Math.max(0, W) + K.rot * G * Kd); }
+        function axialOn(r, K, W, g) { return r.sn * (fax * Math.max(0, W) + (g ? g.rot : K.rot) * G * Kd); }
         function lifeOf(C, P, p) { return P > 0 ? 1e6 / (60 * n) * Math.pow(C / P, p) : Infinity; }
         function pairCase(fac, C, p, b, Ka, fi) {       /* both bearings of a roll: equivalent loads and lives, [first, second] */
             var eq = pairLoads(fac, b, Ka, fi), L = eq.map(function (q2) { return lifeOf(C, q2.P, p); });
@@ -2813,7 +2865,7 @@
             var r = rolls[i], K = i > 0 && KW ? KW : KC, l = K.l * 1000, e = K.eb * 1000, Lb = K.Lb * 1000, ca = Math.cos(r.a * Math.PI / 180), EI = smat.E * shI;
             function xOf(u) { return r.centre ? Math.abs(u - l / 2) / 1000 : r.x + u / 1000 * ca; }        /* horizontal position (m) at u along the roll (mm) */
             function uOf(x) { return r.centre ? l / 2 + x * 1000 : (x - r.x) / ca * 1000; }
-            var marks = [e, l - e, l / 2, l / 4], j;
+            var marks = [e, l - e, l / 2, l / 4 - 1e-3, l / 4, l / 4 + 1e-3], j;
             function mark(x) {               /* a load can start or stop here, so a node sits just either side of it */
                 var u = uOf(x);
                 (r.centre ? [u, l - u] : [u]).forEach(function (um) { [um - 1e-3, um, um + 1e-3].forEach(function (uu) { if (uu > 0 && uu < l) { marks.push(uu); } }); });
@@ -2828,7 +2880,7 @@
             var ie = at(e), ie2 = at(l - e), im = at(l / 2), ip = at(uLump);
             /* fx: the load per unit length at a horizontal position, in any units, or null for a point load at pt (mm) */
             function solve(fx, pt) {
-                var Wc = [0], Qc = [0], M = [], th = [0], y = [0], h, k2, scale = 1, arm;
+                var Wc = [0], Qc = [0], M = [], Mc = [], h, k2, scale = 1, arm;
                 if (fx) {
                     var qv = nodes.map(function (u) { return Math.max(0, fx(xOf(u))); });
                     for (k2 = 0; k2 < nn - 1; k2++) {
@@ -2844,13 +2896,27 @@
                 for (k2 = 0; k2 < nn; k2++) {
                     M.push(-(fx ? (Wc[k2] * nodes[k2] - Qc[k2]) * scale : Math.max(0, nodes[k2] - pt)) + R1 * Math.max(0, nodes[k2] - e) + R2 * Math.max(0, nodes[k2] - (l - e)));
                 }
-                for (k2 = 0; k2 < nn - 1; k2++) {
-                    h = nodes[k2 + 1] - nodes[k2];
-                    y.push(y[k2] + th[k2] * h + (M[k2] / 3 + M[k2 + 1] / 6) * h * h / EI);
-                    th.push(th[k2] + (M[k2] + M[k2 + 1]) / 2 * h / EI);
+                /* slopes at the bearings and deflections, from the line through the two bearings */
+                function bend(Mn) {
+                    var th = [0], y = [0], k3;
+                    for (k3 = 0; k3 < nn - 1; k3++) {
+                        h = nodes[k3 + 1] - nodes[k3];
+                        y.push(y[k3] + th[k3] * h + (Mn[k3] / 3 + Mn[k3 + 1] / 6) * h * h / EI);
+                        th.push(th[k3] + (Mn[k3] + Mn[k3 + 1]) / 2 * h / EI);
+                    }
+                    var tilt = (y[ie2] - y[ie]) / Lb, y0 = y[ie];
+                    return { M: Mn, s1: th[ie] - tilt, s2: th[ie2] - tilt, ym: y[im] - y0 - tilt * (l / 2 - e), yp: fx ? 0 : y[at(pt)] - y0 - tilt * (pt - e) };
                 }
-                var tilt = (y[ie2] - y[ie]) / Lb, y0 = y[ie];
-                return { M: M, arm: arm, s1: th[ie] - tilt, s2: th[ie2] - tilt, ym: y[im] - y0 - tilt * (l / 2 - e), yp: fx ? 0 : y[at(pt)] - y0 - tilt * (pt - e) };
+                var out = bend(M);
+                out.arm = arm;
+                if (r.sn > 0) {              /* the same load pushing down the slope at the roll surface, for 1 N along the roll: a couple spread along the shell, held by the two bearings */
+                    for (k2 = 0; k2 < nn; k2++) {
+                        var cum = fx ? Wc[k2] * scale : nodes[k2] > pt + 1e-6 ? 1 : nodes[k2] < pt - 1e-6 ? 0 : 0.5;
+                        Mc.push(D * 500 * (-cum + (Math.max(0, nodes[k2] - e) - Math.max(0, nodes[k2] - (l - e))) / Lb));
+                    }
+                    out.slip = bend(Mc);
+                }
+                return out;
             }
             function depthOf(sc) {           /* material depth over this roll, from the load section */
                 if (!sc || !sc.pts[i + 1] || !(sc.xe > 0)) { return null; }
@@ -2886,20 +2952,22 @@
             return L;
         }
         var ld = rollCase(matD, 'mD', Wm, Wb + Wt, Fs), lf = rollCase(matF, 'mF', Wmf, Wb + Wt, Fs);
-        function shellCase(i, parts, K) {    /* parts: the vertical load of each kind on the roll (N). The weight of the shell is added */
-            var b = SB[i], r = rolls[i], use = [], s1 = 0, s2 = 0, ym = 0, Mmax = 0, j;
+        function shellCase(i, parts, K, g) { /* parts: the vertical load of each kind on the roll (N). The weight of the shell is added. g: a worn roll, see geoAt */
+            var b = SB[i], r = rolls[i], use = [], s1 = 0, s2 = 0, ym = 0, Mmax = 0, j, kI = g ? g.kI : 1;
             ['mD', 'mF', 'st', 'bl', 'cv', 'pt'].forEach(function (key) {
                 var shape = b[key] || (key === 'cv' ? b.bl : null);
-                if (parts[key] && shape) { use.push([parts[key] * r.kn, shape]); }
+                if (!parts[key] || !shape) { return; }
+                use.push([parts[key] * r.kn, shape]);
+                if (shape.slip && fax > 0) { use.push([parts[key] * fax * r.sn * (g ? g.rad / (D / 2) : 1), shape.slip]); }
             });
-            use.push([K.swN * r.kc, b.sw]);
+            use.push([(g ? g.sw : K.swN) * r.kc, b.sw]);
             use.forEach(function (it) { s1 += it[0] * it[1].s1; s2 += it[0] * it[1].s2; ym += it[0] * it[1].ym; });
             for (j = 0; j < b.n; j++) {
                 var mj = 0;
                 for (var k2 = 0; k2 < use.length; k2++) { mj += use[k2][0] * use[k2][1].M[j]; }
                 Mmax = Math.max(Mmax, Math.abs(mj));
             }
-            return { M: Mmax, stress: Mmax / shZ, s1: s1, s2: s2, slope: Math.max(Math.abs(s1), Math.abs(s2)), defl: -ym / 1000 };
+            return { M: Mmax, stress: Mmax / (g ? g.Z : shZ), s1: s1 * kI, s2: s2 * kI, slope: Math.max(Math.abs(s1), Math.abs(s2)) * kI, defl: -ym * kI / 1000 };
         }
         /* Misalignment at each bearing: the inner ring follows the shaft and the outer ring follows the shell. The shell slopes are
            measured from the line through its two bearings, and that line tilts where the shaft sinks more at one bearing than at
@@ -2914,10 +2982,17 @@
             var eq = pairCase(K.fac, K.C, K.bt.p, bd, axialOn(r, K, ld[i].W), fi), eqF = pairCase(K.fac, K.C, K.bt.p, bf, axialOn(r, K, lf[i].W), fi);
             /* P is the greater equivalent load of the two bearings and Pr the greater radial load */
             return { i: i, r: r, K: K, name: r.name, count: r.centre ? 1 : 2, ld: ld[i], lf: lf[i], bd: bd, bf: bf, fi: fi, eq: eq, eqF: eqF, P: eq.P, Pr: eq.Pr, Pf: eqF.Pr, P0f: eqF.P0,
-                     L10: eq.L10, Creq: eq.P * Math.pow(si.life * 60 * n / 1e6, 1 / K.bt.p), s0: K.C0 / eq.P0, minB: Math.min(bd[0], bd[1]),
+                     L10: eq.L10, Creq: eq.P * Math.pow(si.life * 60 * n / 1e6, 1 / K.bt.p), s0: K.C0 / eq.P0, minB: Math.min(Math.abs(bd[0]), Math.abs(bd[1])),
                      shell: shellCase(i, ld[i].parts, K), shellF: shellCase(i, lf[i].parts, K) };
         });
         var rollCount = R.reduce(function (sum, x) { return sum + x.count; }, 0), x0 = R[0];
+        /* the rolls together carry the load on the set, or nothing is sized */
+        var sumD = R.reduce(function (sum, x) { return sum + x.count * x.ld.W; }, 0), sumF = R.reduce(function (sum, x) { return sum + x.count * x.lf.W; }, 0);
+        if (Math.abs(sumD - (Wm + Fs + Wb + Wt)) > 1e-3 * (Wm + Fs + Wb + Wt) || Math.abs(sumF - (Wmf + Fs + Wb + Wt)) > 1e-3 * (Wmf + Fs + Wb + Wt)) {
+            $('arr').classList.add('is-invalid');
+            fail('belt width, roll lengths and roll angles (the loads on the rolls do not add up to the load on the set)');
+            return;
+        }
 
         /* ── Vertical curve: the same idler set in the curve, at the curve tension and spacing ──
            A belt strip carrying the tension t and the moving mass m through a radius R at speed v presses on the idlers, or lifts
@@ -2927,12 +3002,13 @@
         var cu = null;
         if (hasCurve) {
             var Tcu = (fin('Tc') ? si.Tc : si.T) * 1000, spc2 = fin('spc') ? si.spc : sp, mMov = mb + mmat, sgn = curve === 'convex' ? 1 : -1, ang = 2 * Math.sin(spc2 / (2 * si.Rc));
-            var Tst = fin('Tcs') ? si.Tcs * 1000 : NaN;
-            /* lift-off in a concave curve: the belt running at the curve tension, and at rest at the starting tension, where nothing turns it */
-            function liftR(m) { return Math.max(Math.max(0, Tcu - m * v * v), isFinite(Tst) ? Tst : 0) / (m * G * cosD); }
+            var Tst = fin('Tcs') ? si.Tcs * 1000 : Tcu;                /* with no starting tension entered the running tension is taken at rest */
+            /* lift-off in a concave curve: the belt running at the curve tension, and at rest at the starting tension, where nothing turns it. The mass decides which governs */
+            function atRest(m) { return Tst > Math.max(0, Tcu - m * v * v); }
+            function liftR(m) { return Math.max(Math.max(0, Tcu - m * v * v), Tst) / (m * G * cosD); }
             cu = { T: Tcu, Teff: Tcu - mMov * v * v, sp: spc2, R: si.Rc, convex: curve === 'convex', load: sgn * ang * (Tcu - mMov * v * v), mis: 2 * Tcu * si.dh / spc2,
                    Wm: mmat * G * cosD * spc2 * k1, Wb: mb * G * cosD * spc2 * Kd, Tst: Tst, liftEmpty: liftR(mb), liftFull: liftR(mMov),
-                   startGoverns: isFinite(Tst) && Tst > Math.max(0, Tcu - mb * v * v), Fs: impact ? Fstream * streamShare(spc2) : 0 };
+                   restEmpty: atRest(mb), restFull: atRest(mMov), Fs: impact ? Fstream * streamShare(spc2) : 0 };
             /* the tension across the belt width where the modulus is known */
             cu.split = fin('Eb') && arr !== 'flat' ? curveSplit(set.segs, B, Tcu, si.Eb, si.Rc, cu.convex) : null;
             var lcu = rollCase(matD, 'mD', cu.Wm, cu.Wb + cu.mis, cu.Fs);
@@ -2983,14 +3059,42 @@
                 }
             }
         }
-        function lumpForce(cSteel) {         /* the linear spring: W (h + d) = k d^2 / 2 gives k d = W + sqrt(W^2 + 2 k W h) */
-            var k1s = 1 / (cSteel + lump.cDisc), W = lump.W;
-            return W + Math.sqrt(W * W + 2 * k1s * W * si.hdrop * 1000);
+        /* The force the lump lands with, for the give of the steel under it (mm/N). The linear spring W (h + d) = k d^2 / 2 gives
+           k d = W + sqrt(W^2 + 2 k W h). It holds only while the discs have room to compress. Past their limit the discs are taken as
+           solid, with the rest of the energy going into the steel alone. That is an upper bound, and it is the force the parts are checked at. */
+        function lumpAt(cSteel) {
+            var k1s = 1 / (cSteel + lump.cDisc), W = lump.W, h = si.hdrop * 1000, F = W + Math.sqrt(W * W + 2 * k1s * W * h);
+            var out = { k: k1s, F: F, Fg: F, squash: F * lump.cDisc, bottomed: false };
+            if (lump.cDisc > 0 && F * lump.cDisc > lump.dMax * (1 + 1e-9)) {
+                var Fb = lump.dMax / lump.cDisc, d1 = Fb / k1s, U1 = Fb * d1 / 2, k2s = 1 / cSteel;
+                var xs = (-(Fb - W) + Math.sqrt((Fb - W) * (Fb - W) + 2 * k2s * (W * (h + d1) - U1))) / k2s;
+                out.Fbound = Fb + k2s * xs; out.bottomed = true; out.Fg = out.Fbound;
+            }
+            return out;
+        }
+
+        /* A seized roll: the belt drags on it with the friction on the force that presses the belt on the roll. The weight of the roll and shaft
+           is not part of that force. The drag loads the bearings and bends the shaft along the belt, at right angles to the other loads,
+           and its torque about the shaft is taken through the weakest section of the shaft. */
+        function dragAt(x) {                 /* the drag at the [inner bearing, outer bearing] (N) */
+            var K = x.K, tot = 0, mom = 0;
+            x.ld.list.forEach(function (w) { tot += w[0] * x.r.kn; mom += w[0] * x.r.kn * (w[1] - K.eb); });
+            return [si.mus * (tot - mom / K.Lb), si.mus * mom / K.Lb];
+        }
+        function seizedShaft(x, cfg, sh) {   /* the combined stress in the shaft (MPa). sh: the shaft under the design load */
+            var K = x.K, dr = dragAt(x), side = shaftSolve(cfg, K.Ls, K.a, dr[0], dr[1], true);
+            var sb2 = Math.sqrt(sh.bend * sh.bend + side.stress * side.stress) + sh.axial, tq = Math.abs(dr[0] + dr[1]) * D / 2 * 1000, tauS = 16 * tq / (Math.PI * Math.pow(K.dj * 1000, 3));
+            if (sh.hasBody && cfg.type === 'slim') { tauS = Math.max(tauS, 16 * tq / (Math.PI * Math.pow(cfg.body * 1000, 3))); }
+            if (sh.hasBody && cfg.type === 'hollow') {
+                var Do = cfg.tube[0] * 1000, Di = Do - 2 * cfg.tube[1] * 1000;
+                tauS = Math.max(tauS, tq * (Do / 2) / (Math.PI * (Math.pow(Do, 4) - Math.pow(Di, 4)) / 32));
+            }
+            return Math.sqrt(sb2 * sb2 + 3 * tauS * tauS);
         }
 
         /* ── Shaft, for each kind of roll ──
-           A shaft passes when every roll of the kind passes on the normal run, with the belt flooded, in the curve and under the
-           lump. The axial load of an inclined roll adds a direct stress over the smallest section of the shaft. */
+           A shaft passes when every roll of the kind passes on the normal run, with the belt flooded, in the curve, under the
+           lump and seized. The axial load of an inclined roll adds a direct stress over the smallest section of the shaft. */
         var sAllow = 0.66 * si.fys;
         function shaftCase(cfg, K, b, Ka) {
             var r = shaftSolve(cfg, K.Ls, K.a, b[0], b[1]), dj = cfg.dj * 1000, A = Math.PI * dj * dj / 4;
@@ -3009,16 +3113,15 @@
                 r.okM = r.mis <= lim; r.okS = r.stress <= sAllow * (1 + 1e-9);
                 r.fl = shaftCase(cfg, K, x.bf, x.eqF.Ka); r.fl.mis = misOf(r.fl, x.shellF, K);
                 r.okF = !carry || r.fl.mis <= lim && r.fl.stress <= si.fys * (1 + 1e-9);
-                r.okC = true; r.okL = true;
+                r.okC = true; r.okL = true; r.seiz = seizedShaft(x, cfg, r); r.okZ = r.seiz <= si.fys * (1 + 1e-9);
                 if (cu) {
                     r.cu = shaftCase(cfg, K, x.cuB, x.cuEq.Ka); r.cu.mis = misOf(r.cu, x.cuShell, K);
                     r.okC = r.cu.mis <= lim && r.cu.stress <= sAllow * (1 + 1e-9);
                 }
-                if (lump && x === x0) {      /* the spring force with this shaft on a rigid base member, which is the stiffest it can be */
-                    var F0 = lumpForce(lump.shaftC(cfg) + lump.cShell), bl = bearingLoads({ list: x.ld.list.concat([[F0, lump.u]]) }, K, x.r);
+                if (lump && x === x0) {      /* the lump force with this shaft on a rigid base member, which is the stiffest it can be */
+                    var F0 = lumpAt(lump.shaftC(cfg) + lump.cShell).Fg, bl = bearingLoads({ list: x.ld.list.concat([[F0, lump.u]]) }, K, x.r);
                     r.okL = shaftCase(cfg, K, bl, 0).stress <= si.fys * (1 + 1e-9);
                 }
-                r.okX = r.okF && r.okC && r.okL;
                 return r;
             }
             function trial(cfg) {            /* the worst of the rolls on this shaft */
@@ -3027,7 +3130,8 @@
                 per.forEach(function (r) { w.mis = Math.max(w.mis, r.mis); w.stress = Math.max(w.stress, r.stress); w.slope = Math.max(w.slope, r.slope); });
                 w.okM = per.every(function (r) { return r.okM; }); w.okS = per.every(function (r) { return r.okS; });
                 w.okF = per.every(function (r) { return r.okF; }); w.okC = per.every(function (r) { return r.okC; }); w.okL = per.every(function (r) { return r.okL; });
-                w.pass = w.okM && w.okS && w.okF && w.okC && w.okL && !w.noRoom;
+                w.okZ = per.every(function (r) { return r.okZ; });
+                w.pass = w.okM && w.okS && w.okF && w.okC && w.okL && w.okZ && !w.noRoom;
                 w.rollMass = K.rot + w.mass;
                 return w;
             }
@@ -3098,12 +3202,18 @@
         R.forEach(function (x) { rollsMass += x.count * x.total; rotMass += x.count * x.K.rot; });
         if (lump) { lump.cShaft = lump.shaftC(KC.chosen.cfg); }
 
+        var yMin = 0;
+        rolls.forEach(function (r) { yMin = Math.min(yMin, r.y - D * Math.cos(r.a * Math.PI / 180)); });
+        var yBase = yMin - si.clr;           /* top of the base member below the roll-top datum (m) */
+
         /* ── Base member ── */
         var Lm = fin('mc') ? si.mc : mcStd, fam = SEC[$('fam').value] ? $('fam').value : 'ea';
-        function supports(x, list) {        /* the two shaft support loads of a roll from the vertical loads on it, without its own weight */
+        /* The two shaft support loads of a roll from the vertical loads on it, without its own weight. The downslope force at the roll surface shifts
+           load to the lower support, as it does at the bearings. plain leaves that out, for the belt drag, which acts across it. */
+        function supports(x, list, plain) {
             var K = x.K, tot = 0, mom = 0;
             list.forEach(function (w) { tot += w[0]; mom += w[0] * (w[1] + K.es); });
-            var S2 = mom / K.Ls;
+            var S2 = (mom - (plain ? 0 : fax * Math.max(0, tot) * x.r.sn * D / 2 / x.r.kn)) / K.Ls;
             return [tot - S2, S2];
         }
         function supportX(x, end) {         /* where a shaft support sits along the member, from its centre */
@@ -3122,23 +3232,32 @@
             });
             return out;
         }
+        /* The part of the downslope load the roll does not take leaves the belt pushing the roll outwards, across the belt, with W tan(a) (1 - fax).
+           Each shaft support carries it in proportion to its load. On the base member it is a tension between the two sides and a couple
+           at each bracket, the force times the height of the shaft above the middle of the member. The two sides balance each other. */
+        function sideOf(loads, sec) {
+            if (!(fax < 1) || arr === 'flat') { return null; }
+            var out = { c: [], N: 0, A: sec.mass / RHO_STEEL * 1e6 }, yNA = yBase - sec.I / sec.Z;       /* I in 10^6 mm4 over Z in 10^3 mm3 is m */
+            R.forEach(function (x, i) {
+                if (x.r.centre) { return; }
+                var ar = x.r.a * Math.PI / 180, S = supports(x, loads[i].list);
+                [0, 1].forEach(function (end) {
+                    var Hs = S[end] * Math.tan(ar) * (1 - fax), ys = x.r.y + (end ? x.K.l + x.K.es : -x.K.es) * Math.sin(ar) - D / 2 * Math.cos(ar), xs = supportX(x, end);
+                    out.c.push([xs, Hs * (ys - yNA)], [-xs, -Hs * (ys - yNA)]);
+                    out.N += Hs;
+                });
+            });
+            return out;
+        }
         var bkD = bracketsOf(ld), bkF = bracketsOf(lf), bkC = cu ? bracketsOf(R.map(function (x) { return x.lc; })) : null;
         var bkMass = bkD.map(function (b) { return [b[0], b[2].total * G / 2, b[2].total / 2]; });      /* the weight and mass of the rolls at each support */
         var fr = v / (Math.PI * D), limD = Lm / si.defl, sAllowF = 0.66 * si.fyf;
-        /* The stiffness under the lump and the force it lands with. The base member, shaft and shell act in series with the discs.
-           The linear spring holds only while the discs have room to compress. Past their limit the force is higher. An upper bound
-           is found by taking the discs as solid from the limit on, with the rest of the energy going into the steel alone. */
+        /* The stiffness under the lump and the force it lands with. The base member, shaft and shell act in series with the discs. */
         function lumpOn(sec) {
             var cvu = beamCurve([[-KC.Ls / 2, 1 - lump.S2], [KC.Ls / 2, lump.S2]], 0, Lm, sec.I);
             var cMem = Math.max(0, (1 - lump.S2) * cvu.at(-KC.Ls / 2) + lump.S2 * cvu.at(KC.Ls / 2));
-            var cSteel = cMem + lump.cShaft + lump.cShell, k1s = 1 / (cSteel + lump.cDisc), h = si.hdrop * 1000, W = lump.W;
-            var F = lumpForce(cSteel), out = { cMem: cMem, k: k1s, kSteel: 1 / cSteel, bottomed: false };
-            if (lump.cDisc > 0 && F * lump.cDisc > lump.dMax * (1 + 1e-9)) {
-                var Fb = lump.dMax / lump.cDisc, d1 = Fb / k1s, U1 = Fb * d1 / 2, k2s = 1 / cSteel;
-                var xs = (-(Fb - W) + Math.sqrt((Fb - W) * (Fb - W) + 2 * k2s * (W * (h + d1) - U1))) / k2s;
-                out.Fbound = Fb + k2s * xs; out.bottomed = true;
-            }
-            out.F = F; out.squash = F * lump.cDisc;
+            var cSteel = cMem + lump.cShaft + lump.cShell, out = lumpAt(cSteel);
+            out.cMem = cMem; out.kSteel = 1 / cSteel;
             return out;
         }
         function lumpBk(F) { return bkD.map(function (b) { return b[2] === x0 ? [b[0], b[1] + F * (b[3] ? lump.S2 : 1 - lump.S2), b[2], b[3]] : b; }); }
@@ -3146,15 +3265,12 @@
         /* ── Seized roll: the belt slides over a roll that has stopped turning ──
            The drag is the friction on the force that presses the belt on the roll, and acts along the belt at the top of the roll.
            On the base member it is a sideways force at each shaft support and a torque about the member, the force times the height
-           of the roll top above the shear centre of the member. On the shaft it adds a sideways bending load at each bearing and a
-           torque, the drag times the roll radius, taken through the weakest section of the shaft. */
-        var yMin = 0;
-        rolls.forEach(function (r) { yMin = Math.min(yMin, r.y - D * Math.cos(r.a * Math.PI / 180)); });
-        var yBase = yMin - si.clr;           /* top of the base member below the roll-top datum (m) */
+           of the roll top above the shear centre of the member. On the shaft (seizedShaft, above) it adds a sideways bending load at
+           each bearing and a torque. */
         function seized(list, sec, dStress) {            /* list: [roll, sides] */
             var ySC = yBase - sec.esc / 1000, H = [], Tq = [], drag = 0, shaftEq = 0;
             list.forEach(function (it) {
-                var x = it[0], r = x.r, K = x.K, ar = r.a * Math.PI / 180, S = supports(x, x.ld.list), cfg = x.sh.cfg;
+                var x = it[0], r = x.r, K = x.K, ar = r.a * Math.PI / 180, S = supports(x, x.ld.list, true);
                 [0, 1].forEach(function (end) {
                     var along = end ? K.l + K.es : -K.es, yTop = r.y + along * Math.sin(ar), Fh = si.mus * S[end] * r.kn;
                     it[1].forEach(function (side) {
@@ -3163,13 +3279,7 @@
                     });
                     drag += Fh * it[1].length;
                 });
-                var sb2 = x.sh.bend * Math.sqrt(1 + si.mus * si.mus) + x.sh.axial, tq = si.mus * x.ld.W * r.kn * D / 2 * 1000, tauS = 16 * tq / (Math.PI * Math.pow(K.dj * 1000, 3));
-                if (x.sh.hasBody && cfg.type === 'slim') { tauS = Math.max(tauS, 16 * tq / (Math.PI * Math.pow(cfg.body * 1000, 3))); }
-                if (x.sh.hasBody && cfg.type === 'hollow') {
-                    var Do = cfg.tube[0] * 1000, Di = Do - 2 * cfg.tube[1] * 1000;
-                    tauS = Math.max(tauS, tq * (Do / 2) / (Math.PI * (Math.pow(Do, 4) - Math.pow(Di, 4)) / 32));
-                }
-                shaftEq = Math.max(shaftEq, Math.sqrt(sb2 * sb2 + 3 * tauS * tauS));
+                shaftEq = Math.max(shaftEq, x.sh.seiz);
             });
             var cv = beamCurve(H, 0, Lm, sec.Ih), tor = torsion(Tq, Lm, G_STEEL * sec.J);
             var sh = cv.Mabs * 1000 / (sec.Zh * 1000), tau = tor.T * 1000 / sec.Ct;
@@ -3188,7 +3298,7 @@
         }
         /* A section passes when it passes on the normal run, with the belt flooded, under the lump, in the curve and with one roll seized */
         function member(sec) {
-            var w = sec.mass * G, d = beam(bkD, w, Lm, sec.I, sec.Z), fl = carry ? beam(bkF, w, Lm, sec.I, sec.Z) : d;
+            var w = sec.mass * G, sdD = sideOf(ld, sec), d = beam(bkD, w, Lm, sec.I, sec.Z, sdD), fl = carry ? beam(bkF, w, Lm, sec.I, sec.Z, sideOf(lf, sec)) : d;
             /* first bending frequency by Rayleigh's method, on the shape the member takes under the weight of the rolls and itself */
             var cm = beamCurve(bkMass, w, Lm, sec.I), top = 0, bot = 0, j;
             bkMass.forEach(function (b) { var yb = cm.at(b[0]) / 1000; top += b[1] * yb; bot += b[2] * yb * yb; });
@@ -3201,12 +3311,13 @@
             var okS = d.stress <= sAllowF, okF = fl.stress <= si.fyf, okDf = Math.abs(d.defl) <= limD * (1 + 1e-9), lu = null, bkL = null, okL = true, cb = null, okC = true;
             if (lump) {
                 lu = lumpOn(sec);
-                bkL = lumpBk(lu.F);
-                lu.beam = beam(bkL, w, Lm, sec.I, sec.Z);
-                okL = lu.beam.stress <= si.fyf;
+                bkL = lumpBk(lu.Fg);
+                lu.beam = beam(lumpBk(lu.F), w, Lm, sec.I, sec.Z, sdD);
+                lu.gBeam = lu.bottomed ? beam(bkL, w, Lm, sec.I, sec.Z, sdD) : lu.beam;
+                okL = lu.gBeam.stress <= si.fyf;
             }
             if (cu) {
-                cb = beam(bkC, w, Lm, sec.I, sec.Z);
+                cb = beam(bkC, w, Lm, sec.I, sec.Z, sideOf(R.map(function (x) { return x.lc; }), sec));
                 okC = cb.stress <= sAllowF && Math.abs(cb.defl) <= limD * (1 + 1e-9);
             }
             var base = okS && okF && okDf && okL && okC;
@@ -3243,7 +3354,7 @@
             o.shell = shellCase(0, { mD: x0.ld.parts.mD, st: x0.ld.parts.st, bl: x0.ld.parts.bl, pt: F }, KC);
             o.okSh = o.sh.stress <= si.fys * (1 + 1e-9);
             o.okShell = o.shell.stress <= si.fysh * (1 + 1e-9);
-            o.beam = bm || beam(lumpBk(F), wMem, Lm, mem.sec.I, mem.sec.Z);
+            o.beam = bm;
             o.okMem = o.beam.stress <= si.fyf;
             o.C0 = fin('C0') ? si.C0 : c0Cat;
             o.s0 = o.C0 * 1000 / o.P0;
@@ -3253,7 +3364,9 @@
         if (lu) {
             var lc0 = lumpChecks(lu.F, lu.beam);
             ['bl', 'P0', 'sh', 'shell', 'okSh', 'okShell', 'C0', 's0', 's0Min'].forEach(function (key) { lu[key] = lc0[key]; });
-            lu.ub = lu.bottomed ? lumpChecks(lu.Fbound) : null;
+            lu.okMem = lc0.okMem;
+            lu.ub = lu.bottomed ? lumpChecks(lu.Fbound, lu.gBeam) : null;
+            lu.gov = lu.ub || lu;            /* the case the parts are held to: the spring while the discs have room, the solid discs past it */
         }
 
         /* ── Seized roll on the selected member ── */
@@ -3261,8 +3374,9 @@
         var szAll = seized(R.map(function (x) { return [x, x.r.centre ? [1] : [1, -1]]; }), mem.sec, mem.d.stress);
         /* the bearings of a seized roll take the drag as well as the load, at right angles to it */
         R.forEach(function (x) {
-            var kz = Math.sqrt(1 + si.mus * si.mus);
-            x.s0z = x.K.C0 / pairCase(x.K.fac, x.K.C, x.K.bt.p, [x.bd[0] * kz, x.bd[1] * kz], x.eq.Ka, x.fi).P0;
+            var dr = dragAt(x), rz = [0, 1].map(function (k2) { return Math.sqrt(x.bd[k2] * x.bd[k2] + dr[k2] * dr[k2]); });
+            x.Prz = Math.max(rz[0], rz[1]); x.drz = dr[rz[0] >= rz[1] ? 0 : 1];
+            x.s0z = x.K.C0 / pairCase(x.K.fac, x.K.C, x.K.bt.p, rz, x.eq.Ka, x.fi).P0;
         });
 
         /* ── Reactions at the two mounting points, for each load case ──
@@ -3274,40 +3388,68 @@
                      curve: cu ? [cu.cv.RA, cu.cv.RB] : null, oneH: szOne.RH, oneT: szOne.RT, allH: szAll.RH, allT: szAll.RT };
 
         /* ── Wear life ──
-           A plain shell wears from the outside down to the wall the bending stress limit needs, and no further than a quarter of
-           the wall. Discs wear to half their depth. An entered allowance cannot go past a quarter of the wall or of the disc depth. */
-        var Mgov = 0, wearT = tsh, wearS, wearBase;
-        R.forEach(function (x) { Mgov = Math.max(Mgov, x.shell.M); });
-        function wornStress(t) { var Do = (di + 2 * t) * 1000; return Mgov / (Math.PI * (Math.pow(Do, 4) - Math.pow(di * 1000, 4)) / (32 * Do)); }
-        if (!disc && Mgov > 0 && wornStress(tsh) < si.slim) {       /* the wall, worn from the outside, at which the bending stress reaches the limit */
-            var tLo = 0, tHi = tsh;
-            for (var wi = 0; wi < 60; wi++) { var tm = (tLo + tHi) / 2; if (wornStress(tm) > si.slim) { tLo = tm; } else { tHi = tm; } }
-            wearT = tHi;
-        } else if (!disc && !(Mgov > 0)) { wearT = 0; }
-        wearS = wearT;                       /* the wall the bending stress limit needs */
-        wearT = Math.max(wearS, tsh / 4);    /* and the roll is taken as worn out with a quarter of the wall left */
-        var wearMax = disc ? 0.75 * depth : Math.max(0, tsh - wearT);
+           A plain shell wears from the outside, on a fixed bore, so its wall, stiffness, weight and radius all fall. Discs wear on an unchanged
+           tube. The roll is worn out with a quarter of the wall or of the disc depth left, or sooner where a worn roll would fail
+           a check that the new roll passes: the shell bending stress on the normal run, flooded, in the curve and under the lump, the
+           bearing misalignment on the first three, and the critical speed. Every trial is worked again at its own diameter and speed. */
+        function geoAt(w) {                  /* the roll worn by w (m) off its radius */
+            var Dn = D - 2 * w, dTn = disc ? dT : dT - 2 * w, Iw = Math.PI * (Math.pow(dTn * 1000, 4) - Math.pow(di * 1000, 4)) / 64, Aw = Math.PI * (dTn * dTn - di * di) / 4;
+            var discW = disc ? Math.PI / 4 * (Dn * Dn - dT * dT) * cover * RHO_RUBBER : 0;
+            return { w: w, D: Dn, n: v * 60 / (Math.PI * Dn), I: Iw, kI: shI / Iw, Z: Iw / (dTn * 500), lin: smat.rho * Aw + discW, off: smat.rho * (shA - Aw) + discLin - discW };      /* lin and off: mass per metre left, and worn off */
+        }
+        function wornRun(w) {
+            var g = geoAt(w), out = { w: w, D: g.D, n: g.n, L10: Infinity, L10c: Infinity, crit: [], stress: [], mis: [], list: [] };
+            function put(name, use, i, kind2) { out.list.push({ name: name, use: use, i: i, kind: kind2 }); }
+            R.forEach(function (x, i) {
+                var K = x.K, off = g.off * K.l, gg = { rot: K.rot - off, rad: g.D / 2, sw: (K.alongM - off) * G * Kd, kI: g.kI, Z: g.Z }, sMax = null, mMax = null;
+                function run(L, where, limS, key) {
+                    var b = bearingLoads(L, K, x.r, gg), Ka = axialOn(x.r, K, L.W, gg), eq = pairCase(K.fac, K.C, K.bt.p, b, Ka, x.fi);
+                    var shl = shellCase(i, L.parts, K, gg), mis = misOf(shaftCase(K.chosen.cfg, K, b, Ka), shl, K);
+                    if (key) { out[key] = Math.min(out[key], eq.L10 * n / g.n); }
+                    if (!sMax || shl.stress / limS > sMax.use) { sMax = { v: shl.stress, lim: limS, use: shl.stress / limS, where: where }; }
+                    if (!mMax || mis > mMax.v) { mMax = { v: mis, where: where }; }
+                    put('the ' + (disc ? 'tube' : 'shell') + ' bending stress ' + where, shl.stress / limS, i, 'stress');
+                    put('the bearing misalignment ' + where, mis / K.slopeLim, i, 'other');
+                }
+                run(ld[i], 'on the normal run', si.slim, 'L10');
+                if (carry) { run(lf[i], 'with the belt flooded', si.fysh); }
+                if (cu) { run(x.lc, 'in the curve', si.slim, 'L10c'); }
+                if (lu && x === x0) {
+                    var sl = shellCase(0, { mD: x.ld.parts.mD, st: x.ld.parts.st, bl: x.ld.parts.bl, pt: lu.Fg }, K, gg).stress;
+                    if (sl / si.fysh > sMax.use) { sMax = { v: sl, lim: si.fysh, use: sl / si.fysh, where: 'under the lump' }; }
+                    put('the ' + (disc ? 'tube' : 'shell') + ' bending stress under the lump', sl / si.fysh, i, 'stress');
+                }
+                var fcw = Math.PI / (2 * K.l * K.l) * Math.sqrt(smat.E * 1e6 * g.I * 1e-12 / Math.max(g.lin, (K.alongM - off) / K.l)) * 60;
+                out.crit.push(fcw); out.stress.push(sMax); out.mis.push(mMax);
+                put('the critical speed', g.n / (0.7 * fcw), i, 'other');
+            });
+            return out;
+        }
+        var wearNew = wornRun(0);
+        function wornFail(run) {             /* the first check a worn roll fails that the new roll passes. A shell already over its stress limit has nothing to wear */
+            return run.list.filter(function (q, k2) { return q.use > 1 + 1e-9 && (q.kind === 'stress' || wearNew.list[k2].use <= 1 + 1e-9); })[0] || null;
+        }
+        var wearCap = 0.75 * (disc ? depth : tsh), wearMax = wearCap, wearStop = wornFail(wornRun(wearCap));
+        if (wearStop) {
+            var wLo = 0, wHi = wearCap;
+            if (wornFail(wearNew)) { wHi = 0; wearStop = wornFail(wearNew); }
+            for (var wi = 0; wi < 50 && wHi > 0; wi++) { var wm = (wLo + wHi) / 2, wf = wornFail(wornRun(wm)); if (wf) { wHi = wm; wearStop = wf; } else { wLo = wm; } }
+            wearMax = wLo;
+        }
+        var wearLeft = disc ? depth - wearMax : tsh - wearMax, stopAt = wearStop ? wearStop.name + ' reaches its limit' : '';
         if (fin('wallow') && si.wallow > wearMax + 1e-9) {
             $('wallow').classList.add('is-invalid');
-            fail('abrasion allowance (no more than ' + first(mm1(wearMax)) + (disc ? '. A quarter of the disc depth is kept' : wearS > tsh / 4 ? '. The bending stress limit needs ' + first(mm1(wearS)) + ' of wall left' : '. A quarter of the wall is kept') + ')');
+            fail('abrasion allowance (no more than ' + first(mm1(Math.floor(wearMax * 1e4) / 1e4)) + (wearStop ? '. Past it ' + wearStop.name + ' goes over its limit' : disc ? '. A quarter of the disc depth is kept' : '. A quarter of the wall is kept') + ')');
             return;
         }
-        var allow = fin('wallow') ? si.wallow : disc ? depth / 2 : tsh - wearT;
-        wearBase = fin('wallow') ? 'Entered. It leaves ' + first(mm1(disc ? depth - allow : tsh - allow)) + (disc ? ' of disc' : ' of wall') : disc ? 'Half the ' + first(mm1(depth)) + ' disc depth' : !(allow > 0) ? 'The bending stress is at the limit with the full wall'
-            : 'From ' + first(mm1(tsh)) + ' to ' + first(mm1(wearT)) + (wearS > tsh / 4 ? ', where the bending stress reaches the limit' : ', a quarter of the wall. The bending stress limit needs ' + first(mm1(wearS)));
+        var allow = fin('wallow') ? si.wallow : disc ? Math.min(depth / 2, wearMax) : wearMax;
+        var wearBase = fin('wallow') ? 'Entered. It leaves ' + first(mm1(disc ? depth - allow : tsh - allow)) + (disc ? ' of disc' : ' of wall') : !(allow > 0) ? capS(stopAt) + ' with the full ' + (disc ? 'disc' : 'wall')
+            : disc && allow >= depth / 2 - 1e-12 ? 'Half the ' + first(mm1(depth)) + ' disc depth' : 'From ' + first(mm1(disc ? depth : tsh)) + ' to ' + first(mm1(wearLeft)) + (wearStop ? ', where ' + stopAt : ', a quarter of the ' + (disc ? 'disc depth' : 'wall') + '. The worn roll passes every check there');
         var wearLife = fin('wear') ? allow / si.wear * 1000 : NaN;
-        $('wallow-hint').textContent = disc ? 'Leave blank for half the disc depth, ' + mm1(depth / 2) + '. No more than three quarters of it' : 'Leave blank for ' + mm1(Math.max(0, tsh - wearT)) + ', down to a quarter of the wall or to where the bending stress reaches the limit. This is also the most that can be entered';
-        ph('wallow', disc ? depth / 2 : Math.max(0, tsh - wearT), mm1);
-        /* The worn roll: smaller, so it turns faster at the same belt speed. The bearings turn more often in each hour, and the
-           critical speed is that of the thinner shell, or of the tube with less rubber on it. */
-        var Dw = D - 2 * allow, nW = v * 60 / (Math.PI * Dw), worn = { D: Dw, n: nW, L10: Infinity, crit: [] };
-        R.forEach(function (x) {
-            var K = x.K, dTw = disc ? dT : dT - 2 * allow, Iw = Math.PI * (Math.pow(dTw * 1000, 4) - Math.pow(di * 1000, 4)) / 64, Aw = Math.PI * (dTw * dTw - di * di) / 4;
-            var discW = disc ? Math.PI / 4 * (Dw * Dw - dT * dT) * cover * RHO_RUBBER : 0, off = (smat.rho * (shA - Aw) + (discLin - discW)) * K.l;      /* mass worn off (kg) */
-            var fc2 = Math.PI / (2 * K.l * K.l) * Math.sqrt(smat.E * 1e6 * Iw * 1e-12 / Math.max(smat.rho * Aw + discW, (K.alongM - off) / K.l));
-            worn.L10 = Math.min(worn.L10, x.L10 * n / nW);
-            worn.crit.push(fc2 * 60);
-        });
+        $('wallow-hint').textContent = 'Leave blank for ' + mm1(disc ? Math.min(depth / 2, wearMax) : wearMax) + (disc ? ', half the disc depth' : ', down to a quarter of the wall') + (wearStop ? ' or to where ' + stopAt : '') + '. No more than ' + first(mm1(Math.floor(wearMax * 1e4) / 1e4)) + ' can be entered';
+        ph('wallow', disc ? Math.min(depth / 2, wearMax) : wearMax, mm1);
+        /* the worn roll, at the end of the allowance */
+        var worn = wornRun(allow);
 
         /* ── Widest idler spacing: the same rolls, bearings, shafts and shell at other spacings on the normal run.
            An entered base member is checked too. A base member picked by the page is sized for the entered spacing and is left out. ── */
@@ -3325,7 +3467,7 @@
                 if (!why && shl2.stress > si.slim * (1 + 1e-9)) { why = 'the ' + nm3 + (disc ? ' tube' : ' shell') + ' bending stress'; }
             });
             if (!why && memEntered) {
-                var b2 = beam(bracketsOf(l2), wMem, Lm, mem.sec.I, mem.sec.Z);
+                var b2 = beam(bracketsOf(l2), wMem, Lm, mem.sec.I, mem.sec.Z, sideOf(l2, mem.sec));
                 if (b2.stress > sAllowF) { why = 'the base member bending stress'; }
                 else if (Math.abs(b2.defl) > limD * (1 + 1e-9)) { why = 'the base member deflection'; }
             }
@@ -3351,8 +3493,8 @@
             cp.push(row('Design throughput', qm(q), 'fw-semibold', fin('qreq') ? 'Entered' : 'The nominal capacity'));
             cp.push(row('Loading of the nominal capacity', load > 100 ? bad(pct(load)) : pct(load)));
             cp.push(row('Material on the belt', lin(mmat), '', 'At ' + first(speed(v))));
-            cp.push(row('Load cross-section at the design throughput', area(sd.A * inclineK(sd, delta, beta)), '', overFlood ? 'Above the flooded capacity. The flooded shape is used for the load shares' : ''));
-            cp.push(row('Edge clearance at the design throughput', overFlood ? 'None' : mm(sd.c)));
+            cp.push(row('Load cross-section at the design throughput', area(sd.A * inclineK(sd, delta, beta)), ''));
+            cp.push(row('Edge clearance at the design throughput', mm(sd.c)));
             cp.push(row('Flooded capacity', qm(Qmf), '', 'Load spread to the belt edges, ' + lin(sf.A * kf * rho)));
             $('capBody').innerHTML = cp.join('');
         }
@@ -3365,8 +3507,8 @@
             lb.push(row('Idler misalignment', newton(Wmis), '', first(mm1(si.dh)) + ' high at ' + first(kN(si.T)) + ' belt tension'));
         }
         lb.push(row('Design load on the set', newton(Wm + Fs + Wb + Wt), 'table-primary fw-semibold', 'Without the idler itself'));
-        if (carry) { lb.push(row('Load with the belt flooded', newton(Wmf + Fs + Wb + Wt), '', first(lin(mflood)) + ' of material' + (overFlood ? '. The design throughput is above the flooded capacity, so the design load is used' : ''))); }
-        if (hasT) { lb.push(row('Belt sag between idlers', sag > 3 ? bad(num(sag, 1) + '%') : num(sag, 1) + '%', '', 'Of the idler spacing, at the entered belt tension. Typically held to 3% or less')); }
+        if (carry) { lb.push(row('Load with the belt flooded', newton(Wmf + Fs + Wb + Wt), '', first(lin(mflood)) + ' of material')); }
+        if (hasT) { lb.push(row('Belt sag between idlers', sag > 3 ? bad(num(sag, 1) + '%') : num(sag, 1) + '%', '', 'Of the idler spacing, at the entered belt tension. Typically held to 3% or less. A static estimate. ' + (T > (mb + mmat) * v * v ? 'If the moving belt' + (carry ? ' and load are' : ' is') + ' taken as a travelling string, it is ' + num((mb + mmat) * G * cosD * sp / (8 * (T - (mb + mmat) * v * v)) * 100, 1) + '% at ' + first(speed(v)) : 'The tension is too low to carry the moving belt round the sag as a travelling string'))); }
         $('loadBody').innerHTML = lb.join('');
 
         var cRoll = x0.name.toLowerCase();
@@ -3390,14 +3532,14 @@
                 irow('Stiffness under the lump', stiff(lu.k / 1000), (lu.cMem > 0 ? 'Base member ' + first(stiff(1 / lu.cMem / 1000)) + ', shaft ' : 'Shaft ') + first(stiff(1 / lump.cShaft / 1000)) +
                     ', ' + (disc ? 'tube ' : 'shell ') + first(stiff(1 / lump.cShell / 1000)) + (disc ? ', discs ' + first(stiff(lump.kDisc)) + (lump.kEntered ? ' entered' : '') : '') + ', in series');
                 var posTxt = Math.abs(si.lpos - 50) < 1e-9 ? 'at mid-length' : num(si.lpos, 0) + '% along it';
-                if (disc) { irow('Disc compression', mm1(lu.squash / 1000) + ' ' + (lu.bottomed ? bad('Bottoms out') : ok()), 'Limit ' + first(mm1(lump.dMax / 1000)) + (fin('dmax') ? ', entered' : ', half the disc depth') +
-                    (lu.bottomed ? '. Past it the spring model does not hold and its force is too low. The second column takes the discs as solid from the limit, with the steel taking the rest of the energy. That is an upper bound, as the belt and the rubber still give a little' : '')); }
+                if (disc) { irow('Disc compression', lu.bottomed ? first(mm1(lump.dMax / 1000)) + ' ' + bad('Bottoms out') : mm1(lu.squash / 1000) + ' ' + ok(), 'Limit ' + first(mm1(lump.dMax / 1000)) + (fin('dmax') ? ', entered' : ', half the disc depth') +
+                    (lu.bottomed ? '. The spring model needs ' + first(mm1(lu.squash / 1000)) + ', so it does not hold and its column gives no pass. The second column takes the discs as solid from the limit, with the steel taking the rest of the energy. That is an upper bound, as the belt and the rubber still give a little, and every part is checked at it' : '')); }
                 irow2('Lump impact force', newton(lu.F), two ? newton(ub.F) : '', num(lu.F / lump.W, 0) + ' times the lump weight, on the ' + cRoll + ' ' + posTxt + '. An equivalent static peak from the energy of the fall', 'table-primary fw-semibold');
                 irow2('Bearing load under the lump', newton(lu.P0), two ? newton(ub.P0) : '', 'The more loaded ' + cRoll + ' bearing, with the design load' + (Math.abs(lu.bl[0] - lu.bl[1]) > 0.5 && Math.min(lu.bl[0], lu.bl[1]) > 0 ? '. The other bearing takes ' + first(newton(Math.min(lu.bl[0], lu.bl[1]))) : ''));
-                if (isFinite(lu.s0)) { irow2('Static safety factor of the bearing', num(lu.s0, 1) + ' ' + verdict(lu.s0 >= lu.s0Min), two ? num(ub.s0, 1) + ' ' + verdict(ub.s0 >= ub.s0Min) : '', (fin('C0') ? 'Entered static rating ' : 'Catalogue static rating ') + first(kN(lu.C0)) + ' over the bearing load. Typically ' + num(lu.s0Min, 0) + ' or more for a ' + (KC.bt.p === 3 ? 'ball' : 'roller') + ' bearing under shock loads'); }
-                irow2('Shaft bending stress under the lump', mpa(lu.sh.stress) + ' ' + verdict(lu.okSh), two ? mpa(ub.sh.stress) + ' ' + verdict(ub.okSh) : '', 'Kept below the ' + first(mpa(si.fys)) + ' yield strength');
-                irow2((disc ? 'Tube' : 'Shell') + ' bending stress under the lump', mpa(lu.shell.stress) + ' ' + verdict(lu.okShell), two ? mpa(ub.shell.stress) + ' ' + verdict(ub.okShell) : '', 'Kept below the ' + first(mpa(si.fysh)) + ' yield strength. Bending along the roll. Denting under the lump is not checked');
-                irow2('Base member bending stress under the lump', mpa(lu.beam.stress) + ' ' + verdict(mem.okL), two ? mpa(ub.beam.stress) + ' ' + verdict(ub.okMem) : '', 'Kept below the ' + first(mpa(si.fyf)) + ' yield strength' + (two ? '. The base member and shaft are sized on the spring model' : ''));
+                if (isFinite(lu.s0)) { irow2('Static safety factor of the bearing', num(lu.s0, 1) + (two ? '' : ' ' + verdict(lu.s0 >= lu.s0Min)), two ? num(ub.s0, 1) + ' ' + verdict(ub.s0 >= ub.s0Min) : '', (fin('C0') ? 'Entered static rating ' : 'Catalogue static rating ') + first(kN(lu.C0)) + ' over the bearing load. Typically ' + num(lu.s0Min, 0) + ' or more for a ' + (KC.bt.p === 3 ? 'ball' : 'roller') + ' bearing under shock loads'); }
+                irow2('Shaft bending stress under the lump', mpa(lu.sh.stress) + (two ? '' : ' ' + verdict(lu.okSh)), two ? mpa(ub.sh.stress) + ' ' + verdict(ub.okSh) : '', 'Kept below the ' + first(mpa(si.fys)) + ' yield strength');
+                irow2((disc ? 'Tube' : 'Shell') + ' bending stress under the lump', mpa(lu.shell.stress) + (two ? '' : ' ' + verdict(lu.okShell)), two ? mpa(ub.shell.stress) + ' ' + verdict(ub.okShell) : '', 'Kept below the ' + first(mpa(si.fysh)) + ' yield strength. Bending along the roll. Denting under the lump is not checked');
+                irow2('Base member bending stress under the lump', mpa(lu.beam.stress) + (two ? '' : ' ' + verdict(mem.okL)), two ? mpa(ub.beam.stress) + ' ' + verdict(ub.okMem) : '', 'Kept below the ' + first(mpa(si.fyf)) + ' yield strength');
             } else {
                 irow('Lump', 'Not checked', 'Enter a lump mass, or a maximum lump size');
             }
@@ -3469,14 +3611,14 @@
 
         function okLift(mass) { return mass <= si.mhl * (1 + 1e-9); }
         function otherFail(o) {             /* the cases beyond the normal run that a shaft has to pass */
-            var list = [!o.okF ? 'with the belt flooded' : '', !o.okC ? 'in the curve' : '', !o.okL ? 'under the lump' : ''].filter(Boolean);
+            var list = [!o.okF ? 'with the belt flooded' : '', !o.okC ? 'in the curve' : '', !o.okL ? 'under the lump' : '', !o.okZ ? 'seized' : ''].filter(Boolean);
             return list.length ? '. Fails ' + list.join(' and ') : '';
         }
         function shaftTables(K, capId, bodyId, optCapId, optBodyId, altCapId, altBodyId) {
             var gov = K.gov, ch = K.chosen, st = K.stype;
             $(capId).textContent = 'Shaft, ' + title(gov.name) + (K.mine.length > 1 ? ' (the Most Loaded)' : '');
             var sb = [];
-            sb.push(row('Shaft', STYPE[ch.cfg.type] + ', ' + first(mm1(K.dj)) + ' at the bearings', '', ch.hasBody ? capS(bodyText(ch)) + (K.entered ? '. Entered' : '. The ' + (st === 'hollow' ? 'lightest tube' : 'smallest diameter') + ' that passes') : ''));
+            sb.push(row('Shaft', STYPE[ch.cfg.type] + ', ' + first(mm1(K.dj)) + ' at the bearings', '', ch.hasBody ? capS(bodyText(ch)) + (K.entered ? '. Entered' : ch.pass ? '. The ' + (st === 'hollow' ? 'lightest tube' : 'smallest diameter') + ' that passes' : '. ' + capS(bad('no ' + (st === 'hollow' ? 'listed tube' : 'diameter') + ' in the search passes')) + (st === 'hollow' ? '. The closest is shown' : '. The last one tried is shown')) : ''));
             sb.push(row('Span between supports', mm(K.Ls), '', fin(K.p + 'span') ? 'Entered' : 'Roll length plus ' + first(mm(0.024))));
             sb.push(row('Bearing centre to support', mm1(K.a), '', fin(K.p + 'abrg') ? 'Entered' : 'Typical for this bearing'));
             sb.push(row('Bending moment at the bearing', nm(gov.sh.Mmax)));
@@ -3491,7 +3633,7 @@
                 var o = K.opts[key], sel = key === st;
                 if (!o) { ob.push(rowN(STYPE[key], ['None fits this bearing and roll', '', '', '', ''], sel ? 'table-primary fw-semibold' : '')); return; }
                 ob.push(rowN(STYPE[key], [
-                    [bodyText(o), sel && K.entered ? 'Entered' + otherFail(o) : key === 'plain' ? otherFail(o).slice(2) : o.pass ? (key === 'hollow' ? 'Lightest tube that passes' : 'Smallest that passes') : 'Closest to passing' + otherFail(o)],
+                    [bodyText(o), sel && K.entered ? 'Entered' + otherFail(o) : key === 'plain' ? otherFail(o).slice(2) : o.pass ? (key === 'hollow' ? 'Lightest tube that passes' : 'Smallest that passes') : (key === 'hollow' ? 'None passes. The closest is shown' : 'None passes. The last one tried is shown') + otherFail(o)],
                     [arcmin(o.slope) + ' ' + verdict(o.okM), o.mis > o.slope + 1e-12 ? 'Misalignment ' + arcmin(o.mis) + ' with the ' + (disc ? 'tube' : 'shell') + ' slope' : ''], mpa(o.stress) + ' ' + verdict(o.okS), kg(o.mass),
                     [kg(o.rollMass) + ' ' + (okLift(o.rollMass) ? ok() : bad('Heavy')), okLift(o.rollMass) ? 'Within the ' + first(kg(si.mhl)) + ' manual handling limit' : 'Above the ' + first(kg(si.mhl)) + ' manual handling limit']
                 ], sel ? 'table-primary fw-semibold' : ''));
@@ -3504,18 +3646,25 @@
                 var bt = BTYPES[key];
                 bt.list.forEach(function (bg) {
                     if (Math.abs(bg[1] - K.dj * 1000) > 0.01) { return; }
-                    var sel = K.brg === bg, C = sel ? K.C : bg[4] * 1000, limMin = sel ? K.slopeMin : bt.slope, p = sel ? K.bt.p : bt.p;
+                    var sel = K.brg === bg, C = sel ? K.C : bg[4] * 1000, limMin = sel ? K.slopeMin : bt.slope, p = sel ? K.bt.p : bt.p, fits = fitOf(bg, K.l, K.eb);
                     var fac2 = sel ? K.fac : { kind: bt.ax, C0: bg[5] ? bg[5] * 1000 : C, f0: bg[7] || F0_MIN, e: bg[6] || bt.e }, L = Infinity;
-                    K.mine.forEach(function (x) { L = Math.min(L, pairCase(fac2, C, p, x.bd, x.eq.Ka, x.fi).L10); });
-                    var okA = gov.sh.mis <= limMin / 60 * Math.PI / 180 * (1 + 1e-9), fits = bg[2] / 1000 <= di - 0.01 + 1e-9;
-                    ab.push(rowN(bg[0], [[bt.name, bg[1] + ' × ' + bg[2] + ' × ' + bg[3] + ' mm'], [kN(C / 1000), (sel ? 'Selected' : '') + (bg[5] ? (sel ? '. ' : '') + 'Static ' + first(kN(bg[5])) : '')], hours(L) + ' ' + verdict(L >= si.life),
-                        num(limMin, limMin % 1 ? 1 : 0) + ' min ' + verdict(okA), fits ? ok('Fits') : bad('Too large')], sel ? 'table-primary fw-semibold' : ''));
+                    var C0a = sel && isFinite(K.C0) ? K.C0 : bg[5] ? bg[5] * 1000 : NaN, s0a = Infinity, need0 = p === 3 ? 1 : 1.5, mis = 0;     /* s0a: the least static safety against what the case needs */
+                    K.mine.forEach(function (x) {
+                        var q = pairCase(fac2, C, p, x.bd, x.eq.Ka, x.fi);
+                        L = Math.min(L, q.L10); s0a = Math.min(s0a, C0a / q.P0 / need0); mis = Math.max(mis, x.sh.mis);
+                        if (carry) { s0a = Math.min(s0a, C0a / pairCase(fac2, C, p, x.bf, x.eqF.Ka, x.fi).P0 / need0); mis = Math.max(mis, x.shF.mis); }
+                        if (cu) { q = pairCase(fac2, C, p, x.cu.bc, x.cu.eq.Ka, x.fi); L = Math.min(L, q.L10); s0a = Math.min(s0a, C0a / q.P0 / need0); mis = Math.max(mis, x.cu.mis); }
+                        if (lu && x === x0) { s0a = Math.min(s0a, C0a / lu.gov.P0 / (p === 3 ? 2 : 3)); }
+                    });
+                    var okA = mis <= limMin / 60 * Math.PI / 180 * (1 + 1e-9);
+                    ab.push(rowN(bg[0], [[bt.name, bg[1] + ' × ' + bg[2] + ' × ' + bg[3] + ' mm'], [kN(C / 1000), (sel ? 'Selected' : '') + (sel ? '. ' : '') + (isFinite(s0a) ? 'Static ' + first(kN(C0a / 1000)) + ' ' + verdict(s0a >= 1) : 'No static rating listed')], hours(L) + ' ' + verdict(L >= si.life),
+                        num(limMin, limMin % 1 ? 1 : 0) + ' min ' + verdict(okA), fits === '' ? ok('Fits') : [bad(fits === 'big' ? 'Too large' : 'Too wide'), fits === 'end' ? 'Stands out of the roll' : fits === 'apart' ? 'The two touch' : '']], sel ? 'table-primary fw-semibold' : ''));
                 });
             });
             if (!ab.length) { ab.push('<tr><th scope="row">None</th><td colspan="5">No bearing in the lists has a ' + mm1(K.dj) + ' bore</td></tr>'); }
             ab.push('<tr><th scope="row">Basis</th><td colspan="5"><span class="calc-hint">' + (K.mine.some(function (x) { return x.eq.Ka > 0; }) ? 'The lowest life of any bearing on these rolls, with each bearing type taking the axial load by its own factors' : 'Bearing load ' + newton(gov.P)) +
-                ', misalignment ' + arcmin(gov.sh.mis) + ', required life ' + num(si.life, 0) + ' h. ' +
-                'The housing fits when the bearing is ' + first(mm(0.01)) + ' or more inside the ' + (disc ? 'tube' : 'shell') + '. Catalogue ratings vary between makers</span></td></tr>');
+                ', required life ' + num(si.life, 0) + ' h' + (cu ? ', in the curve too' : '') + '. The static safety' + (carry ? ' and misalignment also cover the flooded belt' : ' and misalignment cover the same cases') + (lu && K === KC ? ', and the static safety the lump' : '') + '. ' +
+                'A bearing fits when it is ' + first(mm(0.01)) + ' or more inside the ' + (disc ? 'tube' : 'shell') + ', stays inside the roll and clears the other bearing at the entered bearing centre. Catalogue ratings vary between makers</span></td></tr>');
             $(altBodyId).innerHTML = ab.join('');
         }
         shaftTables(KC, 'shaftCaption', 'shaftBody', 'optCaption', 'optBody', 'altCaption', 'altBody');
@@ -3541,8 +3690,11 @@
         }
         if (allow > 0) {
             shb.push('<tr><th scope="row">Roll speed when worn out</th><td colspan="' + R.length + '"><span class="calc-num">' + num(worn.n, 0) + ' rpm</span><span class="calc-hint">At ' + first(mm(worn.D)) + ' diameter, ' + num((worn.n / n - 1) * 100, 1) + '% faster</span></td></tr>');
-            shb.push('<tr><th scope="row">L10 life at the worn diameter</th><td colspan="' + R.length + '"><span class="calc-num">' + hours(worn.L10) + ' ' + verdict(worn.L10 >= si.life) + '</span><span class="calc-hint">The shortest of the bearings, at the same loads and the higher speed</span></td></tr>');
-            shb.push(rowN('Critical speed when worn out', R.map(function (x, i) { return [num(worn.crit[i], 0) + ' rpm ' + verdict(worn.n <= 0.7 * worn.crit[i] * (1 + 1e-9)), 'Keep the worn roll below 70%']; })));
+            shb.push('<tr><th scope="row">L10 life at the worn diameter</th><td colspan="' + R.length + '"><span class="calc-num">' + hours(worn.L10) + ' ' + verdict(worn.L10 >= si.life) + '</span><span class="calc-hint">The shortest of the bearings on the normal run, with the lighter roll at the higher speed' +
+                (cu ? '. In the curve ' + hours(worn.L10c) + ' ' + verdict(worn.L10c >= si.life) : '') + '</span></td></tr>');
+            shb.push(rowN('Bending stress when worn out', R.map(function (x, i) { var q = worn.stress[i]; return [mpa1(q.v) + ' ' + verdict(q.use <= 1 + 1e-6), capS(q.where) + '. Limit ' + first(mpa(q.lim))]; }), 'fw-semibold'));
+            shb.push(rowN('Bearing misalignment when worn out', R.map(function (x, i) { var q = worn.mis[i]; return [arcmin(q.v) + ' ' + verdict(q.v <= x.K.slopeLim * (1 + 1e-6)), capS(q.where) + '. Limit ' + num(x.K.slopeMin, 1) + ' min']; })));
+            shb.push(rowN('Critical speed when worn out', R.map(function (x, i) { return [num(worn.crit[i], 0) + ' rpm ' + verdict(worn.n <= 0.7 * worn.crit[i] * (1 + 1e-6)), 'Keep the worn roll below 70%']; })));
         }
         $('shellBody').innerHTML = shb.join('');
 
@@ -3597,9 +3749,12 @@
             wide('Base member bending stress', mpa(cu.beam.stress) + ' ' + verdict(cu.okS), 'Limit ' + first(mpa(sAllowF)) + ', 0.66 of yield');
             wide('Base member greatest deflection', mm1(Math.abs(cu.beam.defl)) + ' ' + verdict(cu.okD), 'Limit ' + first(mm1(limD)) + ', span divided by ' + num(si.defl, 0));
             if (!cu.convex) {
-                var liftAt = cu.startGoverns ? 'At rest at the ' + first(kN(cu.Tst / 1000)) + ' starting tension, where nothing turns the belt' : fin('Tcs') ? 'At the running tension, which governs over the starting tension entered' : 'At the running tension. Enter the starting tension, which is higher';
-                if (carry) { wide('Radius that holds the loaded belt down', lenLong(cu.liftFull) + ' ' + verdict(cu.R >= cu.liftFull), liftAt + (cu.startGoverns ? '. Belt tension over the weight of the belt and load per metre' : '. Belt tension, less what turns the moving belt and load, over their weight per metre')); }
-                wide('Radius that holds the ' + (carry ? 'empty ' : '') + 'belt down', lenLong(cu.liftEmpty) + ' ' + verdict(cu.R >= cu.liftEmpty), liftAt + '. Belt tension' + (cu.startGoverns ? '' : ', less what turns the moving belt,') + ' over the weight of the belt per metre', 'fw-semibold');
+                var liftAt = function (rest, what) {
+                    return (rest ? 'At rest at the ' + first(kN(cu.Tst / 1000)) + (fin('Tcs') ? ' starting tension' : ' running tension, as no starting tension is entered. The starting tension is higher, so enter it') + '. Belt tension over the weight of the ' + what + ' per metre'
+                        : 'Running at the ' + first(kN(cu.T / 1000)) + ' curve tension, which governs over the starting tension entered. Belt tension, less what turns the moving ' + what + ', over the weight per metre');
+                };
+                if (carry) { wide('Radius that holds the loaded belt down', lenLong(Math.ceil(cu.liftFull - 1e-9)) + ' ' + verdict(cu.R >= cu.liftFull), liftAt(cu.restFull, 'belt and load')); }
+                wide('Radius that holds the ' + (carry ? 'empty ' : '') + 'belt down', lenLong(Math.ceil(cu.liftEmpty - 1e-9)) + ' ' + verdict(cu.R >= cu.liftEmpty), liftAt(cu.restEmpty, 'belt'), 'fw-semibold');
             }
             $('curveBody').innerHTML = cb.join('');
         }
@@ -3641,13 +3796,20 @@
             var other = [];
             if (bkE) { other.push('Empty belt ' + first(newton(bkE[i][1]))); }
             if (carry) { other.push('Flooded ' + first(newton(bkF[i][1]))); }
-            if (mem.bkL && b[2] === x0) { other.push('Lump ' + first(newton(mem.bkL[i - 1][1])) + ' left and ' + first(newton(mem.bkL[i][1])) + ' right'); }
+            if (mem.bkL && b[2] === x0) { other.push('Lump ' + first(newton(mem.bkL[i - 1][1])) + ' left and ' + first(newton(mem.bkL[i][1])) + ' right' + (lu.bottomed ? ', discs solid' : '')); }
             if (cu) { other.push((cu.convex ? 'Convex' : 'Concave') + ' curve ' + first(newton(cu.bk[i][1]))); }
             fb.push(row('Bracket load, ' + b[2].name.toLowerCase() + ' ' + endName, newton(b[1]), '', 'Design load, ' + first(mm(Math.abs(b[0]))) + ' from the centre' +
                 (b[2].r.centre ? '' : ', each side') + (other.length ? '. ' + other.join('. ') : '')));
         });
+        if (fax < 1) {                       /* what each inclined roll pushes outwards on its brackets */
+            R.forEach(function (x) {
+                if (x.r.centre) { return; }
+                var S = supports(x, x.ld.list), kH = Math.tan(x.r.a * Math.PI / 180) * (1 - fax);
+                fb.push(row('Sideways load on the brackets, ' + x.name.toLowerCase(), newton((S[0] + S[1]) * kH), '', 'Outwards across the belt on each side, ' + first(newton(S[0] * kH)) + ' at the lower end and ' + first(newton(S[1] * kH)) + ' at the upper end, at the design load. The roll takes ' + num(fax * 100, 0) + '% of the downslope load along its shaft. The base member carries this as a tension and a couple at each bracket, included in its stress and deflection'));
+            });
+        }
         fb.push(row('Load on the base member', newton(totD), '', 'Design load with the rolls' + (carry ? '. ' + first(newton(totF)) + ' flooded' : '')));
-        fb.push(row('Bending moment', nm(mem.d.M), '', Math.abs(mem.d.Mmid) < mem.d.M - 1e-6 ? 'At a mounting point, from the loads outside it' : 'At mid-span, with the member weight'));
+        fb.push(row('Bending moment', nm(mem.d.M), '', !(Math.abs(mem.d.Mmid) < mem.d.M - 1e-6) ? 'At mid-span, with the member weight' : Math.abs(Math.abs(mem.d.xM) - Lm / 2) < 1e-4 ? 'At a mounting point, from the loads outside it' : 'At ' + first(mm(Math.abs(mem.d.xM))) + ' from the centre, beside a bracket'));
         fb.push(row('Bending stress', mpa(mem.d.stress) + ' ' + verdict(mem.okS), 'fw-semibold', pct(mem.d.stress / sAllowF * 100) + ' of the ' + first(mpa(sAllowF)) + ' limit, 0.66 of yield'));
         if (carry) { fb.push(row('Bending stress with the belt flooded', mpa(mem.fl.stress) + ' ' + verdict(mem.okF), '', 'Kept below the ' + first(mpa(si.fyf)) + ' yield strength')); }
         var deflAt = Math.abs(mem.d.xdef) < 1e-6 ? 'At mid-span' : 'At ' + first(mm(Math.abs(mem.d.xdef))) + ' from the centre' + (Math.abs(mem.d.xdef) > Lm / 2 + 1e-9 ? ', outside the mounting centres' : '');
@@ -3676,6 +3838,7 @@
         var zb = [];
         function zrow(label, fz, cls) { zb.push(rowN(label, seizeCols.map(fz), cls)); }
         zrow('Belt drag', function (z, i) { return [newton(z.drag), i ? '' : 'Friction ' + num(si.mus, 2) + ' on the force that presses the belt on the roll, at the design load']; }, 'fw-semibold');
+        zrow('Bearing load with the drag', function (z, i) { return i ? '' : [newton(worst.Prz), 'The ' + first(newton(worst.drz)) + ' drag at the bearing, at right angles to its other loads']; });
         zrow('Heat at the belt', function (z, i) { return [kW(z.power), i ? '' : 'Drag times the belt speed']; });
         zrow('Sideways bending moment in the base member', function (z) { return nm(z.Mh); });
         zrow('Torque in the base member', function (z, i) { return [nm(z.T), i ? '' : 'The drag acts at the top of the roll, above the shear centre of the member']; });
@@ -3715,13 +3878,10 @@
 
         var minL10 = Infinity, maxMis = 0;
         R.forEach(function (x) { minL10 = Math.min(minL10, x.L10); maxMis = Math.max(maxMis, x.sh.mis); });
-        $('barValue').textContent = 'L10 ' + hours(minL10) + ', misalignment ' + arcmin(maxMis) + ', ' + famText;
 
         /* ── Warnings ── */
         var warn = [];
-        if (carry && !(Qm > 0)) { warn.push('The belt carries no load at the nominal edge clearance.'); }
-        if (overFlood) { warn.push('The design throughput is above the flooded capacity of ' + qm(Qmf) + '. The belt cannot carry it at this speed.'); }
-        else if (carry && load > 100) { warn.push('The design throughput is above the nominal capacity of ' + qm(Qm) + ', so the edge clearance is below the standard.'); }
+        if (carry && load > 100) { warn.push('The design throughput is above the nominal capacity of ' + qm(Qm) + ', so the edge clearance is below the standard.'); }
         if (carry && isFinite(k1Sug) && k1 < k1Sug - 1e-9) { warn.push('The lump factor ' + num(k1, 2) + ' is below the CEMA value of ' + num(k1Sug, 1) + ' for ' + first(mm(si.lump)) + ' lumps at this density.'); }
         if (carry && k1Out) { warn.push('The lump size or density is beyond the CEMA lump factor table. Its last value is ' + num(k1Sug, 1) + '. Set the lump factor from an assessment of the material.'); }
         if (carry && fin('lump') && si.lump > B / 3 + 1e-9) { warn.push('The lump size is more than a third of the belt width. CEMA limits lumps to about a third of the belt width for a mix of lumps and fines, and a fifth for all lumps.'); }
@@ -3754,14 +3914,14 @@ if (isFinite(x.K.C0) && x.s0 < s0Need(x.K)) { warn.push('The ' + nm1 + ' bearing
         if (lu) {
             if (lu.bottomed) {
                 var ubFail = [!lu.ub.okSh ? 'the shaft' : '', !lu.ub.okShell ? 'the ' + shWord : '', !lu.ub.okMem ? 'the base member' : '', isFinite(lu.ub.s0) && lu.ub.s0 < lu.ub.s0Min ? 'the bearing static safety factor' : ''].filter(Boolean);
-                warn.push('The discs bottom out under the lump. The spring model has them compress ' + first(mm1(lu.squash / 1000)) + ', past the ' + first(mm1(lump.dMax / 1000)) + ' limit, so its lump force is too low. With the discs solid the force reaches ' + first(newton(lu.Fbound)) + ', and ' +
-                    (ubFail.length ? ubFail.join(', ').replace(/, ([^,]*)$/, ' and $1') + (ubFail.length > 1 ? ' fail' : ' fails') + ' at that force.' : 'every check still passes at that force.') + ' The base member and shaft are sized on the spring model. Use the load curve from the disc maker, deeper or stiffer discs, an impact bed or a lower drop.');
+                warn.push('The discs bottom out under the lump. The spring model has them compress ' + first(mm1(lu.squash / 1000)) + ', past the ' + first(mm1(lump.dMax / 1000)) + ' limit, so it does not hold. Taking the discs as solid from there the force reaches ' + first(newton(lu.Fbound)) + ', and ' +
+                    (ubFail.length ? ubFail.join(', ').replace(/, ([^,]*)$/, ' and $1') + (ubFail.length > 1 ? ' fail' : ' fails') + ' at that force.' : 'every check still passes at that force.') + ' That is an upper bound, and the parts are held to it. Use the load curve from the disc maker, deeper or stiffer discs, an impact bed or a lower drop.');
             }
-            if (!lu.okShell) { warn.push('Under the lump the ' + cRoll + ' ' + shWord + ' bending stress is ' + mpa(lu.shell.stress) + ', above the ' + first(mpa(si.fysh)) + ' yield strength.'); }
-            if (!lu.okSh) { warn.push('Under the lump the ' + cRoll + ' shaft bending stress is ' + mpa(lu.sh.stress) + ', above the ' + first(mpa(si.fys)) + ' yield strength. Use a larger shaft, rubber disc rolls or a lower drop.'); }
-            if (isFinite(lu.s0) && lu.s0 < lu.s0Min) { warn.push('Under the lump the bearing static safety factor is ' + num(lu.s0, 1) + ', below ' + num(lu.s0Min, 0) + '.'); }
+            if (!lu.bottomed && !lu.okShell) { warn.push('Under the lump the ' + cRoll + ' ' + shWord + ' bending stress is ' + mpa(lu.shell.stress) + ', above the ' + first(mpa(si.fysh)) + ' yield strength.'); }
+            if (!lu.bottomed && !lu.okSh) { warn.push('Under the lump the ' + cRoll + ' shaft bending stress is ' + mpa(lu.sh.stress) + ', above the ' + first(mpa(si.fys)) + ' yield strength. Use a larger shaft, rubber disc rolls or a lower drop.'); }
+            if (!lu.bottomed && isFinite(lu.s0) && lu.s0 < lu.s0Min) { warn.push('Under the lump the bearing static safety factor is ' + num(lu.s0, 1) + ', below ' + num(lu.s0Min, 0) + '.'); }
         }
-        if (isFinite(wearLife) && !fin('wallow') && !disc && allow <= 0) { warn.push('The shell has no abrasion allowance. The bending stress is at the limit with the full wall.'); }
+        if (isFinite(wearLife) && !fin('wallow') && !disc && allow <= 0) { warn.push('The shell has no abrasion allowance. With the full wall ' + stopAt + '.'); }
         if (cu) {
             var cuWord = cu.convex ? 'convex' : 'concave';
             R.forEach(function (x) {
@@ -3774,10 +3934,11 @@ if (isFinite(x.K.C0) && x.s0 < s0Need(x.K)) { warn.push('The ' + nm1 + ' bearing
                 if (!x.cu.okSh) { warn.push('In the ' + cuWord + ' curve the ' + nm2 + ' ' + shWord + ' bending stress is ' + mpa1(x.cu.shell.stress) + ', above the ' + first(mpa(si.slim)) + ' limit.'); }
             });
             if (cu.split && cu.split.slack) { warn.push('In the ' + cuWord + ' curve the belt ' + (cu.convex ? 'centre goes' : 'edges go') + ' slack at ' + first(kN(cu.T / 1000)) + '. Use a larger radius or a flatter trough through the curve.'); }
-            if (!cu.convex && cu.R < cu.liftEmpty) { warn.push('The ' + (carry ? 'empty ' : '') + 'belt lifts off the idlers in the concave curve. ' + (cu.startGoverns ? 'At rest at the ' + first(kN(cu.Tst / 1000)) + ' starting tension' : 'At the ' + first(kN(cu.T / 1000)) + ' running tension') + ' the radius needs to be ' + lenLong(cu.liftEmpty) + ' or more.'); }
+            if (!cu.convex && cu.R < cu.liftEmpty) { warn.push('The ' + (carry ? 'empty ' : '') + 'belt lifts off the idlers in the concave curve. ' + (cu.restEmpty ? 'At rest at ' + first(kN(cu.Tst / 1000)) : 'At the ' + first(kN(cu.T / 1000)) + ' running tension') + ' the radius needs to be ' + lenLong(Math.ceil(cu.liftEmpty - 1e-9)) + ' or more.'); }
         }
         if (allow > 0 && worn.L10 < si.life && minL10 >= si.life) { warn.push('At the worn diameter the roll turns ' + num((worn.n / n - 1) * 100, 0) + '% faster and the shortest bearing life falls to ' + hours(worn.L10) + ', below the required ' + num(si.life, 0) + ' h.'); }
-        R.forEach(function (x, i) { if (allow > 0 && worn.n > 0.7 * worn.crit[i] * (1 + 1e-9) && okCrit(x)) { warn.push('Worn out, the ' + x.name.toLowerCase() + ' turns at ' + num(worn.n, 0) + ' rpm, above 70% of its critical speed of ' + num(worn.crit[i], 0) + ' rpm.'); } });
+        if (cu && allow > 0 && worn.L10c < si.life && wearNew.L10c >= si.life) { warn.push('In the curve the shortest bearing life falls to ' + hours(worn.L10c) + ' at the worn diameter, below the required ' + num(si.life, 0) + ' h.'); }
+        R.forEach(function (x, i) { if (allow > 0 && worn.n > 0.7 * worn.crit[i] * (1 + 1e-6) && okCrit(x)) { warn.push('Worn out, the ' + x.name.toLowerCase() + ' turns at ' + num(worn.n, 0) + ' rpm, above 70% of its critical speed of ' + num(worn.crit[i], 0) + ' rpm.'); } });
         if (isFinite(worst.s0z) && worst.s0z < s0Need(worst.K)) { warn.push('With ' + (worst.count > 1 ? 'one ' : 'the ') + worst.name.toLowerCase() + ' seized the static safety factor of its bearings is ' + num(worst.s0z, 1) + ', below ' + num(s0Need(worst.K), 1) + '.'); }
         if (hasT && sag > 3) { warn.push('The belt sag is ' + num(sag, 1) + '% of the idler spacing. Close the spacing or raise the belt tension.'); }
         if (memNone) { warn.push('No ' + FAM[fam].word + ' in the list passes ' + sizedFor + '. ' + (mem.base ? 'The seized roll is what fails. An open section is weak in torsion, so use a hollow section.' : 'Use another section type, a closer idler spacing or closer mounting centres.')); }
@@ -3792,6 +3953,20 @@ if (isFinite(x.K.C0) && x.s0 < s0Need(x.K)) { warn.push('The ' + nm1 + ' bearing
         bkD.forEach(function (b) { xOut = Math.max(xOut, Math.abs(b[0])); });
         if (xOut > Lm / 2 + 1e-9) { warn.push('The outer shaft supports sit ' + first(mm(xOut - Lm / 2)) + ' outside the mounting centres. Check the mounting centres.'); }
         if (five && lamIn >= lam) { warn.push('The inner roll angle is not less than the outer roll angle.'); }
+        /* the result bar gives the first check that fails, from the same tests as the tables */
+        var fails = [], anyR = function (t) { return R.some(t); };
+        if (minL10 < si.life) { fails.push('bearing life'); }
+        if (anyR(function (x) { return isFinite(x.K.C0) && (x.s0 < s0Need(x.K) || carry && x.K.C0 / x.P0f < s0Need(x.K) || x.s0z < s0Need(x.K) || cu && x.cu.s0 < s0Need(x.K)); })) { fails.push('bearing static safety'); }
+        if (anyR(function (x) { return !okMis(x) || !x.sh.okF || !x.sh.okC && x.cu.mis > x.K.slopeLim * (1 + 1e-9); })) { fails.push('bearing misalignment'); }
+        if (anyR(function (x) { return !okStress(x) || !x.sh.okZ || carry && x.shF.stress > si.fys * (1 + 1e-9) || cu && !x.cu.okS; })) { fails.push('shaft stress'); }
+        if (anyR(function (x) { return !okShell(x) || carry && x.shellF.stress > si.fysh * (1 + 1e-9) || cu && !x.cu.okSh; })) { fails.push(shWord + ' stress'); }
+        if (anyR(function (x) { return !okCrit(x); })) { fails.push('critical speed'); }
+        if (cu && anyR(function (x) { return !x.cu.okL; })) { fails.push('bearing life in the curve'); }
+        if (cu && (cu.anyLift || !cu.convex && cu.R < Math.max(cu.liftEmpty, carry ? cu.liftFull : 0))) { fails.push('belt lift-off in the curve'); }
+        if (lu && !(lu.gov.okSh && lu.gov.okShell && lu.gov.okMem && !(lu.gov.s0 < lu.gov.s0Min))) { fails.push('lump impact'); }
+        if (hasT && sag > 3) { fails.push('belt sag'); }
+        if (!mem.pass) { fails.push('base member'); }
+        $('barValue').textContent = 'L10 ' + hours(minL10) + ', misalignment ' + arcmin(maxMis) + ', ' + famText + (fails.length ? '. Fails ' + (fails.length > 3 ? fails.slice(0, 2).join(', ') + ' and ' + (fails.length - 2) + ' more' : fails.join(', ').replace(/, ([^,]*)$/, ' and $1')) : '');
         $('warnList').innerHTML = warn.map(function (w) { return '<li>' + w + '</li>'; }).join('');
         $('warnBox').hidden = !warn.length;
 
@@ -3803,7 +3978,7 @@ if (isFinite(x.K.C0) && x.s0 < s0Need(x.K)) { warn.push('The ' + nm1 + ' bearing
         last = { s: sd, sf: sf, f: f, carry: carry, B: B, tk: tk, g: g, arr: arr, lam: lam, lamIn: lamIn, segs: set.segs, D: D, dT: dT, di: di, disc: disc, R: R, Lm: Lm, bkD: bkD, mem: mem, famText: famText,
                  q: q, lc: lc, lw: lw, n: n, KC: KC, KW: KW, smat: smat, tsh: tsh, clr: si.clr, curves: curves,
                  dbg: { Qm: Qm, Qmf: Qmf, mmat: mmat, Wm: Wm, Wb: Wb, Wmis: Wmis, sag: sag, cu: cu, spBest: spBest ? spBest.s : null, strShare: strShare, reac: reac, fax: fax, worn: worn, cosD: cosD, spWhy: spNext ? spNext.why : '', totD: totD, totF: totF, bkF: bkF, fr: fr, bestOf: bestOf, A: sd ? sd.A : 0,
-                        rollsMass: rollsMass, rotMass: rotMass, Fstream: Fstream, Fs: Fs, lump: lump, lu: lu, szOne: szOne, szAll: szAll, worst: worst.name, allow: allow, wearT: wearT,
+                        rollsMass: rollsMass, rotMass: rotMass, Fstream: Fstream, Fs: Fs, lump: lump, lu: lu, szOne: szOne, szAll: szAll, worst: worst.name, allow: allow, wearMax: wearMax,
                         wearLife: wearLife, yBase: yBase, Kd: Kd, cvD: cvD, cvF: cvF, cvL: cvL } };
         renderDrawing();
         renderSide();
@@ -4192,6 +4367,9 @@ if (isFinite(x.K.C0) && x.s0 < s0Need(x.K)) { warn.push('The ' + nm1 + ' bearing
         document.querySelectorAll('[data-unit]').forEach(function (sp) { sp.textContent = UNIT[sp.getAttribute('data-unit')][sys]; });
         compute();
     });
+
+    /* The values at full precision and the inputs the page sets itself, for the share link and the kept settings (handbook.js) */
+    form.calcModel = { si: si, toSI: toSI, compute: compute };
 
     /* The bottom result bar hides while the results are on screen */
     var bar = $('calcBar');

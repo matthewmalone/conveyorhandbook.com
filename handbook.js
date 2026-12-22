@@ -404,7 +404,14 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
    Every input and select on a calculator page is read by its id. The link carries the values in the address. The last
    values are also kept in this browser for the page, until the page is updated. On opening, the values in a link come
    first, then the kept values. They go in after the page's own script has set its example values: the units first, then
-   the other selects, then the remaining inputs, each with the events the page listens for. */
+   the other selects, then the remaining inputs, each with the events the page listens for.
+   A page holds its values in SI at full precision and shows them rounded. It hands them over as form.calcModel:
+     si       the values by input id
+     toSI     (kind, shown value) to SI
+     auto     () gives { id: true while the page sets that input itself }, and (map) sets the same
+     compute  () works the page out again
+   A value that the shown text does not give exactly goes with the link as well (_x), and so do the names of the inputs the
+   page was setting itself (_a), so the page opens on the same numbers and the same choices. */
 (function () {
     var form = document.getElementById('calcForm'), results = document.getElementById('results'), main = document.getElementById('main');
     if (!form || !results || !main) { return; }
@@ -448,6 +455,33 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
         fields().forEach(function (el) { s[el.id] = valueOf(el); });
         return s;
     }
+    function exact() {                     /* the values that the shown text rounds */
+        var m = form.calcModel, x = {};
+        if (!m) { return x; }
+        fields().forEach(function (el) {
+            var v = m.si[el.id], k = el.getAttribute('data-kind');
+            if (Array.isArray(v) ? v.length : k && isFinite(v) && v !== null && m.toSI(k, parseFloat(el.value)) !== v) { x[el.id] = v; }
+        });
+        return x;
+    }
+    function autos() {                     /* the inputs the page is setting itself */
+        var a = form.calcModel && form.calcModel.auto ? form.calcModel.auto() : {};
+        return Object.keys(a).filter(function (id) { return a[id]; });
+    }
+    function number(v) { return typeof v === 'number' && isFinite(v); }
+    function settle(x, a) {                /* after apply(): the full values and the choices go in, and the page works itself out once */
+        var m = form.calcModel, map = {};
+        if (!m || !a) { return; }
+        if (m.auto) {
+            Object.keys(m.auto()).forEach(function (id) { map[id] = a.indexOf(id) >= 0; });
+            m.auto(map);
+        }
+        Object.keys(x || {}).forEach(function (id) {
+            var v = x[id], ok = Array.isArray(v) ? v.every(number) : number(v);
+            if (ok && !map[id] && Object.prototype.hasOwnProperty.call(m.si, id)) { m.si[id] = v; }
+        });
+        m.compute();
+    }
     function fire(el, type) { el.dispatchEvent(new Event(type, { bubbles: true })); }
     function put(el, v) {
         if (el.tagName === 'SELECT') {
@@ -465,7 +499,8 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
         }
     }
     /* A select can reset other fields, so the values go in more than once until nothing more changes */
-    function apply(s) {
+    function apply(s, a) {
+        (a || []).forEach(function (id) { delete s[id]; });          /* the page sets these again */
         for (var pass = 0; pass < 3; pass++) {
             var units = [], selects = [], rest = [], changed = false;
             fields().forEach(function (el) {
@@ -485,7 +520,7 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
         clearTimeout(timer);
         timer = null;
         if (resetting) { return; }
-        try { localStorage.setItem(KEY, JSON.stringify({ v: VER, s: state() })); } catch (e) { /* storage is off or full */ }
+        try { localStorage.setItem(KEY, JSON.stringify({ v: VER, s: state(), x: exact(), a: autos() })); } catch (e) { /* storage is off or full */ }
     }
     function queue() { clearTimeout(timer); timer = setTimeout(save, 250); }
     main.addEventListener('input', queue);
@@ -495,19 +530,27 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
     function link() {
         var s = state(), q = ['_v=' + encodeURIComponent(VER)];
         Object.keys(s).forEach(function (id) { q.push(encodeURIComponent(id) + '=' + encodeURIComponent(s[id])); });
+        if (form.calcModel) {
+            var x = exact();
+            q.push('_a=' + encodeURIComponent(autos().join(',')));
+            if (Object.keys(x).length) { q.push('_x=' + encodeURIComponent(JSON.stringify(x))); }
+        }
         return location.href.split(/[?#]/)[0] + '?' + q.join('&');
     }
     function restore() {
-        var known = {}, fromLink = null, linkVer = null;
+        var known = {}, fromLink = null, linkVer = null, x = null, a = null;
         fields().forEach(function (el) { known[el.id] = true; });
         if (location.search.length > 1 && window.URLSearchParams) {
             new URLSearchParams(location.search).forEach(function (val, id) {
                 if (id === '_v') { linkVer = val; }
+                if (id === '_a') { a = val ? val.split(',') : []; }
+                if (id === '_x') { try { x = JSON.parse(val); } catch (e) { x = null; } }
                 if (known[id]) { fromLink = fromLink || {}; fromLink[id] = val; }
             });
         }
         if (fromLink) {
-            apply(fromLink);
+            apply(fromLink, a);
+            settle(x, a);
             if (linkVer !== null && linkVer !== VER) { note.textContent = 'This link was made on an earlier version of this page. Check the values.'; }
             save();
             try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* the address keeps the link */ }
@@ -515,7 +558,7 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
         }
         var kept = null;
         try { kept = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* nothing kept */ }
-        if (kept && kept.v === VER && kept.s) { apply(kept.s); }
+        if (kept && kept.v === VER && kept.s) { apply(kept.s, kept.a); settle(kept.x, kept.a); }
     }
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', restore); } else { setTimeout(restore, 0); }
 

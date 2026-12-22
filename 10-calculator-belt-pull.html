@@ -563,7 +563,7 @@
                 <li>Each pulley at the far end of a loop multiplies the tension by one plus the pulley resistance. Horizontal curves multiply it by a capstan factor midway along each side. An intermediate puller takes the tension built up behind it and leaves the back tension ahead.</li>
                 <li>With a winch pulling the belt on, the pull is the tension at the front of the belt, worked out for the front at every point of the route. With the drive the old belt pulls the new one, so the pull is at the end of the route with old belt ahead of the new. Pulling off, the pull is at the winch with the free end at every point.</li>
                 <li>Breakaway raises the friction terms by the breakaway factor for a restart. The winch is sized at the peak breakaway pull plus the margin, and the drive needs a slack side tension that stops it slipping.</li>
-                <li>The least back tension keeps the belt in tension along the whole route and holds the sag between idlers within its limit. The let-off brake torque is the back tension times the roll radius.</li>
+                <li>The least back tension keeps the belt in tension along the whole route and holds the sag between idlers within its limit. Where it is above the back tension set, the results use it. Automatic pullers move as the back tension rises, so the two are repeated until they agree. The let-off brake torque is the back tension times the roll radius.</li>
                 <li>Each clamp holds its load times the safety factor by friction on two faces.</li>
             </ul>
         </details>
@@ -863,6 +863,8 @@
     function pair(a, b) { return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']'; }
     function first(text) { return text.split(' [')[0]; }
     function kN(x) { return pair(sig(x) + ' kN', sig(x * 224.80894) + ' lbf'); }   /* a value only wraps before its bracket */
+    function up3(v) { if (!(v > 0)) { return 0; } var q = Math.pow(10, Math.floor(Math.log(v) / Math.LN10 + 1e-9) - 2); return Math.ceil(v / q - 1e-6) * q; }
+    function kNUp(x) { return pair(sig(up3(x)) + ' kN', sig(up3(x * 224.80894)) + ' lbf'); }   /* a least value, rounded up so that it holds when entered */
     function len(x) { return pair(sig(x) + ' m', sig(x * 3.2808399) + ' ft'); }
     function mmF(x) { return pair(sig(x * 1000) + ' mm', sig(x * 39.370079) + ' in'); }
     function kgm(x) { return pair(sig(x) + ' kg/m', sig(x * 0.6719690) + ' lb/ft'); }
@@ -1120,8 +1122,8 @@
         return best.filter(function (x) { return x > EPS && x < C.S - 1e-6; });
     }
 
-    /* ── Solve one set of inputs; lite leaves out what the friction table does not need ── */
-    function solve(P, lite) {
+    /* ── Solve one set of inputs at its back tension and puller positions ── */
+    function solve(P) {
         var rt = buildRoute(P), base = makeC(rt, P, []), T0 = P.T0, xs = [];
         if (P.npl > 0) {
             if (P.ppos === 'set') { xs = P.plist.slice().sort(function (a, b) { return a - b; }); }
@@ -1131,7 +1133,6 @@
         var C = xs.length ? makeC(rt, P, xs) : base, pk = peaks(C, T0);
         var o = { rt: rt, base: base, C: C, xs: xs, T0: T0, peakR: pk.R, peakB: pk.B };
         o.T2 = C.drive ? pk.B.T / Math.exp(P.mud * P.wrap * Math.PI / 180) : NaN;
-        if (lite) { return o; }
         o.peak0 = xs.length ? peaks(base, T0) : pk;                /* the winch or drive alone */
         o.front0 = C.off ? o.peak0 : peaks(base, T0, true);        /* for the section table */
         o.joint = C.drive ? peaks(C, T0, true).B.T : NaN;
@@ -1184,6 +1185,17 @@
         return o;
     }
 
+    /* The inputs with the back tension raised to the least that keeps the belt tight. Automatic pullers move as the back tension
+       rises, and that changes the least back tension, so the two are repeated until they agree. The answer is then checked over
+       every belt position. ok is false if no agreement is found, and nothing is rated. */
+    function settle(P) {
+        var R = solve(P), T = P.T0, n = 0;
+        function at(T0) { return solve(Object.assign({}, P, { T0: T0 })); }
+        function met() { return R.Tmin <= T + 1e-6 * Math.max(1, T); }
+        while (!met() && n < 60) { T = R.Tmin; R = at(T); n += 1; }
+        while (!met() && n < 260) { T = T * 1.01 + 1e-3; R = at(T); n += 1; }   /* the pullers jump between two layouts: the next tension that holds */
+        return { R: R, T0: T, low: T > P.T0 + 1e-9, ok: met() };
+    }
     function legAt(rt, x) {                                        /* the leg a route point is on; at a leg end, the earlier leg */
         var n = 0;
         while (n < rt.info.length - 1 && x > rt.info[n].s1 + 1e-6) { n++; }
@@ -1305,9 +1317,16 @@
             mRc: hasCarry ? (blank('mRc') ? estC : si.mRc) : 0, mRr: hasRet ? (blank('mRr') ? estR : si.mRr) : 0,
             hc: si.hc, fi: si.fi, bf: si.bf, T0: si.T0, sag: si.sag, npl: nP, ppos: ppos, plist: si.plist, wm: si.wm,
             wrap: drive ? si.wrap : 0, mud: drive ? si.mud : 0, vp: si.vp };
-        var R = solve(P), T0 = P.T0, low = T0 < R.Tmin - 1e-9;
-        if (low) { R = solve(Object.assign({}, P, { T0: R.Tmin })); }    /* too little back tension: size everything at the least back tension instead */
-        var Tu = low ? R.Tmin : T0, rt = R.rt, nb = Math.round(si.nb), staged = R.xs.length > 0, dev = drive ? 'drive' : 'winch';
+        var Z = settle(P), R = Z.R, T0 = P.T0, low = Z.low;       /* too little back tension: everything is sized at the least back tension instead */
+        if (!Z.ok) {
+            $('resultError').hidden = false;
+            $('resultError').textContent = 'No back tension settles with these automatic puller positions, so nothing is rated. Enter the positions, or change the number of pullers.';
+            $('resultBody').hidden = true;
+            $('barValue').textContent = 'No rating';
+            last = null;
+            return;
+        }
+        var Tu = Z.T0, rt = R.rt, nb = Math.round(si.nb), staged = R.xs.length > 0, dev = drive ? 'drive' : 'winch';
         var atLeast = low ? '. At the least back tension, ' + first(kN(Tu)) : '';
 
         /* ── Section table: the build-up along the route, without the pullers ── */
@@ -1392,10 +1411,10 @@
             bt.push(rowN('To keep the belt in tension', [[kN(R.needRA), R.needRA > 1e-9 ? 'Stops the belt running ahead downhill' : 'The belt does not run ahead']]));
             bt.push(rowN('To hold the sag to ' + pct(P.sag), [[kN(R.needSag), 'Between idlers at ' + spc.join(' and ') + ' spacing']]));
         }
-        bt.push(rowN('Least back tension', [[kN(R.Tmin), !low ? 'The set back tension, ' + first(kN(T0)) + ', is enough' : bad('Above the set back tension, ' + first(kN(T0)))]], 'table-primary fw-semibold'));
+        bt.push(rowN('Least back tension', [[kNUp(R.Tmin), !low ? 'The set back tension, ' + first(kN(T0)) + ', is enough' : bad('Above the set back tension, ' + first(kN(T0)))]], 'table-primary fw-semibold'));
         if (!off) {
-            var nR = Math.ceil(rt.total / si.Lr - 1e-9), Tb = Math.max(T0, R.Tmin), Tc = Tb * si.Df / si.dc;
-            var Qc = solve(Object.assign({}, P, { T0: Tc }), true);   /* the brake left at the full roll setting */
+            var nR = Math.ceil(rt.total / si.Lr - 1e-9), Tb = Tu, Tc = Tb * si.Df / si.dc;
+            var Qc = solve(Object.assign({}, P, { T0: Tc, ppos: 'set', plist: R.xs, npl: R.xs.length }));   /* the brake left at the full roll setting, the pullers where they stand */
             tRoll = Math.PI * (si.Df * si.Df - si.dc * si.dc) / (4 * si.Lr);   /* belt thickness the roll sizes imply */
             var gap = part ? P.pa + P.pb : 0;                      /* a part loop leaves this much of the loop without new belt */
             bt.push(rowN('Belt rolls', [[num(nR, 0), first(len(si.Lr)) + ' per roll. ' + capS(plural(nR - 1, 'joint', 'joints')) + ' between rolls' +
@@ -1427,8 +1446,10 @@
         $('senBody').innerHTML = fis.map(function (f) {
             return rowN(trim(f), bfs.map(function (b) {
                 var here = Math.abs(f - P.fi) < EPS && Math.abs(b - P.bf) < EPS;
-                var Q = here ? R : solve(Object.assign({}, P, { fi: f, bf: b }), true), w = winchFor(Q.peakB.T * (1 + P.wm / 100));
-                return [first(kN(Q.peakB.T)).replace(' ', ' '), drive ? 'Slack side ' + first(kN(Q.T2)).replace(' ', ' ') : (w ? tsize(w) + ' winch' : 'Above 200 t'), here ? 'table-primary fw-semibold' : ''];
+                var z = here ? Z : settle(Object.assign({}, P, { fi: f, bf: b })), Q = z.R, w = winchFor(Q.peakB.T * (1 + P.wm / 100));   /* the same path as the main result */
+                function one(x) { return first(kN(x)).replace(' ', '\u00a0'); }
+                if (!z.ok) { return ['–', 'No rating', here ? 'table-primary fw-semibold' : '']; }
+                return [one(Q.peakB.T), (drive ? 'Slack side ' + one(Q.T2) : w ? tsize(w) + ' winch' : 'Above 200 t') + (z.low ? '. Back tension ' + one(z.T0) : ''), here ? 'table-primary fw-semibold' : ''];
             }), '', Math.abs(f - P.fi) < EPS ? 'As set' : '');
         }).join('');
 
@@ -1446,9 +1467,9 @@
         if (rt.total > 2000 && !staged) { warn.push('Over 2 km of pull: consider staged pulling, with intermediate pullers or tugger winches along the route.'); }
         if (low) {                                                 /* what the pull needs once the back tension is raised */
             var then = ' The results use it.';
-            if (off) { warn.push('The belt runs away downhill as it comes off: hold the free end with at least ' + first(kN(R.Tmin)) + '.' + then); }
-            else if (R.needRA > T0 + 1e-9) { warn.push('The belt runs ahead on the downhill section: set the back tension to at least ' + first(kN(R.Tmin)) + '.' + then); }
-            else { warn.push('The back tension is below the ' + first(kN(R.needSag)) + ' that holds the sag to ' + pct(P.sag) + '. The belt may bunch or wander.' + then); }
+            if (off) { warn.push('The belt runs away downhill as it comes off: hold the free end with at least ' + first(kNUp(R.Tmin)) + '.' + then); }
+            else if (R.needRA > T0 + 1e-9) { warn.push('The belt runs ahead on the downhill section: set the back tension to at least ' + first(kNUp(R.Tmin)) + '.' + then); }
+            else { warn.push('The back tension is below the ' + first(kNUp(R.needSag)) + ' that holds the sag to ' + pct(P.sag) + '. The belt may bunch or wander.' + then); }
         }
         if (isFinite(allow) && R.hiB > allow + 1e-9) { warn.push('The highest belt tension is above the belt working tension. Stage the pull or ease the resistance.'); }
         if (!drive && !wt) { warn.push('The pull needs more than a 200 t winch. Stage the pull with intermediate pullers.'); }
@@ -1772,6 +1793,9 @@
         compute();
     });
 
+    /* The values at full precision and the inputs the page sets itself, for the share link and the kept settings (handbook.js) */
+    form.calcModel = { si: si, toSI: toSI, compute: compute };
+
     /* The bottom result bar hides while the results are on screen */
     var bar = $('calcBar');
     if ('IntersectionObserver' in window) {
@@ -1793,7 +1817,7 @@
     compute();
 })();
 </script>
-<script src="handbook.js?v=5f7654b74f5e30055a52228f21fbca3c"></script>
+<script src="handbook.js?v=023514546f20527cdfdda7f9ca17fa74"></script>
 
 </body>
 </html>

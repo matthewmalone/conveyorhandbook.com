@@ -402,7 +402,8 @@
                 <li>The throughput, belt speed and bulk density give the load cross-section. On the troughed belt it sets the edge distance, and the load spills once it reaches the belt edges.</li>
                 <li>As the trough flattens between the last idler set and the head pulley, each column of the load stays on the strip of belt beneath it. That gives the load shape on the flat belt, its depth at the belt centre and the height of its centre of mass.</li>
                 <li>A raised pulley lifts the belt over the distance from the last idler set, so the belt meets the pulley at the conveyor incline plus that rise.</li>
-                <li>A layer of the load leaves the belt at the tangent point when its speed is enough to carry it clear of the pulley. Otherwise it turns with the pulley and leaves where its weight no longer holds it on. The upper surface leaves first and the belt side last.</li>
+                <li>A layer of the load leaves the belt at the tangent point when its speed is enough to carry it clear of the pulley. Otherwise it turns with the pulley and leaves where its weight no longer holds it on, at the top or past it. The upper surface leaves first and the belt side last.</li>
+                <li>On a rising approach a layer thrown off at the tangent point comes down again, so it needs more speed to clear the pulley than to lift off. Every path is checked against the belt on the pulley, and no throw or drawing is given for a belt that meets the pulley at more than 45 degrees.</li>
                 <li>Each layer then falls freely along a parabola. The throw, impact speed and impact angle are taken at the receiving level for the upper surface, the centre of mass and the belt side.</li>
                 <li>Air drag, adhesion and cohesion are not included, so fine, sticky or very light materials fall shorter than shown.</li>
             </ul>
@@ -412,7 +413,7 @@
         <details>
             <summary><h2>5. Data Sources</h2></summary>
             <ul>
-                <li>Discharge condition and free-fall trajectory as in the CEMA method, applied to the upper surface, the centre of mass and the belt side of the load.</li>
+                <li>Discharge past the top of the pulley and free-fall trajectory as in the CEMA method, applied to the upper surface, the centre of mass and the belt side of the load. On a rising approach the speed for discharge at the tangent point is the speed at which the path clears the pulley.</li>
                 <li>Load cross-section with the parabolic surcharge of ISO 5048, on the real roll lengths of the idler set.</li>
                 <li>Bulk density and surcharge angle by material are typical published values. Standard roll lengths and edge distance by belt width are typical values.</li>
             </ul>
@@ -475,9 +476,23 @@
                 </div>
             </div>
             <div class="eq-row">
-                <div class="eq-name">Leaves at the tangent point at belt speed</div>
+                <div class="eq-name">Leaves at the tangent point, level or falling approach</div>
                 <div class="eq-body">
                     <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mfrac><mrow><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>g</mi><mi>R</mi></mrow></mfrac><mo>≥</mo><mi>cos</mi><mi>α</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mtext>d</mtext></mrow></msub><mo>=</mo><mi>v</mi></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Radius of the layer</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>α</mi></mrow></math></th><td>Angle of the belt where it meets the pulley</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Speed of the layer at discharge</td><td>m/s</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Leaves at the tangent point, rising approach</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mfrac><mrow><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>g</mi><mi>R</mi></mrow></mfrac><mo>≥</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>cos</mi><mi>α</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mtext>d</mtext></mrow></msub><mo>=</mo><mi>v</mi></mrow></math></span></div>
+                    <p class="eq-note">Keeps the path clear of the radius it left</p>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
@@ -491,12 +506,28 @@
                 <div class="eq-name">Leaves at the tangent point after turning</div>
                 <div class="eq-body">
                     <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mfrac><mrow><msup><mi>ω</mi><mn>2</mn></msup><mi>R</mi></mrow><mrow><mi>g</mi></mrow></mfrac><mo>≥</mo><mi>cos</mi><mi>α</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mtext>d</mtext></mrow></msub><mo>=</mo><msqrt><mrow><mi>g</mi><mi>R</mi><mi>cos</mi><mi>α</mi></mrow></msqrt></mrow></math></span></div>
+                    <p class="eq-note">On a level or falling approach</p>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><mi>ω</mi></mrow></math></th><td>Angular speed of the belt on the pulley</td><td>rad/s</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Radius of the layer</td><td>m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>α</mi></mrow></math></th><td>Angle of the belt where it meets the pulley</td><td>deg</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Speed of the layer at discharge</td><td>m/s</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Leaves at the top</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mfrac><mrow><msup><mi>ω</mi><mn>2</mn></msup><mi>R</mi></mrow><mrow><mi>g</mi></mrow></mfrac><mo>≥</mo><mn>1</mn></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mtext>d</mtext></mrow></msub><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><msqrt><mrow><mi>g</mi><mi>R</mi></mrow></msqrt><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <p class="eq-note">On a rising approach, below the speed for the tangent point. Here <math display="inline"><mrow><mi>φ</mi></mrow></math> is 0</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>ω</mi></mrow></math></th><td>Angular speed of the belt on the pulley</td><td>rad/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Radius of the layer</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Speed of the layer at discharge</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>φ</mi></mrow></math></th><td>Angle past the top of the pulley where the layer leaves</td><td>deg</td></tr>
                     </tbody></table>
                 </div>
             </div>
@@ -510,6 +541,22 @@
                         <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Radius of the layer</td><td>m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Speed of the layer at discharge</td><td>m/s</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Distance from the pulley centre in flight</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msubsup><mi>v</mi><mrow><mtext>d</mtext></mrow><mn>2</mn></msubsup><mo>−</mo><mi>g</mi><mi>R</mi><mi>cos</mi><mi>φ</mi><mo>+</mo><mi>g</mi><msub><mi>v</mi><mrow><mtext>d</mtext></mrow></msub><mi>t</mi><mi>sin</mi><mi>φ</mi><mo>+</mo><mfrac><mrow><msup><mi>g</mi><mn>2</mn></msup><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <p class="eq-note">Never less than <math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>r</mi></mrow></math></th><td>Distance from the pulley centre</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Radius of the layer</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>t</mi></mrow></math></th><td>Time after discharge</td><td>s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Speed of the layer at discharge</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>φ</mi></mrow></math></th><td>Angle past the top of the pulley where the layer leaves</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Radius to the top surface of the belt</td><td>m</td></tr>
                     </tbody></table>
                 </div>
             </div>
@@ -621,7 +668,7 @@
 </main>
 
 <script src="chapters.js?v=038fb008bf58a14de3fced74e6ec7175"></script>
-<script src="handbook.js?v=5f7654b74f5e30055a52228f21fbca3c"></script>
+<script src="handbook.js?v=023514546f20527cdfdda7f9ca17fa74"></script>
 <script>
 /* Calculator 11 Material Trajectory. Plain JavaScript; every value is held in SI units (m, m/s, kg/m3, t/h, deg).
    The load cross-section A = Q / (3.6 v rho) sets the edge distance on the troughed belt (spillage once it reaches zero).
@@ -918,14 +965,16 @@
     /* Top surface of a belt of thickness t lying on the profile P (from the belt centre outwards): each segment of the underside
        offset by t, starting on the centreline and joined where the offset lines meet. At a sharp concave bend a thick belt's top
        surface is shorter than its underside, and a short segment can vanish altogether: it is dropped, and the lines either side
-       of it meet instead. A load edge that falls in such a vanished part stops at the last point that remains. */
-    function offsetTop(P, t) {
+       of it meet instead. Segments in one straight line are taken as one. src, if given, receives for each segment of the result
+       the index of the last point of P on it. */
+    function offsetTop(P, t, src) {
         var lines = [], i;
         for (i = 0; i < P.length - 1; i++) {
             var dx = P[i + 1][0] - P[i][0], dy = P[i + 1][1] - P[i][1], L = Math.sqrt(dx * dx + dy * dy);
             if (L < 1e-12) { continue; }
-            var nx = -dy / L, ny = dx / L;
-            lines.push({ p: [P[i][0] + nx * t, P[i][1] + ny * t], d: [dx / L, dy / L], end: [P[i + 1][0] + nx * t, P[i + 1][1] + ny * t] });
+            var nx = -dy / L, ny = dx / L, pv = lines[lines.length - 1];
+            if (pv && Math.abs(pv.d[0] * dy - pv.d[1] * dx) < 1e-9 * L && pv.d[0] * dx + pv.d[1] * dy > 0) { pv.end = [P[i + 1][0] + nx * t, P[i + 1][1] + ny * t]; pv.k = i + 1; continue; }
+            lines.push({ k: i + 1, p: [P[i][0] + nx * t, P[i][1] + ny * t], d: [dx / L, dy / L], end: [P[i + 1][0] + nx * t, P[i + 1][1] + ny * t] });
         }
         if (!lines.length) { return [[P[0][0], P[0][1] + t]]; }
         function onCentre(l) { return [0, l.p[1] - l.p[0] * l.d[1] / l.d[0]]; }
@@ -948,11 +997,30 @@
         }
         var e = lines[lines.length - 1].end;
         if (used[used.length - 1] === lines[lines.length - 1] && e[0] > pts[pts.length - 1][0] + 1e-12) { pts.push(e); }
+        if (src) { used.forEach(function (l) { src.push(l.k); }); }
         return pts;
+    }
+    /* Top surface of the belt under the load, from the centre to the load edge at a developed half-length half. The top surface is
+       built for the whole half-width of the belt first, then cut at the point over the underside at half. Near an inside corner of
+       a bend that point is held at the corner, so the section never shrinks as the load widens. */
+    function loadedTop(segs, half, B, t) {
+        var P = walk(segs, Math.max(half, B / 2)), src = [], Q = offsetTop(P, t, src), s = 0, k = 1, i;
+        for (; k < P.length - 1; k++) {
+            var len = Math.sqrt(Math.pow(P[k][0] - P[k - 1][0], 2) + Math.pow(P[k][1] - P[k - 1][1], 2));
+            if (half <= s + len + 1e-12) { break; }
+            s += len;
+        }
+        var dx = P[k][0] - P[k - 1][0], dy = P[k][1] - P[k - 1][1], L = Math.sqrt(dx * dx + dy * dy), u = [dx / L, dy / L];
+        var E = [P[k - 1][0] + (half - s) * u[0] - t * u[1], P[k - 1][1] + (half - s) * u[1] + t * u[0]];     /* over the underside point */
+        for (i = 0; i < src.length && src[i] < k; i++) { /* the top segment over this one, or the next that remains */ }
+        if (i >= src.length) { return Q; }
+        var a = Q[i], b = Q[i + 1] || E, lb = (b[0] - a[0]) * u[0] + (b[1] - a[1]) * u[1], own = i === 0 ? 0 : src[i - 1];
+        var al = k > own && Math.abs((b[0] - a[0]) * u[1] - (b[1] - a[1]) * u[0]) < 1e-9 ? Math.max(0, Math.min(lb, (E[0] - a[0]) * u[0] + (E[1] - a[1]) * u[1])) : 0;
+        return Q.slice(0, i + 1).concat(al > 1e-12 ? [[a[0] + al * u[0], a[1] + al * u[1]]] : []);
     }
     /* Load cross-section on the troughed belt over the loaded width B - 2c, topped by a surcharge of w^2 tan(surcharge) / 6 */
     function section(B, segs, t, c, beta) {
-        var pts = offsetTop(walk(segs, (B - 2 * c) / 2), t), e = pts[pts.length - 1], intY = 0;
+        var pts = loadedTop(segs, (B - 2 * c) / 2, B, t), e = pts[pts.length - 1], intY = 0;
         for (var i = 0; i < pts.length - 1; i++) { intY += (pts[i + 1][0] - pts[i][0]) * (pts[i][1] + pts[i + 1][1]) / 2; }
         var A2 = 2 * (e[0] * e[1] - intY), w = 2 * e[0], A1 = w * w * Math.tan(beta * Math.PI / 180) / 6;
         return { A1: A1, A: A1 + A2 };
@@ -1006,7 +1074,8 @@
     function transitionRise(Rp, d, rel) {
         var qx = -d, qy = Rp - rel, dist = Math.sqrt(qx * qx + qy * qy);
         if (!(dist > Rp * 1.0001)) { return NaN; }
-        return Math.atan2(qy, qx) - Math.acos(Rp / dist) - Math.PI / 2;
+        var q = Math.atan2(qy, qx);
+        return (q < 0 ? q + 2 * Math.PI : q) - Math.acos(Rp / dist) - Math.PI / 2;      /* the point is behind the pulley, so its angle runs from 90 to 270 deg */
     }
 
     /* ── The load cross-section: on the last idler set, and on the flat belt leaving the pulley ──
@@ -1016,7 +1085,7 @@
        across the roll gap. No smoothing: the depth at the centre and the centre of mass come straight from this profile. */
     function loadShape(p, A, c) {
         var segs = profile(p.arr, p.lam, p.lamIn, p.bs.l, 0.01), half = Math.max(1e-4, (p.B - 2 * c) / 2);
-        var top = offsetTop(walk(segs, half), p.t), e = top[top.length - 1], w = 2 * e[0];
+        var top = loadedTop(segs, half, p.B, p.t), e = top[top.length - 1], w = 2 * e[0];
         if (top.length < 2 || !(w > 0)) {                 /* no load, or a load too small to reach past the centre of a thick belt */
             var z = [], zs = [];
             for (var q = 0; q <= 4; q++) { zs.push(half * q / 4); z.push(0); }
@@ -1067,19 +1136,27 @@
         var c = edgeFor(p.bs, A, p.B), b = p.B - 2 * c, sh = loadShape(p, A, c), h = sh.h;
         var Rc = Rb + sh.ycg, Ru = Rb + h, w = v / Rb;
         var a = p.alphaEff * Math.PI / 180, ca = Math.cos(a), yr = -p.H;
-        /* As CEMA: a layer arriving at belt speed v leaves at the tangent point, at belt speed, once v^2 / (g R) reaches cos(incline).
-           Otherwise it turns with the pulley at w R and leaves where w^2 R / g equals the cosine of the angle past the top; where
-           turning would already throw it off at the tangent point, it leaves there at the speed that just holds it, sqrt(g R cos).
-           Outer layers leave first. */
+        /* A layer arrives at belt speed v. Its weight stops holding it once v^2 / (g R) reaches cos(incline). On a level or falling
+           approach it then leaves at the tangent point and the pulley curves away beneath it. On a rising approach it is thrown up and
+           comes down again, and the path clears the radius it left only once v^2 / (g R) reaches 1 / cos(incline). From the parabola,
+           r^2 - R^2 = t^2 (v^2 - g R cos - g v t sin + g^2 t^2 / 4), least at t = 2 v sin / g. Short of that it stays with the belt over
+           the rise. A layer that turns with the pulley moves at w R and leaves where w^2 R / g equals the cosine of the angle past the
+           top. Where that is 1 or more it leaves at the top, where the belt first turns down beneath it, at the greater of belt speed and
+           the speed that just holds it, sqrt(g R). On a level or falling approach, a layer that turning would throw off at the tangent
+           point leaves there at the speed that just holds it, sqrt(g R cos). Outer layers leave first. */
         function release(R) {
             var qT = v * v / (G * R), q = w * w * R / G;
+            if (a > 1e-9) {
+                if (qT * ca >= 1 - 1e-12) { return { tangent: true, phi: -a, ratio: qT, sp: v }; }
+                return q < 1 ? { tangent: false, hop: qT >= ca, phi: Math.acos(q), ratio: qT, sp: w * R } : { tangent: false, hop: qT >= ca, phi: 0, ratio: qT, sp: Math.max(v, Math.sqrt(G * R)) };
+            }
             if (qT >= ca - 1e-12) { return { tangent: true, phi: -a, ratio: qT, sp: v }; }
             if (q >= ca - 1e-12) { return { tangent: true, phi: -a, ratio: qT, sp: Math.sqrt(G * R * ca) }; }
             return { tangent: false, phi: Math.acos(Math.min(1, q)), ratio: qT, sp: w * R };
         }
         function layer(R) {
             var rl = release(R), f = rl.phi, sp = rl.sp;
-            var l = { R: R, sp: sp, phi: f, tangent: rl.tangent, ratio: rl.ratio,
+            var l = { R: R, sp: sp, phi: f, tangent: rl.tangent, hop: rl.hop, ratio: rl.ratio,
                       x0: R * Math.sin(f), y0: R * Math.cos(f), vx: sp * Math.cos(f), vy: -sp * Math.sin(f) };
             l.tEnd = (l.vy + Math.sqrt(l.vy * l.vy + 2 * G * (l.y0 - yr))) / G;
             l.xEnd = l.x0 + l.vx * l.tEnd;
@@ -1089,11 +1166,19 @@
             l.yTop = l.vy > 0 ? l.y0 + l.vy * l.vy / (2 * G) : l.y0;
             var t0 = (l.vy + Math.sqrt(l.vy * l.vy + 2 * G * l.y0)) / G;     /* back down to the pulley centre level */
             l.xMid = l.x0 + l.vx * t0;
+            /* the least distance from the pulley centre over the flight, at its ends and where it stops changing */
+            var qA = G * G, qB = -3 * G * l.vy, qC = 2 * (sp * sp - G * l.y0), qD = qB * qB - 4 * qA * qC, ts = [0, l.tEnd];
+            if (qD > 0) { ts.push((-qB - Math.sqrt(qD)) / (2 * qA), (-qB + Math.sqrt(qD)) / (2 * qA)); }
+            l.rMin = ts.reduce(function (m, t) {
+                if (!(t >= 0 && t <= l.tEnd)) { return m; }
+                var x = l.x0 + l.vx * t, y = l.y0 + l.vy * t - G * t * t / 2;
+                return Math.min(m, Math.sqrt(x * x + y * y));
+            }, Infinity);
             return l;
         }
         var L = { up: layer(Ru), cg: layer(Rc), lo: layer(Rb) };
         return { v: v, Rp: Rp, Rb: Rb, Aq: Aq, A: A, spill: spill, c: c, b: b, h: h, sh: sh, Rc: Rc, Ru: Ru, w: w, vc: L.cg.sp,
-                 ratio: L.cg.ratio, a: a, ca: ca, tangent: L.cg.tangent, phi: L.cg.phi, phiC: -a, yr: yr, L: L };
+                 ratio: L.cg.ratio, a: a, ca: ca, tangent: L.cg.tangent, hop: L.cg.hop, phi: L.cg.phi, phiC: -a, yr: yr, L: L };
     }
     /* lowest belt speed at which a condition holds, by bisection (the condition must hold at the top of the range) */
     function lowestSpeed(p, ok) {
@@ -1155,8 +1240,10 @@
         if (tangent) {
             return 'At the tangent point' + (Math.abs(alpha) > 1e-9 ? ', ' + deg(Math.abs(alpha)) + (alpha > 0 ? ' before' : ' past') + ' the top' : ', at the top');
         }
-        return deg(phiDeg) + ' past the top of the pulley';
+        return cap1(offTop(phiDeg)) + ' of the pulley';
     }
+    function cap1(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+    function offTop(phiDeg) { return Math.abs(phiDeg) < 0.05 ? 'at the top' : deg(Math.abs(phiDeg)) + (phiDeg < 0 ? ' before the top' : ' past the top'); }
 
     /* ── Main calculation ── */
     var last = null;
@@ -1240,13 +1327,27 @@
         p.zNA = bl.zNA;
         p.rise = transitionRise(p.D / 2, p.d, p.lift - p.zNA) * 180 / Math.PI;     /* deg, the belt line's rise over the transition */
         p.alphaEff = p.alpha + p.rise;                                     /* belt angle where it meets the pulley */
+        if (!(Math.abs(p.alphaEff) <= 45)) {                               /* no load is carried, and nothing drawn or exported, on such an approach */
+            $('resultError').hidden = false;
+            $('resultError').textContent = 'The belt would meet the head pulley at ' + deg(p.alphaEff) + (Math.abs(p.alphaEff) >= 90 ? ', running backwards' : '') + '. The calculator covers approach angles of -45 to 45 deg. ' +
+                (arr === 'flat' ? 'Check the incline and the distance to the last idler set.' : 'Reduce the pulley lift of ' + first(mm(p.lift)) + ' or move the last idler set further than ' + first(mm(p.d)) + ' from the pulley.');
+            $('dLast').classList.add('is-invalid');
+            if (arr !== 'flat') { $('liftPct').classList.add('is-invalid'); }
+            $('resultBody').hidden = true;
+            $('barValue').textContent = 'Check the belt approach';
+            last = null;
+            return;
+        }
         var r = model(p, si.v), L = r.L, phiDeg = r.phi * 180 / Math.PI;
         /* a safety net: every result must be a real number, with the load no deeper than it can be */
         var sane = [r.h, r.sh.ycg, r.c, phiDeg].concat(['up', 'cg', 'lo'].map(function (k) { return L[k].xEnd + L[k].tEnd + L[k].vEnd; }))
             .every(function (x) { return isFinite(x); }) && r.h >= 0 && r.sh.ycg >= 0 && r.sh.ycg <= r.h + 1e-9;
-        if (!sane) {
+        /* and every path must run forwards and stay clear of the belt on the pulley, from the discharge to the receiving level */
+        var free = ['up', 'cg', 'lo'].every(function (k) { return L[k].vx > 0 && L[k].tEnd > 0 && L[k].rMin >= r.Rb - 1e-6; });
+        if (!sane || !free) {
             $('resultError').hidden = false;
-            $('resultError').textContent = 'These inputs give a belt and load shape the calculator cannot solve. Check the belt width, belt thickness and roll angles.';
+            $('resultError').textContent = sane ? 'No path was found that clears the belt on the head pulley, so no throw or drawing is given. Check the belt speed, pulley diameter and incline.' :
+                'These inputs give a belt and load shape the calculator cannot solve. Check the belt width, belt thickness and roll angles.';
             $('resultBody').hidden = true;
             $('barValue').textContent = 'Check the inputs';
             last = null;
@@ -1254,7 +1355,7 @@
         }
         var cStd = stdClear(p.B);
         var vTan = lowestSpeed(p, function (q) { return q.tangent; });
-        var vTanAll = Math.sqrt(G * r.Rb * r.ca);                       /* the belt side leaves at the tangent point from this speed */
+        var vTanAll = Math.sqrt(p.alphaEff > 0 ? G * r.Rb / r.ca : G * r.Rb * r.ca);     /* the belt side leaves at the tangent point, and clears the pulley, from this speed */
         var vStd = p.Q / (3.6 * p.rho * p.bs.std), vFlood = p.Q / (3.6 * p.rho * p.bs.flooded);
         var arrText = arr === 'flat' ? 'flat idlers' : { two: '2-roll', three: '3-roll', four: '4-roll', five: '5-roll' }[arr] + ' idlers at ' +
             (many ? num(p.lamIn, p.lamIn % 1 ? 1 : 0) + ' / ' : '') + deg(p.lam);
@@ -1262,7 +1363,7 @@
         /* discharge */
         var d = [];
         d.push(row('Discharge point of the centre of mass', where(phiDeg, r.tangent, p.alphaEff), 'table-primary fw-semibold',
-            r.tangent ? 'The load leaves the belt as soon as it reaches the pulley' : 'The load turns with the pulley until its weight can no longer hold it to the belt'));
+            r.tangent ? 'The load leaves the belt as soon as it reaches the pulley' : r.hop ? 'From the tangent point the load would fall back onto the belt, so it stays with the pulley until here' : 'The load turns with the pulley until its weight can no longer hold it to the belt'));
         d.push(row('Burden depth just before discharge', mm(r.h), 'fw-semibold', 'At the belt centre, with the load spread across ' + mm(r.b) +
             ' of the flat belt at the pulley.' + (arr === 'flat' ? '' : ' On the last idler set it is ' + mm(r.sh.hTrough) + ' deep at the centre' +
             (Math.abs(r.sh.hTrough - r.h) > 5e-4 ? ', and the load spreads a little as the trough flattens.' : '.'))));
@@ -1283,17 +1384,19 @@
         d.push(row('Belt speed for the standard edge distance', speed(vStd), '', 'The load reaches the belt edges and spills below ' + speed(vFlood)));
         d.push(row('Load cross-section', area(r.A), '', r.spill ? 'The throughput needs ' + area(r.Aq) + ' at this speed. The belt carries at most ' + area(r.A) + ' and the rest spills.' :
             'Throughput ' + qm(p.Q) + ' at ' + speed(r.v)));
-        var qTurn = r.w * r.w * r.Rc / G, caTxt = 'the cosine of the belt angle, ' + num(r.ca, 2);
-        d.push(row('Discharge ratio, v² / (g R)', num(r.ratio, 2), '',
-            r.ratio >= r.ca - 1e-12 ? 'At the centre of mass and belt speed. At or above ' + caTxt + ', so the load leaves at the tangent point at belt speed'
+        var qTurn = r.w * r.w * r.Rc / G, up = r.a > 1e-9, caTxt = up ? '1' : 'the cosine of the belt angle, ' + num(r.ca, 2);
+        d.push(row('Discharge ratio, v² / (g R)', num(r.ratio, up && !r.tangent ? 3 : 2), '',
+            up && r.tangent ? 'At the centre of mass and belt speed. At or above one over the cosine of the belt angle, ' + num(1 / r.ca, 2) + ', so the load leaves at the tangent point and its path clears the pulley'
+            : up && r.ratio >= 1 ? 'At the centre of mass and belt speed. Below ' + num(1 / r.ca, 3) + ', one over the cosine of the belt angle, so a path from the tangent point would not clear the pulley. At 1 or above, so the load leaves at the top'
+            : !up && r.ratio >= r.ca - 1e-12 ? 'At the centre of mass and belt speed. At or above ' + caTxt + ', so the load leaves at the tangent point at belt speed'
             : r.tangent ? 'At the centre of mass and belt speed, below ' + caTxt + '. Turning with the pulley would take the load to ' + first(speed(r.w * r.Rc)) + ' and the ratio to ' + num(qTurn, 2) + ', so it still leaves at the tangent point'
-            : 'At the centre of mass and belt speed. Turning with the pulley at ' + first(speed(r.w * r.Rc)) + ' the ratio is ' + num(qTurn, 2) + ', below ' + caTxt + ', so the load stays on past the tangent point'));
+            : 'At the centre of mass and belt speed. Turning with the pulley at ' + first(speed(r.w * r.Rc)) + ' the ratio is ' + num(qTurn, 2) + (qTurn < 1 ? ', below ' + caTxt + ', so the load stays on past the top' : ', so the load leaves at the top as its speed rises')));
         d.push(row('Belt speed for discharge at the tangent point', speed(vTan), '',
-            'Centre of mass. The whole burden, belt side included, from ' + speed(vTanAll)));
+            'Centre of mass. The whole burden, belt side included, from ' + speed(vTanAll) + (p.alphaEff > 0 ? '. Below these the load would fall back onto the belt or stay on it' : '')));
         d.push(row('Position of the centre of mass at discharge', mm(Math.abs(L.cg.x0)) + (L.cg.x0 < -5e-4 ? ' behind, ' : ' ahead, ') + mm(L.cg.y0) + ' above', '',
             'From the pulley centre'));
         d.push(row('Radius to the centre of mass', mm(r.Rc), '', 'Pulley radius ' + mm(r.Rp) + ', belt ' + mm(p.t) + ', centre of mass ' + mm(r.sh.ycg) + ' above the belt'));
-        d.push(row('Speed of the centre of mass', speed(r.vc), '', !L.cg.tangent ? 'The belt speed at the belt surface, scaled up by the radius, as the load turns with the pulley'
+        d.push(row('Speed of the centre of mass', speed(r.vc), '', Math.abs(r.vc - r.v) < 1e-9 && !L.cg.tangent ? 'The belt speed: the load does not turn with the pulley' : !L.cg.tangent && L.cg.phi < 1e-9 ? 'The speed that just holds the load to the belt at the top' : !L.cg.tangent ? 'The belt speed at the belt surface, scaled up by the radius, as the load turns with the pulley'
             : Math.abs(r.vc - r.v) < 1e-9 ? 'The belt speed: the load leaves before it turns with the pulley' : 'The speed that just holds the load to the belt at the tangent point'));
         $('disBody').innerHTML = d.join('');
 
@@ -1306,7 +1409,7 @@
             ['Impact speed'].concat(each(function (l) { return speed(l.vEnd); })),
             ['Impact angle below horizontal'].concat(each(function (l) { return deg(l.angEnd); })),
             ['Time to the receiving level'].concat(each(function (l) { return secs(l.tEnd); })),
-            ['Leaves the belt'].concat(each(function (l) { return l.tangent ? 'At the tangent point' : deg(l.phi * 180 / Math.PI) + ' past the top'; })),
+            ['Leaves the belt'].concat(each(function (l) { return l.tangent ? 'At the tangent point' : cap1(offTop(l.phi * 180 / Math.PI)); })),
             ['Speed at discharge'].concat(each(function (l) { return speed(l.sp); })),
             ['Discharge position, ahead of the pulley centre'].concat(each(function (l) { return mm(l.x0); })),
             ['Discharge position, above the pulley centre'].concat(each(function (l) { return mm(l.y0); })),
@@ -1315,7 +1418,7 @@
         ];
         $('streamBody').innerHTML = streamRows.map(function (rw, i) { return cells(rw, i === 0 ? 'table-primary fw-semibold' : '', true); }).join('');
 
-        $('barValue').textContent = first(mm(L.cg.xEnd)) + ', ' + (r.spill ? 'the load spills' : r.tangent ? 'leaves at the tangent point' : 'leaves ' + deg(phiDeg) + ' past the top');
+        $('barValue').textContent = first(mm(L.cg.xEnd)) + ', ' + (r.spill ? 'the load spills' : r.tangent ? 'leaves at the tangent point' : 'leaves ' + offTop(phiDeg));
 
         /* warnings */
         var warn = [];
@@ -1464,15 +1567,15 @@
                  tip: 'Centre of mass leaves ' + where(phiDeg, r.tangent, p.alphaEff).replace(/^At/, 'at') });
         /* the discharge label: beyond the radius when the load leaves well past the top, otherwise beside the top of the centreline,
            wherever is clear first */
-        var leaves = r.tangent ? 'Leaves at the tangent point' : 'Leaves ' + deg(phiDeg) + ' past the top';
+        var leaves = r.tangent ? 'Leaves at the tangent point' : 'Leaves ' + offTop(phiDeg);
         var tipR = P(r.Ru + 0.3 * r.Rp, r.phi), tipC = [0, Math.max(r.Ru + 0.3 * r.Rp, L.up.yTop + 0.03)];
         var atR = [{ p: tipR, o: [0.5, 0], anchor: 'start' }, { p: tipR, o: [0.5, 0.7], anchor: 'start' }, { p: tipR, o: [0.5, -0.9], anchor: 'start' }];
         var atC = [{ p: tipC, o: [0.5, 0.4], anchor: 'start' }, { p: tipC, o: [-0.5, 0.4], anchor: 'end' }, { p: tipC, o: [0.5, 1.6], anchor: 'start' },
                    { p: tipC, o: [-0.5, 1.6], anchor: 'end' }, { p: tipC, o: [0.5, 2.8], anchor: 'start' }];
         S.push({ k: 'text', cands: phiDeg >= 20 ? atR.concat(atC) : atC.concat(atR), layer: 'TEXT', cls: 'calc-on-fill', text: leaves,
-                 short: r.tangent ? 'Leaves at the tangent' : 'Leaves at ' + deg(phiDeg) });
+                 short: r.tangent ? 'Leaves at the tangent' : 'Leaves ' + offTop(phiDeg) });
         S.topEm = 4.6;
-        S.leaves = { x: (phiDeg >= 20 ? tipR : tipC)[0], text: leaves, short: r.tangent ? 'Leaves at the tangent' : 'Leaves at ' + deg(phiDeg) };
+        S.leaves = { x: (phiDeg >= 20 ? tipR : tipC)[0], text: leaves, short: r.tangent ? 'Leaves at the tangent' : 'Leaves ' + offTop(phiDeg) };
 
         /* distance from the last idler set to the pulley centre, along the conveyor above the load */
         var yHi = Math.max(yI + Math.max(hEdge, p.t + r.h), r.Rp + p.t + r.h);
@@ -1488,7 +1591,9 @@
         /* the figure above the load beside the dimension, or under the carry strand, wherever is clear first */
         S.push({ k: 'text', cands: [{ p: topD, o: [-0.3, 0.6], anchor: 'end' }, { p: topD, o: [0.3, 0.6], anchor: 'start' },
                                     { p: topD, o: [-0.3, 1.5], anchor: 'end' }, { p: topD, o: [0.3, 1.5], anchor: 'start' },
-                                    { p: baseD, o: [0, -1.3], anchor: 'middle' }, { p: baseD, o: [-0.3, -1.3], anchor: 'end' }],
+                                    { p: baseD, o: [0, -1.3], anchor: 'middle' }, { p: baseD, o: [-0.3, -1.3], anchor: 'end' },
+                                    { p: baseD, o: [0.3, -1.3], anchor: 'start' }, { p: baseD, o: [0, -2.6], anchor: 'middle' }, { p: baseD, o: [-0.3, -2.6], anchor: 'end' },
+                                    { p: baseD, o: [0, -3.9], anchor: 'middle' }, { p: topD, o: [0, 4.6], anchor: 'middle' }, { p: topD, o: [0.3, 5.8], anchor: 'start' }],
                  layer: 'DIMENSIONS', cls: 'calc-on-fill', text: depthText, short: 'Depth ' + first(mm(hI)), detail: true });
 
         /* belt thickness: a leader from the middle of the carry strand to the first clear spot under it, or failing that from the
@@ -2108,6 +2213,9 @@
         compute();
     });
     $('dxfBtn').addEventListener('click', function () { if (last) { download(dxfFile(last), 'material-trajectory.dxf', 'application/dxf'); } });
+
+    /* The values at full precision and the inputs the page sets itself, for the share link and the kept settings (handbook.js) */
+    form.calcModel = { si: si, toSI: toSI, compute: compute };
 
     /* The bottom result bar hides while the results are on screen */
     var bar = $('calcBar');

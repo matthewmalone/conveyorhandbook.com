@@ -267,10 +267,17 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="edgeA">Edge tension allowance (optional)<span class="calc-hint">How far above the allowable tension the belt edge may go in a curve. Leave blank for none</span></label>
+                <label for="edgeA">Edge tension allowance (optional)<span class="calc-hint">How far above the allowable tension the belt edge may go in a curve. Typically 15%, an edge limit of 115%. Leave blank for none</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="edgeA" data-kind="pct" min="0" step="any" value="">
                     <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="edgeB">
+                <label for="edgeB">Width of the edge allowance<span class="calc-hint">Needed with an allowance. Measured in from each belt edge. The ordinary limit applies to the rest of the belt</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="edgeB" data-kind="mm" min="0" step="any" value="">
+                    <span class="input-group-text" data-unit="mm">mm</span>
                 </div>
             </div>
 
@@ -310,6 +317,13 @@
                 <label for="gap">Roll gap<span class="calc-hint">Gap between the ends of adjacent rolls, typically 10 to 20 mm for inline sets. Enter a negative value for offset sets, where the wing rolls overlap the inner rolls.</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="gap" data-kind="mm" step="any" value="10">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="ovh">Permitted belt overhang past the rolls (optional)<span class="calc-hint">On each side. Leave blank for none, so the rolls must reach the belt edges</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="ovh" data-kind="mm" min="0" step="any" value="">
                     <span class="input-group-text" data-unit="mm">mm</span>
                 </div>
             </div>
@@ -477,7 +491,7 @@
             <ul>
                 <li>A concave curve is where the slope increases in the direction of travel. The belt tension tries to lift the belt off the idlers, and it stays down while the weight of the belt, and any material on it, is enough for the radius.</li>
                 <li>Through a curve each strip of the troughed belt sits at its own height, so the edges and the centre are stretched by different amounts. A concave curve lowers the edge tension and raises the centre tension. A convex curve does the opposite.</li>
-                <li>The rise in tension is checked against the allowable tension, and the fall against the minimum edge and centre tension. The belt height across its width comes from the roll lengths, roll gap and trough angles of the idler set.</li>
+                <li>The rise in tension is checked against the allowable tension, and the fall against the minimum edge and centre tension. An edge allowance applies to a band of the entered width at each belt edge, and the ordinary limit to the rest. The belt height across its width comes from the roll lengths, roll gap and trough angles of the idler set, and the rolls must reach the belt edges unless an overhang is entered.</li>
                 <li>On a convex curve the load must stay on the belt over the crest at belt speed, and each idler set carries an extra load from the belt tension turning through the curve.</li>
                 <li>Every check is made in every load case: running full, part loaded, running empty, starting and stopping. The largest radius found is the required radius.</li>
                 <li>The curve length, tangent length, rise and offset follow from the radius and the two slopes.</li>
@@ -615,6 +629,21 @@
                 </div>
             </div>
             <div class="eq-row">
+                <div class="eq-name">Tension where the edge allowance ends</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mrow><mtext>e</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>E</mi><mo stretchy="false">(</mo><msub><mi>h</mi><mrow><mtext>b</mtext></mrow></msub><mo>−</mo><msub><mi>h</mi><mrow><mtext>m</mtext></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><msub><mi>t</mi><mrow><mtext>a</mtext></mrow></msub><mo>−</mo><mi>t</mi></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">The larger radius of the two edge checks applies</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Radius for the edge check</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>E</mi></mrow></math></th><td>Belt modulus per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>h</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Height of the belt above its centre where the edge allowance ends</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>h</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Mean height of the belt above its centre</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Allowable tension per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>t</mi></mrow></math></th><td>Belt tension per unit width</td><td>kN/m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
                 <div class="eq-name">Centre tension</div>
                 <div class="eq-body">
                     <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>E</mi><msub><mi>h</mi><mrow><mtext>m</mtext></mrow></msub></mrow><mrow><mi>t</mi><mo>−</mo><msub><mi>t</mi><mrow><mtext>min</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
@@ -670,13 +699,14 @@
             <div class="eq-row">
                 <div class="eq-name">Largest idler spacing for the load rating</div>
                 <div class="eq-body">
-                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>s</mi><mrow><mtext>max</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mrow><mtext>r</mtext></mrow></msub></mrow><mrow><mi>w</mi><mi>g</mi><mo>/</mo><mn>1000</mn><mo>+</mo><msub><mi>T</mi><mrow><mtext>pk</mtext></mrow></msub><mo>/</mo><mi>R</mi></mrow></mfrac></mrow></math></span></div>
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>s</mi><mrow><mtext>max</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mrow><mtext>r</mtext></mrow></msub></mrow><mrow><mi>w</mi><mi>g</mi><mo>/</mo><mn>1000</mn><mo>+</mo><mi>T</mi><mo>/</mo><mi>R</mi></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">The least over the load cases, each with its own weight and tension</p>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>s</mi><mrow><mtext>max</mtext></mrow></msub></mrow></math></th><td>Largest idler spacing for the load rating</td><td>m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Idler set load rating</td><td>kN</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>w</mi></mrow></math></th><td>Belt and material mass on the curve</td><td>kg/m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
-                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>pk</mtext></mrow></msub></mrow></math></th><td>Highest belt tension in any load case</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension at the curve in the load case</td><td>kN</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Curve radius</td><td>m</td></tr>
                     </tbody></table>
                 </div>
@@ -811,6 +841,12 @@
         var b1 = l / 2 + h;
         if (arr === 'three') { return [[b1, 0], [h + l, lam]]; }
         return [[b1, 0], [l + g, lamIn], [h + l, lam]];
+    }
+    /* How far the belt reaches past the end of the outer roll (negative where the roll is longer), and whether it reaches that roll at all */
+    function support(arr, lam, lamIn, l, g, W) {
+        var segs = rollSegs(arr, lam, lamIn, l, g), all = 0, to = 0;
+        segs.forEach(function (s, i) { if (i < segs.length - 1) { to += s[0]; } all += s[0]; });
+        return { over: W / 2 - all, reaches: arr === 'flat' || W / 2 > to + Math.max(0, g) / 2 + 1e-9 };
     }
     /* Height of the belt across half its width: points [distance from the belt centre along the belt, height], the edge height,
        the mean height and the edge and centre shifts (edge height less the mean, and the mean) */
@@ -974,6 +1010,7 @@
         show('inner', multiRoll);
         show('gap', arr !== 'flat');
         show('loaded', isFinite(si.Q) && si.Q > 0);
+        show('edgeB', isFinite(si.edgeA) && si.edgeA > 0);
         if (arr !== 'flat') { $('lam-hint').textContent = ARR_HINT[arr]; }
         if (multiRoll) { $('lamIn-hint').textContent = INNER_HINT[arr]; }
         $('lam-label').textContent = multiRoll ? 'Outer roll angle' : 'Troughing angle';
@@ -1008,6 +1045,13 @@
         if (arr !== 'flat') {
             need('gap', fin('gap') && (!isFinite(lChk) || (arr === 'two' ? si.gap >= 0 : si.gap > -lChk / 2) && si.gap < lChk),
                 arr === 'two' ? 'roll gap (zero or more for a 2-roll set)' : 'roll gap (more than minus half the roll length)');
+        }
+        need('edgeB', !(fin('edgeA') && si.edgeA > 0) || fin('edgeB') && si.edgeB > 0 && (!fin('W') || si.edgeB <= si.W / 2), 'width of the edge allowance (needed with an edge tension allowance, above 0 and up to half the belt width)');
+        need('ovh', blank('ovh') || fin('ovh') && si.ovh >= 0, 'permitted belt overhang');
+        if (!errs.length) {                                       /* the belt must lie on the rolls that the profile is taken from */
+            var su = support(arr, arr === 'flat' ? 0 : si.lam, si.lamIn, lChk, arr === 'flat' ? 0 : si.gap, si.W), ovh = fin('ovh') ? si.ovh : 0;
+            need('lroll', su.reaches, 'roll length (the belt does not reach the outer rolls, so it does not trough. Use shorter rolls)');
+            need('lroll', su.over <= ovh + 1e-9, 'roll length (the belt overhangs the rolls by ' + first(len(su.over)) + ' on each side' + (ovh > 0 ? ', more than the ' + first(len(ovh)) + ' permitted' : '') + '. Use longer rolls, or enter a permitted overhang)');
         }
         need('sp', blank('sp') || fin('sp') && si.sp > 0, 'idler spacing');
         need('Q', blank('Q') || fin('Q') && si.Q >= 0, 'throughput');
@@ -1080,6 +1124,13 @@
         }
         var vBelt = mm > 0 ? si.v : 0, matR = vBelt * vBelt / (G * cosS);   /* radius where the pull over the crest at belt speed equals the weight holding the load down */
         function shiftOf(k, t) { return k.key === 'edge' ? t.de : t.dc; }
+        /* the edge allowance covers a band at each edge. The ordinary limit applies from its inner side to the belt centre */
+        function bandFrom() { return Math.max(0, W / 2 - si.edgeB); }
+        function innerShift(t) { return allow > 0 && !conc && !t.flat ? heightAt(t, bandFrom()) - t.mean : 0; }
+        function edgeWorst(c, t, R) {                              /* convex edge check at radius R: the edge, or the inner side of the band where that is nearer its limit */
+            var e = { v: c.t + E * t.de / R, lim: c.TaE, inner: false }, si2 = innerShift(t), i = { v: c.t + E * si2 / R, lim: c.Ta, inner: true };
+            return si2 > 0 && i.lim - i.v < e.lim - e.v ? i : e;
+        }
         function limitOf(k, c) { return k.falls ? Tmin : k.key === 'edge' ? c.TaE : c.Ta; }
         function passes(k, c, t, R) {                             /* the check at radius R */
             if (k.key === 'mat') { return !c.loaded || R >= matR * (1 - 1e-12); }
@@ -1088,6 +1139,7 @@
             if (baseFail(c)) { return false; }
             if (t.flat) { return true; }
             var sh = E * shiftOf(k, t) / R;
+            if (k.key === 'edge' && !k.falls && innerShift(t) > 0 && c.t + E * innerShift(t) / R > c.Ta + 1e-9) { return false; }
             return k.falls ? c.t - sh >= Tmin - 1e-9 : c.t + sh <= limitOf(k, c) + 1e-9;
         }
         function req(k, c, t) {                                   /* required radius for one check in one load case */
@@ -1096,8 +1148,9 @@
             if (k.key === 'idl') { return rating > setW(c) ? c.T * si.sp / (rating - setW(c)) : Infinity; }
             if (baseFail(c)) { return Infinity; }
             if (t.flat) { return 0; }
-            var margin = k.falls ? c.t - Tmin : limitOf(k, c) - c.t;
-            return margin > 0 ? E * shiftOf(k, t) / margin : Infinity;
+            var margin = k.falls ? c.t - Tmin : limitOf(k, c) - c.t, need1 = margin > 0 ? E * shiftOf(k, t) / margin : Infinity;
+            if (k.key !== 'edge' || k.falls || !(innerShift(t) > 0)) { return need1; }
+            return Math.max(need1, c.Ta > c.t ? E * innerShift(t) / (c.Ta - c.t) : Infinity);
         }
         function solve(lamX, lamInX) {
             var t = trough(arr, lamX, lamInX, l, g, W);
@@ -1137,7 +1190,8 @@
                     (steep > 0 ? ', on the steeper slope of ' + deg(steep) : '');
             }
             if (tr.flat) { return FLAT; }
-            var lim = limitOf(k, c);
+            var lim = limitOf(k, c), eb = k.key === 'edge' && !k.falls && isFinite(R) ? edgeWorst(c, tr, R) : null;
+            if (eb && eb.inner) { return c.name + ': ' + first(len(W / 2 - bandFrom())) + ' in from the edge, where the edge allowance ends, the tension rises from ' + first(tpw(c.t)) + ' to ' + first(tpw(c.Ta)) + ', the ' + limName(c, false); }
             if (!isFinite(R)) {
                 return c.name + ': the tension per unit width, ' + first(tpw(c.t)) + ', is ' + (k.falls ? 'not above the minimum edge and centre tension of '
                     : 'not below the ' + limName(c, k.key === 'edge') + ' of ') + first(tpw(lim));
@@ -1157,7 +1211,7 @@
                 if (k.key === 'lift') { v = -Fl * c.T / (Rn * c.wh * G / 1000 * cosS); }
                 else if (k.key === 'idl') { v = rating - setW(c) - c.T * si.sp / Rn; }
                 else if (baseFail(c)) { v = -Infinity; }
-                else if (!tr.flat) { var sh = E * shiftOf(k, tr) / Rn; v = k.falls ? c.t - sh - Tmin : limitOf(k, c) - (c.t + sh); }
+                else if (!tr.flat) { var sh = E * shiftOf(k, tr) / Rn; v = k.falls ? c.t - sh - Tmin : limitOf(k, c) - (c.t + sh); if (k.key === 'edge' && !k.falls) { var ew = edgeWorst(c, tr, Rn); v = ew.lim - ew.v; } }
                 else { v = 0; }
                 if (!worst || v < worstV) { worst = c; worstV = v; }
             });
@@ -1165,9 +1219,9 @@
             if (k.key === 'lift') {
                 var hold = Rn * cw.wh * G / 1000 * cosS, good = passes(k, cw, tr, Rn), Rf = cw.T / (cw.wh * G / 1000 * cosS);
                 var lift = Rf > Rn ? (Rf - Rn) * (1 / Math.cos(D / 2) - 1) : 0;   /* the lifted belt takes the radius its tension and weight allow, between the same slopes */
-                return [good ? ok('Stays on') : bad('Lifts off'), cw.name + ': lift-off begins at ' + first(force(hold)) + '. The belt tension is ' + first(force(cw.T)) +
+                return [good ? ok('Stays on') : lift > 0 ? bad('Lifts off') : bad('Stays on, below the design factor'), cw.name + ': lift-off begins at ' + first(force(hold)) + '. The belt tension is ' + first(force(cw.T)) +
                     ', ' + pct(cw.T / hold * 100) + ' of it' + (Fl !== 1 ? ', or ' + pct(Fl * cw.T / hold * 100) + ' with the lift-off design factor of ' + num(Fl, 2) : '') +
-                    (good ? '' : lift > 0 ? '. The belt would rise about ' + first(len(lift)) + ' off the idlers at the middle of the curve' : '. It stays on the idlers without the design factor')];
+                    (good ? '' : lift > 0 ? '. The belt would rise about ' + first(len(lift)) + ' off the idlers at the middle of the curve' : '. The belt stays on the idlers, with less margin than the design factor asks for')];
             }
             if (k.key === 'idl') {
                 var ld = setW(cw) + cw.T * si.sp / Rn;
@@ -1176,7 +1230,10 @@
             }
             if (baseFail(cw)) { return [first(tpw(cw.t)) + ' ' + bad('Fails'), baseText(cw)]; }
             if (tr.flat) { return ['No limit', FLAT]; }
-            var vw = cw.t + (k.falls ? -1 : 1) * E * shiftOf(k, tr) / Rn, lim = limitOf(k, cw);
+            var vw = cw.t + (k.falls ? -1 : 1) * E * shiftOf(k, tr) / Rn, lim = limitOf(k, cw), eb = k.key === 'edge' && !k.falls ? edgeWorst(cw, tr, Rn) : null;
+            if (eb && eb.inner) {
+                return [first(tpw(eb.v)) + ' ' + (passes(k, cw, tr, Rn) ? ok('OK') : bad('Fails')), cw.name + ': tension ' + first(len(W / 2 - bandFrom())) + ' in from the edge, where the edge allowance ends. The limit is ' + first(tpw(eb.lim))];
+            }
             return [first(tpw(vw)) + ' ' + (passes(k, cw, tr, Rn) ? ok('OK') : bad('Fails')),
                 cw.name + ': ' + (k.key === 'edge' ? 'edge' : 'centre') + ' tension. The ' + (k.falls ? 'lowest allowed' : 'limit') + ' is ' + first(tpw(lim))];
         }
@@ -1228,6 +1285,7 @@
         function each(f, hint) { return cols.map(function (c) { return c.s ? [f(c.s), typeof hint === 'function' ? hint(c.s) : hint] : ['–', '']; }); }
         function shared(v, h) { var c = [v, h]; c.span = span; return [c]; }
         function spacingText(x) { return pair(num(x, 2) + ' m', num(x / 0.3048, 2) + ' ft'); }
+        function spacingDown(x) { return pair(num(Math.floor(x * 100 + 1e-6) / 100, 2) + ' m', num(Math.floor(x / 0.3048 * 100 + 1e-6) / 100, 2) + ' ft'); }     /* a maximum, rounded down */
         gt.push(rowN('Belt slope entering and leaving', shared(slopeText(e1) + ' to ' + slopeText(e2), 'In the direction of travel')));
         gt.push(rowN('Radius', cols.map(function (c) { return c.role === 'nominal' ? [rad(Rn), 'Entered'] : [radText(gov.r), govHint]; })));
         gt.push(rowN('Length of the curve', each(function (s) { return dist(s.L); }, 'Along the belt, between the two ends of the curve')));
@@ -1248,17 +1306,19 @@
                     var tot = wSet + tHigh(full, s.R) * sp / s.R;
                     return force(tot) + (isFinite(rating) ? ' ' + (tot <= rating ? ok('OK') : bad('Over rating')) : '');
                 }, function (s) {
-                    var peak = cases.filter(function (c) { return c.key === 'start'; })[0];
+                    var top = cases.reduce(function (m, c) { return setW(c) + c.T * sp / s.R > setW(m) + m.T * sp / s.R ? c : m; }, full);
                     return 'Running full: ' + (full.loaded ? 'belt and material' : 'belt') + ' weight of ' + first(force(wSet)) + ' plus the extra load. ' +
-                        capS(first(force(wSet + tHigh(peak, s.R) * sp / s.R))) + ' at the starting tension with the same weight';
+                        (top === full ? 'The greatest of the load cases' : 'Up to ' + first(force(setW(top) + top.T * sp / s.R)) + ' when ' + lc1(top.name));
                 })));
             }
         }
-        if (!conc && isFinite(rating)) {                          /* largest idler spacing for the rating, at the peak: full weight with the highest tension */
+        if (!conc && isFinite(rating)) {                          /* largest idler spacing for the rating: each load case with its own weight and tension, as in the idler load check */
+            var perM = function (c, s) { return c.w * G / 1000 + c.T / s.R; };
+            var worstM = function (s) { return cases.reduce(function (m, c) { return perM(c, s) > perM(m, s) ? c : m; }, full); };
             gt.push(rowN('Largest idler spacing for the load rating', each(function (s) {
-                var Tpk = Math.max.apply(null, cases.map(function (c) { return tHigh(c, s.R); })), sMax = rating / (full.w * G / 1000 + Tpk / s.R);
-                return spacingText(sMax) + (fin('sp') ? ' ' + (si.sp <= sMax * (1 + 1e-9) ? ok('OK') : bad('Too wide')) : '');
-            }, 'For the running full weight with the highest belt tension in any load case')));
+                var sMax = rating / perM(worstM(s), s);
+                return spacingDown(sMax) + (fin('sp') ? ' ' + (si.sp <= sMax * (1 + 1e-9) ? ok('OK') : bad('Too wide')) : '');
+            }, function (s) { return 'Set by the weight and tension together when ' + lc1(worstM(s).name); })));
         }
         $('geoHead').innerHTML = head(['Item'].concat(hasNom ? ['At the Nominal Radius', 'At the Required Radius'] : ['Value']));
         $('geoBody').innerHTML = gt.join('');
@@ -1276,6 +1336,9 @@
         tn.push(row('Allowable working tension', tpw(Ta), '', 'When running'));
         if (fin('TaT')) { tn.push(row('Allowable starting and stopping tension', tpw(TaT))); }
         if (allow > 0) { tn.push(row('Allowable edge tension', tpw(Ta * edgeF) + (fin('TaT') ? '. ' + capS(first(tpw(TaT * edgeF))) : ''), '', num(allow, allow % 1 ? 1 : 0) + '% above the allowable tension' + (fin('TaT') ? '. Running, then starting and stopping' : ''))); }
+        if (allow > 0 && !tr.flat) { tn.push(row('Width of the edge allowance', len(W / 2 - bandFrom()), '', 'In from each belt edge. The ordinary limit applies to the rest')); }
+        var suN = support(arr, lam, lamIn, l, g, W);
+        if (suN.over > 1e-9) { tn.push(row('Belt overhang past the rolls', len(suN.over), '', 'Each side, within the permitted overhang. The overhang is taken in line with the outer roll')); }
         cases.forEach(function (c) {
             tn.push(row(c.name + ', tension per unit width', tpw(c.t), '', pct(c.t / c.Ta * 100) + ' of the ' + limName(c, false)));
         });
@@ -1313,7 +1376,8 @@
         });
         if (multiRoll && lamIn >= lam) { warn.push('The inner roll angle is not less than the outer roll angle.'); }
         if (hasNom && !nomOK) {
-            warn.push('The nominal radius of ' + first(rad(Rn)) + ' fails' + (isFinite(gov.r) && Rn < gov.r ? ': the required radius is ' + first(radUp(gov.r)) + ', set by ' + lc1(gov.name) + ' when ' + lc1(gov.c.name) : '') + '.');
+            warn.push('The nominal radius of ' + first(rad(Rn)) + ' fails' + (isFinite(gov.r) && Rn < gov.r ? ': the required radius is ' + first(radUp(gov.r)) + ', set by ' + lc1(gov.name) + ' when ' + lc1(gov.c.name) : '') + '.' +
+                (conc && gov.key === 'lift' && Rn * Fl >= gov.r * (1 - 1e-12) ? ' The belt stays on the idlers there, without the full design factor.' : ''));
         }
         $('warnList').innerHTML = warn.map(function (t) { return '<li>' + t + '</li>'; }).join('');
         $('warnBox').hidden = !warn.length;
@@ -1321,7 +1385,7 @@
         $('barValue').textContent = (conc ? 'Concave ' : 'Convex ') + radShort(gov.r) + (hasNom ? ', nominal ' + first(rad(Rn)) + (nomOK ? ' OK' : ' fails') : '');
 
         last = { conc: conc, checks: checks, gov: gov, geo: geo, nom: hasNom ? Rn : null,
-            ten: { W: W, t: tr, E: E, cases: cases, govCase: govCase, Ta: Ta, TaT: TaT, hasTaT: fin('TaT'), edgeF: edgeF, allow: allow, Tmin: Tmin } };
+            ten: { W: W, t: tr, E: E, cases: cases, govCase: govCase, Ta: Ta, TaT: TaT, hasTaT: fin('TaT'), edgeF: edgeF, allow: allow, band: allow > 0 && !conc && !tr.flat ? W / 2 - bandFrom() : 0, Tmin: Tmin } };
         renderAll();
     }
 
@@ -1611,7 +1675,10 @@
            names in the right margin, spread so they do not overlap */
         var labels = [];
         limits.concat([[d.Tmin, 'Minimum allowed', '#6c757d']]).forEach(function (lm) {
-            el('line', { x1: left, x2: left + pw, y1: Y(lm[0]), y2: Y(lm[0]), stroke: lm[2], 'stroke-width': 1.25, 'stroke-dasharray': '5 4' }, svg);
+            var edge = lm[1].indexOf('Edge') === 0, inner = d.band > 0 && lm[1].indexOf('Allowable') === 0;       /* with an edge allowance each limit is drawn over its own part of the belt */
+            (d.band > 0 && edge ? [[0, d.band], [d.W - d.band, d.W]] : inner ? [[d.band, d.W - d.band]] : [[0, d.W]]).forEach(function (p) {
+                el('line', { x1: X(p[0]), x2: X(p[1]), y1: Y(lm[0]), y2: Y(lm[0]), stroke: lm[2], 'stroke-width': 1.25, 'stroke-dasharray': '5 4' }, svg);
+            });
             labels.push({ y: Y(lm[0]), text: lm[1], cls: '' });
         });
         lines.slice().sort(function (p, q) { return (p.c === d.govCase) - (q.c === d.govCase); }).forEach(function (ln) {
@@ -1690,6 +1757,9 @@
         compute();
     });
 
+    /* The values at full precision and the inputs the page sets itself, for the share link and the kept settings (handbook.js) */
+    form.calcModel = { si: si, toSI: toSI, compute: compute };
+
     /* The bottom result bar hides while the results are on screen */
     var bar = $('calcBar');
     if ('IntersectionObserver' in window) {
@@ -1711,7 +1781,7 @@
     compute();
 })();
 </script>
-<script src="handbook.js?v=5f7654b74f5e30055a52228f21fbca3c"></script>
+<script src="handbook.js?v=023514546f20527cdfdda7f9ca17fa74"></script>
 
 </body>
 </html>

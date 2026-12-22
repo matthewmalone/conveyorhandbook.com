@@ -230,6 +230,10 @@
                     <span class="input-group-text" id="val-unit">kN/m</span>
                 </div>
             </div>
+            <div class="calc-row" data-show="need">
+                <span>Belt entered before<span class="calc-hint" id="keep-hint"></span></span>
+                <button type="button" class="btn btn-outline-primary" id="adopt"></button>
+            </div>
             <div class="calc-row" data-show="plies">
                 <label for="plies">Number of plies</label>
                 <input type="number" class="form-control" id="plies" data-kind="n" min="1" step="1" value="3">
@@ -439,11 +443,11 @@
             <summary><h2>4. How It Works</h2></summary>
             <ul>
                 <li>Every rating is turned into the breaking strength per unit width in kN/m, which equals N/mm. Imperial ratings are in pounds per inch of width (PIW) and older metric ratings in kgf/cm.</li>
-                <li>The working tension is the breaking strength over the safety factor, by convention 10:1 for fabric and solid woven belts and 6.7:1 for steel cord. A North American PIW rating is a working tension, so it is multiplied by the safety factor.</li>
+                <li>A rating within 0.5% of a standard class takes the class name and carries no more than the class. The working tension is the breaking strength over the safety factor, by convention 10:1 for fabric and solid woven belts and 6.7:1 for steel cord. A North American PIW rating is a working tension, so it is multiplied by the safety factor.</li>
                 <li>The allowable working tension is the working tension reduced for mechanical fasteners and for severe or extreme operating conditions. The allowable peak tension on starting or braking is a set percentage above it.</li>
-                <li>A belt tension and width give the breaking strength needed, and the next standard class above it. Equivalent classes in the other carcass types carry the same working tension at their own safety factors.</li>
-                <li>Minimum pulley diameters come from the table row for the class, in the band for the tension ratio, which is the maximum belt tension over the rated working tension.</li>
-                <li>The top cover for the duty comes from the abrasiveness, the lump size and the cycle time, which is twice the conveyor centres over the belt speed. Belt thickness and mass are the carcass plus the covers at the cover mass factor of the compound.</li>
+                <li>A belt tension and width give the breaking strength needed, and the next standard class above it. Where no listed class is strong enough, only the strength needed is given. Equivalent classes in the other carcass types carry the same working tension at their own safety factors.</li>
+                <li>Minimum pulley diameters come from the table row for the class, in the band for the tension ratio, which is the maximum belt tension over the rated working tension. A belt with a number of plies that is not listed at its rating shows the nearest row as a reference only.</li>
+                <li>The top cover for the duty comes from the abrasiveness, the lump size and the cycle time, which is twice the conveyor centres over the belt speed. Solid woven belts are held to the thickest cover made, and no belt specification is given where that is below the duty. Belt thickness and mass are the carcass plus the covers at the cover mass factor of the compound.</li>
             </ul>
         </details>
     </section>
@@ -452,7 +456,7 @@
             <summary><h2>5. Data Sources</h2></summary>
             <ul>
                 <li>Unit conversions are exact: 1 kN/m = 1 N/mm = 5.710147 PIW = 1.019716 kgf/cm.</li>
-                <li>Safety factors, splice and operating condition factors and peak tension allowances follow belt selection convention. Standard widths are from ISO 251 and the pulley diameter types and tension ratio bands from ISO 3684.</li>
+                <li>Safety factors, splice and operating condition factors and peak tension allowances follow belt selection convention. A trade size in inches is a name for the nearest metric size, not a measurement. Standard widths are from ISO 251 and the pulley diameter types and tension ratio bands from ISO 3684.</li>
                 <li>Steel cord constructions, cord diameters, pitches and minimum covers are to AS 1333, with indicative values above ST 6300. The steel cord carcass is the cord layer, the standard base belt less its minimum covers.</li>
                 <li>Fabric and solid woven carcass thickness and mass, pulley diameters, troughability and the top cover table are typical published values that vary between makers. Cover abrasion limits are to ISO 4649 test values in the grade standards. Confirm the construction with the belt supplier.</li>
             </ul>
@@ -539,6 +543,21 @@
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>K</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Breaking strength needed in the other carcass</td><td>kN/m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>W</mi></mrow></math></th><td>Working tension per unit width</td><td>kN/m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>S</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Safety factor of the other carcass</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Largest tension of the named class</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>T</mi><mrow><mtext>m</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>B</mi><msub><mi>f</mi><mrow><mtext>s</mtext></mrow></msub><msub><mi>f</mi><mrow><mtext>c</mtext></mrow></msub></mrow><mrow><mi>S</mi></mrow></mfrac><mo>min</mo><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mi>K</mi><mo>,</mo><msub><mi>K</mi><mrow><mtext>c</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Largest steady tension of the named class</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>B</mi></mrow></math></th><td>Belt width</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>f</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Splice factor, 0.75 for mechanical fasteners on fabric</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>f</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Operating conditions factor, 1.00, 0.85 or 0.70</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>S</mi></mrow></math></th><td>Safety factor</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>K</mi></mrow></math></th><td>Breaking strength per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>K</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Breaking strength of the standard class</td><td>kN/m</td></tr>
                     </tbody></table>
                 </div>
             </div>
@@ -712,7 +731,7 @@
         sw: [[600, 0, [400, 315]], [800, 0, [500, 400]], [1000, 0, [630, 500]], [1250, 0, [800, 630]], [1600, 0, [800, 630]], [2000, 0, [1000, 800]], [2625, 0, [1250, 900]], [3150, 0, [1500, 1000]]]
     };
     PUL.nn = PUL.ee = PUL.cc = PUL.ep; PUL.pvg = PUL.sw;            /* other plain weaves use the EP values; PVG the solid woven values */
-    /* Nominal imperial pulley sizes, in */
+    /* Trade names of the pulley sizes, in. A name only: 630 mm is sold as 24 in, and a drum that measures 24 in is 609.6 mm */
     var NOM = { 125: 5, 160: 6, 200: 8, 250: 10, 315: 12, 400: 16, 450: 18, 500: 20, 560: 22, 630: 24, 710: 28, 800: 32, 900: 36, 1000: 40, 1120: 45, 1250: 48,
         1400: 56, 1500: 60, 1600: 64, 1800: 72, 2000: 80, 2200: 88, 2400: 96, 2500: 100, 2800: 112 };
     /* Solid woven: PIW class, working kN/m, breaking kN/m, weft breaking kN/m, thickness mm and mass kg/m2 with 1 mm PVC covers each side */
@@ -806,8 +825,14 @@
     function cov(x) { return pair(num(x, 1) + ' mm', num(x / 25.4, 2) + ' in'); }
     function kgm2(x) { return pair(num(x, 1) + ' kg/m2', num(x * 0.2048161, 2) + ' lb/ft2'); }
     function kgm(x) { return pair(sig(x) + ' kg/m', sig(x * 0.6719690) + ' lb/ft'); }
-    function pul(d) { return pair(num(d, 0) + ' mm', (NOM[d] || num(d / 25.4, 0)) + ' in'); }
+    function pul(d) { return [pair(num(d, 0) + ' mm', num(Math.ceil(d / 25.4 * 100 - 1e-6) / 100, 2) + ' in'), NOM[d] ? 'Trade size ' + NOM[d] + ' in' : '']; }   /* the least diameter rounded up, and the trade name apart */
     function pct(p) { return num(p, 0) + '%'; }
+    function pctU(p) {                                            /* a use against a limit: more decimals beside 100%, so a small excess shows */
+        var dp = 0;
+        while (dp < 3 && Math.abs(p - 100) > 1e-7 && Number(p.toFixed(dp)) === 100) { dp += 1; }
+        return num(p, dp) + '%';
+    }
+    function kNmUp(x) { return pair(num(Math.ceil(x - 1e-6), 0) + ' kN/m', num(Math.ceil(x * PIW - 1e-6), 0) + ' PIW'); }   /* a strength needed, rounded up */
     function kNmR(a, b) { return pair(sig(a) + ' to ' + sig(b) + ' kN/m', sig(a * PIW) + ' to ' + sig(b * PIW) + ' PIW'); }
     function covR(a, b) { return pair(num(a, 1) + ' to ' + num(b, 1) + ' mm', num(a / 25.4, 2) + ' to ' + num(b / 25.4, 2) + ' in'); }
     function len(x) { return pair(sig(x) + ' m', sig(x * 3.2808399) + ' ft'); }
@@ -921,14 +946,15 @@
         }
         var L = tab[tab.length - 1]; return [L[1], L[2], false];
     }
-    function pulleyRow(c, ult, plies) {                          /* the tabulated row for this belt, or the nearest one above it */
+    var COVMAX = { sw: [3, 3], pvg: [6, 2] };                    /* thickest covers made on a solid woven belt, mm [top, bottom]: PVC, then rubber */
+    function pulleyRow(c, ult, plies) {                          /* the tabulated row for this belt, or the nearest one above it. The third value is true for a row with other plies, a reference only */
         var rows = PUL[c], same = null, any = null;
         rows.forEach(function (r) {
             if (r[0] < ult * (1 - TOL)) { return; }
             if (isFabric(c) && r[1] === plies && (!same || r[0] < same[0])) { same = r; }
             if (!any || r[0] < any[0] || r[0] === any[0] && r[1] < any[1]) { any = r; }
         });
-        return same || any;
+        return same || (any && isFabric(c) ? [any[0], any[1], any[2], true] : any);
     }
 
     /* ── Top cover range for the duty, mm [low, high]: linear between the tabulated cycle times and lump sizes, held at the ends ── */
@@ -969,13 +995,13 @@
             var wg = ult / 10, bandG = wg <= 40 + 1e-9 ? [4, 1.5, 'light'] : [6, 2, wg <= 100 + 1e-9 ? 'medium' : 'heavy'], gt = 'Set from the rating for ' + bandG[2] + ' duty, within the PVG limits';
             if (!duty) { return [bandG[0], bandG[1], gt, gt]; }
             var bg = Math.min(2, Math.max(1.5, upHalf(duty.top / 3)));
-            return [duty.top, bg, 'Set from the duty', bg > 1.5 && bg < 2 ? 'A third of the top cover' : 'Set within the PVG limits'];
+            return [Math.min(COVMAX.pvg[0], duty.top), bg, duty.top > COVMAX.pvg[0] + 1e-9 ? 'Held at the thickest PVG cover, below the duty' : 'Set from the duty', bg > 1.5 && bg < 2 ? 'A third of the top cover' : 'Set within the PVG limits'];
         }
         if (c === 'sw') {
             var pvc = 'Set to the 1 mm PVC cover';
             if (!duty) { return [1, 1, pvc, pvc]; }
-            var t2 = Math.max(1, duty.top), b2 = Math.max(1, upHalf(t2 / 3));
-            return [t2, b2, duty.top >= 1 ? 'Set from the duty' : pvc, b2 > 1 ? 'A third of the top cover' : pvc];
+            var t2 = Math.min(COVMAX.sw[0], Math.max(1, duty.top)), b2 = Math.max(1, upHalf(t2 / 3));
+            return [t2, b2, duty.top > COVMAX.sw[0] + 1e-9 ? 'Held at the thickest PVC cover, below the duty' : duty.top >= 1 ? 'Set from the duty' : pvc, b2 > 1 ? 'A third of the top cover' : pvc];
         }
         var w = ult / 10, band = w <= 40 + 1e-9 ? [4, 1.5, 'light'] : w <= 100 + 1e-9 ? [8, 3, 'medium'] : [12, 5, 'heavy'], bt = 'Set from the rating for ' + band[2] + ' duty';
         if (!duty) { return [band[0], band[1], bt, bt]; }
@@ -986,11 +1012,53 @@
 
     /* ── Main calculation ── */
     var last = null;
+    function keepNote(c, cls) {                                   /* what the rating becomes when another form is chosen: the belt entered before, unless the class is taken up */
+        var m = isFinite(si.val) ? matchClass(c, si.val) : NaN, st = isFinite(m) ? m : si.val;
+        $('keep-hint').textContent = 'Kept when another rating is chosen: ' + (isFinite(si.val) ? (isFabric(c) ? fabName(c, st, nPly()) : first(kNm(si.val))) : 'none');
+        $('adopt').textContent = cls ? 'Enter ' + className(c, cls) + ' instead' : 'No class to enter';
+        $('adopt').disabled = !cls;
+        adoptCls = cls;
+    }
+    var adoptCls = null;
+    function noClass(c, F, K, T, B, sf, f) {                     /* no listed class carries the tension: the strength needed only, with no plies, specification or rating */
+        var L = classList(c), top = L[L.length - 1], Wn = K / sf, eb = [], eqs = [];
+        function none(id, cols, text) { $(id).innerHTML = '<tr><td colspan="' + cols + '" class="text-body-secondary">' + text + '</td></tr>'; }
+        eb.push(rowN('Breaking strength needed', [[kNmUp(K), first(kN(T)) + ' over ' + first(mm(B)) + ' at ' + ratio(sf) + (f < 1 ? ', after the splice and duty factors' : '')]], 'fw-semibold'));
+        eb.push(rowN('Class', [[bad('No matching class'), 'The largest listed is ' + className(c, top) + ', which carries ' + first(kN(top[0] / sf * f * B)) + ' at this width']], 'table-primary fw-semibold'));
+        eb.push(rowN('Least width in ' + className(c, top), [[pair(num(Math.ceil(T * sf / (top[0] * f) * 1000 - 1e-6), 0) + ' mm', num(Math.ceil(T * sf / (top[0] * f) * 393.70079 - 1e-6) / 10, 1) + ' in'), 'For the same tension, splice and duty']]));
+        eb.push(rowN('Carcass type', [[cap1(F.name), CARC_USE[c]]]));
+        ['ep', 'sw', 'st'].forEach(function (x) {
+            if (x === c || x === 'sw' && c === 'pvg') { return; }
+            var r2 = nextClass(x, Wn * FAM[x].sf);
+            eqs.push({ fam: x, need: Wn * FAM[x].sf, cls: r2 });
+            eb.push(rowN(cap1(FAM[x].name) + ' equivalent', [[r2 ? className(x, r2) : bad('Above the largest class'), 'Same working tension at ' + ratio(FAM[x].sf) + '. Needs ' + first(kNmUp(Wn * FAM[x].sf)) + ' breaking strength']]));
+        });
+        $('eqBody').innerHTML = eb.join('');
+        $('wtHead').textContent = 'Belt';
+        none('wtBody', 3, 'No class to rate. Use a wider belt or another carcass.');
+        $('pulCap').textContent = 'Minimum Pulley Diameters';
+        $('pulHead').innerHTML = '<tr><th scope="col">Item</th><th scope="col">Value</th></tr>';
+        none('pulBody', 2, 'Given once a class is found.');
+        $('conCap').textContent = 'Belt Construction';
+        none('conBody', 2, 'No belt specification. Given once a class is found.');
+        none('gradeBody', 2, 'Given once a class is found.');
+        ['ct', 'cb'].forEach(function (id) {
+            if (coverAuto[id]) { si[id] = NaN; if (document.activeElement !== $(id)) { display($(id)); } $(id + '-hint').textContent = 'Set once a class is found'; }
+        });
+        $('warnList').innerHTML = '<li>The tension needs ' + first(kNmUp(K)) + ', above the largest ' + F.name + ' class. Use a wider belt, another carcass or a supplier design.</li>';
+        $('warnBox').hidden = false;
+        $('barLabel').textContent = 'Class needed';
+        $('barValue').textContent = 'No matching class, ' + first(kNmUp(K)) + ' needed';
+        keepNote(c, null);
+        last = { none: true, c: c, ult: K, ownClass: NaN, designation: 'the breaking strength needed', eqs: eqs };
+        renderAll();
+    }
     function compute() {
         var c = $('carc').value, F = FAM[c], basis = $('basis').value, fab = isFabric(c), need = basis === 'need';
         function fin(id) { return isFinite(si[id]); }
         function blank(id) { return $(id).value.trim() === ''; }
         show('val', !need);
+        show('need', need);
         show('plies', fab && !need);
         show('fabric', fab);
         show('cond', c !== 'st');
@@ -1040,15 +1108,19 @@
         /* ── Rating ── */
         var sf = si.sf, cd = COND[$('cond').value], fSp = fab && $('splice').value === 'fast' ? 0.75 : 1, fCo = c === 'st' ? 1 : cd[0], peakF = c === 'st' ? NaN : cd[1];
         var B = fin('B') ? si.B : NaN, T = fin('T') ? si.T : NaN;
-        var ult, plies = fab ? Math.round(si.plies) : 0, reqUlt = NaN, cls = null, above = false;
+        var ult, plies = fab ? Math.round(si.plies) : 0, reqUlt = NaN, cls = null, entK = NaN;
         if (need) {
             reqUlt = T / B * sf / (fSp * fCo);
             cls = nextClass(c, reqUlt);
-            if (cls) { ult = cls[0]; plies = fab ? cls[1] : 0; } else { ult = reqUlt; above = true; plies = fab ? classList(c)[classList(c).length - 1][1] : 0; }
+            if (!cls) { noClass(c, F, reqUlt, T, B, sf, fSp * fCo); return; }
+            ult = cls[0];
+            plies = fab ? cls[1] : 0;
+            keepNote(c, cls);
         } else {
-            ult = { ult: si.val, ultpiw: si.val / PIW, kgf: si.val / KGF, wkn: si.val * sf, wpiw: si.val / PIW * sf, wply: si.val * plies / PIW * sf }[basis];
+            ult = entK = { ult: si.val, ultpiw: si.val / PIW, kgf: si.val / KGF, wkn: si.val * sf, wpiw: si.val / PIW * sf, wply: si.val * plies / PIW * sf }[basis];
             var hit = matchClass(c, ult);
             cls = isFinite(hit) ? (isSW(c) ? classList(c).filter(function (r) { return r[0] === hit; })[0] : fab ? [hit, plies] : [hit, 0]) : null;
+            if (cls && ult > cls[0]) { ult = cls[0]; }           /* a belt named by its class carries no more than the class */
         }
         var nxt = cls || nextClass(c, ult);                       /* the standard class used for the tables */
         var Wr = ult / sf, Wa = Wr * fSp * fCo, Wp = Wa * peakF;
@@ -1061,12 +1133,15 @@
         if (fab) { designation = fabName(c, dUlt, plies); }
         else if (isSW(c)) { designation = cls ? className(c, cls) : num(ult, 0) + ' kN/m solid woven' + (c === 'pvg' ? ' PVG' : ''); }
         else { designation = 'ST ' + dn(dUlt); }
-        var stdText = need ? (above ? bad('Above the largest ' + F.name + ' class') : 'Next standard class above the ' + first(kNm(reqUlt)) + ' needed') :
-            cls ? (Math.abs(cls[0] - ult) > 1e-6 * ult ? 'Standard class, within 0.5% of the ' + first(kNm(cls[0])) + ' rating' : 'Standard class') : nxt ? 'Not a standard class. Next up ' + className(c, nxt) : bad('Above the largest ' + F.name + ' class');
+        var own = fab && cls ? classList(c).filter(function (r) { return r[0] === cls[0]; }) : [], odd = own.length && own.every(function (r) { return r[1] !== plies; });   /* a listed strength, but not with these plies */
+        var stdText = need ? 'Next standard class above the ' + first(kNmUp(reqUlt)) + ' needed' :
+            cls ? (entK > cls[0] * (1 + 1e-6) ? 'Standard class. Its ' + first(kNm(cls[0])) + ' is used, not the ' + first(kNm(entK)) + ' entered' :
+                entK < cls[0] * (1 - 1e-6) ? 'Standard class, within 0.5% of its ' + first(kNm(cls[0])) + '. The lower rating entered is used' : 'Standard class') +
+                (odd ? '. Usually ' + own.map(function (r) { return r[1]; }).join(' or ') + (own[0][1] === 1 ? ' ply' : ' plies') + ', so confirm ' + plies + ' with the supplier' : '') : nxt ? 'Not a standard class. Next up ' + className(c, nxt) : bad('Above the largest ' + F.name + ' class');
 
         /* ── Equivalent ratings ── */
         var eb = [];
-        if (need) { eb.push(rowN('Breaking strength needed', [[kNm(reqUlt), first(kN(T)) + ' over ' + first(mm(B)) + ' at ' + ratio(sf) + (fSp < 1 || fCo < 1 ? ', after the splice and duty factors' : '')]])); }
+        if (need) { eb.push(rowN('Breaking strength needed', [[kNmUp(reqUlt), first(kN(T)) + ' over ' + first(mm(B)) + ' at ' + ratio(sf) + (fSp < 1 || fCo < 1 ? ', after the splice and duty factors' : '')]])); }
         eb.push(rowN('Breaking strength', [[kNm(ult), 'Equal to ' + sig(ult) + ' N/mm and ' + sig(ult * KGF) + ' kgf/cm']], 'table-primary fw-semibold', designation));
         eb.push(rowN('Designation', [[designation, stdText]]));
         eb.push(rowN('Carcass type', [[cap1(F.name), CARC_USE[c]]]));
@@ -1108,9 +1183,13 @@
         }
         if (hasT && hasB) {
             var ut = tpw / Wa;
-            wb.push(rowN('Maximum belt tension', [[kNm(tpw), pct(ut * 100) + ' of the allowable' + (ut > 1 + 1e-9 ? '. ' + capS(bad('above it')) : '') +
+            wb.push(rowN('Maximum belt tension', [[kNm(tpw), pctU(ut * 100) + ' of the allowable' + (ut > 1 + 1e-9 ? '. ' + capS(bad('above it')) : '') +
                 (tpw >= weak * (1 - 1e-9) ? '. ' + capS(bad('at or above the ' + weakName)) : '')], [kN(T), 'Entered']], 'fw-semibold'));
             wb.push(rowN('Safety factor at this tension', [[ratio(ult / tpw), 'Breaking strength over the belt tension'], ['', '']]));
+            if (ut > 1 + 1e-9) {
+                var kT = tpw * sf / (fSp * fCo), cT = nextClass(c, kT);
+                wb.push(rowN('Breaking strength for this tension', [[kNmUp(kT), 'At least. ' + (cT ? 'Next class ' + className(c, cT) : bad('No matching class'))], ['', '']]));
+            }
         }
         if (isFinite(T) && !hasB) {
             wb.push(rowN('Belt tension', [['–', 'Enter the belt width to compare the tension with the rating'], ['', '']]));
@@ -1119,9 +1198,9 @@
 
         /* ── Minimum pulley diameters ── */
         var pr = PUL[c] ? pulleyRow(c, dUlt, plies) : null, band = hasT && hasB ? (tpw / Wr > 0.6 ? 0 : tpw / Wr >= 0.3 ? 1 : 2) : -1, pb = [];
-        var prName = pr ? (isFabric(c) ? 'EP ' + dn(pr[0]) + '/' + pr[1] : isSW(c) ? num(pr[0], 0) + ' kN/m' : 'ST ' + dn(pr[0])) : '', epUse = c === 'nn' || c === 'ee' || c === 'cc';
+        var refRow = !!(pr && pr[3]), prName = pr ? (isFabric(c) ? 'EP ' + dn(pr[0]) + '/' + pr[1] : isSW(c) ? num(pr[0], 0) + ' kN/m' : 'ST ' + dn(pr[0])) : '', epUse = c === 'nn' || c === 'ee' || c === 'cc';
         var exact = pr && Math.abs(pr[0] - dUlt) < 1e-6 * dUlt && (!fab || pr[1] === plies);
-        $('pulCap').textContent = 'Minimum Pulley Diameters' + (pr ? ' for ' + (isSW(c) ? 'a ' + prName + ' Solid Woven Belt' : epUse ? designation + ', from ' + prName : prName + (c === 'cf' ? " Crow's Foot" : c === 'dw' ? ' Double Weave' : '')) : '');
+        $('pulCap').textContent = 'Minimum Pulley Diameters' + (refRow ? ', Supplier to Confirm' : pr ? ' for ' + (isSW(c) ? 'a ' + prName + ' Solid Woven Belt' : epUse ? designation + ', from ' + prName : prName + (c === 'cf' ? " Crow's Foot" : c === 'dw' ? ' Double Weave' : '')) : '');
         if (!PUL[c]) {
             $('pulHead').innerHTML = '<tr><th scope="col">Item</th><th scope="col">Value</th></tr>';
             pb.push('<tr><td colspan="2" class="text-body-secondary">Not tabulated for ' + F.name + ' belts. The supplier gives them. Use parallel face pulleys.</td></tr>');
@@ -1130,16 +1209,21 @@
             pb.push('<tr><td colspan="2" class="text-body-secondary">' + (fab && plies > 5 ? 'Tabulated up to 5 plies and ' : 'Tabulated up to ') + first(kNm(PUL[c][PUL[c].length - 1][0])) + ' for this carcass.</td></tr>');
         } else if (isSW(c)) {
             $('pulHead').innerHTML = '<tr><th scope="col">Tension Ratio</th><th scope="col">Type A, Head and Drive</th><th scope="col">Type B, Tail and Take-Up</th></tr>';
-            pb.push(rowN('All', [[pul(pr[2][0]), ''], [pul(pr[2][1]), '']], 'fw-semibold', capRest([exact ? '' : 'From the next tabulated rating',
+            pb.push(rowN('All', [pul(pr[2][0]), pul(pr[2][1])], 'fw-semibold', capRest([exact ? '' : 'From the next tabulated rating',
                 c === 'pvg' ? 'for PVC covers. Rubber covers stiffen the belt, so allow larger' : ''].filter(Boolean)).join('. ').replace(/^f/, 'F')));
         } else {
             $('pulHead').innerHTML = '<tr><th scope="col">Tension Ratio</th><th scope="col">Type A, High Tension</th><th scope="col">Type B, Low Tension</th><th scope="col">Type C, Snub and Bend</th></tr>';
+            if (refRow) {                                          /* no listed belt with this many plies: nothing is offered as its minimum */
+                pb.push('<tr class="fw-semibold"><th scope="row">This belt</th><td colspan="3">' + bad('Supplier confirmation required') + '<span class="calc-hint">No listed belt has ' + plies + (plies === 1 ? ' ply' : ' plies') +
+                    ' at this rating. The rows below are for ' + prName + (c === 'cf' ? " crow's foot" : c === 'dw' ? ' double weave' : '') + ' as a reference only. More or thicker plies need larger pulleys</span></td></tr>');
+            }
             ['Above 60%', '30% to 60%', 'Below 30%'].forEach(function (lab, k) {
-                var on = k === band;
-                pb.push(rowN(lab, [[pul(pr[2][3 * k]), ''], [pul(pr[2][3 * k + 1]), ''], [pul(pr[2][3 * k + 2]), '']], on ? 'table-primary fw-semibold' : '',
-                    on ? 'This belt, at ' + pct(tpw / Wr * 100) : k === 0 && epUse ? 'The EP values. Conservative for nylon and cotton' : k === 0 && !exact ? 'From ' + prName + ', the nearest tabulated class above' : ''));
+                var on = k === band && !refRow;
+                pb.push(rowN(lab, [pul(pr[2][3 * k]), pul(pr[2][3 * k + 1]), pul(pr[2][3 * k + 2])], on ? 'table-primary fw-semibold' : '',
+                    refRow ? prName + ' only' : on ? 'This belt, at ' + pct(tpw / Wr * 100) + (epUse ? '. From the EP values' : '') : k === 0 && epUse ? 'The EP values. Conservative for nylon and cotton' : k === 0 && !exact ? 'From ' + prName + ', the nearest tabulated class above' : ''));
             });
         }
+        if (pr) { pb.push('<tr><td colspan="' + (isSW(c) ? 3 : 4) + '" class="small text-body-secondary">Order on the actual diameter. A trade size is a name and can measure less. A 24 in drum measures 609.6 mm, not 630 mm.</td></tr>'); }
         $('pulBody').innerHTML = pb.join('');
 
         /* ── Construction ── */
@@ -1167,16 +1251,24 @@
             var Bmm = B * 1000, Bin = B * 39.370079, wTol = Bmm <= 500 + 1e-9 ? 5 : 0.01 * Bmm;
             var wIso = ISO251.filter(function (x) { return Math.abs(x - Bmm) < 0.5; })[0], wImp = CEMA.filter(function (x) { return Math.abs(x * 25 - Bmm) < 0.5 || Math.abs(x - Bin) < 0.05; })[0];
             var wLo = ISO251.filter(function (x) { return x < Bmm; }).pop(), wHi = ISO251.filter(function (x) { return x > Bmm; })[0];
-            var wText = wIso ? 'ISO 251 standard width' + (wImp ? ', and the ' + wImp + ' in imperial width' : '') :
-                (wImp ? wImp + ' in imperial width. Not an ISO 251 width' : 'Not a standard width') +
+            var wTrue = wImp && Math.abs(wImp - Bin) < 0.05, wName = !wImp ? '' : wTrue ? wImp + ' in imperial width' : 'The metric size sold in place of ' + wImp + ' in, which measures ' + num(wImp * 25.4, 1) + ' mm';
+            var wText = wIso ? 'ISO 251 standard width' + (wImp ? '. ' + wName : '') :
+                (wImp ? wName + '. Not an ISO 251 width' : 'Not a standard width') +
                 (wLo && wHi ? '. Nearest ISO 251 widths ' + first(mm(wLo / 1000)) + ' and ' + first(mm(wHi / 1000)) : '. Nearest ISO 251 width ' + first(mm((wLo || wHi) / 1000)));
             cb.push(rowN('Belt width', [[mm(B), wText + '. Tolerance plus or minus ' + first(pair(num(wTol, Math.abs(wTol - Math.round(wTol)) < 0.05 ? 0 : 1) + ' mm', num(wTol / 25.4, 2) + ' in'))]]));
         }
         var specGrade = c === 'sw' ? 'PVC covers' : SPEC_GRADE[parseInt($('comp').value, 10)];
         function cv(x) { return sys === 'met' ? String(Number(x.toFixed(1))) : String(Number((x / 25.4).toFixed(3))); }
-        if (hasCov) {
+        /* the enquiry line only for a belt that is made and meets the duty */
+        var lim = COVMAX[c], need1 = duty ? duty.top : NaN, stop = !nxt ? 'No standard class at this rating. Ask the supplier for the construction' :
+            lim && hasCov && (ctop > lim[0] + 1e-9 || cbot > lim[1] + 1e-9) ? 'These covers are not made. ' + (c === 'sw' ? 'PVC covers reach 3 mm a side' : 'PVG covers reach 6 mm top and 2 mm bottom') :
+            lim && need1 > lim[0] + 1e-9 ? 'This belt cannot meet the duty. The top cover needs ' + first(cov(need1)) + ' and ' + (c === 'sw' ? 'PVC' : 'PVG') + ' covers reach ' + first(cov(lim[0])) : '';
+        var fails = hasT && hasB && tpw > Wa * (1 + 1e-9), specNote = [fails ? bad('does not carry the ' + first(kN(T)) + ' entered') : '', duty && hasCov && ctop < need1 - 1e-9 ? bad('the top cover is below the ' + first(cov(need1)) + ' for the duty') : '',
+            !cls && nxt ? 'not a standard class, so confirm it with the supplier' : odd ? 'not a listed number of plies, so confirm the construction with the supplier' : ''].filter(Boolean).map(capS);
+        if (stop) { cb.unshift(rowN('Belt specification', [[bad('None'), stop]], 'fw-semibold')); }
+        else if (hasCov) {
             cb.unshift(rowN('Belt specification', [[(hasB ? first(mm(B)) + ' ' : '') + designation + ', ' + cv(ctop) + ' + ' + cv(cbot) + (sys === 'met' ? ' mm' : ' in') + ', ' + specGrade +
-                (c === 'st' && hasDuty && $('brk').value === 'yes' ? ', transverse breakers' : ''), 'For the supplier enquiry' + (hasB ? '' : '. Enter the belt width to complete it')]], 'table-primary fw-semibold'));
+                (c === 'st' && hasDuty && $('brk').value === 'yes' ? ', transverse breakers' : ''), (specNote.length ? specNote.join('. ') : 'For the supplier enquiry') + (hasB ? '' : '. Enter the belt width to complete it')]], 'table-primary fw-semibold'));
         }
         if (c === 'sw') {
             var sr = nxt ? SW.filter(function (r) { return r[0] === nxt[1]; })[0] : SW[SW.length - 1];
@@ -1200,7 +1292,7 @@
                 cm = L1[1] + xf * (L1[1] - L0[1]); ctk = L1[2] + xf * (L1[2] - L0[2]);
                 note = 'extrapolated beyond EP 2500' + (ult > 3150 + 1e-6 ? ', held at EP 3150' : '');
             }
-            cb.push(rowN('Carcass', [[pair(num(ctk, 1) + ' mm, ' + num(cm, 1) + ' kg/m2', num(ctk / 25.4, 2) + ' in, ' + num(cm * 0.2048161, 2) + ' lb/ft2'), 'Thickness and mass. ' + capS(note) + (c === 'nn' || c === 'ee' ? '. EP values' : '')]]));
+            cb.push(rowN('Carcass', [[pair(num(ctk, 1) + ' mm, ' + num(cm, 1) + ' kg/m2', num(ctk / 25.4, 2) + ' in, ' + num(cm * 0.2048161, 2) + ' lb/ft2'), 'Thickness and mass. ' + capS(note) + (odd ? '. For the usual number of plies' : '') + (c === 'nn' || c === 'ee' ? '. EP values' : '')]]));
             if (hasCov) { ttk = ctk + ctop + cbot; tm = cm + (ctop + cbot) * comp[1]; }
         }
         if (duty) {
@@ -1271,12 +1363,11 @@
 
         /* ── Warnings ── */
         var warn = [];
-        if (above) { warn.push('The tension needs ' + first(kNm(reqUlt)) + ', above the largest ' + F.name + ' class.'); }
         if (!need && !nxt) { warn.push('The rating is above the largest ' + F.name + ' class.'); }
         if (fab && fSp < 1 && ult > 1000 + 1e-9) { warn.push('Mechanical fasteners are not recommended above EP 1000.'); }
         if (c === 'st' && sf < 6.7 - 1e-9) { warn.push('A steel cord safety factor below 6.7:1 needs controlled soft-start drives, a dynamic analysis of starting and stopping, and a splice checked for the peak tension.'); }
         if (c !== 'st' && sf < 10 - 1e-9) { warn.push('The safety factor is below the 10:1 used for fabric and solid woven belts.'); }
-        if (hasT && hasB && tpw > Wa * (1 + 1e-9)) { warn.push('The belt tension is ' + pct(tpw / Wa * 100) + ' of the allowable working tension.'); }
+        if (hasT && hasB && tpw > Wa * (1 + 1e-9)) { warn.push('The belt tension is ' + pctU(tpw / Wa * 100) + ' of the allowable working tension.'); }
         var topA = c !== 'st' && isFinite(Wp) ? Wp : Wa;
         if (topA >= weak * (1 - 1e-9)) { warn.push('At ' + ratio(sf) + ' the allowable ' + (topA === Wp ? 'peak' : 'working') + ' tension reaches the ' + weakName + ' of ' + first(kNm(weak)) + '. Raise the safety factor.'); }
         if (hasT && hasB && tpw >= weak * (1 - 1e-9)) { warn.push('The belt tension reaches the ' + weakName + ' of ' + first(kNm(weak)) + '.'); }
@@ -1290,10 +1381,14 @@
         if (fab && plies === 2 && ult > 400 + 1e-9 && c === 'ep') { warn.push('A two-ply plain weave belt above EP 400 is not a standard construction.'); }
         if (c === 'ep' && dUlt > 1600 * (1 + 1e-6)) { warn.push("Plain weave fabric is not generally made above EP 1600. EP 2000 and above are usually crow's foot or straight-warp."); }
         if (hasPF && !plyFab) { warn.push('Each ply would need more than ' + fc + ' 630 fabric. Use more plies.'); }
-        if (c === 'sw' && hasCov && (ctop > 3 + 1e-9 || cbot > 3 + 1e-9)) {
-            warn.push(ctop <= 6 + 1e-9 && cbot <= 2 + 1e-9 ? 'Covers over 3 mm on a solid woven belt need rubber covers: choose PVG.' :
+        if (c === 'sw' && hasCov && (ctop > 3 + 1e-9 || cbot > 3 + 1e-9) && !(need1 > lim[0] + 1e-9)) {
+            warn.push(ctop <= 6 + 1e-9 && cbot <= 2 + 1e-9 ? 'Covers over 3 mm on a solid woven belt need rubber covers. Select the PVG carcass.' :
                 'The covers are thicker than solid woven belts are made: PVC up to 3 mm a side, rubber (PVG) up to 6 mm top and 2 mm bottom.');
         }
+        if (lim && need1 > lim[0] + 1e-9) {
+            warn.push('The duty needs a ' + first(cov(need1)) + ' top cover and ' + (c === 'sw' ? 'PVC' : 'PVG') + ' covers are made up to ' + first(cov(lim[0])) + '. ' + (c === 'sw' && need1 <= COVMAX.pvg[0] + 1e-9 ? 'Select the PVG carcass for a thicker cover.' : 'Select a rubber covered fabric or steel cord belt.'));
+        }
+        if (refRow) { warn.push('No listed belt has ' + plies + (plies === 1 ? ' ply' : ' plies') + ' at this rating. Take the minimum pulley diameters from the supplier.'); }
         if (c === 'pvg' && hasCov && (ctop > 6 + 1e-9 || cbot > 2 + 1e-9)) { warn.push('Rubber covers on a solid woven belt (PVG) are made up to 6 mm top and 2 mm bottom.'); }
         if (duty && duty.lump > 300 + 1e-9) { warn.push('Lumps over 300 mm are beyond the top cover table. The range is read at 300 mm.'); }
         if (duty && duty.drop > 1.5 + 1e-9) { warn.push('The drop onto the belt is over 1.5 m: 25% is added to the top cover. Add up to 50%, or fit an impact bed in the loading zone.'); }
@@ -1301,7 +1396,7 @@
         $('warnBox').hidden = !warn.length;
 
         $('barLabel').textContent = need ? 'Class needed' : 'Rating';
-        $('barValue').textContent = (need ? (above ? 'Above the largest class' : designation) : designation) + ', ' + first(kNm(ult)) + ', ' + first(kNm(Wa)) + ' allowable';
+        $('barValue').textContent = designation + ', ' + first(kNm(ult)) + ', ' + first(kNm(Wa)) + ' allowable' + (fails ? ', below the tension' : !nxt ? ', no standard class' : stop ? (lim && need1 > lim[0] + 1e-9 ? ', covers below the duty' : ', covers not made') : '');
 
         last = { c: c, ult: ult, sf: sf, ownClass: nxt && (!fab || c === 'ep') ? nxt[0] : NaN, Wr: Wr, Wa: Wa, Wp: Wp, tpw: hasT && hasB ? tpw : NaN, designation: designation, eqs: eqs, fSp: fSp, fCo: fCo, peakF: peakF };
         renderAll();
@@ -1333,6 +1428,7 @@
         var box = $('bars');
         box.innerHTML = '';
         if (!last) { return; }
+        if (last.none) { note(box, 'No class carries this tension, so there is no rating to compare.'); return; }
         var d = last, list = [{ label: 'Rated working tension at ' + ratio(d.sf), v: d.Wr, fill: BLUE, line: BLUE_LINE }];
         if (Math.abs(d.Wa - d.Wr) > 1e-9) { list.push({ label: 'Allowable working tension', v: d.Wa, fill: BLUE, line: BLUE_LINE }); }
         if (isFinite(d.Wp)) { list.push({ label: 'Allowable peak tension', v: d.Wp, fill: '#cfe2ff', line: BLUE_LINE }); }
@@ -1363,7 +1459,7 @@
             { fam: 'st', label: 'Steel cord (ST)', list: ST.map(function (r) { return [r[0], 'ST ' + r[0]]; }) }
         ];
         var own = isFabric(d.c) ? 'ep' : isSW(d.c) ? 'sw' : d.c;
-        note(box, 'Each class as a tick, labelled with its breaking strength in kN/m. This belt in black and the same working tension in the other carcasses in blue');
+        note(box, 'Each class as a tick, labelled with its breaking strength in kN/m. ' + (d.none ? 'The strength needed' : 'This belt') + ' in black and the same working tension in the other carcasses in blue');
         var marks = [{ fam: own, v: d.ult, self: true }].concat(d.eqs.map(function (e) { return { fam: e.fam, v: e.need, self: false }; }));
         var picked = {};                                          /* the class ticks to stand out: this belt's class and each equivalent */
         picked[own] = d.ownClass;
@@ -1397,7 +1493,7 @@
                 var x = X(m.v), mk;
                 if (m.self) { mk = el('path', { d: 'M' + x + ',' + (yl - 9) + 'L' + (x + 7) + ',' + yl + 'L' + x + ',' + (yl + 9) + 'L' + (x - 7) + ',' + yl + 'Z', fill: '#212529', stroke: '#fff', 'stroke-width': 1.5 }, svg); }
                 else { mk = el('circle', { cx: x, cy: yl, r: 6, fill: BLUE_LINE, stroke: '#fff', 'stroke-width': 1.5 }, svg); }
-                hoverOn(box, mk, (m.self ? 'This belt, ' + d.designation : 'Same working tension as this belt') + '\nBreaking strength ' + kNm(m.v));
+                hoverOn(box, mk, (m.self ? (d.none ? 'Breaking strength needed' : 'This belt, ' + d.designation) : d.none ? 'Needed for the same working tension' : 'Same working tension as this belt') + '\nBreaking strength ' + kNm(m.v));
             });
         });
         el('text', { x: left + pw / 2, y: H - 6, 'text-anchor': 'middle' }, svg).textContent = 'Breaking strength, kN/m, on a log scale';
@@ -1442,11 +1538,19 @@
     var prevBasis = 'ult';
     $('basis').addEventListener('change', function () {           /* switching the form of the rating keeps the same belt */
         var nb = this.value;
-        if (prevBasis !== 'need' && nb !== 'need' && isFinite(si.val) && si.val > 0 && isFinite(si.sf) && si.sf > 0) {
-            var nv = fromUlt(nb, toUlt(prevBasis, si.val, si.sf), si.sf);
+        if (isFinite(si.val) && si.val > 0 && isFinite(si.sf) && si.sf > 0) {   /* while a class is being found, the belt entered is held as its breaking strength */
+            var nv = fromUlt(nb === 'need' ? 'ult' : nb, toUlt(prevBasis === 'need' ? 'ult' : prevBasis, si.val, si.sf), si.sf);
             setSI('val', nv);                                    /* kept unrounded, so switching back gives the same belt */
         }
         prevBasis = nb;
+        compute();
+    });
+    $('adopt').addEventListener('click', function () {           /* the class found becomes the belt entered */
+        if (!adoptCls) { return; }
+        setSI('val', adoptCls[0]);
+        if (isFabric($('carc').value)) { setSI('plies', adoptCls[1]); }
+        $('basis').value = 'ult';
+        prevBasis = 'ult';
         compute();
     });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
@@ -1457,6 +1561,10 @@
         fillWidths();
         compute();
     });
+
+    /* The values at full precision and the inputs the page sets itself, for the share link and the kept settings (handbook.js) */
+    form.calcModel = { si: si, toSI: toSI, compute: compute,
+        auto: function (a) { if (a) { coverAuto = { ct: a.ct, cb: a.cb }; } return { ct: coverAuto.ct, cb: coverAuto.cb }; } };
 
     /* The bottom result bar hides while the results are on screen */
     var bar = $('calcBar');
@@ -1483,7 +1591,7 @@
     compute();
 })();
 </script>
-<script src="handbook.js?v=5f7654b74f5e30055a52228f21fbca3c"></script>
+<script src="handbook.js?v=023514546f20527cdfdda7f9ca17fa74"></script>
 
 </body>
 </html>

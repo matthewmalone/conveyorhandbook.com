@@ -404,9 +404,9 @@
             <ul>
                 <li>Every level section of the pile lies a fixed distance inside the toe, so the plan area changes smoothly with height. The volume is taken from the areas at the base, mid height and top, which is exact for these shapes.</li>
                 <li>A conical, elongated, kidney, ring or wall pile is all the points within a set distance of its ridge, which is a point, a line, an arc, a circle or a line against a wall. A dozed pile is a rectangle that narrows with height on each side.</li>
-                <li>Each feeder opening draws down a crater whose surface rises from the edge of the opening at the draw-down angle. Material above the lowest crater surface drains to the feeders and is live. The rest is dead.</li>
-                <li>The live volume is summed on a fine grid over the plan as the pile height less the crater height, wherever that is above zero.</li>
-                <li>Mass is volume times the bulk density in the pile. The times are the capacity over the stacking rate and the live and total capacity over the plant feed rate.</li>
+                <li>Each feeder opening draws down a crater whose surface rises from the edge of the opening at the draw-down angle. Material above the lowest crater surface drains to the feeders and is live. The rest is dead. An opening counts where any of it lies under the pile, and one wholly outside draws nothing.</li>
+                <li>The live volume is summed on a fine grid over the plan as the pile height less the crater height, wherever that is above zero. The grid covers the part of each crater within the pile and is made finer until the volume settles.</li>
+                <li>Mass is volume times the bulk density in the pile. The times are the capacity over the stacking rate and the live and total capacity over the plant feed rate. Times with the plant running are given only where a feeder reclaims from the pile.</li>
             </ul>
         </details>
     </section>
@@ -540,7 +540,7 @@
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>M</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Live capacity</td><td>t</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>V</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Live volume</td><td>m3</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>M</mi><mrow><mtext>f</mtext></mrow></msub></mrow></math></th><td>Live capacity per feeder</td><td>t</td></tr>
-                        <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>Feeders under the pile</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>Feeders with an opening under the pile</td><td>-</td></tr>
                     </tbody></table>
                 </div>
             </div>
@@ -899,6 +899,10 @@
         var bb = [Infinity, -Infinity, Infinity, -Infinity];
         g.outline(0).forEach(function (poly) { poly.forEach(function (p) { bb[0] = Math.min(bb[0], p[0]); bb[1] = Math.max(bb[1], p[0]); bb[2] = Math.min(bb[2], p[1]); bb[3] = Math.max(bb[3], p[1]); }); });
         var mg = 1e-3 * Math.max(bb[1] - bb[0], bb[3] - bb[2]);  /* the sampled arcs can fall just short of a curve's extreme */
+        /* the exact overall extents, for the dimension: the footprint is every point within R of the ridge, or the rectangle of a dozed pile */
+        var sE = th / 2 >= Math.PI / 2 ? 1 : Math.sin(th / 2);
+        g.ext = shape === 'dozed' ? [-Lb / 2, Lb / 2, -Bb / 2, Bb / 2] : shape === 'cone' ? [-R, R, -R, R] : shape === 'long' ? [-Lb / 2, Lb / 2, -R, R] : shape === 'wall' ? [-Lb / 2, Lb / 2, 0, R]
+            : shape === 'ring' ? [-Rc - R, Rc + R, -Rc - R, Rc + R] : [-Rc * sE - R, Rc * sE + R, Rc * Math.cos(th / 2) - R, Rc + R];
         g.bbox = [bb[0] - mg, bb[1] + mg, shape === 'wall' ? 0 : bb[2] - mg, bb[3] + mg];
         return g;
     }
@@ -911,6 +915,13 @@
         }
         return list;
     }
+    function cover(g, f) {                                        /* the share of a feeder opening with pile above it. No share, no gravity feed */
+        var n = 0, m = 40;
+        for (var i = 0; i <= m; i++) {
+            for (var j = 0; j <= m; j++) { var u = f.a * (i / m - 0.5), v = f.w * (j / m - 0.5); if (g.hRaw(f.x + u * f.tx - v * f.ty, f.y + u * f.ty + v * f.tx) > 1e-9) { n++; } }
+        }
+        return n / ((m + 1) * (m + 1));
+    }
     function craterAt(fs, td, x, y) {                             /* height of the lowest crater surface at (x, y) */
         var best = Infinity;
         for (var i = 0; i < fs.length; i++) {
@@ -921,18 +932,25 @@
         return Math.sqrt(best) * td;
     }
     /* Live volume feeder by feeder: each crater reaches at most the pile height over the draw-down slope from its opening, so a fine
-       K by K grid over that patch resolves small openings on large piles; each point counts once, for the feeder with the lowest crater */
+       K by K grid over the part of that patch within the pile resolves small openings on large piles; each point counts once, for the feeder with the lowest crater */
     function liveVolume(g, fs, td, H, K) {
         var R = H / td, live = 0;
         for (var i = 0; i < fs.length; i++) {
-            var f = fs[i], ea = f.a / 2 + R, ec = f.w / 2 + R, ca = 2 * ea / K, cc = 2 * ec / K, sum = 0, near = [];
+            var f = fs[i], ea = f.a / 2 + R, ec = f.w / 2 + R, sum = 0, near = [], lu = Infinity, hu = -Infinity, lc = Infinity, hc = -Infinity;
+            [[0, 2], [0, 3], [1, 2], [1, 3]].forEach(function (q) {  /* the pile's extents along and across this feeder */
+                var X = g.bbox[q[0]] - f.x, Y = g.bbox[q[1]] - f.y, pu = X * f.tx + Y * f.ty, pv = -X * f.ty + Y * f.tx;
+                lu = Math.min(lu, pu); hu = Math.max(hu, pu); lc = Math.min(lc, pv); hc = Math.max(hc, pv);
+            });
+            lu = Math.max(lu, -ea); hu = Math.min(hu, ea); lc = Math.max(lc, -ec); hc = Math.min(hc, ec);
+            if (!(hu > lu) || !(hc > lc)) { continue; }
+            var ca = (hu - lu) / K, cc = (hc - lc) / K;
             fs.forEach(function (q, o) {                          /* only feeders whose patches can overlap this one */
                 if (o !== i && Math.hypot(q.x - f.x, q.y - f.y) < Math.hypot(ea, ec) + Math.hypot(q.a / 2 + R, q.w / 2 + R)) { near.push(o); }
             });
             for (var j = 0; j < K; j++) {
-                var u = -ea + (j + 0.5) * ca;
+                var u = lu + (j + 0.5) * ca;
                 for (var k = 0; k < K; k++) {
-                    var v = -ec + (k + 0.5) * cc, x = f.x + u * f.tx - v * f.ty, y = f.y + u * f.ty + v * f.tx, hh = g.h(x, y);
+                    var v = lc + (k + 0.5) * cc, x = f.x + u * f.tx - v * f.ty, y = f.y + u * f.ty + v * f.tx, hh = g.h(x, y);
                     if (hh <= 0) { continue; }
                     var al = Math.abs(u) - f.a / 2, ac = Math.abs(v) - f.w / 2, dx = al > 0 ? al : 0, dy = ac > 0 ? ac : 0, di = Math.sqrt(dx * dx + dy * dy) * td;
                     if (di >= hh) { continue; }
@@ -948,6 +966,12 @@
             live += sum * ca * cc;
         }
         return live;
+    }
+
+    function liveOf(g, fs, td, H, K) {                            /* on a finer grid until two in a row agree within 0.2%, or a limit on the work */
+        var a = liveVolume(g, fs, td, H, K / 2), b = liveVolume(g, fs, td, H, K);
+        while (Math.abs(b - a) > 0.002 * b && K < 960 && fs.length * K * K < 6e6) { K *= 2; a = b; b = liveVolume(g, fs, td, H, K); }
+        return b;
     }
 
     /* ── Main calculation ── */
@@ -1024,8 +1048,10 @@
         var g = mkGeo(shape, H, alpha, r0, si.Lb, si.Bb, si.Rc, si.slew);
         var sp = nf > 1 ? si.fsp : 0, fa = si.fa, fw = si.fw, delta = si.delta, td = nf > 0 ? Math.tan(delta * RAD) : 0;
         var fs = nf > 0 ? mkFeeders(g, nf, sp, fa, fw) : [];
+        fs.forEach(function (f) { f.cov = cover(g, f); });
+        var act = fs.filter(function (f) { return f.cov > 0; }), part = act.filter(function (f) { return f.cov < 1; }).length;     /* the openings with pile above them, and those partly past the toe */
         var Vt = g.V, Mt = Vt * rhoT;
-        var Vl = nf > 0 ? Math.min(liveVolume(g, fs, td, H, 240), Vt) : NaN;
+        var Vl = nf > 0 ? Math.min(liveOf(g, act, td, H, 240), Vt) : NaN;
         var Ml = Vl * rhoT, Vd = Vt - (nf > 0 ? Vl : 0), Md = Vd * rhoT, share = Vl / Vt;
 
         /* ── Capacity ── */
@@ -1034,8 +1060,8 @@
         var cb = [];
         cb.push(rowN('Capacity', [[tonnes(Mt), 'At ' + first(dens(si.rho))], [vol(Vt), '']], 'table-primary fw-semibold'));
         if (nf > 0) {
-            var nIn = fs.filter(function (f) { return g.hRaw(f.x, f.y) > 1e-9; }).length;   /* feeders under the pile: the others draw nothing */
-            cb.push(rowN('Live capacity', [[tonnes(Ml), pct(share * 100) + ' of the capacity. ' + (nIn === 0 ? 'No feeder lies under the pile' : 'Drains to the ' + (nIn === 1 ? 'feeder' : nIn + ' feeders') + (nIn < nf ? ' under the pile' : ''))], [vol(Vl), '']], 'fw-semibold'));
+            var nIn = act.length;                                 /* feeders with their opening under the pile, or partly: the others draw nothing */
+            cb.push(rowN('Live capacity', [[tonnes(Ml), pct(share * 100) + ' of the capacity. ' + (nIn === 0 ? 'No feeder opening lies under the pile' : 'Drains to the ' + (nIn === 1 ? 'feeder' : nIn + ' feeders') + (nIn < nf ? ' under the pile' : '') + (part ? '. ' + (part === nIn ? (part === 1 ? 'Its opening is' : 'Their openings are') : part + (part === 1 ? ' opening is' : ' openings are')) + ' partly past the toe' : ''))], [vol(Vl), '']], 'fw-semibold'));
             cb.push(rowN('Dead capacity', [[tonnes(Md), pct((1 - share) * 100) + ' of the capacity. Stays outside the draw-down craters'], [vol(Vd), '']]));
             if (nIn > 0) { cb.push(rowN('Live capacity per feeder', [[tonnes(Ml / nIn), nIn < nf ? 'Average of the ' + nIn + ' under the pile' : 'Average'], [vol(Vl / nIn), '']])); }
         } else {
@@ -1078,10 +1104,11 @@
         $('dimBody').innerHTML = dm.join('');
 
         /* ── Times ── */
-        var tb = [], tFill = Mt / Qs, tLive = nf > 0 ? Ml / Qp : NaN;
+        var tb = [], tFill = Mt / Qs, tLive = nf > 0 ? Ml / Qp : NaN, rec = nf > 0 && Ml > 1e-9 * Mt;      /* rec: some feeder reclaims by gravity */
         function tRow(label, h, hint, cls) { tb.push(rowN(label, [[isFinite(h) ? hrs(h) + (h >= 24 ? ' [' + days(h) + ']' : '') : h, hint]], cls)); }
         tRow('Build the pile', tFill, 'Stacking ' + first(tonnes(Mt)) + ' at ' + first(rate(Qs)) + ' with the feeders stopped', 'fw-semibold');
-        if (nf > 0) {
+        if (nf > 0 && !rec) { tRow('Live capacity in plant feed', 'None', 'No feeder reclaims from the pile, so the plant cannot be fed from it while it is built or drawn down', 'table-primary fw-semibold'); }
+        if (rec) {
             tRow('Build the pile with the plant running', Qs > Qp ? Mt / (Qs - Qp) : 'Does not fill', Qs > Qp ? 'Stacking at ' + first(rate(Qs)) + ' while reclaiming ' + first(rate(Qp)) :
                 'The plant takes all of the ' + first(rate(Qs)) + ' stacked');
             tRow('Live capacity in plant feed', tLive, 'Reclaiming ' + first(tonnes(Ml)) + ' at ' + first(rate(Qp)) + ' with the stacker stopped', 'table-primary fw-semibold');
@@ -1089,7 +1116,7 @@
                 'The stacker supplies at least the ' + first(rate(Qp)) + ' reclaimed');
             tRow('Restore the live capacity', Ml / Qs, 'Stacking at ' + first(rate(Qs)) + ' with the feeders stopped');
         }
-        tRow('Total capacity in plant feed', Mt / Qp, nf > 0 ? 'Including the dead capacity, dozed to the feeders' : 'At ' + first(rate(Qp)));
+        tRow('Total capacity in plant feed', Mt / Qp, rec ? 'Including the dead capacity, dozed to the feeders' : nf > 0 ? 'Only if the whole pile is dozed or loaded out to the plant, at ' + first(rate(Qp)) : 'At ' + first(rate(Qp)));
         $('timeBody').innerHTML = tb.join('');
 
         /* ── Live capacity by the number of feeders ── */
@@ -1099,11 +1126,12 @@
             $('cmpHead').innerHTML = head(['Feeders', 'Live Capacity', 'Share of Capacity', 'Live Capacity in Plant Feed']);
             for (var k = minN; k <= maxN; k++) {
                 var lv, fk = k === nf ? fs : mkFeeders(g, k, spC, fa, fw);
+                if (k !== nf) { fk.forEach(function (f) { f.cov = cover(g, f); }); }
                 if (k === nf) { lv = Vl; }
-                else { lv = Math.min(liveVolume(g, fk, td, H, 160), Vt); }
-                var on = k === nf, outK = fk.filter(function (f) { return !(g.hRaw(f.x, f.y) > 1e-9); }).length;   /* centred, so the outer ones can run off the pile */
+                else { lv = Math.min(liveOf(g, fk.filter(function (f) { return f.cov > 0; }), td, H, 160), Vt); }
+                var on = k === nf, outK = fk.filter(function (f) { return !(f.cov > 0); }).length;   /* centred, so the outer ones can run off the pile */
                 cmpRows.push(rowN(String(k), [[tonnes(lv * rhoT), (on ? 'Entered' : '') + (outK ? (on ? '. ' : '') + (outK === k ? 'All' : outK) + ' outside the pile' : '')],
-                    [pct(lv / Vt * 100), ''], [hrs(lv * rhoT / Qp), '']], on ? 'table-primary fw-semibold' : '',
+                    [pct(lv / Vt * 100), ''], [lv > 1e-9 * Vt ? hrs(lv * rhoT / Qp) : 'None', '']], on ? 'table-primary fw-semibold' : '',
                     k > 1 ? first(dist(spC)) + ' apart, centred on the ridge' : 'At the middle of the ridge'));
             }
         } else {
@@ -1116,8 +1144,9 @@
         var warn = [];
         if (nf > 0) {
             if (delta <= alpha + 1e-9) { warn.push('The draw-down angle is not steeper than the ' + (isDozed ? 'side slope' : 'angle of repose') + '. Draw-down angles are typically 50 to 70 deg, so check the value.'); }
-            var outside = fs.filter(function (f) { return !(g.hRaw(f.x, f.y) > 1e-9); }).length;
+            var outside = nf - act.length;
             if (outside) { warn.push((outside === nf ? 'Every feeder lies' : outside + ' of the ' + nf + ' feeders lie') + ' outside the pile footprint. Reduce the spacing or the number of feeders.'); }
+            if (part) { warn.push((part === 1 ? 'One feeder opening is' : part + ' feeder openings are') + ' partly past the toe of the pile. The live capacity counts only what lies above and behind the part under the pile.'); }
             if (nf > 1 && sp < fa - 1e-9) { warn.push('The feeder openings overlap: the spacing is less than the opening length.'); }
             if ((shape === 'kidney' || shape === 'ring') && nf > 1 && (nf - 1) * sp >= 2 * Math.PI * si.Rc) { warn.push('The feeders wrap past a full turn of the ridge.'); }
         }
@@ -1126,7 +1155,7 @@
 
         $('barValue').textContent = first(tonnes(Mt)) + (nf > 0 ? ', ' + first(tonnes(Ml)) + ' live' : '');
 
-        last = { g: g, fs: fs, td: td, nf: nf, Mt: Mt, Ml: Ml, Md: Md, Vt: Vt, share: share, rhoT: rhoT, Qs: Qs, Qp: Qp, tFill: tFill, tLive: tLive, shape: shape, hText: hText };
+        last = { g: g, fs: fs, act: act, rec: rec, td: td, nf: nf, Mt: Mt, Ml: Ml, Md: Md, Vt: Vt, share: share, rhoT: rhoT, Qs: Qs, Qp: Qp, tFill: tFill, tLive: tLive, shape: shape, hText: hText };
         renderAll();
     }
 
@@ -1221,7 +1250,7 @@
             var nx = Math.ceil(wd / c), ny = Math.ceil(ht / c), cx = wd / nx, cy = ht / ny, G = [];
             for (var j = 0; j <= ny; j++) {
                 var rowv = [], y = bb[2] + j * cy;
-                for (var i = 0; i <= nx; i++) { var x = bb[0] + i * cx; rowv.push(Math.min(g.H, g.hRaw(x, y)) - craterAt(d.fs, d.td, x, y)); }
+                for (var i = 0; i <= nx; i++) { var x = bb[0] + i * cx; rowv.push(Math.min(g.H, g.hRaw(x, y)) - craterAt(d.act, d.td, x, y)); }
                 G.push(rowv);
             }
             var fill = [], line = [];
@@ -1304,7 +1333,7 @@
             });
         }
         /* overall size and scale */
-        var yd = H - bottom + 16, gx = g.bbox;                  /* the overall length, its value under the line */
+        var yd = H - bottom + 16, gx = g.ext;                   /* the overall length, its value under the line */
         var la2 = S(gx[0], 0)[0], lb2 = S(gx[1], 0)[0];
         el('line', { x1: la2, x2: lb2, y1: yd, y2: yd, stroke: '#495057', 'stroke-width': 1 }, svg);
         [la2, lb2].forEach(function (xx) { el('line', { x1: xx, x2: xx, y1: yd - 5, y2: yd + 5, stroke: '#495057', 'stroke-width': 1.25 }, svg); });
@@ -1329,7 +1358,7 @@
         var M = 600, us = [], hs = [], ds = [];
         for (var i = 0; i <= M; i++) {
             var u = u0 + (u1 - u0) * i / M, p = at(u), hh = g.h(p[0], p[1]);
-            us.push(u); hs.push(hh); ds.push(d.nf > 0 ? craterAt(d.fs, d.td, p[0], p[1]) : Infinity);
+            us.push(u); hs.push(hh); ds.push(d.nf > 0 ? craterAt(d.act, d.td, p[0], p[1]) : Infinity);
         }
         var Wpx = Math.max(280, box.clientWidth), pad = 12, top = 22, bottom = 54, ext = 0.04 * (u1 - u0);
         var X0 = u0 - ext, X1 = u1 + ext, Y0 = -0.06 * g.H - (d.nf > 0 ? 0.03 * (u1 - u0) : 0), Y1 = g.H * 1.04;
@@ -1415,8 +1444,8 @@
         var box = $('cycle');
         box.innerHTML = '';
         if (!last) { return; }
-        var d = last, T1 = d.tFill, T2 = d.nf > 0 ? d.tFill + d.tLive : d.tFill, Tm = T2 * 1.06;
-        note(box, 'Stacking at ' + first(rate(d.Qs)) + ' from empty' + (d.nf > 0 ? ', then reclaiming at ' + first(rate(d.Qp)) + ' until only the dead capacity is left' : ''));
+        var d = last, T1 = d.tFill, T2 = d.rec ? d.tFill + d.tLive : d.tFill, Tm = T2 * 1.06;
+        note(box, 'Stacking at ' + first(rate(d.Qs)) + ' from empty' + (d.rec ? ', then reclaiming at ' + first(rate(d.Qp)) + ' until only the dead capacity is left' : ''));
         var Wpx = Math.max(260, box.clientWidth), top = 26, ph = 200, bottom = 40, right = Wpx < 420 ? 60 : 80;
         var yMax = fromSI('tph', d.Mt), yStep = niceStep(yMax * 1.1 / 4), yTop = Math.ceil(yMax * 1.08 / yStep) * yStep, widest = 0;
         for (var t0 = 0; t0 * yStep <= yTop + 1e-9; t0++) { widest = Math.max(widest, num(t0 * yStep, yStep < 1 ? 1 : 0).length); }
@@ -1425,7 +1454,7 @@
         function X(h) { return left + h / (Math.ceil(Tm / xStep) * xStep) * pw; }
         function Y(t) { return top + ph - fromSI('tph', t) / yTop * ph; }
         var svg = el('svg', { width: Wpx, height: H, viewBox: '0 0 ' + Wpx + ' ' + H, role: 'img',
-            'aria-label': 'Pile contents over a cycle: full after ' + hrs(T1) + (d.nf > 0 ? ', live capacity reclaimed after a further ' + hrs(d.tLive) : '') }, box);
+            'aria-label': 'Pile contents over a cycle: full after ' + hrs(T1) + (d.rec ? ', live capacity reclaimed after a further ' + hrs(d.tLive) : '') }, box);
         for (var i = 0; i * yStep <= yTop + 1e-9; i++) {
             var yy = top + ph - i * yStep / yTop * ph;
             el('line', { x1: left, x2: left + pw, y1: yy, y2: yy, stroke: i === 0 ? '#adb5bd' : '#e9ecef', 'stroke-width': 1 }, svg);
@@ -1441,16 +1470,16 @@
         el('text', { x: left + pw / 2, y: top + ph + 33, 'text-anchor': 'middle' }, svg).textContent = 'Hours';
         var labels = [{ y: Y(d.Mt), text: 'Full', cls: 'calc-dark' }];
         el('line', { x1: left, x2: left + pw, y1: Y(d.Mt), y2: Y(d.Mt), stroke: '#6c757d', 'stroke-width': 1.25, 'stroke-dasharray': '5 4' }, svg);
-        if (d.nf > 0) {
+        if (d.rec) {
             el('line', { x1: left, x2: left + pw, y1: Y(d.Md), y2: Y(d.Md), stroke: '#6c757d', 'stroke-width': 1.25, 'stroke-dasharray': '5 4' }, svg);
             labels.push({ y: Y(d.Md), text: 'Dead', cls: '' });
             el('rect', { x: left, y: Y(d.Mt), width: pw, height: Math.max(0, Y(d.Md) - Y(d.Mt)), fill: LIVE, opacity: 0.35 }, svg);
         }
         var line = [[0, 0], [T1, d.Mt]];
-        if (d.nf > 0) { line.push([T2, d.Md]); }
+        if (d.rec) { line.push([T2, d.Md]); }
         el('polyline', { points: line.map(function (q) { return X(q[0]).toFixed(1) + ',' + Y(q[1]).toFixed(1); }).join(' '), fill: 'none', stroke: '#212529', 'stroke-width': 2.25, 'stroke-linejoin': 'round' }, svg);
         line.slice(1).forEach(function (q) { el('circle', { cx: X(q[0]), cy: Y(q[1]), r: 4, fill: '#212529', stroke: '#fff', 'stroke-width': 2 }, svg); });
-        if (d.nf > 0 && Y(d.Md) - Y(d.Mt) > 30) { labels.push({ y: (Y(d.Md) + Y(d.Mt)) / 2, text: 'Live', cls: 'calc-dark' }); }
+        if (d.rec && Y(d.Md) - Y(d.Mt) > 30) { labels.push({ y: (Y(d.Md) + Y(d.Mt)) / 2, text: 'Live', cls: 'calc-dark' }); }
         labels.sort(function (p, q) { return p.y - q.y; });
         for (var li = 1; li < labels.length; li++) { labels[li].y = Math.max(labels[li].y, labels[li - 1].y + 14); }
         labels.forEach(function (lb) { el('text', { x: left + pw + 6, y: lb.y + 4, 'class': lb.cls }, svg).textContent = lb.text; });
@@ -1460,10 +1489,10 @@
         var hit = el('rect', { x: left, y: top, width: pw, height: ph, fill: 'transparent' }, svg);
         function move(e) {
             var bx = box.getBoundingClientRect(), sb = svg.getBoundingClientRect(), xx2 = Math.max(left, Math.min(left + pw, e.clientX - sb.left)), h = (xx2 - left) / pw * xTop;
-            var m = h <= T1 ? d.Mt * h / T1 : d.nf > 0 && h <= T2 ? d.Mt - (h - T1) * d.Qp : d.nf > 0 ? d.Md : d.Mt;
+            var m = h <= T1 ? d.Mt * h / T1 : d.rec && h <= T2 ? d.Mt - (h - T1) * d.Qp : d.rec ? d.Md : d.Mt;
             cross.setAttribute('x1', xx2); cross.setAttribute('x2', xx2); cross.setAttribute('visibility', 'visible');
             dot.setAttribute('cx', xx2); dot.setAttribute('cy', Y(m)); dot.setAttribute('visibility', 'visible');
-            var phase = h <= T1 ? 'Stacking' : d.nf > 0 && h <= T2 ? 'Reclaiming' : d.nf > 0 ? 'Live capacity reclaimed' : 'Full';
+            var phase = h <= T1 ? 'Stacking' : d.rec && h <= T2 ? 'Reclaiming' : d.rec ? 'Live capacity reclaimed' : 'Full';
             showTip(hrs(h) + ': ' + phase + '\nIn the pile ' + first(tonnes(m)), box, e.clientX - bx.left, e.clientY - bx.top);
         }
         hit.addEventListener('mouseenter', move);
@@ -1496,6 +1525,9 @@
         compute();
     });
 
+    /* The values at full precision and the inputs the page sets itself, for the share link and the kept settings (handbook.js) */
+    form.calcModel = { si: si, toSI: toSI, compute: compute };
+
     /* The bottom result bar hides while the results are on screen */
     var bar = $('calcBar');
     if ('IntersectionObserver' in window) {
@@ -1519,7 +1551,7 @@
 })();
 </script>
 
-<script src="handbook.js?v=5f7654b74f5e30055a52228f21fbca3c"></script>
+<script src="handbook.js?v=023514546f20527cdfdda7f9ca17fa74"></script>
 
 </body>
 </html>

@@ -303,7 +303,8 @@
                 <li>A tightly wound roll holds the belt edge area, the length times the thickness, in the ring between the core and the outside of the roll. That gives the outer diameter of a circular roll.</li>
                 <li>A racetrack roll is wound around two cores. Its edge area is the same ring plus two straight runs as long as the core centre distance, so it is lower than the circular roll and longer on the deck.</li>
                 <li>The roll height is the outer diameter plus the packaging allowance. It is compared with the maximum roll height for the truck.</li>
-                <li>The core centre distance starts at the smallest value that keeps the racetrack roll within the maximum roll height, and never less than one core diameter.</li>
+                <li>The core centre distance starts at the smallest value that keeps the racetrack roll within the maximum roll height, and never less than one core diameter. The belt must make at least one full wrap around both cores.</li>
+                <li>The diameters take the belt as spread evenly over the last wrap. A part last wrap can stand up to one belt thickness higher on each side, shown as the diameter with the last wrap complete. Allow for it in the packaging allowance.</li>
                 <li>The roll mass is the belt length times its mass per metre, plus the core or spool.</li>
             </ul>
         </details>
@@ -415,6 +416,34 @@
                 </div>
             </div>
             <div class="eq-row">
+                <div class="eq-name">First full wrap around both cores</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><mi>C</mi><mo>+</mo><mi>π</mi><mo stretchy="false">(</mo><mi>d</mi><mo>+</mo><mi>G</mi><mo stretchy="false">)</mo></mrow></math></span></div>
+                    <p class="eq-note">Not more than <math display="inline"><mrow><mi>L</mi></mrow></math></p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Belt in the first full wrap</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>C</mi></mrow></math></th><td>Core centre distance</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>d</mi></mrow></math></th><td>Core outer diameter</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>G</mi></mrow></math></th><td>Belt thickness</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Belt length</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Outer diameter with the last wrap complete</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>D</mi><mrow><mtext>f</mtext></mrow></msub><mo>=</mo><mi>d</mi><mo>+</mo><mn>2</mn><mi>G</mi><msub><mi>N</mi><mrow><mtext>f</mtext></mrow></msub></mrow></math></span></div>
+                    <p class="eq-note"><math display="inline"><mrow><msub><mi>N</mi><mrow><mtext>f</mtext></mrow></msub></mrow></math> is <math display="inline"><mrow><mi>N</mi></mrow></math> rounded up to a whole number</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>D</mi><mrow><mtext>f</mtext></mrow></msub></mrow></math></th><td>Outer diameter with the last wrap complete</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>d</mi></mrow></math></th><td>Core outer diameter</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>G</mi></mrow></math></th><td>Belt thickness</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>N</mi><mrow><mtext>f</mtext></mrow></msub></mrow></math></th><td>Number of wraps with the last one complete</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>N</mi></mrow></math></th><td>Number of wraps</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
                 <div class="eq-name">Roll mass</div>
                 <div class="eq-body">
                     <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>M</mi><mo>=</mo><mi>L</mi><mi>w</mi><mo>+</mo><msub><mi>m</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></span></div>
@@ -448,7 +477,7 @@
 </main>
 
 <script src="chapters.js?v=038fb008bf58a14de3fced74e6ec7175"></script>
-<script src="handbook.js?v=5f7654b74f5e30055a52228f21fbca3c"></script>
+<script src="handbook.js?v=023514546f20527cdfdda7f9ca17fa74"></script>
 <script>
 /* Calculator 4 Belt Roll Size. Plain JavaScript; every value is held in SI units (m, kg, kg/m).
    A circular roll holds the belt in the annulus between the core and the outer diameter. A racetrack
@@ -493,9 +522,10 @@
     function upTo(x, dp) { var f = Math.pow(10, dp); return Math.ceil(x * f - 1e-6) / f; }
     function downTo(x, dp) { var f = Math.pow(10, dp); return Math.floor(x * f + 1e-6) / f; }
     function dimUp(m) { return pair(num(upTo(m, 2), 2) + ' m', num(upTo(m / 0.3048, 2), 2) + ' ft'); }       /* a minimum, so the shown value works */
+    function dimDown(m) { return pair(num(downTo(m, 2), 2) + ' m', num(downTo(m / 0.3048, 2), 2) + ' ft'); }
     function blenDown(m) { return pair(num(downTo(m, 0), 0) + ' m', num(downTo(m / 0.3048, 0), 0) + ' ft'); }  /* a maximum, likewise */
     function mass(kg) { return pair(num(kg / 1000, 2) + ' t', num(kg / 1000 * 1.1023113, 2) + ' st'); }
-    function count(n) { return num(n, 0); }
+    function count(n) { return num(n, 1); }
 
     /* ── Elements and stored values ── */
     var $ = function (id) { return document.getElementById(id); };
@@ -523,6 +553,8 @@
     function raceC(L, G, d, D) { return (L * G - Math.PI / 4 * (D * D - d * d)) / (D - d); }  /* core centre distance at outer diameter D */
     function lenOn(D, d, G, C) { return (Math.PI / 4 * (D * D - d * d) + C * (D - d)) / G; }   /* belt length on a roll of outer diameter D */
     function wraps(D, d, G) { return (D - d) / (2 * G); }
+    function oneWrap(C, d, G) { return 2 * C + Math.PI * (d + G); }                            /* belt in the first full wrap around both cores */
+    function fullD(D, d, G) { return d + 2 * G * Math.ceil(wraps(D, d, G) - 1e-9); }            /* outer diameter with the last wrap complete */
     function raceD(L, G, d, C) {                                                              /* racetrack outer diameter for core spacing C */
         return (-C + Math.sqrt(C * C + Math.PI * (Math.PI / 4 * d * d + C * d + L * G))) / (Math.PI / 2);
     }
@@ -570,18 +602,21 @@
         need('d', fin('d') && si.d > 0, 'core outer diameter');
         need('mcore', blank('mcore') || fin('mcore') && si.mcore >= 0, 'core or spool mass');
         need('pack', fin('pack') && si.pack >= 0, 'packaging allowance');
-        need('H', fin('H') && si.H > 0 && (!fin('d') || !fin('pack') || si.H - si.pack > si.d), 'maximum roll height (more than the core diameter plus the packaging allowance)');
+        need('H', fin('H') && si.H > 0 && (!fin('d') || !fin('pack') || !fin('G') || si.H - si.pack >= si.d + 2 * si.G - 1e-9), 'maximum roll height (at least the core with one full wrap and the packaging allowance' +
+            (fin('d') && fin('pack') && fin('G') ? ', ' + first(dimUp(si.d + 2 * si.G + si.pack)) : '') + ')');
+        if (!errs.length) { need('L', si.L >= oneWrap(si.d, si.d, si.G) - 1e-9, 'belt length (at least ' + first(dimUp(oneWrap(si.d, si.d, si.G))) + ' for one full wrap around two cores)'); }
         var geomOk = !errs.length;
 
         /* the core centre distance: the smallest spacing that keeps the racetrack roll within the maximum roll height,
            and at least one core diameter so the cores do not overlap, unless a value is typed in */
         var Cmin = geomOk ? raceC(si.L, si.G, si.d, si.H - si.pack) : NaN;
         if (cAuto) {
-            if (geomOk) { setSI('Cr', Math.ceil(Math.max(Cmin, si.d) * 100 - 1e-6) / 100); } else { si.Cr = NaN; $('Cr').value = ''; }   /* rounded up to 0.01 m, so the shown value works */
+            if (geomOk) { setSI('Cr', Math.min(Math.ceil(Math.max(Cmin, si.d) * 100 - 1e-6) / 100, (si.L - Math.PI * (si.d + si.G)) / 2)); } else { si.Cr = NaN; $('Cr').value = ''; }   /* rounded up to 0.01 m, so the shown value works */
             $('Cr-hint').textContent = 'Set to suit the maximum roll height. Type a value to override';
         } else {
             $('Cr-hint').textContent = 'Entered. Clear the field to set it to suit the maximum roll height';
             need('Cr', fin('Cr') && si.Cr >= 0 && (!fin('d') || si.Cr >= si.d - 1e-9), 'racetrack core centre distance (at least the core diameter, so the cores do not overlap)');
+            if (geomOk && fin('Cr')) { need('Cr', oneWrap(si.Cr, si.d, si.G) <= si.L + 1e-9, 'racetrack core centre distance (at most ' + first(dimDown((si.L - Math.PI * (si.d + si.G)) / 2)) + ', so the belt makes at least one full wrap)'); }
         }
         if (errs.length) {
             $('resultError').hidden = false;
@@ -622,10 +657,11 @@
         }
         r.push(row2('Roll height' + (p > 0 ? ', with packaging' : ''), heightCell(hc), heightCell(hr), 'fw-semibold'));
         r.push(row2('Outer diameter', dim(Dc), [dim(Dr), 'At the rounded ends']));
-        r.push(row2('Core centre distance', '–', [dim(Cr), cAuto ? (Cmin > d ? 'Set to suit the maximum roll height' : 'Cores one core diameter apart. The circular roll fits') : 'Entered'],
+        r.push(row2('Core centre distance', '–', [dim(Cr), cAuto ? (Cmin > d ? 'Set to suit the maximum roll height' : 'Cores one core diameter apart, the least so that they do not touch' + (circFitsH ? '. The circular roll fits' : '')) : 'Entered'],
             'table-primary fw-semibold'));
         r.push(row2('Roll length on the deck' + (p > 0 ? ', with packaging' : ''), dim(hc), dim(lr)));
         r.push(row2('Number of wraps', count(wraps(Dc, d, G)), count(wraps(Dr, d, G))));
+        r.push(row2('Outer diameter with the last wrap complete', dim(fullD(Dc, d, G)), [dim(fullD(Dr, d, G)), 'The most that a part last wrap can reach']));
         r.push(row2('Roll mass', [mass(M), mc > 0 ? 'Including the core' : ''], mass(M)));
         $('rollBody').innerHTML = r.join('');
 
@@ -633,9 +669,9 @@
         var tr = [];
         tr.push(row('Longest belt in a circular roll', blenDown(LcMax), '', 'Within the maximum roll height'));
         if (!cAuto) {
-            var Cfit = Math.max(Cmin, d);
+            var Cfit = Math.max(Cmin, d), Cup = sys === 'met' ? upTo(Cfit, 2) : upTo(Cfit / 0.3048, 2) * 0.3048;      /* the spacing as shown, and the roll it gives */
             tr.push(row('Smallest racetrack core centre distance for the maximum roll height', Cmin > 0 ? dimUp(Cfit) : 'Not needed', '',
-                Cmin > 0 ? 'Roll ' + first(dimUp(Cfit + H)) + ' long' : 'The circular roll fits within the maximum roll height'));
+                Cmin > 0 ? 'Roll ' + first(dim(raceD(L, G, d, Cup) + p)) + ' high and ' + first(dim(Cup + raceD(L, G, d, Cup) + p)) + ' long' : 'The circular roll fits within the maximum roll height'));
         }
         $('truckBody').innerHTML = tr.join('');
 
@@ -788,6 +824,10 @@
         document.querySelectorAll('[data-unit]').forEach(function (s) { s.textContent = UNIT[s.getAttribute('data-unit')][sys]; });
         compute();
     });
+
+    /* The values at full precision and the inputs the page sets itself, for the share link and the kept settings (handbook.js) */
+    form.calcModel = { si: si, toSI: toSI, compute: compute,
+        auto: function (a) { if (a) { cAuto = a.Cr; } return { Cr: cAuto }; } };
 
     /* The bottom result bar hides while the results are on screen */
     var bar = $('calcBar');

@@ -245,8 +245,15 @@
                     <span class="input-group-text" data-unit="m">m</span>
                 </div>
             </div>
+            <div class="calc-row" data-show="bsu">
+                <label for="cpos">Centre distance is measured with the storage<span class="calc-hint">The belt in storage stretches with the rest of the belt</span></label>
+                <select class="form-select" id="cpos">
+                    <option value="full" selected>Full (shortest conveyor)</option>
+                    <option value="empty">Empty (longest conveyor)</option>
+                </select>
+            </div>
             <div class="calc-row">
-                <label for="Lbelt">Belt circuit length (optional)<span class="calc-hint">Leave blank for twice the centre distance. Enter the installed length to include pulley wraps, take-up loops and belt held in storage.</span></label>
+                <label for="Lbelt">Belt circuit length (optional)<span class="calc-hint" id="Lbelt-hint"></span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="Lbelt" data-kind="m" min="0" step="any" value="">
                     <span class="input-group-text" data-unit="m">m</span>
@@ -470,7 +477,7 @@
         <details>
             <summary><h2>4. How It Works</h2></summary>
             <ul>
-                <li>The belt circuit is twice the centre distance unless its length is entered. Elastic elongation is the circuit length times the elastic elongation at rated working tension times the tension ratio. Permanent elongation is the circuit length times the permanent elongation.</li>
+                <li>The belt circuit is twice the centre distance unless its length is entered. With a belt storage unit and the centre distance taken with the storage full, the stored belt is added and stretches with the rest. Elastic elongation is the circuit length times the elastic elongation at rated working tension times the tension ratio. Permanent elongation is the circuit length times the permanent elongation.</li>
                 <li>Each splice consumes its splice length. A stepped fabric splice is one step per ply less one, plus the bias. A steel cord splice is the tabled splice length plus the bias. A replacement splice counts as two.</li>
                 <li>A belt storage unit also stores the belt for the face advance, twice the advance per maintenance window times the number of windows.</li>
                 <li>The carriage moves one metre for every <math display="inline"><mrow><mi>N</mi></mrow></math> metres of belt, with two strands on a single-pulley loop and the entered number on a multilayer loop. Each belt length is divided by <math display="inline"><mrow><mi>N</mi></mrow></math> to give carriage travel.</li>
@@ -497,11 +504,12 @@
             <div class="eq-row">
                 <div class="eq-name">Belt circuit length</div>
                 <div class="eq-body">
-                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>L</mi><mo>=</mo><mn>2</mn><mi>C</mi></mrow></math></span></div>
-                    <p class="eq-note">Unless the circuit length is entered</p>
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>L</mi><mo>=</mo><mn>2</mn><mi>C</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>L</mi><mo>=</mo><mn>2</mn><mi>C</mi><mo>+</mo><mi>S</mi></mrow></math></span></div>
+                    <p class="eq-note">The second for a belt storage unit with the centre distance taken with the storage full. Unless the circuit length is entered</p>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Belt circuit length</td><td>m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>C</mi></mrow></math></th><td>Conveyor centre distance</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>S</mi></mrow></math></th><td>Stored belt length</td><td>m</td></tr>
                     </tbody></table>
                 </div>
             </div>
@@ -672,7 +680,7 @@
 </main>
 
 <script src="chapters.js?v=038fb008bf58a14de3fced74e6ec7175"></script>
-<script src="handbook.js?v=5f7654b74f5e30055a52228f21fbca3c"></script>
+<script src="handbook.js?v=023514546f20527cdfdda7f9ca17fa74"></script>
 <script>
 /* Calculator 1 Take-Up Travel and Belt Storage. Plain JavaScript; every value is held in SI units. */
 (function () {
@@ -759,6 +767,11 @@
     }
     function len(vm) {
         var m = num(vm, 2) + ' m', f = num(vm / FT, 1) + ' ft';
+        return sys === 'met' ? m + ' [' + f + ']' : f + ' [' + m + ']';
+    }
+    function lenUp(vm) {                                          /* a minimum, rounded up so the shown value works */
+        function up(x, dp) { var k = Math.pow(10, dp); return num(Math.ceil(x * k - 1e-6) / k, dp); }
+        var m = up(vm, 2) + ' m', f = up(vm / FT, 1) + ' ft';
         return sys === 'met' ? m + ' [' + f + ']' : f + ' [' + m + ']';
     }
     function mmLen(vm) {
@@ -922,7 +935,6 @@
             need('tresp', blank('tresp') || fin('tresp') && si.tresp >= 0, 'response time');
         }
         need('C', fin('C') && si.C > 0, 'conveyor centre distance');
-        need('Lbelt', blank('Lbelt') || fin('Lbelt') && fin('C') && si.Lbelt >= 2 * si.C * (1 - 1e-9), 'belt circuit length (at least twice the centre distance)');
         need('tuperm', blank('tuperm') || fin('tuperm') && si.tuperm >= 0, 'permanent elongation travel override');
         need('eperm', fin('eperm') && si.eperm >= 0 && si.eperm <= 10, 'permanent elongation (0% to 10%)');
         need('eelas', fin('eelas') && si.eelas >= 0 && si.eelas <= 10, 'elastic elongation (0% to 10%)');
@@ -945,6 +957,11 @@
             need('nw', isInt('nw') && si.nw >= 0, 'maintenance windows (a whole number)');
         }
         if (bsu && smode === 'enter') { need('BSCd', fin('BSCd') && si.BSCd >= 0, 'stored belt length'); }
+        /* the belt held in storage, and whether the centre distance leaves it out of the circuit */
+        var BSC = bsu ? (smode === 'advance' ? 2 * si.Radv * si.nw : si.BSCd) : 0;
+        var held = bsu && $('cpos').value === 'full';
+        $('Lbelt-hint').textContent = 'Leave blank for twice the centre distance' + (held ? ' plus the stored belt' : '') + '. Enter the installed length to include pulley wraps' + (bsu ? ', take-up loops and belt held in storage' : ' and take-up loops');
+        need('Lbelt', blank('Lbelt') || fin('Lbelt') && fin('C') && si.Lbelt >= (2 * si.C + (held && isFinite(BSC) ? BSC : 0)) * (1 - 1e-9), 'belt circuit length (at least twice the centre distance' + (held ? ' plus the stored belt' : '') + ')');
         need('dret', fin('dret') && si.dret >= 0, 'fixed side end safety buffer');
         need('dext', fin('dext') && si.dext >= 0, 'moving side end safety buffer');
         need('tudyn', blank('tudyn') || fin('tudyn') && si.tudyn >= 0, 'dynamic allowance');
@@ -965,7 +982,7 @@
         /* calculation, all in SI */
         var N = bsu ? si.strands : 2;
         var C = si.C;
-        var Lover = fin('Lbelt'), L = Lover ? si.Lbelt : 2 * C;
+        var Lover = fin('Lbelt'), L = Lover ? si.Lbelt : 2 * C + (held ? BSC : 0);
         var dLel = si.eelas / 100 * si.rT * L;
         var dLpm = si.eperm / 100 * L;
         var kb = parseFloat($('bias').value);
@@ -982,7 +999,6 @@
         }
         var nEq = si.nnew + 2 * si.nrep;
         var dLsp = nEq * Lsp;
-        var BSC = bsu ? (smode === 'advance' ? 2 * si.Radv * si.nw : si.BSCd) : 0;
         var dyn = fin('tudyn') ? si.tudyn : 0;
 
         var tuPmCalc = dLpm / N, permOver = fin('tuperm');
@@ -1021,7 +1037,7 @@
 
         /* other results and checks */
         var o = [], warn = [];
-        o.push(row('Belt circuit length', len(L), '', Lover ? 'Entered' : '2 × centre distance'));
+        o.push(row('Belt circuit length', len(L), '', (Lover ? 'Entered' : '2 × centre distance' + (held ? ' plus the stored belt' : '')) + '. All of it takes the elastic and permanent elongation'));
         o.push(row('Belt strands at the carriage', String(N)));
         o.push(row('Belt length consumed per splice', len(Lsp), '', spliceText));
         o.push(row('Belt consumed by planned splicing', len(dLsp), '', num(nEq, 0) + ' splice lengths'));
@@ -1031,7 +1047,9 @@
                 o.push(row('Belt to cut out by resplicing', len((tuPmCalc - tuPm) * N), '', 'Permanent elongation not taken up by the take-up'));
             }
         }
-        o.push(row('Belt elongation absorbed by the take-up', len(dLel + tuPm * N)));
+        o.push(row('Belt elongation predicted', len(dLel + dLpm)));
+        o.push(row('Belt elongation absorbed by the take-up', len(dLel + Math.min(tuPm, tuPmCalc) * N)));
+        if (tuPm > tuPmCalc + 1e-9) { o.push(row('Unused travel in the override', len(tuPm - tuPmCalc), '', 'Above the travel for the predicted permanent elongation')); }
         if (bsu) { o.push(row('Stored belt length', len(BSC))); }
         if (type === 'gravity') {
             var cw = si.cwratio * TUdes;
@@ -1043,9 +1061,11 @@
         if (winch) {
             var tAvail = si.dext / si.vcar;
             o.push(row('Response time given by the moving side end buffer', num(tAvail, 1) + ' s'));
-            if (fin('tresp') && tAvail < si.tresp) {
-                warn.push('The moving side end buffer gives ' + num(tAvail, 1) + ' s of response time, less than the ' + num(si.tresp, 1) +
-                    ' s control and brake response time. Increase the buffer to at least ' + len(si.vcar * si.tresp) + '.');
+            if (fin('tresp') && tAvail < si.tresp * (1 - 1e-9)) {
+                var dps = 1;
+                while (dps < 4 && num(tAvail, dps) === num(si.tresp, dps)) { dps++; }      /* enough decimals to tell the two apart */
+                warn.push('The moving side end buffer gives ' + num(tAvail, dps) + ' s of response time, less than the ' + num(si.tresp, dps) +
+                    ' s control and brake response time. Increase the buffer to at least ' + lenUp(si.vcar * si.tresp) + '.');
             }
         }
         $('otherBody').innerHTML = o.join('');
@@ -1143,7 +1163,7 @@
         if ($('smethod').value === 'fastener') { setSI('Ldirect', 0.2); }
         compute();
     });
-    ['grade', 'bias', 'smode'].forEach(function (id) { $(id).addEventListener('change', compute); });
+    ['grade', 'bias', 'smode', 'cpos'].forEach(function (id) { $(id).addEventListener('change', compute); });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
 
     function setUnits(next) {
@@ -1154,6 +1174,10 @@
         compute();
     }
     $('units').addEventListener('change', function () { setUnits(this.value); });
+
+    /* The values at full precision and the inputs the page sets itself, for the share link and the kept settings (handbook.js) */
+    form.calcModel = { si: si, toSI: toSI, compute: compute,
+        auto: function (a) { if (a) { contEdited = !(a.cpct && a.cadd); } return { cpct: !contEdited, cadd: !contEdited }; } };
 
     /* The bottom result bar hides while the results are on screen */
     var bar = $('calcBar');

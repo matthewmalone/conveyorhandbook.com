@@ -558,7 +558,7 @@
 </main>
 
 <script src="chapters.js?v=038fb008bf58a14de3fced74e6ec7175"></script>
-<script src="handbook.js?v=5f7654b74f5e30055a52228f21fbca3c"></script>
+<script src="handbook.js?v=023514546f20527cdfdda7f9ca17fa74"></script>
 <script>
 /* Calculator 3 Belt Capacity. Plain JavaScript; every value is held in SI units (m, m/s, kg/m3, t/h, deg).
    The load cross-section is a polygon on the idler profile within the loaded width, topped by a
@@ -744,9 +744,18 @@
     function qv(m3h) { return pair(num(m3h, 0) + ' m3/h', num(m3h * 35.314667, 0) + ' ft3/h'); }
     function qm(th) { return pair(num(th, 0) + ' t/h', num(th * 1.1023113, 0) + ' stph'); }
     function speed(v) { return isFinite(v) ? pair(num(v, 2) + ' m/s', num(v * 196.8504, 0) + ' fpm') : 'Not possible'; }
+    function speedUp(v) {                                          /* a minimum speed, rounded up so the shown value works */
+        function up(x, dp) { var t = Math.pow(10, dp); return num(Math.ceil(x * t - 1e-6) / t, dp); }
+        return isFinite(v) ? pair(up(v, 2) + ' m/s', up(v * 196.8504, 0) + ' fpm') : 'Not possible';
+    }
     function dens(r) { return pair(num(r, 0) + ' kg/m3', num(r * 0.06242796, 1) + ' lb/ft3'); }
-    function pct(p) { return isFinite(p) ? num(p, 0) + '%' : 'No capacity'; }
-    function loadCell(p) { return p > 100 ? '<span class="text-danger fw-semibold">' + pct(p) + '</span>' : pct(p); }
+    function pct(p) {                                              /* a value just off 100% keeps enough decimals to show it */
+        if (!isFinite(p)) { return 'No capacity'; }
+        var dp = 0;
+        while (dp < 3 && Math.abs(p - 100) > 1e-7 && Number(p.toFixed(dp)) === 100) { dp++; }
+        return p > 100 && Number(p.toFixed(dp)) === 100 ? 'Above 100%' : num(p, dp) + '%';
+    }
+    function loadCell(p) { return p > 100 + 1e-7 ? '<span class="text-danger fw-semibold">' + pct(p) + '</span>' : pct(p); }
     function deg(a) { return num(a, a % 1 ? 1 : 0) + ' deg'; }
     function range(r, f) { return r[0] === r[1] ? f(r[0]) : f(r[0]) + ' to ' + f(r[1]); }
 
@@ -1068,7 +1077,7 @@
             t.push(cap('Load width at the surface', rq ? mm(rq.w) : over, rqH ? mm(rqH.w) : over));
             t.push(cap('Load depth at the belt centre', rq ? depth(rq, f) : over, rqH ? depth(rqH, 1) : over));
             t.push(cap('Edge clearance at this load', rq ? mm(rq.c) : over, rqH ? mm(rqH.c) : over));
-            t.push(cap('Belt speed to carry it at the nominal load', speed(vReq), speed(q / (3.6 * s.A * rho))));
+            t.push(cap('Belt speed to carry it at the nominal load', speedUp(vReq), speedUp(q / (3.6 * s.A * rho))));
         }
         t.push(group('Flooded Load'));
         t.push(cap('Mass capacity', [qm(Qmf), 'Load spread to the belt edges, with no edge clearance'], qm(QmfH)));
@@ -1098,7 +1107,7 @@
         function arrRow(label, lr, sc, cls) {
             var kc = inclineK(sc, delta, beta), qmc = 3600 * sc.A * v * kc * rho / 1000, ld = q / qmc * 100;
             return cells([label, first(mm(lr)), first(area(sc.A * kc)), qm(qmc),
-                isFinite(q) ? loadCell(ld) : '', isFinite(q) ? speed(q / (3.6 * sc.A * kc * rho)) : ''], cls, true);
+                isFinite(q) ? loadCell(ld) : '', isFinite(q) ? speedUp(q / (3.6 * sc.A * kc * rho)) : ''], cls, true);
         }
         COMPARE.forEach(function (cf) {         /* standard roll lengths with the entered roll gap */
             var ci = cf.length > 2 ? cf[2] : cf[1] / 2;
@@ -1132,8 +1141,8 @@
         if (!(Qm > 0)) {
             warn.push('The belt carries no load. ' + (arr === 'flat' ? 'A flat belt carries only the surcharge, which needs a surcharge angle above 0 and above the incline.' :
                 'The loaded width is too narrow to reach the troughed rolls, and the surcharge needs a surcharge angle above 0 and above the incline.'));
-        } else if (isFinite(q) && load > 100) {
-            warn.push('The belt does not carry the required throughput. It needs a belt speed of ' + speed(vReq) + ', a deeper trough or a wider belt.');
+        } else if (isFinite(q) && load > 100 + 1e-7) {
+            warn.push('The belt does not carry the required throughput. It needs a belt speed of at least ' + speedUp(vReq) + ', a deeper trough or a wider belt.');
         }
         if (delta >= beta && beta > 0) {
             warn.push('The incline is at or above the surcharge angle, so the surcharge is lost and the load can slide back.');
@@ -1155,7 +1164,7 @@
         $('warnList').innerHTML = warn.map(function (w) { return '<li>' + w + '</li>'; }).join('');
         $('warnBox').hidden = !warn.length;
 
-        last = { s: s, sf: sf, f: f, delta: delta, beta: beta, q: q, rq: rq };
+        last = { s: s, sf: sf, f: f, k: k, kf: kf, delta: delta, beta: beta, q: q, rq: rq };
         renderDrawing();
     }
 
@@ -1244,16 +1253,16 @@
         var ye = yAt(topR, s.xe), load = [[-s.xe, ye]];
         topR.forEach(function (q) { if (Math.abs(q[0]) < s.xe - 1e-9) { load.push(q); } });
         load.push([s.xe, ye]);
-        var surf = [], surfIncline = [];
+        var surf = [], surfLevel = [], onInc = last.delta > 0 && f < 1;
         for (var i = 0; i <= 40; i++) {
             var x = s.xe - 2 * s.xe * i / 40, z = 1 - (x / s.xe) * (x / s.xe);
-            surf.push([x, ye + s.h * z]);
-            surfIncline.push([x, ye + s.h * f * z]);
+            surf.push([x, ye + s.h * f * z]);                     /* as it sits on the conveyor */
+            surfLevel.push([x, ye + s.h * z]);                    /* the same load on the horizontal */
         }
-        var base = yAt(topR, 0), yPeak = ye + s.h, sf = last.sf, flood = [];
+        var base = yAt(topR, 0), yPeak = ye + s.h * f, sf = last.sf, flood = [];
         for (var j = 0; j <= 40; j++) {
             var xf = sf.xe - 2 * sf.xe * j / 40;
-            flood.push([xf, sf.ye + sf.h * (1 - (xf / sf.xe) * (xf / sf.xe))]);
+            flood.push([xf, sf.ye + sf.h * f * (1 - (xf / sf.xe) * (xf / sf.xe))]);
         }
         /* the load that carries the required throughput, as it sits on the conveyor (on the incline where there is one) */
         var rq = last.rq, req = [], yr = 0, hr = 0;
@@ -1264,10 +1273,10 @@
                 req.push([xr, yr + hr * (1 - (xr / rq.xe) * (xr / rq.xe))]);
             }
         }
-        var yTop = Math.max(yPeak, sf.ye + sf.h);
+        var yTop = Math.max(ye + s.h, sf.ye + sf.h * f);
 
         /* fit to the width, and keep the drawing to a sensible height; equal scale both ways */
-        var all = belt.concat(load, surf, flood, req);
+        var all = belt.concat(load, surfLevel, flood, req);
         rolls.forEach(function (r) { all = all.concat(r.pts); });
         var xmax = 0, ymin = 0, ymax = yTop;
         all.forEach(function (q) { xmax = Math.max(xmax, Math.abs(q[0])); ymin = Math.min(ymin, q[1]); ymax = Math.max(ymax, q[1]); });
@@ -1278,7 +1287,7 @@
         var Y = function (yy) { return padTop + (ymax - yy) * k; };
         var pts = function (list) { return list.map(function (q) { return X(q[0]).toFixed(1) + ',' + Y(q[1]).toFixed(1); }).join(' '); };
         var svg = el('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img',
-            'aria-label': 'Cross-section of a ' + first(mm(s.B)) + ' belt on ' + arrLabel(s.arr, s.lam, s.lamIn) + ' idlers, load cross-section ' + first(area(s.A)) }, box);
+            'aria-label': 'Cross-section of a ' + first(mm(s.B)) + ' belt on ' + arrLabel(s.arr, s.lam, s.lamIn) + ' idlers, load cross-section ' + first(area(s.A * last.k)) + ' and depth ' + first(mm(s.ye + s.h * f - s.base)) + (last.delta > 0 ? ' on the ' + deg(last.delta) + ' incline' : '') }, box);
         function hover(node, text) {
             function at(e) { var r = box.getBoundingClientRect(); showTip(text, box, e.clientX - r.left, e.clientY - r.top); }
             node.addEventListener('mouseenter', at);
@@ -1292,12 +1301,12 @@
         hover(el('polygon', { points: pts(belt), fill: '#343a40', stroke: '#343a40', 'stroke-width': s.t * k < 2 ? 2 : 0.5, 'stroke-linejoin': 'round' }, svg),
             'Belt ' + first(mm(s.B)) + ' wide, ' + first(mm(s.t)) + ' thick, edge clearance ' + first(mm(s.c)));
         hover(el('polygon', { points: pts(load.concat(surf)), fill: '#a3a9b0', stroke: '#5c636a', 'stroke-width': 1, 'stroke-linejoin': 'round' }, svg),
-            'Nominal load, cross-section ' + first(area(s.A)) + (last.delta > 0 ? ' on the horizontal' : ''));
+            'Nominal load' + (last.delta > 0 ? ' on the ' + deg(last.delta) + ' incline' : '') + ', cross-section ' + first(area(s.A * last.k)));
 
         /* flooded load surface, spread to the belt edges */
         hover(el('polyline', { points: pts(flood), fill: 'none', stroke: '#495057', 'stroke-width': 1.25, 'stroke-dasharray': '1 3', 'stroke-linecap': 'round' }, svg),
-            'Flooded load surface, ' + first(area(sf.A)) + ' cross-section');
-        var fx = sf.xe * 0.72, fl = el('text', { x: X(fx) + 4, y: Y(sf.ye + sf.h * (1 - 0.72 * 0.72)) - 5 }, svg);
+            'Flooded load surface' + (last.delta > 0 ? ' on the ' + deg(last.delta) + ' incline' : '') + ', cross-section ' + first(area(sf.A * last.kf)));
+        var fx = sf.xe * 0.72, fl = el('text', { x: X(fx) + 4, y: Y(sf.ye + sf.h * f * (1 - 0.72 * 0.72)) - 5 }, svg);
         fl.textContent = 'Flooded';
 
         /* required throughput load surface */
@@ -1309,19 +1318,18 @@
             rl.textContent = 'Required';
         }
 
-        /* load surface on the incline */
-        if (last.delta > 0 && f < 1) {
-            hover(el('polyline', { points: pts(surfIncline), fill: 'none', stroke: '#212529', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg),
-                'Load surface on the ' + deg(last.delta) + ' incline');
-            var it = el('text', { x: X(0) + 8, y: Y(ye + s.h * f) + 15, 'class': 'calc-on-fill' }, svg);
-            it.textContent = 'On incline';
+        /* load surface on the horizontal, for reference */
+        if (onInc) {
+            hover(el('polyline', { points: pts(surfLevel), fill: 'none', stroke: '#212529', 'stroke-width': 1.25, 'stroke-dasharray': '5 4' }, svg),
+                'The same load on the horizontal, cross-section ' + first(area(s.A)) + ', depth ' + first(mm(s.ye + s.h - s.base)));
+            if (!narrow) { el('text', { x: X(0) + 8, y: Y(ye + s.h) - 5, 'class': 'calc-on-fill' }, svg).textContent = 'On the horizontal'; }
         }
 
         /* load depth at the centre (labelled with the calculated depth) */
         el('line', { x1: X(0), x2: X(0), y1: Y(base), y2: Y(yPeak), stroke: '#212529', 'stroke-width': 1 }, svg);
         [base, yPeak].forEach(function (yy) { el('line', { x1: X(0) - 5, x2: X(0) + 5, y1: Y(yy), y2: Y(yy), stroke: '#212529', 'stroke-width': 1 }, svg); });
-        var dl = el('text', { x: X(0) - 8, y: Y(base + (yPeak - base) * 0.45) + 4, 'text-anchor': 'end', 'class': 'calc-on-fill' }, svg);
-        dl.textContent = 'Depth ' + first(mm(s.ye + s.h - s.base));
+        var dl = el('text', { x: X(0) - 8, y: Y(base + (yPeak - base) * (narrow ? 0.25 : 0.45)) + 4, 'text-anchor': 'end', 'class': 'calc-on-fill' }, svg);
+        dl.textContent = 'Depth ' + first(mm(s.ye + s.h * f - s.base)) + (onInc && !narrow ? ' on the incline' : '');
 
         /* load width at the surface */
         var yw = Y(yTop) - 12;
@@ -1337,6 +1345,7 @@
         el('line', { x1: x0, x2: x0 + len * k, y1: yb, y2: yb, stroke: '#212529', 'stroke-width': 2 }, svg);
         [0, len / 2, len].forEach(function (q) { el('line', { x1: x0 + q * k, x2: x0 + q * k, y1: yb - 5, y2: yb + 1, stroke: '#212529', 'stroke-width': 1 }, svg); });
         el('text', { x: x0 + len * k + 8, y: yb + 4 }, svg).textContent = first(mm(len));
+        if (onInc && narrow) { el('text', { x: W - 4, y: yb + 4, 'text-anchor': 'end' }, svg).textContent = 'On the ' + deg(last.delta) + ' incline'; }
         var info = 'Surcharge ' + deg(last.beta) + (s.arr === 'flat' ? '' : ' · Trough ' + angles(s.arr, s.lam, s.lamIn)) +
             ' · Edge clearance ' + first(mm(s.c));
         el('text', { x: narrow ? x0 : W - 4, y: narrow ? yb + 24 : yb + 4, 'text-anchor': narrow ? 'start' : 'end' }, svg).textContent = info;
@@ -1365,6 +1374,9 @@
         document.querySelectorAll('[data-unit]').forEach(function (s) { s.textContent = UNIT[s.getAttribute('data-unit')][sys]; });
         compute();
     });
+
+    /* The values at full precision and the inputs the page sets itself, for the share link and the kept settings (handbook.js) */
+    form.calcModel = { si: si, toSI: toSI, compute: compute };
 
     /* The bottom result bar hides while the results are on screen */
     var bar = $('calcBar');
