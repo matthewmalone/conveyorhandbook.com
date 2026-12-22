@@ -351,6 +351,9 @@ section[id] { scroll-margin-top: 1rem; }
 .eq-maths { display: flex; flex-wrap: wrap; align-items: center; column-gap: 2.5rem; row-gap: 0.6rem; font-size: 1.1rem; overflow-x: auto; overflow-y: hidden; padding: 0.15rem 0; }
 .eq-maths span { white-space: nowrap; }
 .eq-note { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--bs-secondary-color); }
+.eq-tab { width: auto; margin: 0.6rem 0 0; font-size: 0.875rem; }
+.eq-tab th { font-weight: 500; }
+.eq-tab th, .eq-tab td { padding: 0.15rem 1.25rem 0.15rem 0.5rem; }
 .eq-sym { margin-top: 0.6rem; font-size: 0.875rem; color: var(--bs-secondary-color); border-left: 2px solid var(--bs-border-color); }
 .eq-sym th { padding: 0.2rem 0.75rem 0.2rem 0.9rem; font-weight: 400; color: var(--bs-body-color); white-space: nowrap; vertical-align: top; }
 .eq-sym td { padding: 0.2rem 1.25rem 0.2rem 0; vertical-align: top; }
