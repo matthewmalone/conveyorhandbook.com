@@ -165,6 +165,9 @@
         <a href="#calculator-9-belt-rating-converter">1. Calculator 9. Belt Rating Converter</a>
         <a href="#inputs">2. Inputs</a>
         <a href="#results">3. Results</a>
+        <a href="#how-it-works">4. How It Works</a>
+        <a href="#data-sources">5. Data Sources</a>
+        <a href="#equations-used">6. Equations Used</a>
     </div>
 </nav>
 
@@ -429,6 +432,187 @@
         </div>
     </section>
 
+    <!-- calc-notes:start -->
+    <div class="calc-notes">
+    <section id="how-it-works" class="calc-acc">
+        <details>
+            <summary><h2>4. How It Works</h2></summary>
+            <ul>
+                <li>Every rating is turned into the breaking strength per unit width in kN/m, which equals N/mm. Imperial ratings are in pounds per inch of width (PIW) and older metric ratings in kgf/cm.</li>
+                <li>The working tension is the breaking strength over the safety factor, by convention 10:1 for fabric and solid woven belts and 6.7:1 for steel cord. A North American PIW rating is a working tension, so it is multiplied by the safety factor.</li>
+                <li>The allowable working tension is the working tension reduced for mechanical fasteners and for severe or extreme operating conditions. The allowable peak tension on starting or braking is a set percentage above it.</li>
+                <li>A belt tension and width give the breaking strength needed, and the next standard class above it. Equivalent classes in the other carcass types carry the same working tension at their own safety factors.</li>
+                <li>Minimum pulley diameters come from the table row for the class, in the band for the tension ratio, which is the maximum belt tension over the rated working tension.</li>
+                <li>The top cover for the duty comes from the abrasiveness, the lump size and the cycle time, which is twice the conveyor centres over the belt speed. Belt thickness and mass are the carcass plus the covers at the cover mass factor of the compound.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="data-sources" class="calc-acc">
+        <details>
+            <summary><h2>5. Data Sources</h2></summary>
+            <ul>
+                <li>Unit conversions are exact: 1 kN/m = 1 N/mm = 5.710147 PIW = 1.019716 kgf/cm.</li>
+                <li>Safety factors, splice and operating condition factors and peak tension allowances follow belt selection convention. Standard widths are from ISO 251 and the pulley diameter types and tension ratio bands from ISO 3684.</li>
+                <li>Steel cord constructions, cord diameters, pitches and minimum covers are to AS 1333, with indicative values above ST 6300. The steel cord carcass is the cord layer, the standard base belt less its minimum covers.</li>
+                <li>Fabric and solid woven carcass thickness and mass, pulley diameters, troughability and the top cover table are typical published values that vary between makers. Cover abrasion limits are to ISO 4649 test values in the grade standards. Confirm the construction with the belt supplier.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="equations-used" class="calc-acc">
+        <details>
+            <summary><h2>6. Equations Used</h2></summary>
+            <p>Each result on this page, the equation that gives it and every symbol in it with its unit. Strengths and tensions per unit width are in kN/m, tensions in kN, widths and lengths in m, cover and carcass thickness in mm and mass in kg/m2. Imperial values are turned into these units first.</p>
+            <h3 class="eq-group">Rating</h3>
+            <div class="eq-row">
+                <div class="eq-name">Breaking strength from another rating</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>K</mi><mo>=</mo><mfrac><mrow><msub><mi>K</mi><mrow><mtext>PIW</mtext></mrow></msub></mrow><mrow><mn>5.710147</mn></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>K</mi><mo>=</mo><mfrac><mrow><msub><mi>K</mi><mrow><mtext>kgf</mtext></mrow></msub></mrow><mrow><mn>1.019716</mn></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>K</mi><mo>=</mo><mi>S</mi><mi>W</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>K</mi><mo>=</mo><mfrac><mrow><mi>S</mi><msub><mi>W</mi><mrow><mtext>PIW</mtext></mrow></msub></mrow><mrow><mn>5.710147</mn></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>K</mi><mo>=</mo><mfrac><mrow><mi>S</mi><mi>n</mi><msub><mi>W</mi><mrow><mtext>ply</mtext></mrow></msub></mrow><mrow><mn>5.710147</mn></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>K</mi></mrow></math></th><td>Breaking strength per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>K</mi><mrow><mtext>PIW</mtext></mrow></msub></mrow></math></th><td>Breaking strength in pounds per inch of width</td><td>PIW</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>K</mi><mrow><mtext>kgf</mtext></mrow></msub></mrow></math></th><td>Breaking strength in kgf/cm</td><td>kgf/cm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>S</mi></mrow></math></th><td>Safety factor</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>W</mi></mrow></math></th><td>Working tension per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>W</mi><mrow><mtext>PIW</mtext></mrow></msub></mrow></math></th><td>Working tension in pounds per inch of width</td><td>PIW</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>Number of plies</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>W</mi><mrow><mtext>ply</mtext></mrow></msub></mrow></math></th><td>Working tension per ply</td><td>PIW</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Breaking strength needed</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>K</mi><mrow><mtext>n</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>T</mi><mi>S</mi></mrow><mrow><mi>B</mi><msub><mi>f</mi><mrow><mtext>s</mtext></mrow></msub><msub><mi>f</mi><mrow><mtext>c</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>K</mi><mrow><mtext>n</mtext></mrow></msub></mrow></math></th><td>Breaking strength needed</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Maximum belt tension</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>S</mi></mrow></math></th><td>Safety factor</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>B</mi></mrow></math></th><td>Belt width</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>f</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Splice factor, 0.75 for mechanical fasteners on fabric</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>f</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Operating conditions factor, 1.00, 0.85 or 0.70</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Working tension</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>W</mi><mo>=</mo><mfrac><mrow><mi>K</mi></mrow><mrow><mi>S</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>W</mi></mrow></math></th><td>Working tension per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>K</mi></mrow></math></th><td>Breaking strength per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>S</mi></mrow></math></th><td>Safety factor</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Allowable working and peak tension</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>W</mi><mrow><mtext>a</mtext></mrow></msub><mo>=</mo><mi>W</mi><msub><mi>f</mi><mrow><mtext>s</mtext></mrow></msub><msub><mi>f</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>W</mi><mrow><mtext>p</mtext></mrow></msub><mo>=</mo><msub><mi>f</mi><mrow><mtext>p</mtext></mrow></msub><msub><mi>W</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></span></div>
+                    <p class="eq-note">Steel cord takes no conditions factor and has no tabled peak</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>W</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Allowable working tension per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>W</mi></mrow></math></th><td>Working tension per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>f</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Splice factor, 0.75 for mechanical fasteners on fabric</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>f</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Operating conditions factor, 1.00, 0.85 or 0.70</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>W</mi><mrow><mtext>p</mtext></mrow></msub></mrow></math></th><td>Allowable peak tension per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>f</mi><mrow><mtext>p</mtext></mrow></msub></mrow></math></th><td>Peak factor, 1.4, 1.5 or 1.6</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Stepped splice strength</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>K</mi><mrow><mtext>s</mtext></mrow></msub><mo>=</mo><mi>K</mi><mfrac><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>K</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Stepped splice strength</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>K</mi></mrow></math></th><td>Breaking strength per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>Number of plies</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Equivalent class</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>K</mi><mrow><mtext>e</mtext></mrow></msub><mo>=</mo><mi>W</mi><msub><mi>S</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></span></div>
+                    <p class="eq-note">The next standard class at or above <math display="inline"><mrow><msub><mi>K</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>K</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Breaking strength needed in the other carcass</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>W</mi></mrow></math></th><td>Working tension per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>S</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Safety factor of the other carcass</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Tension ratio and safety factor</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><mi>T</mi></mrow><mrow><mi>B</mi><mi>W</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>S</mi><mrow><mtext>T</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>K</mi><mi>B</mi></mrow><mrow><mi>T</mi></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">Pulley diameters are read above 0.6, from 0.3 to 0.6 and below 0.3</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>r</mi></mrow></math></th><td>Tension ratio</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Maximum belt tension</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>B</mi></mrow></math></th><td>Belt width</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>W</mi></mrow></math></th><td>Working tension per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>S</mi><mrow><mtext>T</mtext></mrow></msub></mrow></math></th><td>Safety factor at the belt tension</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>K</mi></mrow></math></th><td>Breaking strength per unit width</td><td>kN/m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Covers and Construction</h3>
+            <div class="eq-row">
+                <div class="eq-name">Cycle time</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>t</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>L</mi></mrow><mrow><mi>v</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Cycle time</td><td>s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Conveyor centres</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Top cover for the duty</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>c</mi><mrow><mtext>t</mtext></mrow></msub><mo>=</mo><msub><mi>c</mi><mrow><mtext>d</mtext></mrow></msub><msub><mi>f</mi><mrow><mtext>d</mtext></mrow></msub><msub><mi>f</mi><mrow><mtext>f</mtext></mrow></msub><mo>+</mo><msub><mi>c</mi><mrow><mtext>x</mtext></mrow></msub></mrow></math></span></div>
+                    <p class="eq-note">Rounded up to 0.5 mm</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>c</mi><mrow><mtext>t</mtext></mrow></msub></mrow></math></th><td>Top cover</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>c</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Upper value of the top cover range for the duty</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>f</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Drop factor, 1.25 above a 1.5 m drop</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>f</mi><mrow><mtext>f</mtext></mrow></msub></mrow></math></th><td>Wear factor of a fire-rated cover on heavy abrasion</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>c</mi><mrow><mtext>x</mtext></mrow></msub></mrow></math></th><td>Steel cord allowance, 3 mm without transverse breakers</td><td>mm</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Top cover for impact on steel cord</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>c</mi><mrow><mtext>i</mtext></mrow></msub><mo>=</mo><mn>1.5</mn><mi>d</mi></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>c</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math></th><td>Top cover for impact on steel cord</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>d</mi></mrow></math></th><td>Cord diameter</td><td>mm</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Belt thickness and mass</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>t</mi><mrow><mtext>b</mtext></mrow></msub><mo>=</mo><msub><mi>t</mi><mrow><mtext>k</mtext></mrow></msub><mo>+</mo><msub><mi>c</mi><mrow><mtext>t</mtext></mrow></msub><mo>+</mo><msub><mi>c</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>m</mi><mrow><mtext>b</mtext></mrow></msub><mo>=</mo><msub><mi>m</mi><mrow><mtext>k</mtext></mrow></msub><mo>+</mo><mi>k</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msub><mi>c</mi><mrow><mtext>t</mtext></mrow></msub><mo>+</mo><msub><mi>c</mi><mrow><mtext>b</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Belt thickness</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>k</mtext></mrow></msub></mrow></math></th><td>Carcass thickness</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>c</mi><mrow><mtext>t</mtext></mrow></msub></mrow></math></th><td>Top cover</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>c</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Bottom cover</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Belt mass</td><td>kg/m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>k</mtext></mrow></msub></mrow></math></th><td>Carcass mass</td><td>kg/m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>k</mi></mrow></math></th><td>Cover mass factor of the compound</td><td>kg/m2 per mm</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </details>
+    </section>
+    </div>
+    <!-- calc-notes:end -->
+
     <div class="calc-bar d-print-none" id="calcBar">
         <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
             <span class="fw-semibold" id="barLabel">Rating</span>
@@ -532,7 +716,7 @@
     var NOM = { 125: 5, 160: 6, 200: 8, 250: 10, 315: 12, 400: 16, 450: 18, 500: 20, 560: 22, 630: 24, 710: 28, 800: 32, 900: 36, 1000: 40, 1120: 45, 1250: 48,
         1400: 56, 1500: 60, 1600: 64, 1800: 72, 2000: 80, 2200: 88, 2400: 96, 2500: 100, 2800: 112 };
     /* Solid woven: PIW class, working kN/m, breaking kN/m, weft breaking kN/m, thickness mm and mass kg/m2 with 1 mm PVC covers each side */
-    var SW = [[3000, 50, 500, 245, 7.7, 10.5], [3300, 58, 580, 245, 8.0, 10.7], [3500, 63, 630, 263, 8.1, 11.0], [4000, 70, 700, 263, 8.4, 11.0], [4500, 80, 800, 315, 8.5, 11.0],
+    var SW = [[2800, 50, 500, 245, 7.7, 10.5], [3300, 58, 580, 245, 8.0, 10.7], [3500, 63, 630, 263, 8.1, 11.0], [4000, 70, 700, 263, 8.4, 11.0], [4500, 80, 800, 315, 8.5, 11.0],
         [5000, 87, 875, 320, 9.0, 11.3], [6000, 105, 1050, 350, 9.6, 11.7], [6500, 114, 1140, 350, 9.6, 12.1], [7000, 125, 1250, 350, 10.5, 13.0], [8000, 140, 1400, 350, 11.3, 14.4],
         [9000, 160, 1600, 450, 12.2, 15.1], [10000, 175, 1750, 450, 13.1, 15.9], [12000, 210, 2100, 450, 14.0, 18.5], [15000, 262, 2625, 450, 15.3, 19.6], [18000, 315, 3150, 450, 17.6, 23.8]];
     /* Steel cord: class, cord diameter mm, cord pitch mm, minimum cover each side mm (0 where not tabulated) */

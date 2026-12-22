@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-25T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-20T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-22T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-25",
-                "dateModified": "2026-12-20",
+                "dateModified": "2026-12-22",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/10-calculator-belt-pull.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -169,6 +169,9 @@
         <a href="#calculator-10-belt-pull">1. Calculator 10. Belt Pull</a>
         <a href="#inputs">2. Inputs</a>
         <a href="#results">3. Results</a>
+        <a href="#how-it-works">4. How It Works</a>
+        <a href="#data-sources">5. Data Sources</a>
+        <a href="#equations-used">6. Equations Used</a>
     </div>
 </nav>
 
@@ -550,6 +553,241 @@
         </div>
     </section>
 
+    <!-- calc-notes:start -->
+    <div class="calc-notes">
+    <section id="how-it-works" class="calc-acc">
+        <details>
+            <summary><h2>4. How It Works</h2></summary>
+            <ul>
+                <li>The belt is followed along its route from its trailing end to the winch or drive. Its tension starts at the back tension and grows along each side with the idler friction and the lift, or the slider bed friction where it slides.</li>
+                <li>Each pulley at the far end of a loop multiplies the tension by one plus the pulley resistance. Horizontal curves multiply it by a capstan factor midway along each side. An intermediate puller takes the tension built up behind it and leaves the back tension ahead.</li>
+                <li>With a winch pulling the belt on, the pull is the tension at the front of the belt, worked out for the front at every point of the route. With the drive the old belt pulls the new one, so the pull is at the end of the route with old belt ahead of the new. Pulling off, the pull is at the winch with the free end at every point.</li>
+                <li>Breakaway raises the friction terms by the breakaway factor for a restart. The winch is sized at the peak breakaway pull plus the margin, and the drive needs a slack side tension that stops it slipping.</li>
+                <li>The least back tension keeps the belt in tension along the whole route and holds the sag between idlers within its limit. The let-off brake torque is the back tension times the roll radius.</li>
+                <li>Each clamp holds its load times the safety factor by friction on two faces.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="data-sources" class="calc-acc">
+        <details>
+            <summary><h2>5. Data Sources</h2></summary>
+            <ul>
+                <li>Idler friction in the main resistance form of DIN 22101 and ISO 5048, with the rotating mass of the idlers. The friction factor, breakaway factor, pulley resistance and slider bed friction are entered, with typical values as the defaults.</li>
+                <li>Horizontal curve drag and drive grip from the capstan (Euler) equation. The curve drag uses a friction coefficient of 0.10.</li>
+                <li>Sag from the catenary approximation, sag = load x spacing / (8 x tension). Idler rotating masses by belt width are typical values for steel rolls where none is entered.</li>
+                <li>Winch sizes are common line pull ratings in tonnes-force. The wire rope breaking force of 5 times the line pull and the 80% drive efficiency are common practice. Check them against the site lifting and rigging rules.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="equations-used" class="calc-acc">
+        <details>
+            <summary><h2>6. Equations Used</h2></summary>
+            <p>Each result on this page, the equation that gives it and every symbol in it with its unit. Lengths are in m, belt mass in kg/m, idler mass in kg, forces and tensions in kN, speed in m/min and power in kW. Imperial values are turned into these units first.</p>
+            <h3 class="eq-group">Tension Along the Route</h3>
+            <div class="eq-row">
+                <div class="eq-name">Belt and idler mass per metre</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>q</mi><mo>=</mo><msub><mi>m</mi><mrow><mtext>B</mtext></mrow></msub><mi>B</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>q</mi><mrow><mtext>R</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>m</mi><mrow><mtext>R</mtext></mrow></msub></mrow><mrow><mi>a</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>q</mi></mrow></math></th><td>Belt mass per metre</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>B</mtext></mrow></msub></mrow></math></th><td>Belt mass</td><td>kg/m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>B</mi></mrow></math></th><td>Belt width</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>q</mi><mrow><mtext>R</mtext></mrow></msub></mrow></math></th><td>Idler rotating mass per metre</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>R</mtext></mrow></msub></mrow></math></th><td>Rotating mass of one idler set</td><td>kg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>a</mi></mrow></math></th><td>Idler spacing</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">On idlers</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mfrac><mrow><mi>d</mi><mi>T</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mrow><mtext>b</mtext></mrow></msub><mi>f</mi><mi>g</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msub><mi>q</mi><mrow><mtext>R</mtext></mrow></msub><mo>+</mo><mi>q</mi><mi>cos</mi><mi>δ</mi><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mo>+</mo><mi>q</mi><mi>g</mi><mi>sin</mi><mi>δ</mi></mrow><mrow><mn>1000</mn></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>sin</mi><mi>δ</mi><mo>=</mo><mfrac><mrow><mi>H</mi></mrow><mrow><mi>L</mi></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">The lift term is taken off where the belt runs downhill</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension at a point along the route</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>x</mi></mrow></math></th><td>Distance along the route</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>k</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Breakaway factor, 1 when running</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>f</mi></mrow></math></th><td>Idler friction factor</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>q</mi><mrow><mtext>R</mtext></mrow></msub></mrow></math></th><td>Idler rotating mass per metre</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>q</mi></mrow></math></th><td>Belt mass per metre</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>δ</mi></mrow></math></th><td>Slope of the conveyor</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>H</mi></mrow></math></th><td>Lift, tail to head</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Conveyor centres</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">On a slider or impact bed</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mfrac><mrow><mi>d</mi><mi>T</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mrow><mtext>b</mtext></mrow></msub><msub><mi>μ</mi><mrow><mtext>s</mtext></mrow></msub><mi>q</mi><mi>g</mi><mi>cos</mi><mi>δ</mi><mo>+</mo><mi>q</mi><mi>g</mi><mi>sin</mi><mi>δ</mi></mrow><mrow><mn>1000</mn></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension at a point along the route</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>x</mi></mrow></math></th><td>Distance along the route</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>k</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Breakaway factor, 1 when running</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Slider bed friction</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>q</mi></mrow></math></th><td>Belt mass per metre</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>δ</mi></mrow></math></th><td>Slope of the conveyor</td><td>deg</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Pulleys at the far end</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>T</mi><mrow><mtext>a</mtext></mrow></msub><mo>=</mo><msub><mi>T</mi><mrow><mtext>b</mtext></mrow></msub><msup><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><msub><mi>k</mi><mrow><mtext>b</mtext></mrow></msub><mi>p</mi></mrow><mrow><mn>100</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mi>n</mi></msup></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Tension after the pulleys or the curve</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Tension before the pulleys or the curve</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>k</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Breakaway factor, 1 when running</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>p</mi></mrow></math></th><td>Pulley resistance</td><td>%</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>Number of pulleys at the far end</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Horizontal curves</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>T</mi><mrow><mtext>a</mtext></mrow></msub><mo>=</mo><msub><mi>T</mi><mrow><mtext>b</mtext></mrow></msub><mspace width="0.167em" /><msup><mtext>e</mtext><mrow><mn>0.1</mn><msub><mi>k</mi><mrow><mtext>b</mtext></mrow></msub><mi>θ</mi></mrow></msup></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Tension after the pulleys or the curve</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Tension before the pulleys or the curve</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>k</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Breakaway factor, 1 when running</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>θ</mi></mrow></math></th><td>Horizontal curve angle</td><td>rad</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Start of the belt and pullers</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>T</mi><mo>=</mo><msub><mi>T</mi><mn>0</mn></msub></mrow></math></span></div>
+                    <p class="eq-note">At the trailing end, and just ahead of each intermediate puller</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension at a point along the route</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Back tension</td><td>kN</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Winch and Drive</h3>
+            <div class="eq-row">
+                <div class="eq-name">Winch pull and wire rope</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>w</mtext></mrow></msub><mo>=</mo><msub><mi>F</mi><mrow><mtext>pk</mtext></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>c</mi></mrow><mrow><mn>100</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>r</mtext></mrow></msub><mo>=</mo><mn>5</mn><msub><mi>F</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></span></div>
+                    <p class="eq-note"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math> is the next standard line pull at or above <math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>w</mtext></mrow></msub></mrow></math></p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>w</mtext></mrow></msub></mrow></math></th><td>Winch pull needed</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>pk</mtext></mrow></msub></mrow></math></th><td>Peak breakaway pull</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>c</mi></mrow></math></th><td>Margin</td><td>%</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Minimum breaking force of the wire rope</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Winch line pull rating</td><td>kN</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Slack side tension and drive force</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>T</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mrow><mtext>pk</mtext></mrow></msub></mrow><mrow><msup><mtext>e</mtext><mrow><mi>μ</mi><mi>φ</mi></mrow></msup></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>d</mtext></mrow></msub><mo>=</mo><msub><mi>F</mi><mrow><mtext>pk</mtext></mrow></msub><mo>−</mo><msub><mi>T</mi><mn>2</mn></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Slack side tension needed at the drive</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>pk</mtext></mrow></msub></mrow></math></th><td>Peak breakaway pull</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>μ</mi></mrow></math></th><td>Lagging friction</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>φ</mi></mrow></math></th><td>Drive wrap angle</td><td>rad</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Drive force</td><td>kN</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Power</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><mi>F</mi><mi>v</mi></mrow><mrow><mn>60</mn><mo>×</mo><mn>0.8</mn></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>P</mi></mrow></math></th><td>Winch or drive power</td><td>kW</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>F</mi></mrow></math></th><td>Winch pull needed, or the drive force</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Pulling speed</td><td>m/min</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Pull time</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><mi>S</mi></mrow><mrow><mi>v</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>t</mi></mrow></math></th><td>Pull time</td><td>min</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>S</mi></mrow></math></th><td>Length of the route</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Pulling speed</td><td>m/min</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Back Tension and Let-Off</h3>
+            <div class="eq-row">
+                <div class="eq-name">Tension for the sag limit</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>T</mi><mrow><mtext>s</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>q</mi><mi>g</mi><mi>a</mi></mrow><mrow><mn>8</mn><mo stretchy="false">(</mo><mi>s</mi><mo>/</mo><mn>100</mn><mo stretchy="false">)</mo><mo>×</mo><mn>1000</mn></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Tension that holds the sag to the limit</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>q</mi></mrow></math></th><td>Belt mass per metre</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>a</mi></mrow></math></th><td>Idler spacing</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>s</mi></mrow></math></th><td>Sag limit</td><td>%</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Least back tension</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>T</mi><mo>≥</mo><mn>0</mn></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>T</mi><mo>≥</mo><msub><mi>T</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></span></div>
+                    <p class="eq-note"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>min</mtext></mrow></msub></mrow></math> is the smallest <math display="inline"><mrow><msub><mi>T</mi><mn>0</mn></msub></mrow></math> that keeps both along the route for every belt position. The sag limit applies on idlers when pulling on</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension at a point along the route</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Tension that holds the sag to the limit</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>min</mtext></mrow></msub></mrow></math></th><td>Least back tension</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Back tension</td><td>kN</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Brake torque</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>M</mi><mo>=</mo><mfrac><mrow><msub><mi>T</mi><mn>0</mn></msub><mi>D</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Brake torque at the let-off stand</td><td>kN m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Back tension</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>D</mi></mrow></math></th><td>Roll diameter</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Belt thickness from the roll</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>t</mi><mrow><mtext>B</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>π</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msubsup><mi>D</mi><mrow><mtext>f</mtext></mrow><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>d</mi><mrow><mtext>c</mtext></mrow><mn>2</mn></msubsup><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow><mrow><mn>4</mn><msub><mi>L</mi><mrow><mtext>r</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>B</mtext></mrow></msub></mrow></math></th><td>Belt thickness the roll sizes imply</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>D</mi><mrow><mtext>f</mtext></mrow></msub></mrow></math></th><td>Full roll diameter</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>d</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Core diameter</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Belt on each roll</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Clamps</h3>
+            <div class="eq-row">
+                <div class="eq-name">Clamping force</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>N</mi><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mrow><mtext>s</mtext></mrow></msub><msub><mi>F</mi><mrow><mtext>h</mtext></mrow></msub></mrow><mrow><mn>2</mn><msub><mi>μ</mi><mrow><mtext>k</mtext></mrow></msub></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>N</mi><mrow><mtext>b</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>N</mi></mrow><mrow><msub><mi>n</mi><mrow><mtext>b</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>N</mi></mrow></math></th><td>Clamping force</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>k</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Clamp safety factor</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>h</mtext></mrow></msub></mrow></math></th><td>Belt load held by the clamp</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mtext>k</mtext></mrow></msub></mrow></math></th><td>Clamp friction</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>N</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Clamping force per bolt</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>n</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Bolts per clamp</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </details>
+    </section>
+    </div>
+    <!-- calc-notes:end -->
+
     <div class="calc-bar d-print-none" id="calcBar">
         <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
             <span class="fw-semibold" id="barLabel">Winch</span>
@@ -560,7 +798,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-25">25 November 2026</time><br>
-        Updated <time datetime="2026-12-20">20 December 2026</time><br>
+        Updated <time datetime="2026-12-22">22 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 

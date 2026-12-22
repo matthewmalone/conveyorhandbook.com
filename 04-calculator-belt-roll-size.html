@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-23T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-20T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-22T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-23",
-                "dateModified": "2026-12-20",
+                "dateModified": "2026-12-22",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/04-calculator-belt-roll-size.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -156,6 +156,9 @@
         <a href="#calculator-4-belt-roll-size">1. Calculator 4. Belt Roll Size</a>
         <a href="#inputs">2. Inputs</a>
         <a href="#results">3. Results</a>
+        <a href="#how-it-works">4. How It Works</a>
+        <a href="#data-sources">5. Data Sources</a>
+        <a href="#equations-used">6. Equations Used</a>
     </div>
 </nav>
 
@@ -291,6 +294,143 @@
         </div>
     </section>
 
+    <!-- calc-notes:start -->
+    <div class="calc-notes">
+    <section id="how-it-works" class="calc-acc">
+        <details>
+            <summary><h2>4. How It Works</h2></summary>
+            <ul>
+                <li>A tightly wound roll holds the belt edge area, the length times the thickness, in the ring between the core and the outside of the roll. That gives the outer diameter of a circular roll.</li>
+                <li>A racetrack roll is wound around two cores. Its edge area is the same ring plus two straight runs as long as the core centre distance, so it is lower than the circular roll and longer on the deck.</li>
+                <li>The roll height is the outer diameter plus the packaging allowance. It is compared with the maximum roll height for the truck.</li>
+                <li>The core centre distance starts at the smallest value that keeps the racetrack roll within the maximum roll height, and never less than one core diameter.</li>
+                <li>The roll mass is the belt length times its mass per metre, plus the core or spool.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="data-sources" class="calc-acc">
+        <details>
+            <summary><h2>5. Data Sources</h2></summary>
+            <ul>
+                <li>Roll geometry from the area of the belt edge. The circular roll agrees with the usual belt maker rule, diameter = square root of (core diameter squared + 1.273 x length x thickness).</li>
+                <li>Belt thickness and mass per metre are entered from the belt data sheet. The 300 mm [12 in] core check is a typical minimum.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="equations-used" class="calc-acc">
+        <details>
+            <summary><h2>6. Equations Used</h2></summary>
+            <p>Each result on this page, the equation that gives it and every symbol in it with its unit. Lengths and sizes are in m and masses in kg. Imperial values are turned into these units first.</p>
+            <h3 class="eq-group">Circular Roll</h3>
+            <div class="eq-row">
+                <div class="eq-name">Outer diameter</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>D</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><msqrt><mrow><msup><mi>d</mi><mn>2</mn></msup><mo>+</mo><mfrac><mrow><mn>4</mn><mi>L</mi><mi>G</mi></mrow><mrow><mi>π</mi></mrow></mfrac></mrow></msqrt></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>D</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Outer diameter of the circular roll</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>d</mi></mrow></math></th><td>Core outer diameter</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Belt length</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>G</mi></mrow></math></th><td>Belt thickness</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Roll height</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>h</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><msub><mi>D</mi><mrow><mtext>c</mtext></mrow></msub><mo>+</mo><mi>p</mi></mrow></math></span></div>
+                    <p class="eq-note">Also the roll length on the deck</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>h</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Height of the circular roll</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>D</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Outer diameter of the circular roll</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>p</mi></mrow></math></th><td>Packaging allowance</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Longest belt in a circular roll</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>L</mi><mrow><mtext>max</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>π</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mo stretchy="false">(</mo><mi>H</mi><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow><mrow><mn>4</mn><mi>G</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>max</mtext></mrow></msub></mrow></math></th><td>Longest belt in a circular roll</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>H</mi></mrow></math></th><td>Maximum roll height</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>p</mi></mrow></math></th><td>Packaging allowance</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>d</mi></mrow></math></th><td>Core outer diameter</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>G</mi></mrow></math></th><td>Belt thickness</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Racetrack (Figure 8) Roll</h3>
+            <div class="eq-row">
+                <div class="eq-name">Outer diameter</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>L</mi><mi>G</mi><mo>=</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msubsup><mi>D</mi><mrow><mtext>r</mtext></mrow><mn>2</mn></msubsup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msub><mi>D</mi><mrow><mtext>r</mtext></mrow></msub><mo>−</mo><mi>d</mi><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>D</mi><mrow><mtext>r</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>π</mi></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msqrt><mrow><msup><mi>C</mi><mn>2</mn></msup><mo>+</mo><mi>π</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac><msup><mi>d</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi><mi>d</mi><mo>+</mo><mi>L</mi><mi>G</mi><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></msqrt><mo>−</mo><mi>C</mi><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Belt length</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>G</mi></mrow></math></th><td>Belt thickness</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>D</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Outer diameter of the racetrack roll at its rounded ends</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>d</mi></mrow></math></th><td>Core outer diameter</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>C</mi></mrow></math></th><td>Core centre distance</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Roll height and length on the deck</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>h</mi><mrow><mtext>r</mtext></mrow></msub><mo>=</mo><msub><mi>D</mi><mrow><mtext>r</mtext></mrow></msub><mo>+</mo><mi>p</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>l</mi><mrow><mtext>r</mtext></mrow></msub><mo>=</mo><mi>C</mi><mo>+</mo><msub><mi>D</mi><mrow><mtext>r</mtext></mrow></msub><mo>+</mo><mi>p</mi></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>h</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Height of the racetrack roll</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>D</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Outer diameter of the racetrack roll at its rounded ends</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>p</mi></mrow></math></th><td>Packaging allowance</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>l</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Length of the racetrack roll on the deck</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>C</mi></mrow></math></th><td>Core centre distance</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Smallest core centre distance</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>C</mi><mrow><mtext>min</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>L</mi><mi>G</mi><mo>−</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mo stretchy="false">(</mo><mi>H</mi><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow><mrow><mi>H</mi><mo>−</mo><mi>p</mi><mo>−</mo><mi>d</mi></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">Not less than <math display="inline"><mrow><mi>d</mi></mrow></math></p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>C</mi><mrow><mtext>min</mtext></mrow></msub></mrow></math></th><td>Smallest core centre distance for the maximum roll height</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Belt length</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>G</mi></mrow></math></th><td>Belt thickness</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>H</mi></mrow></math></th><td>Maximum roll height</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>p</mi></mrow></math></th><td>Packaging allowance</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>d</mi></mrow></math></th><td>Core outer diameter</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Wraps and Mass</h3>
+            <div class="eq-row">
+                <div class="eq-name">Number of wraps</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>N</mi><mo>=</mo><mfrac><mrow><mi>D</mi><mo>−</mo><mi>d</mi></mrow><mrow><mn>2</mn><mi>G</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>N</mi></mrow></math></th><td>Number of wraps</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>D</mi></mrow></math></th><td>Outer diameter of the roll</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>d</mi></mrow></math></th><td>Core outer diameter</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>G</mi></mrow></math></th><td>Belt thickness</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Roll mass</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>M</mi><mo>=</mo><mi>L</mi><mi>w</mi><mo>+</mo><msub><mi>m</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Roll mass</td><td>kg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Belt length</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>w</mi></mrow></math></th><td>Belt mass per metre</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Core or spool mass</td><td>kg</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </details>
+    </section>
+    </div>
+    <!-- calc-notes:end -->
+
     <div class="calc-bar d-print-none" id="calcBar">
         <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
             <span class="fw-semibold">Roll</span>
@@ -301,7 +441,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-23">23 November 2026</time><br>
-        Updated <time datetime="2026-12-20">20 December 2026</time><br>
+        Updated <time datetime="2026-12-22">22 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 

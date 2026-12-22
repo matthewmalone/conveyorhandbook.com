@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-22T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-20T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-22T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-22",
-                "dateModified": "2026-12-20",
+                "dateModified": "2026-12-22",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/03-calculator-belt-capacity.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -154,6 +154,9 @@
         <a href="#calculator-3-belt-capacity">1. Calculator 3. Belt Capacity</a>
         <a href="#inputs">2. Inputs</a>
         <a href="#results">3. Results</a>
+        <a href="#how-it-works">4. How It Works</a>
+        <a href="#data-sources">5. Data Sources</a>
+        <a href="#equations-used">6. Equations Used</a>
     </div>
 </nav>
 
@@ -352,6 +355,192 @@
         </div>
     </section>
 
+    <!-- calc-notes:start -->
+    <div class="calc-notes">
+    <section id="how-it-works" class="calc-acc">
+        <details>
+            <summary><h2>4. How It Works</h2></summary>
+            <ul>
+                <li>The belt lies on the rolls of the idler set. The load sits on the top surface of the belt over the loaded width, which is the belt width less the edge clearance on each side.</li>
+                <li>The load cross-section has two parts. The lower part is the area between the belt surface and a level line through the load edges. The upper part is a parabolic surcharge on that line, set by the surcharge angle.</li>
+                <li>On an incline the surcharge is reduced and the lower part is kept. The incline reduction factor is the reduced section over the horizontal section.</li>
+                <li>Volumetric capacity is the cross-section times the belt speed. Mass capacity is the volumetric capacity times the bulk density.</li>
+                <li>The flooded load spreads to the belt edges with no edge clearance. The required throughput is drawn as the narrower load that carries it at the same surcharge angle.</li>
+                <li>Standard roll lengths follow the belt width. A roll gap above zero is an inline set and a gap below zero is an offset set with overlapping rolls.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="data-sources" class="calc-acc">
+        <details>
+            <summary><h2>5. Data Sources</h2></summary>
+            <ul>
+                <li>Cross-section method, parabolic surcharge and incline reduction as in ISO 5048 and DIN 22101, with the section taken on the real roll lengths, roll gap and belt thickness.</li>
+                <li>Standard edge clearance 0.05 x belt width + 25 mm [1 in], and 125 mm [5 in] for belts wider than 2,000 mm [79 in].</li>
+                <li>Bulk density, surcharge angle and maximum incline by material are typical published values. Standard roll lengths by belt width are typical for each idler arrangement.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="equations-used" class="calc-acc">
+        <details>
+            <summary><h2>6. Equations Used</h2></summary>
+            <p>Each result on this page, the equation that gives it and every symbol in it with its unit. Lengths are in m, areas in m2, angles in degrees, speed in m/s, density in kg/m3 and capacity in m3/h and t/h. Imperial values are turned into these units first.</p>
+            <h3 class="eq-group">Load Cross-Section</h3>
+            <div class="eq-row">
+                <div class="eq-name">Loaded width</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>b</mi><mo>=</mo><mi>B</mi><mo>−</mo><mn>2</mn><mi>c</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>c</mi><mo>=</mo><mn>0.05</mn><mi>B</mi><mo>+</mo><mn>0.025</mn></mrow></math></span></div>
+                    <p class="eq-note">Standard clearance up to a 2 m belt, then 0.125 m. The load edge is where the top surface of the belt meets <math display="inline"><mrow><mi>b</mi></mrow></math> measured along the belt</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>b</mi></mrow></math></th><td>Loaded width along the belt</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>B</mi></mrow></math></th><td>Belt width</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>c</mi></mrow></math></th><td>Edge clearance</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Area below the load edges</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>A</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msub><mi>x</mi><mrow><mtext>e</mtext></mrow></msub><msub><mi>y</mi><mrow><mtext>e</mtext></mrow></msub><mo>−</mo><msubsup><mo>∫</mo><mn>0</mn><mrow><msub><mi>x</mi><mrow><mtext>e</mtext></mrow></msub></mrow></msubsup><mi>y</mi><mspace width="0.167em" /><mtext>d</mtext><mi>x</mi><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>w</mi><mo>=</mo><mn>2</mn><msub><mi>x</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>A</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Area below the load edges</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Distance of the load edge from the belt centre</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>y</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Height of the load edge</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>y</mi></mrow></math></th><td>Height of the belt top surface at <math display="inline"><mrow><mi>x</mi></mrow></math></td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>x</mi></mrow></math></th><td>Distance from the belt centre</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>w</mi></mrow></math></th><td>Load width at the surface</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Surcharge area</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>A</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><msup><mi>w</mi><mn>2</mn></msup><mi>tan</mi><mi>β</mi></mrow><mrow><mn>6</mn></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>A</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Surcharge area</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>w</mi></mrow></math></th><td>Load width at the surface</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>β</mi></mrow></math></th><td>Surcharge angle</td><td>deg</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Load cross-section</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>A</mi><mo>=</mo><msub><mi>A</mi><mn>1</mn></msub><mo>+</mo><msub><mi>A</mi><mn>2</mn></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>A</mi></mrow></math></th><td>Load cross-section on the horizontal</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>A</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Surcharge area</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>A</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Area below the load edges</td><td>m2</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Load depth at the belt centre</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>h</mi><mo>=</mo><msub><mi>y</mi><mrow><mtext>e</mtext></mrow></msub><mo>+</mo><mfrac><mrow><mi>w</mi><mi>tan</mi><mi>β</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mi>f</mi><mo>−</mo><msub><mi>y</mi><mn>0</mn></msub></mrow></math></span></div>
+                    <p class="eq-note"><math display="inline"><mrow><mi>f</mi></mrow></math> is 1 on the horizontal</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>h</mi></mrow></math></th><td>Depth of the load at the belt centre</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>y</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Height of the load edge</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>w</mi></mrow></math></th><td>Load width at the surface</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>β</mi></mrow></math></th><td>Surcharge angle</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>f</mi></mrow></math></th><td>Share of the surcharge kept on the incline</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>y</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Height of the belt top surface at the centre</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Incline</h3>
+            <div class="eq-row">
+                <div class="eq-name">Share of the surcharge kept</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>f</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><msup><mi>cos</mi><mn>2</mn></msup><mi>δ</mi><mo>−</mo><msup><mi>cos</mi><mn>2</mn></msup><mi>β</mi></mrow><mrow><mn>1</mn><mo>−</mo><msup><mi>cos</mi><mn>2</mn></msup><mi>β</mi></mrow></mfrac></mrow></msqrt></mrow></math></span></div>
+                    <p class="eq-note">Zero when the incline is at or above the surcharge angle</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>f</mi></mrow></math></th><td>Share of the surcharge kept on the incline</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>δ</mi></mrow></math></th><td>Incline angle</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>β</mi></mrow></math></th><td>Surcharge angle</td><td>deg</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Incline reduction factor</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>k</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><msub><mi>A</mi><mn>1</mn></msub></mrow><mrow><mi>A</mi></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>f</mi><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>k</mi></mrow></math></th><td>Incline reduction factor</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>A</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Surcharge area</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>A</mi></mrow></math></th><td>Load cross-section on the horizontal</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>f</mi></mrow></math></th><td>Share of the surcharge kept on the incline</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Capacity</h3>
+            <div class="eq-row">
+                <div class="eq-name">Volumetric capacity</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>Q</mi><mrow><mtext>v</mtext></mrow></msub><mo>=</mo><mn>3600</mn><mi>A</mi><mi>v</mi><mi>k</mi></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>Q</mi><mrow><mtext>v</mtext></mrow></msub></mrow></math></th><td>Volumetric capacity</td><td>m3/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>A</mi></mrow></math></th><td>Load cross-section on the horizontal</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>k</mi></mrow></math></th><td>Incline reduction factor</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Mass capacity</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>Q</mi><mrow><mtext>m</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>Q</mi><mrow><mtext>v</mtext></mrow></msub><mi>ρ</mi></mrow><mrow><mn>1000</mn></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>Q</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Mass capacity</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>Q</mi><mrow><mtext>v</mtext></mrow></msub></mrow></math></th><td>Volumetric capacity</td><td>m3/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>ρ</mi></mrow></math></th><td>Bulk density</td><td>kg/m3</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Loading of the capacity</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>U</mi><mo>=</mo><mfrac><mrow><mn>100</mn><mi>q</mi></mrow><mrow><msub><mi>Q</mi><mrow><mtext>m</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>U</mi></mrow></math></th><td>Loading of the capacity</td><td>%</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>q</mi></mrow></math></th><td>Required throughput</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>Q</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Mass capacity</td><td>t/h</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Load cross-section for the required throughput</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>A</mi><mrow><mtext>q</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>q</mi></mrow><mrow><mn>3.6</mn><mi>v</mi><mi>ρ</mi></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">On the incline this is the reduced section <math display="inline"><mrow><mi>A</mi><mi>k</mi></mrow></math> of the narrower load</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>A</mi><mrow><mtext>q</mtext></mrow></msub></mrow></math></th><td>Load cross-section for the required throughput</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>q</mi></mrow></math></th><td>Required throughput</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>ρ</mi></mrow></math></th><td>Bulk density</td><td>kg/m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>A</mi></mrow></math></th><td>Load cross-section on the horizontal</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>k</mi></mrow></math></th><td>Incline reduction factor</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Belt speed to carry the required throughput</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mtext>q</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>q</mi></mrow><mrow><mn>3.6</mn><mi>A</mi><mi>k</mi><mi>ρ</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>q</mtext></mrow></msub></mrow></math></th><td>Belt speed to carry the required throughput</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>q</mi></mrow></math></th><td>Required throughput</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>A</mi></mrow></math></th><td>Load cross-section on the horizontal</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>k</mi></mrow></math></th><td>Incline reduction factor</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>ρ</mi></mrow></math></th><td>Bulk density</td><td>kg/m3</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </details>
+    </section>
+    </div>
+    <!-- calc-notes:end -->
+
     <div class="calc-bar d-print-none" id="calcBar">
         <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
             <span class="fw-semibold">Capacity</span>
@@ -362,7 +551,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-22">22 November 2026</time><br>
-        Updated <time datetime="2026-12-20">20 December 2026</time><br>
+        Updated <time datetime="2026-12-22">22 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 

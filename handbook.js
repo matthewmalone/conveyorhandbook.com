@@ -1,4 +1,4 @@
-/* handbook.js – Google Tag Manager, sidebar search, calculator share link, mobile sidebar, chapter and calculator menu toggles, sidebar scroll position, scrollspy */
+/* handbook.js – Google Tag Manager, sidebar search, calculator share link, mobile sidebar, chapter and calculator menu toggles, sidebar scroll position, calculator sections that open and close, scrollspy */
 
 /* ── Google Tag Manager on every page (not loaded when a page is opened from a local file) ── */
 window.dataLayer = window.dataLayer || [];
@@ -426,7 +426,8 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
         '<button type="button" class="btn btn-outline-secondary" id="shareReset">Reset to defaults</button>' +
         '</div>' +
         '<p class="text-body-secondary small mt-3 mb-0" id="shareNote" role="status">' + NOTE + '</p>';
-    results.parentNode.insertBefore(sec, results.nextSibling);
+    var notes = main.querySelector('.calc-notes'), after = notes || results;   /* below How It Works, Data Sources and Equations Used */
+    after.parentNode.insertBefore(sec, after.nextSibling);
     if (toc) {
         var tocLink = document.createElement('a');
         tocLink.href = '#share';
@@ -658,6 +659,21 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
         });
         window.addEventListener('pagehide', keepScroll);
     }
+
+    /* ── Calculator sections that open and close: a link to one opens it ── */
+    var openTarget = function () {
+        var el = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+        var d = el && el.classList.contains('calc-acc') ? el.querySelector('details') : null;
+        if (d && !d.open) { d.open = true; }
+    };
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href^="#"]');
+        var el = a && a.getAttribute('href').length > 1 ? document.getElementById(a.getAttribute('href').slice(1)) : null;
+        var d = el && el.classList.contains('calc-acc') ? el.querySelector('details') : null;
+        if (d && !d.open) { d.open = true; }
+    });
+    window.addEventListener('hashchange', openTarget);
+    openTarget();
 
     /* ── Scrollspy ── */
     var sections = document.querySelectorAll('section[id]');

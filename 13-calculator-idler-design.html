@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-12-20T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-21T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-22T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -46,7 +46,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-12-20",
-                "dateModified": "2026-12-21",
+                "dateModified": "2026-12-22",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/13-calculator-idler-design.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -155,6 +155,9 @@
         <a href="#calculator-13-idler-design">1. Calculator 13. Idler Design</a>
         <a href="#inputs">2. Inputs</a>
         <a href="#results">3. Results</a>
+        <a href="#how-it-works">4. How It Works</a>
+        <a href="#data-sources">5. Data Sources</a>
+        <a href="#equations-used">6. Equations Used</a>
     </div>
 </nav>
 
@@ -990,6 +993,358 @@
         </div>
     </section>
 
+    <!-- calc-notes:start -->
+    <div class="calc-notes">
+    <section id="how-it-works" class="calc-acc">
+        <details>
+            <summary><h2>4. How It Works</h2></summary>
+            <ul>
+                <li>The load cross-section on the idler set gives the capacity. Each roll then takes the material standing above it and the belt lying on it, over one idler spacing, with the lump factor on the material and the dynamic factor on a return belt.</li>
+                <li>Belt tension adds load where the idler sits high or low against its neighbours, and in a vertical curve, where the belt presses on the idlers in a convex curve and lifts in a concave curve.</li>
+                <li>An inclined roll takes the force normal to it and a share of the load down its slope as an axial load on its fixed bearing. Its own weight is split the same way.</li>
+                <li>The load on a roll is split between its two bearings by where it acts along the roll. Bearing life follows from the equivalent load, the basic rating and the roll speed, and the static safety from the static rating.</li>
+                <li>The shaft is a beam on the frame slots carrying the two bearing loads. The shell is a tube on the two bearings under the roll load. The bearing misalignment is the greater of the shaft slope and its difference from the shell slope.</li>
+                <li>The base member is a beam on its mounting centres with a point load at each shaft support. A seized roll adds belt drag, which bends the member sideways and twists it.</li>
+                <li>At a loading point the falling stream pushes down with its mass flow times its landing speed, and a lump lands with a force found from the energy it gives up to the spring of the shell, shaft, base member and any rubber discs.</li>
+                <li>Sizing picks the smallest bearing, shaft and base member that pass the design load, the flooded belt, the curve, the lump and one seized roll.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="data-sources" class="calc-acc">
+        <details>
+            <summary><h2>5. Data Sources</h2></summary>
+            <ul>
+                <li>Capacity by the cross-section method of ISO 5048 and DIN 22101. Idler loads follow the CEMA method, with the lump factor and the misalignment load.</li>
+                <li>Bearing life and equivalent dynamic load to ISO 281 and static load to ISO 76. Basic ratings for each bearing size are the lowest found across maker catalogues.</li>
+                <li>Shaft, shell and base member by beam theory, with an allowable bending stress of 0.66 of yield. Section properties are standard values for tube and hollow sections.</li>
+                <li>Lump impact from the energy balance on a linear spring. The rubber disc stiffness is a rough value, so use the figure from the idler maker where there is one.</li>
+                <li>Bulk density and surcharge angle by material, standard roll lengths and mounting centres by belt width are typical values.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="equations-used" class="calc-acc">
+        <details>
+            <summary><h2>6. Equations Used</h2></summary>
+            <p>Each result on this page, the equation that gives it and every symbol in it with its unit. Loads and forces are in N, belt tension in N, lengths in m, masses in kg and kg/m, stresses in MPa, speed in m/s and rpm, and angles in degrees. Imperial values are turned into these units first.</p>
+            <h3 class="eq-group">Loads on the Idler Set</h3>
+            <div class="eq-row">
+                <div class="eq-name">Material and belt</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>m</mi><mrow><mtext>m</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>q</mi></mrow><mrow><mn>3.6</mn><mi>v</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>W</mi><mrow><mtext>m</mtext></mrow></msub><mo>=</mo><msub><mi>m</mi><mrow><mtext>m</mtext></mrow></msub><mi>g</mi><mi>cos</mi><mi>δ</mi><mspace width="0.167em" /><mi>s</mi><msub><mi>k</mi><mn>1</mn></msub></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>W</mi><mrow><mtext>b</mtext></mrow></msub><mo>=</mo><msub><mi>m</mi><mrow><mtext>b</mtext></mrow></msub><mi>g</mi><mi>cos</mi><mi>δ</mi><mspace width="0.167em" /><mi>s</mi><msub><mi>K</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></span></div>
+                    <p class="eq-note">Shared between the rolls by the material above each and the belt on each</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Material mass on the belt</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>q</mi></mrow></math></th><td>Throughput</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>W</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Material load on the idler set</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>δ</mi></mrow></math></th><td>Conveyor incline</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>s</mi></mrow></math></th><td>Idler spacing</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>k</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Lump factor</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>W</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Belt load on the idler set</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Belt mass</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>K</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Dynamic factor, 1 on the carry side</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Misalignment load</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>W</mi><mrow><mtext>t</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>T</mi><msub><mi>d</mi><mrow><mtext>h</mtext></mrow></msub></mrow><mrow><mi>s</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>W</mi><mrow><mtext>t</mtext></mrow></msub></mrow></math></th><td>Misalignment load</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>d</mi><mrow><mtext>h</mtext></mrow></msub></mrow></math></th><td>Height of the idler above or below its neighbours</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>s</mi></mrow></math></th><td>Idler spacing</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Belt sag</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mn>100</mn><mo stretchy="false">(</mo><msub><mi>m</mi><mrow><mtext>b</mtext></mrow></msub><mo>+</mo><msub><mi>m</mi><mrow><mtext>m</mtext></mrow></msub><mo stretchy="false">)</mo><mi>g</mi><mi>cos</mi><mi>δ</mi><mspace width="0.167em" /><mi>s</mi></mrow><mrow><mn>8</mn><mi>T</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>z</mi></mrow></math></th><td>Belt sag between idlers</td><td>%</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Belt mass</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Material mass on the belt</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>δ</mi></mrow></math></th><td>Conveyor incline</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>s</mi></mrow></math></th><td>Idler spacing</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension</td><td>N</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Inclined roll</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>N</mi><mo>=</mo><mfrac><mrow><mi>W</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>f</mi><mrow><mtext>a</mtext></mrow></msub><msup><mi>sin</mi><mn>2</mn></msup><mi>α</mi><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow><mrow><mi>cos</mi><mi>α</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>a</mtext></mrow></msub><mo>=</mo><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msub><mi>f</mi><mrow><mtext>a</mtext></mrow></msub><mi>W</mi><mo>+</mo><msub><mi>m</mi><mrow><mtext>r</mtext></mrow></msub><mi>g</mi><msub><mi>K</mi><mrow><mtext>d</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mi>sin</mi><mi>α</mi></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>N</mi></mrow></math></th><td>Force normal to the roll</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>W</mi></mrow></math></th><td>Vertical load on the roll</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>f</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Share of the downslope load taken by the roll</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>α</mi></mrow></math></th><td>Angle of the roll</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Axial load on the fixed bearing</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Rotating mass of the roll</td><td>kg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>K</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Dynamic factor, 1 on the carry side</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Falling stream</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mtext>i</mtext></mrow></msub><mo>=</mo><msqrt><mrow><mn>2</mn><mi>g</mi><mi>h</mi></mrow></msqrt></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>s</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>q</mi></mrow><mrow><mn>3.6</mn></mrow></mfrac><msub><mi>v</mi><mrow><mtext>i</mtext></mrow></msub><msub><mi>f</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>f</mi><mrow><mtext>s</mtext></mrow></msub><mo>=</mo><mn>0.1</mn><mo>+</mo><mfrac><mrow><mn>0.4</mn><mi>s</mi></mrow><mrow><mn>0.3048</mn></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note"><math display="inline"><mrow><msub><mi>f</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math> is kept between 0.5 and 1</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math></th><td>Landing speed of the stream</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>h</mi></mrow></math></th><td>Drop height</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Force of the falling stream</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>q</mi></mrow></math></th><td>Throughput</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>f</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Share of the stream on one idler</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>s</mi></mrow></math></th><td>Idler spacing</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Lump</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>l</mtext></mrow></msub><mo>=</mo><msub><mi>W</mi><mrow><mtext>l</mtext></mrow></msub><mo>+</mo><msqrt><mrow><msubsup><mi>W</mi><mrow><mtext>l</mtext></mrow><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><mi>k</mi><msub><mi>W</mi><mrow><mtext>l</mtext></mrow></msub><mi>h</mi></mrow></msqrt></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>k</mi></mrow></mfrac><mo>=</mo><mo>∑</mo><msub><mi>c</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Force of the lump</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>W</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Weight of the lump</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>k</mi></mrow></math></th><td>Stiffness under the lump</td><td>N/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>h</mi></mrow></math></th><td>Drop height</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>c</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math></th><td>Compliance of the base member, shaft, shell and discs</td><td>m/N</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Vertical curve</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msub><mi>T</mi><mrow><mtext>c</mtext></mrow></msub><mo>−</mo><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mi>sin</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><msub><mi>s</mi><mrow><mtext>c</mtext></mrow></msub></mrow><mrow><mn>2</mn><mi>R</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mrow><mtext>l</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mo>max</mo><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>,</mo><msub><mi>T</mi><mrow><mtext>s</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow><mrow><mi>m</mi><mi>g</mi><mi>cos</mi><mi>δ</mi></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">Added in a convex curve and taken off in a concave curve. <math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math> uses the whole belt tension and mass</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Load on a roll from the curve</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Belt tension over the roll in the curve</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>m</mi></mrow></math></th><td>Mass of belt and material over the roll</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>s</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Idler spacing in the curve</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Vertical curve radius</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Radius below which the belt lifts off</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Starting tension at the curve</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>δ</mi></mrow></math></th><td>Conveyor incline</td><td>deg</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Bearings</h3>
+            <div class="eq-row">
+                <div class="eq-name">Roll speed</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>n</mi><mo>=</mo><mfrac><mrow><mn>60</mn><mi>v</mi></mrow><mrow><mi>π</mi><mi>D</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>Roll speed</td><td>rpm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>D</mi></mrow></math></th><td>Roll diameter</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Radial loads</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mo>∑</mo><msub><mi>W</mi><mrow><mtext>i</mtext></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msub><mi>u</mi><mrow><mtext>i</mtext></mrow></msub><mo>−</mo><msub><mi>e</mi><mrow><mtext>b</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>L</mi><mrow><mtext>b</mtext></mrow></msub></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mo>∑</mo><msub><mi>W</mi><mrow><mtext>i</mtext></mrow></msub><mo>−</mo><msub><mi>R</mi><mn>2</mn></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Radial load on the outer bearing</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>W</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math></th><td>Each load on the roll, with the rotating weight</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>u</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math></th><td>Distance of the load along the roll</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>e</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Distance of the first bearing along the roll</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Distance between the bearings</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Radial load on the inner bearing</td><td>N</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Equivalent dynamic load</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>P</mi><mo>=</mo><mi>X</mi><msub><mi>F</mi><mrow><mtext>r</mtext></mrow></msub><mo>+</mo><mi>Y</mi><msub><mi>F</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></span></div>
+                    <p class="eq-note"><math display="inline"><mrow><mi>X</mi></mrow></math> is 1 and <math display="inline"><mrow><mi>Y</mi></mrow></math> is 0 for a deep groove ball or tapered roller bearing while <math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>a</mtext></mrow></msub><mo>/</mo><msub><mi>F</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math> is within its limit. The factors come from the bearing type and its static rating</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>P</mi></mrow></math></th><td>Equivalent dynamic load</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>X</mi></mrow></math></th><td>Radial factor</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Radial load on the bearing</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Y</mi></mrow></math></th><td>Axial factor</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Axial load on the fixed bearing</td><td>N</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Basic rating life</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>L</mi><mrow><mtext>h</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msup><mn>10</mn><mn>6</mn></msup></mrow><mrow><mn>60</mn><mi>n</mi></mrow></mfrac><msup><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><mi>C</mi></mrow><mrow><mi>P</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mi>p</mi></msup></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>h</mtext></mrow></msub></mrow></math></th><td>Basic rating life</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>Roll speed</td><td>rpm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>C</mi></mrow></math></th><td>Basic dynamic load rating</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>P</mi></mrow></math></th><td>Equivalent dynamic load</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>p</mi></mrow></math></th><td>Life exponent, 3 for ball and 10/3 for roller bearings</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Rating for the design life</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>C</mi><mrow><mtext>r</mtext></mrow></msub><mo>=</mo><mi>P</mi><msup><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><mn>60</mn><mi>n</mi><msub><mi>L</mi><mrow><mtext>d</mtext></mrow></msub></mrow><mrow><msup><mn>10</mn><mn>6</mn></msup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>p</mi></mrow></msup></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>C</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Rating needed for the design life</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>P</mi></mrow></math></th><td>Equivalent dynamic load</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>Roll speed</td><td>rpm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Design life</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>p</mi></mrow></math></th><td>Life exponent, 3 for ball and 10/3 for roller bearings</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Static safety</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>P</mi><mn>0</mn></msub></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">At least 1 for ball and 1.5 for roller bearings</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>s</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Static safety</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>C</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Basic static load rating</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>P</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Equivalent static load</td><td>N</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Speed factor</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>N</mi><mrow><mtext>d</mtext></mrow></msub><mo>=</mo><mi>n</mi><msub><mi>d</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>N</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Speed factor</td><td>mm/min</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>Roll speed</td><td>rpm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>d</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Mean bearing diameter</td><td>mm</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Shaft and Shell</h3>
+            <div class="eq-row">
+                <div class="eq-name">Shaft stress</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>σ</mi><mo>=</mo><mfrac><mrow><mi>M</mi></mrow><mrow><mi>Z</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><msub><mi>F</mi><mrow><mtext>a</mtext></mrow></msub></mrow><mrow><mi>A</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>σ</mi><mrow><mtext>a</mtext></mrow></msub><mo>=</mo><mn>0.66</mn><msub><mi>f</mi><mrow><mtext>y</mtext></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>σ</mi></mrow></math></th><td>Bending stress</td><td>MPa</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Bending moment</td><td>N mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Z</mi></mrow></math></th><td>Section modulus</td><td>mm3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Axial load on the fixed bearing</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>A</mi></mrow></math></th><td>Section area</td><td>mm2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>σ</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Allowable bending stress</td><td>MPa</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>f</mi><mrow><mtext>y</mtext></mrow></msub></mrow></math></th><td>Yield strength</td><td>MPa</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Shell stress</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>σ</mi><mo>=</mo><mfrac><mrow><mi>M</mi></mrow><mrow><msub><mi>Z</mi><mrow><mtext>s</mtext></mrow></msub></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>Z</mi><mrow><mtext>s</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>π</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msubsup><mi>D</mi><mrow><mtext>o</mtext></mrow><mn>4</mn></msubsup><mo>−</mo><msubsup><mi>D</mi><mrow><mtext>i</mtext></mrow><mn>4</mn></msubsup><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow><mrow><mn>32</mn><msub><mi>D</mi><mrow><mtext>o</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>σ</mi></mrow></math></th><td>Bending stress</td><td>MPa</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Bending moment</td><td>N mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>Z</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Section modulus of the shell</td><td>mm3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>D</mi><mrow><mtext>o</mtext></mrow></msub></mrow></math></th><td>Outside diameter of the shell</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>D</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math></th><td>Inside diameter of the shell</td><td>mm</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Bearing misalignment</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>θ</mi><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mrow><mo stretchy="true" fence="true" form="prefix">|</mo><msub><mi>θ</mi><mrow><mtext>s</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">|</mo></mrow><mo>,</mo><mrow><mo stretchy="true" fence="true" form="prefix">|</mo><msub><mi>θ</mi><mrow><mtext>s</mtext></mrow></msub><mo>−</mo><msub><mi>θ</mi><mrow><mtext>t</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">|</mo></mrow><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <p class="eq-note">At the worse of the two bearings. The slopes are integrated along the shaft and the shell</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>θ</mi></mrow></math></th><td>Bearing misalignment</td><td>rad</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>θ</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Slope of the shaft at the bearing</td><td>rad</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>θ</mi><mrow><mtext>t</mtext></mrow></msub></mrow></math></th><td>Slope of the shell at the bearing, with the tilt of the line through its bearings</td><td>rad</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Critical speed of the shell</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>f</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn><msup><mi>l</mi><mn>2</mn></msup></mrow></mfrac><msqrt><mrow><mfrac><mrow><mi>E</mi><mi>I</mi></mrow><mrow><msub><mi>μ</mi><mrow><mtext>l</mtext></mrow></msub></mrow></mfrac></mrow></msqrt></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>n</mi><mo>≤</mo><mn>0.7</mn><mo>×</mo><mn>60</mn><msub><mi>f</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>f</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>First bending frequency of the shell</td><td>Hz</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>l</mi></mrow></math></th><td>Roll length</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>E</mi></mrow></math></th><td>Elastic modulus of the shell</td><td>Pa</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>I</mi></mrow></math></th><td>Second moment of area of the shell</td><td>m4</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Mass of the shell per metre</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>Roll speed</td><td>rpm</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Wear life</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>L</mi><mrow><mtext>w</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>1000</mn><msub><mi>w</mi><mrow><mtext>a</mtext></mrow></msub></mrow><mrow><msub><mi>w</mi><mrow><mtext>r</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>w</mtext></mrow></msub></mrow></math></th><td>Wear life</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>w</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Allowable wear</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>w</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Wear rate</td><td>mm per 1,000 h</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Rotating inertia</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>J</mi><mo>=</mo><mo>∑</mo><mfrac><mrow><msub><mi>m</mi><mrow><mtext>i</mtext></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msubsup><mi>d</mi><mrow><mtext>o</mtext></mrow><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>d</mi><mrow><mtext>i</mtext></mrow><mn>2</mn></msubsup><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow><mrow><mn>8</mn></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>J</mi></mrow></math></th><td>Rotating inertia of the roll</td><td>kg m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math></th><td>Mass of each rotating part</td><td>kg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>d</mi><mrow><mtext>o</mtext></mrow></msub></mrow></math></th><td>Outside diameter of the part</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>d</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math></th><td>Inside diameter of the part</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Base Member</h3>
+            <div class="eq-row">
+                <div class="eq-name">Stress and deflection</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>σ</mi><mo>=</mo><mfrac><mrow><mi>M</mi></mrow><mrow><mi>Z</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>σ</mi><mrow><mtext>a</mtext></mrow></msub><mo>=</mo><mn>0.66</mn><msub><mi>f</mi><mrow><mtext>y</mtext></mrow></msub></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>y</mi><mo>≤</mo><mfrac><mrow><msub><mi>L</mi><mrow><mtext>m</mtext></mrow></msub></mrow><mrow><msub><mi>k</mi><mrow><mtext>y</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>σ</mi></mrow></math></th><td>Bending stress</td><td>MPa</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Bending moment</td><td>N mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Z</mi></mrow></math></th><td>Section modulus</td><td>mm3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>σ</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Allowable bending stress</td><td>MPa</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>f</mi><mrow><mtext>y</mtext></mrow></msub></mrow></math></th><td>Yield strength</td><td>MPa</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>y</mi></mrow></math></th><td>Deflection of the base member</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Mounting centres</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>k</mi><mrow><mtext>y</mtext></mrow></msub></mrow></math></th><td>Deflection limit, span divided by this value</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Seized roll</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>d</mtext></mrow></msub><mo>=</mo><msub><mi>μ</mi><mrow><mtext>s</mtext></mrow></msub><mi>N</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>σ</mi><mrow><mtext>z</mtext></mrow></msub><mo>=</mo><msub><mi>σ</mi><mrow><mtext>b</mtext></mrow></msub><msqrt><mrow><mn>1</mn><mo>+</mo><msubsup><mi>μ</mi><mrow><mtext>s</mtext></mrow><mn>2</mn></msubsup></mrow></msqrt><mo>+</mo><msub><mi>σ</mi><mrow><mtext>x</mtext></mrow></msub></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>τ</mi><mo>=</mo><mfrac><mrow><mn>16</mn><msub><mi>F</mi><mrow><mtext>d</mtext></mrow></msub><mo stretchy="false">(</mo><mn>1000</mn><mi>D</mi><mo>/</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><mrow><mi>π</mi><msup><mi>d</mi><mn>3</mn></msup></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Belt drag on a seized roll</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Friction on a seized roll</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>N</mi></mrow></math></th><td>Force normal to the roll</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>σ</mi><mrow><mtext>z</mtext></mrow></msub></mrow></math></th><td>Shaft stress with a seized roll</td><td>MPa</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>σ</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Shaft bending stress</td><td>MPa</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>σ</mi><mrow><mtext>x</mtext></mrow></msub></mrow></math></th><td>Shaft axial stress</td><td>MPa</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>τ</mi></mrow></math></th><td>Torsional stress in the shaft journal</td><td>MPa</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>D</mi></mrow></math></th><td>Roll diameter</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>d</mi></mrow></math></th><td>Journal diameter</td><td>mm</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </details>
+    </section>
+    </div>
+    <!-- calc-notes:end -->
+
     <div class="calc-bar d-print-none" id="calcBar">
         <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
             <span class="fw-semibold">Idler</span>
@@ -1000,7 +1355,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-12-20">20 December 2026</time><br>
-        Updated <time datetime="2026-12-21">21 December 2026</time><br>
+        Updated <time datetime="2026-12-22">22 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 

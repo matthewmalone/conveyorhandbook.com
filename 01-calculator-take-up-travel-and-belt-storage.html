@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-22T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-20T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-22T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-22",
-                "dateModified": "2026-12-20",
+                "dateModified": "2026-12-22",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/01-calculator-take-up-travel-and-belt-storage.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -168,6 +168,9 @@
         <a href="#calculator-1-take-up-travel-and-belt-storage">1. Calculator 1. Take-Up Travel and Belt Storage</a>
         <a href="#inputs">2. Inputs</a>
         <a href="#results">3. Results</a>
+        <a href="#how-it-works">4. How It Works</a>
+        <a href="#data-sources">5. Data Sources</a>
+        <a href="#equations-used">6. Equations Used</a>
     </div>
 </nav>
 
@@ -461,6 +464,197 @@
         </div>
     </section>
 
+    <!-- calc-notes:start -->
+    <div class="calc-notes">
+    <section id="how-it-works" class="calc-acc">
+        <details>
+            <summary><h2>4. How It Works</h2></summary>
+            <ul>
+                <li>The belt circuit is twice the centre distance unless its length is entered. Elastic elongation is the circuit length times the elastic elongation at rated working tension times the tension ratio. Permanent elongation is the circuit length times the permanent elongation.</li>
+                <li>Each splice consumes its splice length. A stepped fabric splice is one step per ply less one, plus the bias. A steel cord splice is the tabled splice length plus the bias. A replacement splice counts as two.</li>
+                <li>A belt storage unit also stores the belt for the face advance, twice the advance per maintenance window times the number of windows.</li>
+                <li>The carriage moves one metre for every <math display="inline"><mrow><mi>N</mi></mrow></math> metres of belt, with two strands on a single-pulley loop and the entered number on a multilayer loop. Each belt length is divided by <math display="inline"><mrow><mi>N</mi></mrow></math> to give carriage travel.</li>
+                <li>The minimum travel is the sum of the elastic, permanent, splice, storage and dynamic travel and the two end buffers. The design travel adds the contingency and any additional carriage travel.</li>
+                <li>A gravity take-up shows the counterweight travel from the travel ratio. A winch shows the time the moving side buffer gives at the carriage velocity.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="data-sources" class="calc-acc">
+        <details>
+            <summary><h2>5. Data Sources</h2></summary>
+            <ul>
+                <li>Permanent and elastic elongation ranges by carcass are typical published values. Use the belt data sheet where there is one.</li>
+                <li>Steel cord splice lengths are typical values for AS 1333, fixed pitch and DIN 22131 splices. The belt manufacturer sets the splice design.</li>
+                <li>End buffers, contingency and the conveyor lengths that suit each take-up type follow common design practice.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="equations-used" class="calc-acc">
+        <details>
+            <summary><h2>6. Equations Used</h2></summary>
+            <p>Each result on this page, the equation that gives it and every symbol in it with its unit. Lengths and travel are in m, elongation in %, velocity in m/s and time in s. Imperial values are turned into these units first.</p>
+            <h3 class="eq-group">Belt Length Changes</h3>
+            <div class="eq-row">
+                <div class="eq-name">Belt circuit length</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>L</mi><mo>=</mo><mn>2</mn><mi>C</mi></mrow></math></span></div>
+                    <p class="eq-note">Unless the circuit length is entered</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Belt circuit length</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>C</mi></mrow></math></th><td>Conveyor centre distance</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Elastic elongation</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>Δ</mi><msub><mi>L</mi><mrow><mtext>el</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>ε</mi><mrow><mtext>el</mtext></mrow></msub></mrow><mrow><mn>100</mn></mrow></mfrac><msub><mi>r</mi><mrow><mtext>T</mtext></mrow></msub><mi>L</mi></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Δ</mi><msub><mi>L</mi><mrow><mtext>el</mtext></mrow></msub></mrow></math></th><td>Elastic elongation of the belt</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>ε</mi><mrow><mtext>el</mtext></mrow></msub></mrow></math></th><td>Elastic elongation at rated working tension</td><td>%</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>r</mi><mrow><mtext>T</mtext></mrow></msub></mrow></math></th><td>Tension ratio, average belt tension over rated working tension</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Belt circuit length</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Permanent elongation</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>Δ</mi><msub><mi>L</mi><mrow><mtext>pm</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>ε</mi><mrow><mtext>pm</mtext></mrow></msub></mrow><mrow><mn>100</mn></mrow></mfrac><mi>L</mi></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Δ</mi><msub><mi>L</mi><mrow><mtext>pm</mtext></mrow></msub></mrow></math></th><td>Permanent elongation of the belt</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>ε</mi><mrow><mtext>pm</mtext></mrow></msub></mrow></math></th><td>Permanent elongation</td><td>%</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Belt circuit length</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Belt length per splice</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>L</mi><mrow><mtext>sp</mtext></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><msub><mi>n</mi><mrow><mtext>p</mtext></mrow></msub><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi>s</mi><mo>+</mo><msub><mi>k</mi><mrow><mtext>b</mtext></mrow></msub><mi>B</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>L</mi><mrow><mtext>sp</mtext></mrow></msub><mo>=</mo><msub><mi>L</mi><mrow><mtext>sc</mtext></mrow></msub><mo>+</mo><msub><mi>k</mi><mrow><mtext>b</mtext></mrow></msub><mi>B</mi></mrow></math></span></div>
+                    <p class="eq-note">Stepped fabric splice, then steel cord splice. Entered for fasteners and other splices</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>sp</mtext></mrow></msub></mrow></math></th><td>Belt length consumed per splice</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>n</mi><mrow><mtext>p</mtext></mrow></msub></mrow></math></th><td>Number of plies</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>s</mi></mrow></math></th><td>Step length</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>k</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Bias factor</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>B</mi></mrow></math></th><td>Belt width</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>sc</mtext></mrow></msub></mrow></math></th><td>Steel cord splice length for the grade</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Belt consumed by splices</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>Δ</mi><msub><mi>L</mi><mrow><mtext>sp</mtext></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><msub><mi>n</mi><mrow><mtext>n</mtext></mrow></msub><mo>+</mo><mn>2</mn><msub><mi>n</mi><mrow><mtext>r</mtext></mrow></msub><mo stretchy="false">)</mo><msub><mi>L</mi><mrow><mtext>sp</mtext></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Δ</mi><msub><mi>L</mi><mrow><mtext>sp</mtext></mrow></msub></mrow></math></th><td>Belt consumed by splices</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>n</mi><mrow><mtext>n</mtext></mrow></msub></mrow></math></th><td>Planned splices</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>n</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Planned replacement splices</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>sp</mtext></mrow></msub></mrow></math></th><td>Belt length consumed per splice</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Stored belt length</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>S</mi><mo>=</mo><mn>2</mn><mi>R</mi><msub><mi>n</mi><mrow><mtext>w</mtext></mrow></msub></mrow></math></span></div>
+                    <p class="eq-note">Belt storage unit, from the face advance. Otherwise entered</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>S</mi></mrow></math></th><td>Stored belt length</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Face advance or retreat per maintenance window</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>n</mi><mrow><mtext>w</mtext></mrow></msub></mrow></math></th><td>Maintenance windows between splice events</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Take-Up Travel</h3>
+            <div class="eq-row">
+                <div class="eq-name">Travel for each allowance</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>x</mi><mrow><mtext>el</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>Δ</mi><msub><mi>L</mi><mrow><mtext>el</mtext></mrow></msub></mrow><mrow><mi>N</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>x</mi><mrow><mtext>pm</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>Δ</mi><msub><mi>L</mi><mrow><mtext>pm</mtext></mrow></msub></mrow><mrow><mi>N</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>x</mi><mrow><mtext>sp</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>Δ</mi><msub><mi>L</mi><mrow><mtext>sp</mtext></mrow></msub></mrow><mrow><mi>N</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>x</mi><mrow><mtext>st</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>S</mi></mrow><mrow><mi>N</mi></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">An entered override replaces <math display="inline"><mrow><msub><mi>x</mi><mrow><mtext>pm</mtext></mrow></msub></mrow></math></p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mtext>el</mtext></mrow></msub></mrow></math></th><td>Elastic travel</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Δ</mi><msub><mi>L</mi><mrow><mtext>el</mtext></mrow></msub></mrow></math></th><td>Elastic elongation of the belt</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>N</mi></mrow></math></th><td>Belt strands at the carriage, 2 for a single-pulley loop</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mtext>pm</mtext></mrow></msub></mrow></math></th><td>Permanent elongation travel</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Δ</mi><msub><mi>L</mi><mrow><mtext>pm</mtext></mrow></msub></mrow></math></th><td>Permanent elongation of the belt</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mtext>sp</mtext></mrow></msub></mrow></math></th><td>Splice travel</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Δ</mi><msub><mi>L</mi><mrow><mtext>sp</mtext></mrow></msub></mrow></math></th><td>Belt consumed by splices</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mtext>st</mtext></mrow></msub></mrow></math></th><td>Storage travel</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>S</mi></mrow></math></th><td>Stored belt length</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Minimum take-up travel</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>X</mi><mrow><mtext>min</mtext></mrow></msub><mo>=</mo><msub><mi>x</mi><mrow><mtext>el</mtext></mrow></msub><mo>+</mo><msub><mi>x</mi><mrow><mtext>pm</mtext></mrow></msub><mo>+</mo><msub><mi>x</mi><mrow><mtext>sp</mtext></mrow></msub><mo>+</mo><msub><mi>x</mi><mrow><mtext>st</mtext></mrow></msub><mo>+</mo><msub><mi>x</mi><mrow><mtext>dyn</mtext></mrow></msub><mo>+</mo><msub><mi>b</mi><mrow><mtext>f</mtext></mrow></msub><mo>+</mo><msub><mi>b</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>X</mi><mrow><mtext>min</mtext></mrow></msub></mrow></math></th><td>Minimum take-up travel</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mtext>el</mtext></mrow></msub></mrow></math></th><td>Elastic travel</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mtext>pm</mtext></mrow></msub></mrow></math></th><td>Permanent elongation travel</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mtext>sp</mtext></mrow></msub></mrow></math></th><td>Splice travel</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mtext>st</mtext></mrow></msub></mrow></math></th><td>Storage travel</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mtext>dyn</mtext></mrow></msub></mrow></math></th><td>Dynamic allowance</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>b</mi><mrow><mtext>f</mtext></mrow></msub></mrow></math></th><td>Safety buffer, fixed side end</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>b</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Safety buffer, moving side end</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Design take-up travel</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>X</mi><mrow><mtext>des</mtext></mrow></msub><mo>=</mo><msub><mi>X</mi><mrow><mtext>min</mtext></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>c</mi></mrow><mrow><mn>100</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>x</mi><mrow><mtext>add</mtext></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>X</mi><mrow><mtext>des</mtext></mrow></msub></mrow></math></th><td>Design take-up travel</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>X</mi><mrow><mtext>min</mtext></mrow></msub></mrow></math></th><td>Minimum take-up travel</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>c</mi></mrow></math></th><td>Design contingency</td><td>%</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mtext>add</mtext></mrow></msub></mrow></math></th><td>Additional carriage travel, belt storage unit only</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Belt to cut out by resplicing</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>L</mi><mrow><mtext>cut</mtext></mrow></msub><mo>=</mo><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><mi>Δ</mi><msub><mi>L</mi><mrow><mtext>pm</mtext></mrow></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo>−</mo><msub><mi>x</mi><mrow><mtext>ov</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mi>N</mi></mrow></math></span></div>
+                    <p class="eq-note">Where the override is less than the calculated permanent travel</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>cut</mtext></mrow></msub></mrow></math></th><td>Belt to cut out by resplicing</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Δ</mi><msub><mi>L</mi><mrow><mtext>pm</mtext></mrow></msub></mrow></math></th><td>Permanent elongation of the belt</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>N</mi></mrow></math></th><td>Belt strands at the carriage, 2 for a single-pulley loop</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mtext>ov</mtext></mrow></msub></mrow></math></th><td>Permanent elongation travel override</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Take-Up Type</h3>
+            <div class="eq-row">
+                <div class="eq-name">Counterweight travel</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>X</mi><mrow><mtext>cw</mtext></mrow></msub><mo>=</mo><msub><mi>r</mi><mrow><mtext>cw</mtext></mrow></msub><msub><mi>X</mi><mrow><mtext>des</mtext></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>X</mi><mrow><mtext>cw</mtext></mrow></msub></mrow></math></th><td>Counterweight travel</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>r</mi><mrow><mtext>cw</mtext></mrow></msub></mrow></math></th><td>Counterweight travel ratio</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>X</mi><mrow><mtext>des</mtext></mrow></msub></mrow></math></th><td>Design take-up travel</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Response time of a winch</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>t</mi><mrow><mtext>r</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>b</mi><mrow><mtext>m</mtext></mrow></msub></mrow><mrow><msub><mi>v</mi><mrow><mtext>c</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Response time given by the moving side end buffer</td><td>s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>b</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Safety buffer, moving side end</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Carriage velocity</td><td>m/s</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </details>
+    </section>
+    </div>
+    <!-- calc-notes:end -->
+
     <div class="calc-bar d-print-none" id="calcBar">
         <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
             <span class="fw-semibold">Design<span class="d-none d-sm-inline"> take-up</span> travel</span>
@@ -471,7 +665,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-22">22 November 2026</time><br>
-        Updated <time datetime="2026-12-20">20 December 2026</time><br>
+        Updated <time datetime="2026-12-22">22 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 

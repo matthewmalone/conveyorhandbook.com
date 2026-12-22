@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-22T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-20T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-22T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-22",
-                "dateModified": "2026-12-20",
+                "dateModified": "2026-12-22",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/02-calculator-transfer-chute-overflow-on-stopping.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -168,6 +168,9 @@
         <a href="#calculator-2-transfer-chute-overflow-on-stopping">1. Calculator 2. Transfer Chute Overflow on Stopping</a>
         <a href="#inputs">2. Inputs</a>
         <a href="#results">3. Results</a>
+        <a href="#how-it-works">4. How It Works</a>
+        <a href="#data-sources">5. Data Sources</a>
+        <a href="#equations-used">6. Equations Used</a>
     </div>
 </nav>
 
@@ -319,6 +322,141 @@
         </div>
     </section>
 
+    <!-- calc-notes:start -->
+    <div class="calc-notes">
+    <section id="how-it-works" class="calc-acc">
+        <details>
+            <summary><h2>4. How It Works</h2></summary>
+            <ul>
+                <li>Each belt runs at full speed for its stop delay after the stop signal, then slows to rest at a constant rate over its stop time.</li>
+                <li>The feeding belt discharges into the chute in proportion to its speed. The receiving belt can carry material away in proportion to its speed, up to its capacity.</li>
+                <li>The chute holds the difference. It fills while the feed is greater than what the receiving belt can carry, empties when it is less, and never holds less than nothing.</li>
+                <li>The peak material held is compared with the chute live volume at the entered bulk density. The difference is the margin or the overflow.</li>
+                <li>The minimum receiving belt stop delay is the smallest delay that keeps the peak within the live volume, rounded up to 0.1 s.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="data-sources" class="calc-acc">
+        <details>
+            <summary><h2>5. Data Sources</h2></summary>
+            <ul>
+                <li>A mass balance on the chute from the stop signal until both belts are at rest. The flows change in straight lines with time, so the balance is solved exactly.</li>
+                <li>Capacities, speeds, stop delays and stop times are entered. Take the stop times from the stopping calculation or from site measurements.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="equations-used" class="calc-acc">
+        <details>
+            <summary><h2>6. Equations Used</h2></summary>
+            <p>Each result on this page, the equation that gives it and every symbol in it with its unit. Capacities are in t/h, speeds in m/s, times in s, mass in kg, volume in m3 and density in kg/m3. Imperial values are turned into these units first.</p>
+            <h3 class="eq-group">Belts</h3>
+            <div class="eq-row">
+                <div class="eq-name">Belt speed after the stop signal</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>v</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mspace width="1em" /><mo stretchy="false">(</mo><mi>t</mi><mo>≤</mo><msub><mi>t</mi><mrow><mtext>d</mtext></mrow></msub><mo stretchy="false">)</mo></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>v</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>t</mi><mo>−</mo><msub><mi>t</mi><mrow><mtext>d</mtext></mrow></msub></mrow><mrow><msub><mi>t</mi><mrow><mtext>s</mtext></mrow></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mspace width="1em" /><mo stretchy="false">(</mo><msub><mi>t</mi><mrow><mtext>d</mtext></mrow></msub><mo><</mo><mi>t</mi><mo><</mo><msub><mi>t</mi><mrow><mtext>d</mtext></mrow></msub><mo>+</mo><msub><mi>t</mi><mrow><mtext>s</mtext></mrow></msub><mo stretchy="false">)</mo></mrow></math></span></div>
+                    <p class="eq-note">At rest after <math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>d</mtext></mrow></msub><mo>+</mo><msub><mi>t</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed at time <math display="inline"><mrow><mi>t</mi></mrow></math></td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Belt speed at full speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>t</mi></mrow></math></th><td>Time after the stop signal</td><td>s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Stop delay</td><td>s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Stop time</td><td>s</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Deceleration</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><msub><mi>v</mi><mn>0</mn></msub></mrow><mrow><msub><mi>t</mi><mrow><mtext>s</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>a</mi></mrow></math></th><td>Deceleration</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Belt speed at full speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Stop time</td><td>s</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Load at full speed</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>q</mi><mo>=</mo><mfrac><mrow><mi>Q</mi></mrow><mrow><mn>3.6</mn><msub><mi>v</mi><mn>0</mn></msub></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>q</mi></mrow></math></th><td>Load on the belt at full speed</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Q</mi></mrow></math></th><td>Capacity</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Belt speed at full speed</td><td>m/s</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Distance travelled after the stop signal</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>s</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><msub><mi>t</mi><mrow><mtext>d</mtext></mrow></msub><mo>+</mo><mfrac><mrow><msub><mi>v</mi><mn>0</mn></msub><msub><mi>t</mi><mrow><mtext>s</mtext></mrow></msub></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>s</mi></mrow></math></th><td>Distance travelled after the stop signal</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Belt speed at full speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Stop delay</td><td>s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Stop time</td><td>s</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Chute</h3>
+            <div class="eq-row">
+                <div class="eq-name">Material discharged into the chute</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>m</mi><mrow><mtext>in</mtext></mrow></msub><mo>=</mo><msub><mi>q</mi><mrow><mtext>f</mtext></mrow></msub><msub><mi>s</mi><mrow><mtext>f</mtext></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>in</mtext></mrow></msub></mrow></math></th><td>Material discharged into the chute after the stop signal</td><td>kg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>q</mi><mrow><mtext>f</mtext></mrow></msub></mrow></math></th><td>Load on the feeding belt at full speed</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>s</mi><mrow><mtext>f</mtext></mrow></msub></mrow></math></th><td>Distance the feeding belt travels after the stop signal</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Material held in the chute</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mfrac><mrow><mi>d</mi><mi>M</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>Q</mi><mrow><mtext>f</mtext></mrow></msub></mrow><mrow><mn>3.6</mn></mrow></mfrac><mfrac><mrow><msub><mi>v</mi><mrow><mtext>f</mtext></mrow></msub></mrow><mrow><msub><mi>v</mi><mrow><mtext>f0</mtext></mrow></msub></mrow></mfrac><mo>−</mo><mfrac><mrow><msub><mi>Q</mi><mrow><mtext>r</mtext></mrow></msub></mrow><mrow><mn>3.6</mn></mrow></mfrac><mfrac><mrow><msub><mi>v</mi><mrow><mtext>r</mtext></mrow></msub></mrow><mrow><msub><mi>v</mi><mrow><mtext>r0</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note"><math display="inline"><mrow><mi>M</mi></mrow></math> starts at zero and does not fall below zero. <math display="inline"><mrow><msub><mi>M</mi><mrow><mtext>pk</mtext></mrow></msub></mrow></math> is its highest value</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Material held in the chute</td><td>kg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>t</mi></mrow></math></th><td>Time after the stop signal</td><td>s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>Q</mi><mrow><mtext>f</mtext></mrow></msub></mrow></math></th><td>Capacity of the feeding belt</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>f</mtext></mrow></msub></mrow></math></th><td>Feeding belt speed at time <math display="inline"><mrow><mi>t</mi></mrow></math></td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>f0</mtext></mrow></msub></mrow></math></th><td>Feeding belt speed at full speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>Q</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Capacity of the receiving belt</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Receiving belt speed at time <math display="inline"><mrow><mi>t</mi></mrow></math></td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>r0</mtext></mrow></msub></mrow></math></th><td>Receiving belt speed at full speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>M</mi><mrow><mtext>pk</mtext></mrow></msub></mrow></math></th><td>Peak material held in the chute</td><td>kg</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Material carried away by the receiving belt</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>m</mi><mrow><mtext>out</mtext></mrow></msub><mo>=</mo><msub><mi>m</mi><mrow><mtext>in</mtext></mrow></msub><mo>−</mo><msub><mi>M</mi><mrow><mtext>end</mtext></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>out</mtext></mrow></msub></mrow></math></th><td>Material carried away by the receiving belt</td><td>kg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>in</mtext></mrow></msub></mrow></math></th><td>Material discharged into the chute after the stop signal</td><td>kg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>M</mi><mrow><mtext>end</mtext></mrow></msub></mrow></math></th><td>Material left in the chute with both belts at rest</td><td>kg</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Peak volume and margin</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>V</mi><mrow><mtext>pk</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>M</mi><mrow><mtext>pk</mtext></mrow></msub></mrow><mrow><mi>ρ</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>Δ</mi><mi>V</mi><mo>=</mo><mi>V</mi><mo>−</mo><msub><mi>V</mi><mrow><mtext>pk</mtext></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>V</mi><mrow><mtext>pk</mtext></mrow></msub></mrow></math></th><td>Peak volume held in the chute</td><td>m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>M</mi><mrow><mtext>pk</mtext></mrow></msub></mrow></math></th><td>Peak material held in the chute</td><td>kg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>ρ</mi></mrow></math></th><td>Bulk density</td><td>kg/m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Δ</mi><mi>V</mi></mrow></math></th><td>Margin, or overflow when below zero</td><td>m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>V</mi></mrow></math></th><td>Chute live volume</td><td>m3</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </details>
+    </section>
+    </div>
+    <!-- calc-notes:end -->
+
     <div class="calc-bar d-print-none" id="calcBar">
         <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
             <span class="fw-semibold">Chute</span>
@@ -329,7 +467,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-22">22 November 2026</time><br>
-        Updated <time datetime="2026-12-20">20 December 2026</time><br>
+        Updated <time datetime="2026-12-22">22 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 

@@ -160,6 +160,9 @@
         <a href="#calculator-8-stockpile-capacity">1. Calculator 8. Stockpile Capacity</a>
         <a href="#inputs">2. Inputs</a>
         <a href="#results">3. Results</a>
+        <a href="#how-it-works">4. How It Works</a>
+        <a href="#data-sources">5. Data Sources</a>
+        <a href="#equations-used">6. Equations Used</a>
     </div>
 </nav>
 
@@ -392,6 +395,190 @@
             </div>
         </div>
     </section>
+
+    <!-- calc-notes:start -->
+    <div class="calc-notes">
+    <section id="how-it-works" class="calc-acc">
+        <details>
+            <summary><h2>4. How It Works</h2></summary>
+            <ul>
+                <li>Every level section of the pile lies a fixed distance inside the toe, so the plan area changes smoothly with height. The volume is taken from the areas at the base, mid height and top, which is exact for these shapes.</li>
+                <li>A conical, elongated, kidney, ring or wall pile is all the points within a set distance of its ridge, which is a point, a line, an arc, a circle or a line against a wall. A dozed pile is a rectangle that narrows with height on each side.</li>
+                <li>Each feeder opening draws down a crater whose surface rises from the edge of the opening at the draw-down angle. Material above the lowest crater surface drains to the feeders and is live. The rest is dead.</li>
+                <li>The live volume is summed on a fine grid over the plan as the pile height less the crater height, wherever that is above zero.</li>
+                <li>Mass is volume times the bulk density in the pile. The times are the capacity over the stacking rate and the live and total capacity over the plant feed rate.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="data-sources" class="calc-acc">
+        <details>
+            <summary><h2>5. Data Sources</h2></summary>
+            <ul>
+                <li>Pile volume from the prismoidal rule on the plan areas, and live capacity from draw-down craters at the entered draw-down angle. Both are geometry.</li>
+                <li>Bulk density and angle of repose by material are typical published values. Piles compact with height and time, so confirm the density in the pile and the draw-down angle from site data.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="equations-used" class="calc-acc">
+        <details>
+            <summary><h2>6. Equations Used</h2></summary>
+            <p>Each result on this page, the equation that gives it and every symbol in it with its unit. Lengths are in m, areas in m2, volumes in m3, density in kg/m3, mass in t, rates in t/h, time in h and angles in degrees. Imperial values are turned into these units first.</p>
+            <h3 class="eq-group">Pile Shape</h3>
+            <div class="eq-row">
+                <div class="eq-name">Section at height z</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>r</mi><mo>=</mo><msub><mi>r</mi><mn>0</mn></msub><mo>+</mo><mfrac><mrow><mi>H</mi><mo>−</mo><mi>z</mi></mrow><mrow><mi>tan</mi><mi>α</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>R</mi><mo>=</mo><msub><mi>r</mi><mn>0</mn></msub><mo>+</mo><mfrac><mrow><mi>H</mi></mrow><mrow><mi>tan</mi><mi>α</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>r</mi></mrow></math></th><td>Distance from the ridge to the edge of the section at height <math display="inline"><mrow><mi>z</mi></mrow></math></td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>r</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Half the flat top width</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>H</mi></mrow></math></th><td>Pile height</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>z</mi></mrow></math></th><td>Height above the base</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>α</mi></mrow></math></th><td>Angle of repose, or side slope of a dozed pile</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Half the base width</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Plan area: conical and elongated</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>A</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>A</mi><mo>=</mo><mn>2</mn><mi>r</mi><msub><mi>L</mi><mrow><mtext>r</mtext></mrow></msub><mo>+</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>L</mi><mrow><mtext>r</mtext></mrow></msub><mo>=</mo><msub><mi>L</mi><mrow><mtext>b</mtext></mrow></msub><mo>−</mo><mn>2</mn><mi>R</mi></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>A</mi></mrow></math></th><td>Plan area of the section at height <math display="inline"><mrow><mi>z</mi></mrow></math></td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>r</mi></mrow></math></th><td>Distance from the ridge to the edge of the section at height <math display="inline"><mrow><mi>z</mi></mrow></math></td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Ridge length between the rounded ends</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Base length</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Half the base width</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Plan area: kidney and ring</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>A</mi><mo>=</mo><mn>2</mn><mi>r</mi><msub><mi>R</mi><mrow><mtext>c</mtext></mrow></msub><mi>θ</mi><mo>+</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>A</mi><mo>=</mo><mn>4</mn><mi>π</mi><msub><mi>R</mi><mrow><mtext>c</mtext></mrow></msub><mi>r</mi></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>A</mi></mrow></math></th><td>Plan area of the section at height <math display="inline"><mrow><mi>z</mi></mrow></math></td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>r</mi></mrow></math></th><td>Distance from the ridge to the edge of the section at height <math display="inline"><mrow><mi>z</mi></mrow></math></td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Ridge radius</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>θ</mi></mrow></math></th><td>Slew angle</td><td>rad</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Plan area: wall and dozed</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>A</mi><mo>=</mo><mi>r</mi><msub><mi>L</mi><mrow><mtext>r</mtext></mrow></msub><mo>+</mo><mfrac><mrow><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msub><mi>L</mi><mrow><mtext>b</mtext></mrow></msub><mo>−</mo><mfrac><mrow><mn>2</mn><mi>z</mi></mrow><mrow><mi>tan</mi><mi>α</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msub><mi>B</mi><mrow><mtext>b</mtext></mrow></msub><mo>−</mo><mfrac><mrow><mn>2</mn><mi>z</mi></mrow><mrow><mi>tan</mi><mi>α</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>A</mi></mrow></math></th><td>Plan area of the section at height <math display="inline"><mrow><mi>z</mi></mrow></math></td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>r</mi></mrow></math></th><td>Distance from the ridge to the edge of the section at height <math display="inline"><mrow><mi>z</mi></mrow></math></td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Ridge length between the rounded ends</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Base length</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>z</mi></mrow></math></th><td>Height above the base</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>α</mi></mrow></math></th><td>Angle of repose, or side slope of a dozed pile</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>B</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Base width</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Pile volume</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>V</mi><mo>=</mo><mfrac><mrow><mi>H</mi></mrow><mrow><mn>6</mn></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msub><mi>A</mi><mn>0</mn></msub><mo>+</mo><mn>4</mn><msub><mi>A</mi><mrow><mtext>m</mtext></mrow></msub><mo>+</mo><msub><mi>A</mi><mrow><mtext>t</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>V</mi></mrow></math></th><td>Pile volume</td><td>m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>H</mi></mrow></math></th><td>Pile height</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>A</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Footprint area</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>A</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Plan area at mid height</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>A</mi><mrow><mtext>t</mtext></mrow></msub></mrow></math></th><td>Flat top area</td><td>m2</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Exposed surface area</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>S</mi><mo>=</mo><mfrac><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><msub><mi>A</mi><mrow><mtext>t</mtext></mrow></msub></mrow><mrow><mi>cos</mi><mi>α</mi></mrow></mfrac><mo>+</mo><msub><mi>A</mi><mrow><mtext>t</mtext></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>S</mi></mrow></math></th><td>Exposed surface area</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>A</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Footprint area</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>A</mi><mrow><mtext>t</mtext></mrow></msub></mrow></math></th><td>Flat top area</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>α</mi></mrow></math></th><td>Angle of repose, or side slope of a dozed pile</td><td>deg</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Live and Dead Capacity</h3>
+            <div class="eq-row">
+                <div class="eq-name">Crater surface</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>h</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mi>d</mi><mi>tan</mi><mi>δ</mi></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>h</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Height of the crater surface at a point</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>d</mi></mrow></math></th><td>Plan distance from the point to the nearest feeder opening</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>δ</mi></mrow></math></th><td>Draw-down angle</td><td>deg</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Live and dead volume</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>V</mi><mrow><mtext>l</mtext></mrow></msub><mo>=</mo><mo>∫</mo><mo>max</mo><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>h</mi><mo>−</mo><msub><mi>h</mi><mrow><mtext>c</mtext></mrow></msub><mo stretchy="false">)</mo><mspace width="0.167em" /><mtext>d</mtext><mi>A</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>V</mi><mrow><mtext>d</mtext></mrow></msub><mo>=</mo><mi>V</mi><mo>−</mo><msub><mi>V</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>V</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Live volume</td><td>m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>h</mi></mrow></math></th><td>Pile height at the point</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>h</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Height of the crater surface at a point</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>A</mi></mrow></math></th><td>Plan area of the section at height <math display="inline"><mrow><mi>z</mi></mrow></math></td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>V</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Dead volume</td><td>m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>V</mi></mrow></math></th><td>Pile volume</td><td>m3</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Capacity</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>M</mi><mo>=</mo><mfrac><mrow><mi>V</mi><mi>ρ</mi></mrow><mrow><mn>1000</mn></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>M</mi><mrow><mtext>l</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mrow><mtext>l</mtext></mrow></msub><mi>ρ</mi></mrow><mrow><mn>1000</mn></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>M</mi><mrow><mtext>f</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>M</mi><mrow><mtext>l</mtext></mrow></msub></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Capacity</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>V</mi></mrow></math></th><td>Pile volume</td><td>m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>ρ</mi></mrow></math></th><td>Bulk density in the pile</td><td>kg/m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>M</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Live capacity</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>V</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Live volume</td><td>m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>M</mi><mrow><mtext>f</mtext></mrow></msub></mrow></math></th><td>Live capacity per feeder</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>Feeders under the pile</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Times</h3>
+            <div class="eq-row">
+                <div class="eq-name">Build the pile</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>t</mi><mrow><mtext>b</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>M</mi></mrow><mrow><msub><mi>Q</mi><mrow><mtext>s</mtext></mrow></msub></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>t</mi><mrow><mtext>r</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>M</mi></mrow><mrow><msub><mi>Q</mi><mrow><mtext>s</mtext></mrow></msub><mo>−</mo><msub><mi>Q</mi><mrow><mtext>p</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">Feeders stopped, then with the plant running</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Time to build the pile</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Capacity</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>Q</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Stacking rate</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Time to build the pile with the plant running</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>Q</mi><mrow><mtext>p</mtext></mrow></msub></mrow></math></th><td>Plant feed rate</td><td>t/h</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Plant feed from the pile</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>t</mi><mrow><mtext>l</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>M</mi><mrow><mtext>l</mtext></mrow></msub></mrow><mrow><msub><mi>Q</mi><mrow><mtext>p</mtext></mrow></msub></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>t</mi><mrow><mtext>d</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>M</mi><mrow><mtext>l</mtext></mrow></msub></mrow><mrow><msub><mi>Q</mi><mrow><mtext>p</mtext></mrow></msub><mo>−</mo><msub><mi>Q</mi><mrow><mtext>s</mtext></mrow></msub></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>t</mi><mrow><mtext>t</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>M</mi></mrow><mrow><msub><mi>Q</mi><mrow><mtext>p</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">Live capacity with the stacker stopped, live capacity with the stacker running, then the total capacity</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Live capacity in plant feed</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>M</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Live capacity</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>Q</mi><mrow><mtext>p</mtext></mrow></msub></mrow></math></th><td>Plant feed rate</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Time to draw down the live capacity with the stacker running</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>Q</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Stacking rate</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>t</mtext></mrow></msub></mrow></math></th><td>Total capacity in plant feed</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Capacity</td><td>t</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </details>
+    </section>
+    </div>
+    <!-- calc-notes:end -->
 
     <div class="calc-bar d-print-none" id="calcBar">
         <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">

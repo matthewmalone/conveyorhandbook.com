@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-23T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-20T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-22T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-23",
-                "dateModified": "2026-12-20",
+                "dateModified": "2026-12-22",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/05-calculator-vertical-curve-radius.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -159,6 +159,9 @@
         <a href="#calculator-5-vertical-curve-radius">1. Calculator 5. Vertical Curve Radius</a>
         <a href="#inputs">2. Inputs</a>
         <a href="#results">3. Results</a>
+        <a href="#how-it-works">4. How It Works</a>
+        <a href="#data-sources">5. Data Sources</a>
+        <a href="#equations-used">6. Equations Used</a>
     </div>
 </nav>
 
@@ -466,6 +469,260 @@
         </div>
     </section>
 
+    <!-- calc-notes:start -->
+    <div class="calc-notes">
+    <section id="how-it-works" class="calc-acc">
+        <details>
+            <summary><h2>4. How It Works</h2></summary>
+            <ul>
+                <li>A concave curve is where the slope increases in the direction of travel. The belt tension tries to lift the belt off the idlers, and it stays down while the weight of the belt, and any material on it, is enough for the radius.</li>
+                <li>Through a curve each strip of the troughed belt sits at its own height, so the edges and the centre are stretched by different amounts. A concave curve lowers the edge tension and raises the centre tension. A convex curve does the opposite.</li>
+                <li>The rise in tension is checked against the allowable tension, and the fall against the minimum edge and centre tension. The belt height across its width comes from the roll lengths, roll gap and trough angles of the idler set.</li>
+                <li>On a convex curve the load must stay on the belt over the crest at belt speed, and each idler set carries an extra load from the belt tension turning through the curve.</li>
+                <li>Every check is made in every load case: running full, part loaded, running empty, starting and stopping. The largest radius found is the required radius.</li>
+                <li>The curve length, tangent length, rise and offset follow from the radius and the two slopes.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="data-sources" class="calc-acc">
+        <details>
+            <summary><h2>5. Data Sources</h2></summary>
+            <ul>
+                <li>Lift-off, edge and centre tension checks follow the usual vertical curve method of CEMA and the belt makers, with the belt height taken on the real idler profile. For a 3-roll set with a third of the belt on each roll it gives the same result as the standard formulas.</li>
+                <li>Starting factors by starting method and standard roll lengths by belt width are typical values.</li>
+                <li>Belt modulus, allowable tensions and minimum tension are entered from the belt data sheet and the tension calculation.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="equations-used" class="calc-acc">
+        <details>
+            <summary><h2>6. Equations Used</h2></summary>
+            <p>Each result on this page, the equation that gives it and every symbol in it with its unit. Lengths are in m, belt and material mass in kg/m, tensions in kN, tension per unit width and belt modulus in kN/m, angles in degrees and speed in m/s. Imperial values are turned into these units first.</p>
+            <h3 class="eq-group">Loads and Tension</h3>
+            <div class="eq-row">
+                <div class="eq-name">Material on the belt</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>m</mi><mrow><mtext>m</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>Q</mi></mrow><mrow><mn>3.6</mn><mi>v</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Material mass on the belt</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Q</mi></mrow></math></th><td>Capacity</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Tension per unit width</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><mi>T</mi></mrow><mrow><mi>W</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>T</mi><mrow><mtext>s</mtext></mrow></msub><mo>=</mo><msub><mi>F</mi><mrow><mtext>s</mtext></mrow></msub><msub><mi>T</mi><mrow><mtext>f</mtext></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>t</mi></mrow></math></th><td>Belt tension per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension at the curve in the load case</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>W</mi></mrow></math></th><td>Belt width</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Starting tension</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Starting factor</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>f</mtext></mrow></msub></mrow></math></th><td>Belt tension running full</td><td>kN</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Change of tension through a curve</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>Δ</mi><msub><mi>t</mi><mrow><mtext>e</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>E</mi><mo stretchy="false">(</mo><mi>h</mi><mo>−</mo><msub><mi>h</mi><mrow><mtext>m</mtext></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mi>R</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>Δ</mi><msub><mi>t</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>E</mi><msub><mi>h</mi><mrow><mtext>m</mtext></mrow></msub></mrow><mrow><mi>R</mi></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note"><math display="inline"><mrow><mi>h</mi></mrow></math> and <math display="inline"><mrow><msub><mi>h</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math> come from the roll profile across half the belt width</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Δ</mi><msub><mi>t</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Change of tension at the belt edge</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>E</mi></mrow></math></th><td>Belt modulus per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>h</mi></mrow></math></th><td>Height of the belt edge above the belt centre</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>h</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Mean height of the belt above its centre</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Curve radius</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Δ</mi><msub><mi>t</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Change of tension at the belt centre</td><td>kN/m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Concave Curve</h3>
+            <div class="eq-row">
+                <div class="eq-name">Lift-off</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mrow><mtext>l</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>1000</mn><msub><mi>F</mi><mrow><mtext>l</mtext></mrow></msub><mi>T</mi></mrow><mrow><mo stretchy="false">(</mo><msub><mi>m</mi><mrow><mtext>b</mtext></mrow></msub><mo>+</mo><msub><mi>m</mi><mrow><mtext>m</mtext></mrow></msub><mo stretchy="false">)</mo><mi>g</mi><mi>cos</mi><mi>θ</mi></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math> only where the belt is loaded at the curve</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Radius for lift-off</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Lift-off design factor, 1 unless entered</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension at the curve in the load case</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Belt mass, worn where entered for lift-off</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Material mass on the belt</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>θ</mi></mrow></math></th><td>Steeper of the two slopes</td><td>deg</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Edge buckling</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mrow><mtext>e</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>E</mi><mo stretchy="false">(</mo><mi>h</mi><mo>−</mo><msub><mi>h</mi><mrow><mtext>m</mtext></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mi>t</mi><mo>−</mo><msub><mi>t</mi><mrow><mtext>min</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Radius for the edge check</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>E</mi></mrow></math></th><td>Belt modulus per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>h</mi></mrow></math></th><td>Height of the belt edge above the belt centre</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>h</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Mean height of the belt above its centre</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>t</mi></mrow></math></th><td>Belt tension per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>min</mtext></mrow></msub></mrow></math></th><td>Minimum edge and centre tension</td><td>kN/m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Centre tension</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>E</mi><msub><mi>h</mi><mrow><mtext>m</mtext></mrow></msub></mrow><mrow><msub><mi>t</mi><mrow><mtext>a</mtext></mrow></msub><mo>−</mo><mi>t</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Radius for the centre check</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>E</mi></mrow></math></th><td>Belt modulus per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>h</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Mean height of the belt above its centre</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Allowable tension per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>t</mi></mrow></math></th><td>Belt tension per unit width</td><td>kN/m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Rise of a lifted belt</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>z</mi><mrow><mtext>l</mtext></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><msub><mi>R</mi><mrow><mtext>l</mtext></mrow></msub><mo>−</mo><msub><mi>R</mi><mrow><mtext>n</mtext></mrow></msub><mo stretchy="false">)</mo><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>cos</mi><mo stretchy="false">(</mo><mi>Δ</mi><mo>/</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></mfrac><mo>−</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <p class="eq-note">Where the nominal radius is less than the lift-off radius, with <math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math> taken as 1</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>z</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Rise of a lifted belt at the middle of the curve</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Radius for lift-off</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>n</mtext></mrow></msub></mrow></math></th><td>Nominal radius</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Δ</mi></mrow></math></th><td>Change of slope through the curve</td><td>rad</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Lift-off design factor, 1 unless entered</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Convex Curve</h3>
+            <div class="eq-row">
+                <div class="eq-name">Edge tension</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mrow><mtext>e</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>E</mi><mo stretchy="false">(</mo><mi>h</mi><mo>−</mo><msub><mi>h</mi><mrow><mtext>m</mtext></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><msub><mi>t</mi><mrow><mtext>e</mtext></mrow></msub><mo>−</mo><mi>t</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>t</mi><mrow><mtext>e</mtext></mrow></msub><mo>=</mo><msub><mi>t</mi><mrow><mtext>a</mtext></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>100</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Radius for the edge check</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>E</mi></mrow></math></th><td>Belt modulus per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>h</mi></mrow></math></th><td>Height of the belt edge above the belt centre</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>h</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Mean height of the belt above its centre</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Allowable edge tension per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>t</mi></mrow></math></th><td>Belt tension per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Allowable tension per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>a</mi></mrow></math></th><td>Edge tension allowance</td><td>%</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Centre tension</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>E</mi><msub><mi>h</mi><mrow><mtext>m</mtext></mrow></msub></mrow><mrow><mi>t</mi><mo>−</mo><msub><mi>t</mi><mrow><mtext>min</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Radius for the centre check</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>E</mi></mrow></math></th><td>Belt modulus per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>h</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Mean height of the belt above its centre</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>t</mi></mrow></math></th><td>Belt tension per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>min</mtext></mrow></msub></mrow></math></th><td>Minimum edge and centre tension</td><td>kN/m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Material stability</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mrow><mtext>m</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>g</mi><mi>cos</mi><mi>θ</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Radius for material stability</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>θ</mi></mrow></math></th><td>Steeper of the two slopes</td><td>deg</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Load on each idler set</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><mi>w</mi><mi>g</mi><mi>s</mi></mrow><mrow><mn>1000</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>T</mi><mi>s</mi></mrow><mrow><mi>R</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>F</mi></mrow></math></th><td>Load on one idler set</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>w</mi></mrow></math></th><td>Belt and material mass on the curve</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>s</mi></mrow></math></th><td>Idler spacing</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension at the curve in the load case</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Curve radius</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Radius for the idler load rating</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mrow><mtext>i</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>T</mi><mi>s</mi></mrow><mrow><msub><mi>F</mi><mrow><mtext>r</mtext></mrow></msub><mo>−</mo><mi>w</mi><mi>g</mi><mi>s</mi><mo>/</mo><mn>1000</mn></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math></th><td>Radius for the idler load</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension at the curve in the load case</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>s</mi></mrow></math></th><td>Idler spacing</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Idler set load rating</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>w</mi></mrow></math></th><td>Belt and material mass on the curve</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Largest idler spacing for the load rating</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>s</mi><mrow><mtext>max</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mrow><mtext>r</mtext></mrow></msub></mrow><mrow><mi>w</mi><mi>g</mi><mo>/</mo><mn>1000</mn><mo>+</mo><msub><mi>T</mi><mrow><mtext>pk</mtext></mrow></msub><mo>/</mo><mi>R</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>s</mi><mrow><mtext>max</mtext></mrow></msub></mrow></math></th><td>Largest idler spacing for the load rating</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Idler set load rating</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>w</mi></mrow></math></th><td>Belt and material mass on the curve</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>pk</mtext></mrow></msub></mrow></math></th><td>Highest belt tension in any load case</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Curve radius</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Curve Geometry</h3>
+            <div class="eq-row">
+                <div class="eq-name">Length and tangent length</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>L</mi><mo>=</mo><mi>R</mi><mi>Δ</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>l</mi><mrow><mtext>t</mtext></mrow></msub><mo>=</mo><mi>R</mi><mi>tan</mi><mo stretchy="false">(</mo><mi>Δ</mi><mo>/</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Length of the curve along the belt</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Curve radius</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Δ</mi></mrow></math></th><td>Change of slope through the curve</td><td>rad</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>l</mi><mrow><mtext>t</mtext></mrow></msub></mrow></math></th><td>Tangent length</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Offset from where the slopes meet</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>e</mi><mo>=</mo><mi>R</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>cos</mi><mo stretchy="false">(</mo><mi>Δ</mi><mo>/</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></mfrac><mo>−</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>e</mi></mrow></math></th><td>Offset from where the slopes meet</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Curve radius</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Δ</mi></mrow></math></th><td>Change of slope through the curve</td><td>rad</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Horizontal length and rise</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>x</mi><mo>=</mo><mi>R</mi><mrow><mo stretchy="true" fence="true" form="prefix">|</mo><mi>sin</mi><msub><mi>θ</mi><mn>2</mn></msub><mo>−</mo><mi>sin</mi><msub><mi>θ</mi><mn>1</mn></msub><mo stretchy="true" fence="true" form="postfix">|</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>z</mi><mo>=</mo><mi>R</mi><mrow><mo stretchy="true" fence="true" form="prefix">|</mo><mi>cos</mi><msub><mi>θ</mi><mn>1</mn></msub><mo>−</mo><mi>cos</mi><msub><mi>θ</mi><mn>2</mn></msub><mo stretchy="true" fence="true" form="postfix">|</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>x</mi></mrow></math></th><td>Horizontal length of the curve</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Curve radius</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>θ</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Slope after the curve</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>θ</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Slope before the curve</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>z</mi></mrow></math></th><td>Rise or fall through the curve</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </details>
+    </section>
+    </div>
+    <!-- calc-notes:end -->
+
     <div class="calc-bar d-print-none" id="calcBar">
         <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
             <span class="fw-semibold">Radius</span>
@@ -476,7 +733,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-23">23 November 2026</time><br>
-        Updated <time datetime="2026-12-20">20 December 2026</time><br>
+        Updated <time datetime="2026-12-22">22 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
