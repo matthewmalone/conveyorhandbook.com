@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator 17 Belt Turnover – Modern Conveyor Handbook</title>
+    <meta name="description" content="Belt turnover length calculator: the length needed for edge tension and centre tension through a half turn or a quarter turn in each load case, with the DIN 22101 guide length, belt sag, support spans and the tension across the belt.">
+    <meta name="author" content="Matthew Malone">
+    <link rel="canonical" href="https://www.conveyorhandbook.com/17-calculator-belt-turnover.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Calculator 17 Belt Turnover – Modern Conveyor Handbook">
+    <meta property="og:description" content="Belt turnover length calculator: the length needed for edge tension and centre tension through a half turn or a quarter turn in each load case, with the DIN 22101 guide length, belt sag, support spans and the tension across the belt.">
+    <meta property="og:url" content="https://www.conveyorhandbook.com/17-calculator-belt-turnover.html">
+    <meta property="og:site_name" content="Modern Conveyor Handbook">
+    <meta property="og:locale" content="en_AU">
+    <meta property="article:published_time" content="2026-12-30T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:author" content="Matthew Malone">
+    <meta property="article:section" content="Engineering">
+    <meta property="article:tag" content="conveyors">
+    <meta property="article:tag" content="belt turnover">
+    <meta property="article:tag" content="return belt">
+    <meta property="article:tag" content="belt tension">
+    <meta property="article:tag" content="engineering calculator">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Calculator 17 Belt Turnover – Modern Conveyor Handbook">
+    <meta name="twitter:description" content="Belt turnover length calculator: the length needed for edge tension and centre tension through a half turn or a quarter turn in each load case, with the DIN 22101 guide length, belt sag, support spans and the tension across the belt.">
+
+    <link rel="icon" type="image/svg+xml" href="ico/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="ico/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="ico/apple-touch-icon.png">
+    <link rel="home" href="https://www.conveyorhandbook.com/">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "TechArticle",
+                "headline": "Calculator 17 Belt Turnover",
+                "description": "Belt turnover length calculator: the length needed for edge tension and centre tension through a half turn or a quarter turn in each load case, with the DIN 22101 guide length, belt sag, support spans and the tension across the belt.",
+                "author": {
+                    "@type": "Person",
+                    "name": "Matthew Malone"
+                },
+                "copyrightYear": "2026",
+                "copyrightHolder": {
+                    "@type": "Person",
+                    "name": "Matthew Malone"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "@id": "https://www.conveyorhandbook.com/#organization",
+                    "name": "Modern Conveyor Handbook",
+                    "url": "https://www.conveyorhandbook.com/"
+                },
+                "datePublished": "2026-12-30",
+                "dateModified": "2026-12-31",
+                "mainEntityOfPage": "https://www.conveyorhandbook.com/17-calculator-belt-turnover.html",
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "@id": "https://www.conveyorhandbook.com/#website",
+                    "name": "Modern Conveyor Handbook",
+                    "url": "https://www.conveyorhandbook.com/"
+                },
+                "inLanguage": "en-AU",
+                "about": {
+                    "@type": "Thing",
+                    "name": "Calculator 17 Belt Turnover"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Modern Conveyor Handbook",
+                        "item": "https://www.conveyorhandbook.com/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Calculator 17 Belt Turnover",
+                        "item": "https://www.conveyorhandbook.com/17-calculator-belt-turnover.html"
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="bootstrap.min.css?v=626ab8d5b6bfb510b38af5d3cfed9559">
+    <link rel="stylesheet" href="handbook.css?v=4f04238096293dc50ffc1b8b1a65bfbb">
+    <style>
+        /* Calculator page: only what Bootstrap's classes and handbook.css do not cover */
+        .calc-page { padding-bottom: 6rem; }
+        .calc-group { margin: 2rem 0 0.25rem; }
+
+        /* One input or result per row: label and hint on the left, field or value on the right */
+        .calc-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            column-gap: 1.5rem;
+            row-gap: 0.35rem;
+            align-items: center;
+            padding: 0.6rem 0.5rem;
+            border-bottom: 1px solid var(--bs-border-color);
+        }
+        .calc-row > label { margin: 0; }
+        .calc-hint { display: block; margin-top: 0.1rem; font-size: 0.8125rem; font-weight: 400; color: var(--bs-secondary-color); }
+        .calc-num { font-variant-numeric: tabular-nums; }
+        #resultBody th[scope="row"] { min-width: 8.5rem; }
+        #resultBody td { min-width: 6.25rem; }
+        #barValue { white-space: normal; }
+        @media (max-width: 575.98px) {
+            .calc-row { grid-template-columns: minmax(0, 1fr); padding-left: 0; padding-right: 0; }
+        }
+        #results { scroll-margin-top: 1rem; }
+
+        /* Charts and drawings */
+        .calc-drawing { position: relative; }
+        .calc-drawing svg { display: block; width: 100%; overflow: visible; }
+        .calc-drawing text { font-size: 12px; fill: var(--bs-secondary-color); font-variant-numeric: tabular-nums; }
+        .calc-drawing text.calc-dark { fill: #212529; }
+        .calc-drawing text.calc-halo { paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 4px; stroke-linejoin: round; }
+        .calc-legend { display: flex; flex-wrap: wrap; column-gap: 1.1rem; row-gap: 0.2rem; margin-bottom: 0.4rem; font-size: 0.8125rem; color: var(--bs-secondary-color); }
+        .calc-legend svg { width: 22px; height: 10px; margin-right: 0.35rem; }
+        .calc-tip {
+            position: absolute;
+            z-index: 5;
+            padding: 0.3rem 0.55rem;
+            border: 1px solid var(--bs-border-color);
+            border-radius: var(--bs-border-radius-sm);
+            background: var(--bs-body-bg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            max-width: min(320px, 90vw);
+            width: max-content;
+            font-size: 0.8rem;
+            white-space: pre-line;
+            pointer-events: none;
+        }
+
+        /* Result bar fixed to the bottom of the window while the inputs are on screen */
+        .calc-bar {
+            position: fixed;
+            left: 260px;
+            right: 0;
+            bottom: 0;
+            z-index: 1010;
+            padding: 0.6rem 3rem;
+            border-top: 1px solid var(--bs-border-color);
+            background: var(--bs-body-bg);
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+        }
+        @media (max-width: 991.98px) {
+            .calc-bar { left: 0; padding: 0.55rem 1rem; }
+        }
+        @media print {
+            .calc-page { padding-bottom: 0; }
+            .calc-bar, .calc-tip { display: none !important; }
+            .calc-drawing svg, .calc-legend svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+        /* Calculator page: only what Bootstrap's classes and handbook.css do not cover */
+        .calc-page { padding-bottom: 6rem; }
+        .calc-group { margin: 2rem 0 0.25rem; }
+
+        /* One input or result per row: label and hint on the left, field or value on the right */
+        .calc-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            column-gap: 1.5rem;
+            row-gap: 0.35rem;
+            align-items: center;
+            padding: 0.6rem 0.5rem;
+            border-bottom: 1px solid var(--bs-border-color);
+        }
+        .calc-row > label { margin: 0; }
+        .calc-hint { display: block; margin-top: 0.1rem; font-size: 0.8125rem; font-weight: 400; color: var(--bs-secondary-color); }
+        .calc-num { font-variant-numeric: tabular-nums; }
+        #resultBody th[scope="row"] { min-width: 8.5rem; }
+        #resultBody td { min-width: 6.25rem; }
+        #barValue { white-space: normal; }
+        @media (max-width: 575.98px) {
+            .calc-row { grid-template-columns: minmax(0, 1fr); padding-left: 0; padding-right: 0; }
+        }
+        #results { scroll-margin-top: 1rem; }
+
+        /* Charts and drawings */
+        .calc-drawing { position: relative; }
+        .calc-drawing svg { display: block; width: 100%; overflow: visible; }
+        .calc-drawing text { font-size: 12px; fill: var(--bs-secondary-color); font-variant-numeric: tabular-nums; }
+        .calc-drawing text.calc-dark { fill: #212529; }
+        .calc-drawing text.calc-halo { paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 4px; stroke-linejoin: round; }
+        .calc-legend { display: flex; flex-wrap: wrap; column-gap: 1.1rem; row-gap: 0.2rem; margin-bottom: 0.4rem; font-size: 0.8125rem; color: var(--bs-secondary-color); }
+        .calc-legend svg { width: 22px; height: 10px; margin-right: 0.35rem; }
+        .calc-tip {
+            position: absolute;
+            z-index: 5;
+            padding: 0.3rem 0.55rem;
+            border: 1px solid var(--bs-border-color);
+            border-radius: var(--bs-border-radius-sm);
+            background: var(--bs-body-bg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            max-width: min(320px, 90vw);
+            width: max-content;
+            font-size: 0.8rem;
+            white-space: pre-line;
+            pointer-events: none;
+        }
+
+        /* Result bar fixed to the bottom of the window while the inputs are on screen */
+        .calc-bar {
+            position: fixed;
+            left: 260px;
+            right: 0;
+            bottom: 0;
+            z-index: 1010;
+            padding: 0.6rem 3rem;
+            border-top: 1px solid var(--bs-border-color);
+            background: var(--bs-body-bg);
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+        }
+        @media (max-width: 991.98px) {
+            .calc-bar { left: 0; padding: 0.55rem 1rem; }
+        }
+        @media print {
+            .calc-page { padding-bottom: 0; }
+            .calc-bar, .calc-tip { display: none !important; }
+            .calc-drawing svg, .calc-legend svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center bg-white border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title">Modern Conveyor Handbook</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="chapterMenuBtn" aria-expanded="false" aria-controls="chapterMenu">Chapters</button>
+    </p>
+    <div class="chapter-menu" id="chapterMenu"></div>
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="false" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-3">Table of Contents</p>
+    <div class="toc">
+        <a href="#calculator-17-belt-turnover">1. Calculator 17. Belt Turnover</a>
+        <a href="#inputs">2. Inputs</a>
+        <a href="#results">3. Results</a>
+        <a href="#how-it-works">4. How It Works</a>
+        <a href="#data-sources">5. Data Sources</a>
+        <a href="#equations-used">6. Equations Used</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="calculator-17-belt-turnover">
+        <h1 class="mb-3">1. Calculator 17. Belt Turnover</h1>
+        <p>Finds the length of a belt turnover, a half turn of 180 deg or a quarter turn of 90 deg, from the stretch of the belt edges and the slack at the belt centre in each load case. It checks the belt sag and compares the length of a half turn with the DIN 22101 guide values.</p>
+        <noscript><div class="alert alert-warning">This calculator needs JavaScript.</div></noscript>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate>
+    <section id="inputs">
+        <h2 class="border-top pt-4 mt-5">2. Inputs</h2>
+
+        <div>
+            <div class="calc-row mt-3">
+                <label for="units">Units</label>
+                <select class="form-select" id="units">
+                    <option value="met" selected>Metric</option>
+                    <option value="imp">Imperial</option>
+                </select>
+            </div>
+
+            <h3 class="h5 calc-group">Turnover</h3>
+            <div class="calc-row">
+                <label for="turn">Turn<span class="calc-hint">A half turn turns the belt over. A quarter turn stands it on edge</span></label>
+                <select class="form-select" id="turn">
+                    <option value="180" selected>Half turn, 180 deg</option>
+                    <option value="90">Quarter turn, 90 deg</option>
+                </select>
+            </div>
+            <div class="calc-row">
+                <label for="type">Turnover type</label>
+                <select class="form-select" id="type">
+                    <option value="free" selected>Free, no support</option>
+                    <option value="guided">Guided, a pair of rolls at mid-length</option>
+                    <option value="supp">Supported, rolls along the length</option>
+                </select>
+            </div>
+            <div class="calc-row" data-show="supp">
+                <label for="n">Support spans<span class="calc-hint">Number of equal gaps between supports, end pulleys included</span></label>
+                <input type="number" class="form-control" id="n" data-kind="n" min="0" step="any" value="4">
+            </div>
+            <div class="calc-row">
+                <label for="L">Turnover length as designed (optional)<span class="calc-hint">Between the end pulleys. Checked against each requirement</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="L" data-kind="len" min="0" step="any" value="">
+                    <span class="input-group-text" data-unit="len">m</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Belt</h3>
+            <div class="calc-row">
+                <label for="B">Belt width</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="B" data-kind="mm" min="0" step="any" value="1200">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="carc">Belt carcass<span class="calc-hint">For the DIN 22101 guide length of a half turn</span></label>
+                <select class="form-select" id="carc">
+                    <option value="tex" selected>Textile</option>
+                    <option value="st">Steel cord</option>
+                </select>
+            </div>
+            <div class="calc-row">
+                <label for="mB">Belt mass per metre</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="mB" data-kind="kgm" min="0" step="any" value="22">
+                    <span class="input-group-text" data-unit="kgm">kg/m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="E">Belt elastic modulus<span class="calc-hint">Per unit width. About 10 times the rated breaking strength for fabric belts</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="E" data-kind="kNm" min="0" step="any" value="10000">
+                    <span class="input-group-text" data-unit="kNm">kN/m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="Ta">Allowable working tension<span class="calc-hint">Per unit width</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Ta" data-kind="kNm" min="0" step="any" value="100">
+                    <span class="input-group-text" data-unit="kNm">kN/m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="TaT">Allowable starting and stopping tension (optional)<span class="calc-hint">Per unit width. Leave blank to use the working value</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="TaT" data-kind="kNm" min="0" step="any" value="">
+                    <span class="input-group-text" data-unit="kNm">kN/m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="edge">Edge tension allowance<span class="calc-hint">How far the belt edge may exceed the allowable tension. Typically 15%, an edge limit of 115%</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="edge" data-kind="n" min="0" step="any" value="15">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="Tmin">Minimum centre tension<span class="calc-hint">Keeps the belt centre from going slack and folding. Typically 4.4 to 5 kN/m [25 to 29 PIW]</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Tmin" data-kind="kNm" min="0" step="any" value="4.4">
+                    <span class="input-group-text" data-unit="kNm">kN/m</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Belt Tension at the Turnover</h3>
+            <div class="calc-row">
+                <label for="Tf">Belt tension when running full<span class="calc-hint">Across the full belt width</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Tf" data-kind="kN" min="0" step="any" value="50">
+                    <span class="input-group-text" data-unit="kN">kN</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="Te">Belt tension when running empty</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Te" data-kind="kN" min="0" step="any" value="45">
+                    <span class="input-group-text" data-unit="kN">kN</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="Th">Highest belt tension when starting or stopping (optional)<span class="calc-hint">From the starting and stopping analysis</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Th" data-kind="kN" min="0" step="any" value="75">
+                    <span class="input-group-text" data-unit="kN">kN</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="Tl">Lowest belt tension when starting or stopping (optional)</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Tl" data-kind="kN" min="0" step="any" value="35">
+                    <span class="input-group-text" data-unit="kN">kN</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Belt Sag</h3>
+            <div class="calc-row">
+                <label for="sag">Belt sag limit<span class="calc-hint">For a freely hanging belt, as a share of the span between supports. 1.5% is close to a real sag of 1%</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="sag" data-kind="n" min="0" step="any" value="1.5">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">3. Results</h2>
+        <div class="alert alert-warning mt-3" role="note">
+            <p class="mb-0"><span class="fw-semibold">Twist only.</span> The tensions come from the twist of a straight belt. Bending of the belt on its edge from sag, wind on an exposed belt and local stress at the end pulleys are not included. Check long or highly stressed turnovers by finite element analysis.</p>
+        </div>
+        <div class="alert alert-danger" id="resultError" role="alert" hidden></div>
+        <div id="resultBody">
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Turnover Length</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Check</th>
+                            <th scope="col">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mainBody"></tbody>
+                </table>
+            </div>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Belt Turnover</figcaption>
+                <div class="calc-legend" id="viewKey"></div>
+                <div class="calc-drawing" id="view"></div>
+                <p class="calc-hint mt-2 mb-0" id="viewNote"></p>
+            </figure>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Load Cases</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Load Case</th>
+                            <th scope="col">Belt Tension</th>
+                            <th scope="col">Length for Edge Tension</th>
+                            <th scope="col">Length for Centre Tension</th>
+                            <th scope="col">Edge Tension</th>
+                            <th scope="col">Centre Tension</th>
+                        </tr>
+                    </thead>
+                    <tbody id="caseBody"></tbody>
+                </table>
+            </div>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Tension Across the Belt Width</figcaption>
+                <div class="calc-legend" id="acrossKey"></div>
+                <div class="calc-drawing" id="across"></div>
+            </figure>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Turnover Length Against Belt Tension</figcaption>
+                <div class="calc-legend" id="winKey"></div>
+                <div class="calc-drawing" id="win"></div>
+            </figure>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Turnover Types</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Turnover Type</th>
+                            <th scope="col">DIN 22101 Guide Length</th>
+                            <th scope="col">Largest Belt Width</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dinBody"></tbody>
+                </table>
+            </div>
+            <div class="alert alert-warning mt-4" id="warnBox" hidden>
+                <p class="fw-semibold mb-2">Check</p>
+                <ul class="mb-0 ps-3" id="warnList"></ul>
+            </div>
+            <div class="calc-tip" id="tip" hidden></div>
+        </div>
+    </section>
+
+    <!-- calc-notes:start -->
+    <div class="calc-notes">
+    <section id="how-it-works" class="calc-acc">
+        <details>
+            <summary><h2>4. How It Works</h2></summary>
+            <ul>
+                <li>Through the turnover each strip of belt follows a helix about the belt centreline. A quarter turn at the same twist rate is half the length of a half turn and has the same edge and centre tension. The edges travel furthest, so they stretch. The centre travels least, so it loses tension.</li>
+                <li>The belt tension is shared across the width. Each strip carries the mean tension plus the belt modulus times the difference between its strain and the mean strain.</li>
+                <li>The edge check keeps the belt edge within the allowable tension plus the edge allowance. High belt tension governs it. The centre check keeps the belt centre at or above the minimum tension. Low belt tension governs it.</li>
+                <li>The required length is the shortest that passes both checks in every load case. A longer turnover eases both, but the belt sags more. Least lengths are rounded up and the longest gap is rounded down, so the values shown pass when they are entered.</li>
+                <li>Sag is that of a freely hanging belt at the lowest tension over the longest gap between supports. A belt on its edge is stiffer than this, so the real sag of a half turn is about 60% to 70% of it.</li>
+                <li>A guided turnover has two gaps, one each side of the pair of rolls. The rolls stand upright in a half turn and at 45 deg in a quarter turn. A supported turnover has the entered number of equal gaps.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="data-sources" class="calc-acc">
+        <details>
+            <summary><h2>5. Data Sources</h2></summary>
+            <ul>
+                <li>Strain method from the length of each helical strip, with the tension shared across the width by the belt modulus.</li>
+                <li>Guide lengths and largest belt widths are the DIN 22101 values for textile and steel cord belts. DIN 22101 limits them to a turnover in a part of the return strand with low belt tension. It gives no guide length for a quarter turn.</li>
+                <li>The edge limit of 115%, the minimum centre tension near 5 kN/m and a real sag of 1% are the values recommended in Local Stresses in Belt Turnovers in Conveyor Belts, SME, 2002. The real sags worked out there are 59% and 68% of the freely hanging sag, so a freely hanging limit of 1.5% matches the 1% limit. All of these were worked out for half turns.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="equations-used" class="calc-acc">
+        <details>
+            <summary><h2>6. Equations Used</h2></summary>
+            <p>Each result on this page, the equation that gives it and every symbol in it with its unit. Lengths are in m, tensions in kN, and tension per unit width and belt modulus in kN/m. Imperial values are turned into these units first.</p>
+            <h3 class="eq-group">Belt Strain and Tension</h3>
+            <div class="eq-row">
+                <div class="eq-name">Strain of each strip</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>ε</mi><mo>=</mo><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><mi>φ</mi><mi>r</mi></mrow><mrow><mi>L</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></msqrt><mo>−</mo><mn>1</mn></mrow></math></span></div>
+                    <p class="eq-note">For a turn at an even rate</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>ε</mi></mrow></math></th><td>Strain of the strip from the twist</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>r</mi></mrow></math></th><td>Distance of the strip from the belt centre</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>φ</mi></mrow></math></th><td>Angle of the turn, <math display="inline"><mrow><mi>π</mi></mrow></math> for a half turn and <math display="inline"><mrow><mi>π</mi><mo>/</mo><mn>2</mn></mrow></math> for a quarter turn</td><td>rad</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Turnover length</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Mean strain</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>ε</mi><mrow><mtext>m</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mi>a</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt><mo>+</mo><mfrac><mrow><mi>ln</mi><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mi>a</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt><mo stretchy="false">)</mo></mrow></mrow><mrow><mi>a</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mi>φ</mi><mi>B</mi></mrow><mrow><mn>2</mn><mi>L</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>ε</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Mean strain across the belt width</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>a</mi></mrow></math></th><td>Edge slope of the helix</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>φ</mi></mrow></math></th><td>Angle of the turn</td><td>rad</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>B</mi></mrow></math></th><td>Belt width</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Turnover length</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Tension across the belt</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><mi>T</mi></mrow><mrow><mi>B</mi></mrow></mfrac><mo>+</mo><mi>E</mi><mrow><mo stretchy="false">(</mo><mi>ε</mi><mo>−</mo><msub><mi>ε</mi><mrow><mtext>m</mtext></mrow></msub><mo stretchy="false">)</mo></mrow></mrow></math></span></div>
+                    <p class="eq-note">At the edge <math display="inline"><mrow><mi>r</mi><mo>=</mo><mi>B</mi><mo>/</mo><mn>2</mn></mrow></math> and at the centre <math display="inline"><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow></math></p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>t</mi></mrow></math></th><td>Tension per unit width of the strip</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension in the load case</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>B</mi></mrow></math></th><td>Belt width</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>E</mi></mrow></math></th><td>Belt modulus per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>ε</mi></mrow></math></th><td>Strain of the strip</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>ε</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Mean strain</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Edge and centre checks</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>t</mi><mrow><mtext>edge</mtext></mrow></msub><mo>≤</mo><msub><mi>t</mi><mrow><mtext>a</mtext></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>p</mi></mrow><mrow><mn>100</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>t</mi><mrow><mtext>centre</mtext></mrow></msub><mo>≥</mo><msub><mi>t</mi><mrow><mtext>min</mtext></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>edge</mtext></mrow></msub></mrow></math></th><td>Tension per unit width at the belt edge</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Allowable tension per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>p</mi></mrow></math></th><td>Edge tension allowance</td><td>%</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>centre</mtext></mrow></msub></mrow></math></th><td>Tension per unit width at the belt centre</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>min</mtext></mrow></msub></mrow></math></th><td>Minimum centre tension</td><td>kN/m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Length for a long turnover</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>L</mi><mrow><mtext>edge</mtext></mrow></msub><mo>≈</mo><mi>φ</mi><mi>B</mi><msqrt><mrow><mfrac><mrow><mi>E</mi></mrow><mrow><mn>12</mn><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mrow><mtext>e</mtext></mrow></msub><mo>−</mo><mi>T</mi><mo>/</mo><mi>B</mi><mo stretchy="false">)</mo></mrow></mrow></mfrac></mrow></msqrt></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>L</mi><mrow><mtext>centre</mtext></mrow></msub><mo>≈</mo><mi>φ</mi><mi>B</mi><msqrt><mrow><mfrac><mrow><mi>E</mi></mrow><mrow><mn>24</mn><mrow><mo stretchy="false">(</mo><mi>T</mi><mo>/</mo><mi>B</mi><mo>−</mo><msub><mi>t</mi><mrow><mtext>min</mtext></mrow></msub><mo stretchy="false">)</mo></mrow></mrow></mfrac></mrow></msqrt></mrow></math></span></div>
+                    <p class="eq-note">Close to the exact result where the turnover is longer than about 7 belt widths in a half turn and 3.5 in a quarter turn. The page uses the exact strains</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>edge</mtext></mrow></msub></mrow></math></th><td>Length for the edge tension</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>centre</mtext></mrow></msub></mrow></math></th><td>Length for the centre tension</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>φ</mi></mrow></math></th><td>Angle of the turn</td><td>rad</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Edge limit, the allowable tension with its allowance</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>E</mi></mrow></math></th><td>Belt modulus per unit width</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>B</mi></mrow></math></th><td>Belt width</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Belt Sag</h3>
+            <div class="eq-row">
+                <div class="eq-name">Sag</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>s</mi><mo>=</mo><mfrac><mrow><mn>100</mn><mi>m</mi><mi>g</mi><msub><mi>L</mi><mrow><mtext>s</mtext></mrow></msub></mrow><mrow><mn>8000</mn><mi>T</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>L</mi><mrow><mtext>s</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>L</mi></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>s</mi></mrow></math></th><td>Sag as a share of the span</td><td>%</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>m</mi></mrow></math></th><td>Belt mass per metre</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Longest gap between supports</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Lowest belt tension</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Turnover length</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>Number of gaps between supports, 1 for a free turnover and 2 for a guided one</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </details>
+    </section>
+    </div>
+    <!-- calc-notes:end -->
+
+    <div class="calc-bar d-print-none" id="calcBar">
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold">Turnover length</span>
+            <span class="fs-5 fw-semibold calc-num" id="barValue" role="status"></span>
+            <a href="#results" class="small">Results</a>
+        </div>
+    </div>
+
+    <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        Published <time datetime="2026-12-30">30 December 2026</time><br>
+        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
+    </footer>
+
+</main>
+
+<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
+<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
+<script>
+/* Calculator 17 Belt Turnover. Plain JavaScript. Lengths are held in m, tensions in kN, tension per unit width and modulus in kN/m.
+   A strip at r from the belt centre follows a helix through the turn phi, pi for a half turn and pi / 2 for a quarter turn, so its length is sqrt(L^2 + (phi r)^2). The tension per unit width is the mean
+   tension plus the modulus times the strain above the mean strain. The turnover is long enough where the edge is within its limit and the
+   centre keeps the minimum tension in every load case. */
+(function () {
+    'use strict';
+    var UNIT = {
+        mm:  { met: 'mm', imp: 'in', m: 0.001, i: 0.0254, dp: [0, 1] },
+        len: { met: 'm', imp: 'ft', m: 1, i: 0.3048, dp: [1, 1] },
+        kgm: { met: 'kg/m', imp: 'lb/ft', m: 1, i: 1.4881639, dp: [1, 1] },
+        kNm: { met: 'kN/m', imp: 'PIW', m: 1, i: 0.17512684, dp: [1, 0] },
+        kN:  { met: 'kN', imp: 'lbf', m: 1, i: 0.0044482216, dp: [1, 0] }
+    };
+
+    /* ── Units and formatting ── */
+    var sys = 'met';
+    function toSI(kind, v) { var u = UNIT[kind]; return u ? v * (sys === 'met' ? u.m : u.i) : v; }
+    function fromSI(kind, v) { var u = UNIT[kind]; return u ? v / (sys === 'met' ? u.m : u.i) : v; }
+    function capS(t) { return String(t).replace(/^((?:\s|<[^>]+>)*)([a-z])/, function (m, a, b) { return a + b.toUpperCase(); }); }   /* a sentence after a full stop */
+    function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+    function num(v, dp) {
+        if (Math.abs(v) < 0.5 * Math.pow(10, -dp)) { v = 0; }
+        return v.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+    }
+    /* A value in SI as "metric [imperial]", or the other way round with imperial units chosen. dp: decimals for each */
+    function q(kind, v, dm, di) {
+        var u = UNIT[kind];
+        dm = dm === undefined ? u.dp[0] : dm;
+        di = di === undefined ? u.dp[1] : di;
+        var a = num(v / u.m, dm) + ' ' + u.met, b = num(v / u.i, di) + ' ' + u.imp;
+        return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']';
+    }
+    function q1(kind, v, dm, di) { return q(kind, v, dm, di).split(' [')[0]; }      /* the chosen units only */
+    /* A limit rounded so that it still holds when it is typed back in: a least value up, a greatest value down */
+    function qLim(kind, v, up, dm, di) {
+        var u = UNIT[kind];
+        dm = dm === undefined ? u.dp[0] : dm;
+        di = di === undefined ? u.dp[1] : di;
+        function r(x, dp) { var p = Math.pow(10, dp), y = x * p, e = 1e-9 * Math.max(1, Math.abs(y)); return num((up ? Math.ceil(y - e) : Math.floor(y + e)) / p, dp); }
+        var a = r(v / u.m, dm) + ' ' + u.met, b = r(v / u.i, di) + ' ' + u.imp;
+        return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']';
+    }
+    function qUp(kind, v, dm, di) { return qLim(kind, v, true, dm, di); }
+    function qDn(kind, v, dm, di) { return qLim(kind, v, false, dm, di); }
+    function qUp1(kind, v, dm, di) { return qUp(kind, v, dm, di).split(' [')[0]; }
+    function qDn1(kind, v, dm, di) { return qDn(kind, v, dm, di).split(' [')[0]; }
+    /* A number with as many decimals as it takes to show which side of a limit it is on */
+    function numBy(x, lim, dp) {
+        for (var n = dp; n < dp + 5; n++) { var r = Number(x.toFixed(n)); if (Math.abs(x - lim) < 1e-7 * Math.max(1, Math.abs(lim)) || (r - lim) * (x - lim) > 0) { return num(x, n); } }
+        return num(x, dp + 5);
+    }
+    function pct(x, dp) { return num(x * 100, dp || 0) + '%'; }
+    function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+
+    /* ── Elements and stored values ── */
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $('calcForm');
+    var numInputs = Array.prototype.slice.call(form.querySelectorAll('input[data-kind]'));
+    var si = {};
+    function kindOf(el) { return el.getAttribute('data-kind'); }
+    function display(el) {
+        var v = si[el.id], k = kindOf(el);
+        if (!isFinite(v)) { el.value = ''; return; }
+        var dp = UNIT[k] ? UNIT[k].dp[sys === 'met' ? 0 : 1] : 3;
+        el.value = String(Number(fromSI(k, v).toFixed(dp)));
+    }
+    function readInput(el) {
+        var t = el.value.trim();
+        si[el.id] = t === '' ? NaN : toSI(kindOf(el), parseFloat(t));
+    }
+    function has(id) { return isFinite(si[id]); }
+    function setSI(id, v) { si[id] = v; display($(id)); }
+    function show(key, on) { form.querySelectorAll('[data-show="' + key + '"]').forEach(function (e) { e.hidden = !on; }); }
+
+    /* ── Input checks: need() marks an input and names it, and bad() shows the message in place of the results ── */
+    var errs = [];
+    function startChecks() { errs = []; form.querySelectorAll('.is-invalid').forEach(function (e) { e.classList.remove('is-invalid'); }); }
+    function need(id, ok, label) { if (!ok) { $(id).classList.add('is-invalid'); errs.push(label); } }
+    function bad() {
+        $('resultError').hidden = !errs.length;
+        $('resultBody').hidden = !!errs.length;
+        if (errs.length) {
+            $('resultError').textContent = 'Check these inputs: ' + errs.map(function (t, i) { return i ? capS(t) : t; }).join('. ') + '.';
+            $('barValue').textContent = 'Check the inputs';
+        }
+        return errs.length > 0;
+    }
+    function warnings(w) {
+        $('warnList').innerHTML = w.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+        $('warnBox').hidden = !w.length;
+    }
+
+    /* ── Result rows ── */
+    var OKT = ' <span class="text-success fw-semibold">OK</span>', NOT = ' <span class="text-danger fw-semibold">Not OK</span>';
+    function hintS(t) { return t ? '<span class="calc-hint">' + t + '</span>' : ''; }
+    function row(label, value, hint, cls, lhint) {
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + label + hintS(lhint) + '</th><td><span class="calc-num">' + value + '</span>' + hintS(hint) + '</td></tr>';
+    }
+    function rowN(cells, cls) {                                    /* each cell is text or [text, hint] */
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' + cells.map(function (c, i) {
+            var a = Array.isArray(c) ? c : [c, ''];
+            return i ? '<td><span class="calc-num">' + a[0] + '</span>' + hintS(a[1]) + '</td>' : '<th scope="row">' + a[0] + hintS(a[1]) + '</th>';
+        }).join('') + '</tr>';
+    }
+
+    /* ── Drawing ── */
+    var COL = '#2a78d6', GREEN = '#1baf7a', RED = '#d6453d', GRID = '#dee2e6', DARK = '#495057', BAND = '#f1f3f5', INK = '#212529';
+    var SVGNS = 'http://www.w3.org/2000/svg';
+    function el(name, attrs, parent, text) {
+        var e = document.createElementNS(SVGNS, name);
+        Object.keys(attrs).forEach(function (key) { e.setAttribute(key, attrs[key]); });
+        if (text !== undefined) { e.textContent = text; }
+        if (parent) { parent.appendChild(e); }
+        return e;
+    }
+    function svgIn(box, H, aria) {
+        box.innerHTML = '';
+        var W = Math.max(280, box.clientWidth);
+        return el('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': aria }, box);
+    }
+    function niceStep(span, n) {
+        var raw = span / n, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10 + 1e-9)), m = raw / p;
+        return (m <= 1.0001 ? 1 : m <= 2.0001 ? 2 : m <= 2.5001 ? 2.5 : m <= 5.0001 ? 5 : 10) * p;
+    }
+    function dpOf(step) { for (var d = 0; d < 4; d++) { if (Math.abs(step * Math.pow(10, d) - Math.round(step * Math.pow(10, d))) < 1e-6) { return d; } } return 4; }
+    function legend(id, items) {                                   /* [text, colour, 'line' | 'dash' | 'area' | 'dot'] */
+        $(id).innerHTML = items.map(function (t) {
+            var g = t[2] === 'area' ? '<rect width="22" height="10" fill="' + t[1] + '"/>' : t[2] === 'dot' ? '<circle cx="11" cy="5" r="4" fill="' + t[1] + '"/>' :
+                '<path d="M0 5h22" stroke="' + t[1] + '" stroke-width="2.5"' + (t[2] === 'dash' ? ' stroke-dasharray="5 3"' : '') + '/>';
+            return '<span><svg viewBox="0 0 22 10" aria-hidden="true">' + g + '</svg>' + t[0] + '</span>';
+        }).join('');
+    }
+    var tip = $('tip');
+    function showTip(text, anchor, x, y) {
+        anchor.appendChild(tip);
+        tip.textContent = text;
+        tip.hidden = false;
+        var w = tip.offsetWidth, wrap = anchor.clientWidth;
+        tip.style.left = Math.max(0, Math.min(wrap - w, x - w / 2)) + 'px';
+        tip.style.top = (y - tip.offsetHeight - 10) + 'px';
+    }
+    function hideTip() { tip.hidden = true; }
+    function hover(node, box, text) {
+        function at(e) { var r = box.getBoundingClientRect(); showTip(text, box, e.clientX - r.left, e.clientY - r.top); }
+        node.addEventListener('mouseenter', at);
+        node.addEventListener('mousemove', at);
+        node.addEventListener('mouseleave', hideTip);
+    }
+    /* An x-y chart. o: x0, x1, y0, y1, xLab, yLab, h, hN, areas [{ pts, fill }], lines [{ pts, col, w, dash }], marks [{ x, y, r, fill, stroke, tip }],
+       xText and yText for the axis numbers, tip (x) => { text, y } for the pointer */
+    function xyChart(box, o) {
+        var W = Math.max(280, box.clientWidth), narrow = W < 560, H = narrow ? o.hN || 250 : o.h || 300;
+        var padL = o.padL || (narrow ? 48 : 56), padR = 14, padT = o.yLab ? 26 : 10, padB = 42, pw = W - padL - padR, ph = H - padT - padB;
+        var svg = svgIn(box, H, o.aria || '');
+        function X(x) { return padL + (x - o.x0) / (o.x1 - o.x0) * pw; }
+        function Y(y) { return padT + (1 - (y - o.y0) / (o.y1 - o.y0)) * ph; }
+        function P(list) { return list.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' '); }
+        var cid = box.id + 'Clip', c = el('clipPath', { id: cid }, el('defs', {}, svg));
+        el('rect', { x: padL, y: padT, width: pw, height: ph }, c);
+        var g0 = el('g', { 'clip-path': 'url(#' + cid + ')' }, svg);
+        (o.areas || []).forEach(function (a) { el('polygon', { points: P(a.pts), fill: a.fill }, g0); });
+        var ys = o.ys || niceStep(o.y1 - o.y0, narrow ? 4 : 5), xs = o.xs || niceStep(o.x1 - o.x0, narrow ? 4 : 8), v;
+        for (v = Math.ceil(o.y0 / ys - 1e-9) * ys; v <= o.y1 + 1e-9 * ys; v += ys) {
+            el('line', { x1: padL, x2: padL + pw, y1: Y(v), y2: Y(v), stroke: GRID, 'stroke-width': 1, 'stroke-dasharray': Math.abs(v - o.y0) < 1e-9 ? '' : '3 3' }, svg);
+            el('text', { x: padL - 6, y: Y(v) + 4, 'text-anchor': 'end' }, svg, o.yText ? o.yText(v) : num(v, dpOf(ys)));
+        }
+        for (v = Math.ceil(o.x0 / xs - 1e-9) * xs; v <= o.x1 + 1e-9 * xs; v += xs) {
+            var lab = o.xText ? o.xText(v) : num(v, dpOf(xs));
+            el('line', { x1: X(v), x2: X(v), y1: padT, y2: padT + ph, stroke: GRID, 'stroke-width': 1, 'stroke-dasharray': Math.abs(v - o.x0) < 1e-9 ? '' : '3 3' }, svg);
+            el('text', { x: X(v), y: padT + ph + 16, 'text-anchor': X(v) + lab.length * 3.4 > W - 1 ? 'end' : 'middle' }, svg, lab);
+        }
+        if (o.yLab) { el('text', { x: Math.min(padL - 6, 8), y: 12, 'text-anchor': 'start' }, svg, o.yLab); }
+        el('text', { x: padL + pw / 2, y: H - 5, 'text-anchor': 'middle' }, svg, o.xLab);
+        var g1 = el('g', { 'clip-path': 'url(#' + cid + ')' }, svg);
+        (o.lines || []).forEach(function (l) {
+            if (l.pts.length) { el('polyline', { points: P(l.pts), fill: 'none', stroke: l.col, 'stroke-width': l.w || 2, 'stroke-dasharray': l.dash || '', 'stroke-linejoin': 'round' }, g1); }
+        });
+        var guide, dot;
+        if (o.tip) {
+            guide = el('line', { x1: 0, x2: 0, y1: padT, y2: padT + ph, stroke: DARK, 'stroke-width': 1, visibility: 'hidden' }, svg);
+            dot = el('circle', { cx: 0, cy: 0, r: 4.5, fill: o.tipCol || COL, stroke: '#fff', 'stroke-width': 1.5, visibility: 'hidden' }, svg);
+            var hit = el('rect', { x: padL, y: padT, width: pw, height: ph, fill: 'transparent' }, svg);
+            var at = function (e) {
+                var pt = e.touches ? e.touches[0] : e, b = svg.getBoundingClientRect(), x = clamp((pt.clientX - b.left - padL) / pw, 0, 1) * (o.x1 - o.x0) + o.x0, t = o.tip(x);
+                if (!t) { off(); return; }
+                var xx = t.x === undefined ? x : t.x;
+                guide.setAttribute('x1', X(xx)); guide.setAttribute('x2', X(xx)); guide.setAttribute('visibility', 'visible');
+                dot.setAttribute('cx', X(xx)); dot.setAttribute('cy', Y(clamp(t.y, o.y0, o.y1))); dot.setAttribute('visibility', 'visible');
+                showTip(t.text, box, X(xx), Y(clamp(t.y, o.y0, o.y1)));
+            }, off = function () { hideTip(); guide.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); };
+            hit.addEventListener('mousemove', at);
+            hit.addEventListener('mouseleave', off);
+            hit.addEventListener('touchstart', at, { passive: true });
+            hit.addEventListener('touchmove', at, { passive: true });
+        }
+        (o.marks || []).forEach(function (m) {
+            var n = el('circle', { cx: X(m.x), cy: Y(m.y), r: m.r || 4, fill: m.fill || '#fff', stroke: m.stroke || COL, 'stroke-width': 1.75 }, svg);
+            if (m.tip) { hover(n, box, m.tip); }
+        });
+        return { svg: svg, X: X, Y: Y, padL: padL, padT: padT, pw: pw, ph: ph, narrow: narrow, W: W, H: H };
+    }
+    /* A dimension line between two points on the screen, with end ticks and its text beside it */
+    function dimH(svg, xa, xb, y, text, below) {
+        el('line', { x1: xa, x2: xb, y1: y, y2: y, stroke: DARK, 'stroke-width': 1 }, svg);
+        [xa, xb].forEach(function (x) { el('line', { x1: x, x2: x, y1: y - 4, y2: y + 4, stroke: DARK, 'stroke-width': 1 }, svg); });
+        var hw = text.length * 3.3, w = svg.viewBox ? svg.viewBox.baseVal.width : 1e6;                     /* the text stays inside the drawing */
+        el('text', { x: Math.max(hw, Math.min(w - hw, (xa + xb) / 2)), y: below ? y + 15 : y - 6, 'text-anchor': 'middle' }, svg, text);
+    }
+    function dimV(svg, x, ya, yb, text, left) {
+        el('line', { x1: x, x2: x, y1: ya, y2: yb, stroke: DARK, 'stroke-width': 1 }, svg);
+        [ya, yb].forEach(function (y) { el('line', { x1: x - 4, x2: x + 4, y1: y, y2: y, stroke: DARK, 'stroke-width': 1 }, svg); });
+        el('text', { x: left ? x - 7 : x + 7, y: (ya + yb) / 2 + 4, 'text-anchor': left ? 'end' : 'start' }, svg, text);
+    }
+
+    /* ── Events, the share link and the first run. compute works the page out, render draws it, after (id) runs before compute on a change of a select ── */
+    function start(compute, render, onSelect, auto) {
+        numInputs.forEach(function (e) {
+            e.addEventListener('input', function () {
+                readInput(e);
+                if (auto && auto.hasOwnProperty(e.id)) { auto[e.id] = e.value.trim() === ''; }   /* a cleared box goes back to the suggestion */
+                compute();
+            });
+            if (auto && auto.hasOwnProperty(e.id)) { e.addEventListener('change', function () { if (auto[e.id]) { display(e); } }); }
+        });
+        form.querySelectorAll('input:not([data-kind])').forEach(function (e) { e.addEventListener('input', compute); });
+        form.querySelectorAll('select').forEach(function (s) {
+            s.addEventListener('change', function () {
+                if (s.id === 'units') {
+                    sys = s.value;
+                    numInputs.forEach(display);
+                    document.querySelectorAll('[data-unit]').forEach(function (t) { t.textContent = UNIT[t.getAttribute('data-unit')][sys]; });
+                } else if (onSelect) { onSelect(s.id); }
+                compute();
+            });
+        });
+        form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+        /* The values at full precision and the inputs the page sets itself, for the share link and the kept settings (handbook.js) */
+        form.calcModel = { si: si, toSI: toSI, compute: compute };
+        if (auto) {
+            form.calcModel.auto = function (a) {
+                if (a) { Object.keys(auto).forEach(function (id) { auto[id] = !!a[id]; }); }
+                var o = {};
+                Object.keys(auto).forEach(function (id) { o[id] = auto[id]; });
+                return o;
+            };
+        }
+
+        /* The bottom result bar hides while the results are on screen */
+        var bar = $('calcBar');
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { bar.hidden = e.isIntersecting; });
+            }, { rootMargin: '0px 0px -15% 0px' }).observe($('results'));
+        }
+        var timer = null, lastW = 0;
+        window.addEventListener('resize', function () {
+            clearTimeout(timer);
+            timer = setTimeout(function () { var w = $('resultBody').clientWidth; if (w !== lastW) { lastW = w; hideTip(); render(); } }, 120);
+        });
+
+        /* Start from the example values (metric), whatever the browser restored */
+        form.querySelectorAll('input').forEach(function (e) {
+            var v = e.getAttribute('value');
+            e.value = v === null ? '' : v;
+            if (e.hasAttribute('data-kind')) { readInput(e); }
+        });
+        form.querySelectorAll('select').forEach(function (s) {
+            var o = s.querySelector('option[selected]');
+            if (o) { s.value = o.value; }
+        });
+        if (onSelect) { onSelect(''); }
+        compute();
+        lastW = $('resultBody').clientWidth;
+    }
+
+    var G = 9.81, PAL = [COL, GREEN, '#d9822b', '#7a5bd0'];
+    /* DIN 22101 guide lengths in belt widths for a half turn, textile and steel cord, and the largest belt width */
+    var DIN = { free: { name: 'Free', tex: 10, st: 0, B: 1.2 }, guided: { name: 'Guided', tex: 12.5, st: 22, B: 1.6 }, supp: { name: 'Supported', tex: 10, st: 15, B: 2.4 } };
+
+    function mean(a) { return a < 1e-6 ? a * a / 6 : (Math.sqrt(1 + a * a) + Math.log(a + Math.sqrt(1 + a * a)) / a) / 2 - 1; }
+    function tens(d, T, L, r) { var z = d.phi * r / L; return T / d.B + d.E * (Math.sqrt(1 + z * z) - 1 - mean(d.phi * d.B / 2 / L)); }
+    function solve(f) {                                            /* shortest length with f(L) >= 0, f rising with L */
+        var lo = 0.01, hi = 2000;
+        if (f(hi) < 0) { return NaN; }
+        if (f(lo) >= 0) { return lo; }
+        for (var i = 0; i < 80; i++) { var m = Math.sqrt(lo * hi); if (f(m) < 0) { lo = m; } else { hi = m; } }
+        return hi;
+    }
+    function edgeL(d, T, lim) { return solve(function (L) { return lim - tens(d, T, L, d.B / 2); }); }
+    function centL(d, T) { return solve(function (L) { return tens(d, T, L, 0) - d.Tmin; }); }
+
+    var last = null;
+    function onSelect(id) { if (id === 'type' || id === '') { show('supp', $('type').value === 'supp'); } }
+    function compute() {
+        startChecks();
+        var type = $('type').value, carc = $('carc').value, deg = $('turn').value === '90' ? 90 : 180, qt = deg === 90;
+        if (type === 'supp') { need('n', si.n >= 2 && si.n <= 40 && Math.abs(si.n - Math.round(si.n)) < 1e-9, 'support spans, a whole number of 2 or more'); }
+        need('L', !has('L') || si.L > 0, 'turnover length');
+        need('B', si.B > 0, 'belt width');
+        need('mB', si.mB > 0, 'belt mass');
+        need('E', si.E > 0, 'belt modulus');
+        need('Ta', si.Ta > 0, 'allowable working tension');
+        need('TaT', !has('TaT') || si.TaT > 0, 'allowable starting and stopping tension');
+        need('edge', si.edge >= 0 && si.edge <= 100, 'edge tension allowance');
+        need('Tmin', isFinite(si.Tmin) && si.Tmin >= 0, 'minimum centre tension');
+        need('Tf', si.Tf > 0, 'running full tension');
+        need('Te', si.Te > 0, 'running empty tension');
+        need('Th', !has('Th') || si.Th > 0, 'highest starting or stopping tension');
+        need('Tl', !has('Tl') || si.Tl > 0, 'lowest starting or stopping tension');
+        if (has('Th') && has('Tl')) { need('Tl', si.Tl <= si.Th * (1 + 1e-9), 'lowest starting or stopping tension, no more than the highest'); }
+        need('sag', si.sag > 0, 'belt sag limit');
+        if (bad()) { last = null; return; }
+        var d = { B: si.B, E: si.E, Tmin: si.Tmin, m: si.mB, type: type, phi: deg * Math.PI / 180, qt: qt }, f = 1 + si.edge / 100, TaT = has('TaT') ? si.TaT : si.Ta;
+        var cs = [{ n: 'Running full', T: si.Tf, lim: si.Ta, id: 'Tf' }, { n: 'Running empty', T: si.Te, lim: si.Ta, id: 'Te' }];
+        if (has('Th')) { cs.push({ n: 'Starting or stopping, highest', T: si.Th, lim: TaT, id: 'Th' }); }
+        if (has('Tl')) { cs.push({ n: 'Starting or stopping, lowest', T: si.Tl, lim: TaT, id: 'Tl' }); }
+        cs.forEach(function (c) {
+            c.t = c.T / d.B; c.edge = c.lim * f;
+            need(c.id, c.t < c.lim + 1e-9, c.n.toLowerCase() + ' tension of ' + q1('kNm', c.t) + ' is above the allowable tension');
+            need(c.id, c.t > d.Tmin, c.n.toLowerCase() + ' tension of ' + q1('kNm', c.t) + ' is not above the minimum centre tension, so no length is enough');
+        });
+        if (bad()) { last = null; return; }
+        cs.forEach(function (c) { c.Le = edgeL(d, c.T, c.edge); c.Lc = centL(d, c.T); });
+        if (cs.some(function (c) { return isNaN(c.Le) || isNaN(c.Lc); })) { need('E', false, 'a belt tension so close to a limit that no practical length is enough'); bad(); last = null; return; }
+        var ce = cs.reduce(function (a, b) { return b.Le > a.Le ? b : a; }), cc = cs.reduce(function (a, b) { return b.Lc > a.Lc ? b : a; });
+        /* the least length, the same in any units. It is shown rounded up, so the length shown passes when it is entered */
+        var Lr = Math.max(ce.Le, cc.Lc), Lreq = Lr, byEdge = ce.Le > cc.Lc, L = has('L') ? si.L : Lreq, own = has('L');
+        var spans = type === 'free' ? 1 : type === 'guided' ? 2 : Math.round(si.n), Tlo = Math.min.apply(null, cs.map(function (c) { return c.T; }));
+        var sag = function (x) { return 100 * d.m * G * x / (8000 * Tlo); }, gap = L / spans, gapMax = 8000 * Tlo * si.sag / 100 / (d.m * G), sg = sag(gap), okS = sg <= si.sag + 1e-9, nNeed = Math.ceil(L / gapMax - 1e-9);
+        var g = DIN[type], gd = qt ? 0 : g[carc] * d.B, mult = function (x) { return num(x / d.B, 1) + ' times the belt width'; };
+
+        var b = [];
+        b.push(row('Length for edge tension', qUp('len', ce.Le), ce.n + '. The belt edge reaches ' + q1('kNm', ce.edge)));
+        b.push(row('Length for centre tension', qUp('len', cc.Lc), cc.n + '. The belt centre falls to ' + q1('kNm', d.Tmin)));
+        b.push(row('Required turnover length', qUp('len', Lreq), 'Set by the ' + (byEdge ? 'edge' : 'centre') + ' tension. ' + mult(Lreq), 'table-primary fw-semibold'));
+        if (own) { b.push(row('Turnover length as designed', q('len', L) + (L >= Lr - 1e-6 ? OKT : NOT), mult(L), L >= Lr - 1e-6 ? '' : 'table-danger')); }
+        b.push(row('DIN 22101 guide length', gd ? q('len', gd) : 'None given', gd ? num(g[carc], 1) + ' times the belt width for a ' + g.name.toLowerCase() + ' turnover and a ' + (carc === 'tex' ? 'textile' : 'steel cord') + ' belt' :
+            !g[carc] ? 'DIN 22101 gives no free turnover length for steel cord belts' : 'DIN 22101 covers a half turn only. The twist rate of its ' + g.name.toLowerCase() + ' turnover gives ' + q1('len', g[carc] * d.B / 2) + ' for a quarter turn, ' + num(g[carc] / 2, 2).replace(/\.?0+$/, '') + ' times the belt width'));
+        b.push(row('Belt sag', numBy(sg, si.sag, 2) + '%' + (okS ? OKT : NOT), q1('mm', sg / 100 * gap) + ' over ' + (own ? q1 : qUp1)('len', gap) + ' at ' + q1('kN', Tlo) + ' for a freely hanging belt. The limit is ' + num(si.sag, si.sag * 10 % 1 > 1e-9 ? 2 : 1) + '%' + (qt ? '' : '. The real sag is likely to be ' + num(0.6 * sg, 1) + '% to ' + num(0.7 * sg, 1) + '%'), okS ? '' : 'table-danger'));
+        b.push(row('Support spans for the sag limit', nNeed < 2 ? '1, no support' : String(nNeed), 'Longest gap ' + qDn1('len', gapMax)));
+        b.push(row('Twist rate', sys === 'met' ? num(deg / L, 1) + ' deg/m' : num(deg / L * 0.3048, 1) + ' deg/ft', 'A ' + (qt ? 'quarter' : 'half') + ' turn over ' + (own ? q1 : qUp1)('len', L)));
+        $('mainBody').innerHTML = b.join('');
+
+        function tTxt(t, lim) {                                    /* more decimals where the rounded value would sit on its limit or the wrong side of it */
+            for (var n = 1; n < 5; n++) { var r = Number(t.toFixed(n)); if (Math.abs(t - lim) < 1e-5 * Math.abs(lim) || (r - lim) * (t - lim) > 0) { break; } }
+            return q('kNm', t, n, n > 1 ? n - 1 : 0);
+        }
+        $('caseBody').innerHTML = cs.map(function (c) {
+            var te = tens(d, c.T, L, d.B / 2), tc = tens(d, c.T, L, 0);
+            return rowN([c.n, [q('kN', c.T), q1('kNm', c.t) + ', ' + pct(c.t / c.lim) + ' of the allowable'], qUp('len', c.Le), qUp('len', c.Lc),
+                [tTxt(te, c.edge) + (te <= c.edge * 1.00001 ? OKT : NOT), 'Limit ' + q1('kNm', c.edge)], [tTxt(tc, d.Tmin) + (tc >= d.Tmin - 1e-6 ? OKT : NOT), 'Limit ' + q1('kNm', d.Tmin)]], c === (byEdge ? ce : cc) ? 'table-primary' : '');
+        }).join('');
+        $('dinBody').closest('.table-responsive').hidden = qt;     /* half turns only */
+        $('dinBody').innerHTML = ['free', 'guided', 'supp'].map(function (k) {
+            var z = DIN[k], x = z[carc];
+            return rowN([z.name, x ? [q('len', x * d.B), num(x, 1) + ' times the belt width'] : 'None given', q('mm', z.B, 0, 0)], k === type ? 'table-primary' : '');
+        }).join('');
+
+        $('barValue').textContent = qUp1('len', Lreq) + ', ' + mult(Lreq);
+        var w = [];
+        if (own && L < Lr - 1e-6) { w.push('The turnover as designed is shorter than required.'); }
+        if (!okS) { w.push('The belt sags more than the limit. Use ' + nNeed + ' support spans, or raise the belt tension at the turnover.'); }
+        if (!qt && d.B > g.B + 1e-9) { w.push('The belt is wider than the largest width DIN 22101 gives for a ' + g.name.toLowerCase() + ' turnover, ' + q1('mm', g.B, 0, 0) + '.'); }
+        if (gd && L < gd - 1e-6) { w.push('The ' + (own ? 'designed' : 'required') + ' length is shorter than the DIN 22101 guide length. Use the longer one unless the shorter length is proven by analysis.'); }
+        if (!byEdge && cc.Lc > 1.3 * ce.Le) { w.push('Centre slack governs. A higher belt tension at the turnover shortens it. The turnover is often placed where the return tension is higher, or the take-up mass is increased.'); }
+        if (Lreq < 7 * d.B) { w.push('The required length is under 7 belt widths. Bending of the belt at the end pulleys then matters, and the twist alone does not cover it.'); }
+        warnings(w);
+        last = { d: d, cs: cs, L: L, Lreq: Lreq, LT: (own ? q1 : qUp1)('len', L), Ls: own ? L : Math.ceil(L / (sys === 'met' ? 0.1 : 0.03048) - 1e-9) * (sys === 'met' ? 0.1 : 0.03048), spans: spans, f: f, TaT: TaT, gd: gd, own: own };
+        render();
+    }
+
+    /* ── Drawing ── */
+    function render() {
+        if (!last) { return; }
+        var d = last.d, L = last.L, qt = d.qt, box = $('view'), W = Math.max(280, box.clientWidth), narrow = W < 560, i, j;
+        var CARRY = '#b5835a', CLEAN = '#ced4da', LINE = '#868e96', ROLL = '#f1f3f5';
+        legend('viewKey', [['Carrying side', CARRY, 'area'], ['Pulley side', CLEAN, 'area'], ['Belt edge A', COL, 'line'], ['Belt edge B', INK, 'line']]);
+        /* top view and sections. Lengths are to scale. Widths take a larger scale where the belt would be too narrow to read */
+        var padL = 34, padR = narrow ? 22 : 18, stub = narrow ? 16 : 34, kx = (W - padL - padR - 2 * stub) / L, f = 1, lowB = narrow ? 58 : 84;
+        if (d.B * kx < lowB || d.B * kx > 170) { for (f = 0.05; f * d.B * kx < lowB; f = niceStep(f * 1.2, 1)) { /* the next round step */ } }
+        var b = d.B * kx * f, h = b / 2, R = clamp(0.17 * b, 9, 17), hl = b * 0.57, gp = L / last.spans * kx, r = Math.min(R * 0.62, Math.max(2, gp * 0.3)), bt = 3;       /* on the screen: belt width, its half, end pulley radius, half its length, guide roll radius, belt thickness */
+        var s5 = Math.min(narrow ? 17 : 30, h), c1 = 32 + hl + (d.type === 'supp' ? r : 0), dy = c1 + Math.max(hl, h) + (d.type === 'supp' ? r : 0) + 22, parts = !qt || last.spans > 1, c3 = dy + (parts ? 26 : 0) + 30 + 34 + s5 + 14, H = c3 + s5 + 50;
+        var svg = svgIn(box, H, 'Top view and sections of a belt turned through ' + (qt ? '90' : '180') + ' deg in ' + last.LT + (qt ? '. The belt is flat at the entry pulley and stands on edge at the exit pulley' : '. The belt is flat at the end pulleys and stands on edge at mid-length'));
+        function X(x) { return padL + stub + x * kx; }
+        function th(x) { return d.phi * x / L; }
+        function poly(p, a) { a.points = p.map(function (z) { return z[0].toFixed(1) + ',' + z[1].toFixed(1); }).join(' '); return el(a.fill === 'none' ? 'polyline' : 'polygon', a, svg); }
+        function title(y, t) { el('text', { x: 0, y: y, 'class': 'calc-dark', 'font-weight': 600 }, svg, t); }
+        function turned(x, yc, hh, rr, sq, clip) {                 /* a guide or support roll that lies across the view: its ends show as ellipses of height sq. clip: the part hidden by the belt, dashed */
+            el('path', { d: 'M' + (x - rr) + ' ' + (yc - hh) + 'A' + rr + ' ' + sq + ' 0 0 1 ' + (x + rr) + ' ' + (yc - hh) + 'V' + (yc + hh) + 'A' + rr + ' ' + sq + ' 0 0 1 ' + (x - rr) + ' ' + (yc + hh) + 'Z',
+                fill: clip ? 'none' : ROLL, stroke: clip ? '#5c636a' : LINE, 'stroke-width': clip ? 1 : 1.25, 'stroke-dasharray': clip ? '4 3' : 'none', 'clip-path': clip ? 'url(#' + clip + ')' : 'none' }, svg);
+        }
+        function clipTo(id, p) { el('polygon', { points: p.map(function (z) { return z[0].toFixed(1) + ',' + z[1].toFixed(1); }).join(' ') }, el('clipPath', { id: id }, svg)); }
+        function tag(x, y, t, col) { el('text', { x: x, y: y, 'text-anchor': 'middle', 'font-weight': 600, style: 'fill:' + col }, svg, t); }
+        function strip(k, fn) { var p = []; for (var n = 0; n <= 80; n++) { p.push([X(L * n / 80), k + fn(th(L * n / 80))]); } return p; }
+        function ext(x1, y1, x2, y2) { el('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: '#adb5bd', 'stroke-width': 1, 'stroke-dasharray': '3 3' }, svg); }
+        function dimR(x, ya, yb, t, left) {                        /* an upright dimension with its text turned along it */
+            el('path', { d: 'M' + x + ' ' + ya + 'V' + yb + 'M' + (x - 4) + ' ' + ya + 'h8M' + (x - 4) + ' ' + yb + 'h8', stroke: DARK, 'stroke-width': 1, fill: 'none' }, svg);
+            var tx = left ? x - 7 : x + 15; el('text', { x: tx, y: (ya + yb) / 2, 'text-anchor': 'middle', transform: 'rotate(-90 ' + tx + ' ' + (ya + yb) / 2 + ')' }, svg, t);
+        }
+        var bw = q1('mm', d.B), ends = [0, L], xa = X(0) - stub, xb = X(L) + stub, mids = [];
+        for (i = 1; i < last.spans; i++) { mids.push(L * i / last.spans); }
+
+        /* a support roll lies under the belt: on the near side up to mid-length and on the far side after it */
+        function offY(x) { return (Math.cos(th(x)) >= -1e-9 ? 1 : -1) * (r + bt / 2 + 0.5) * Math.sin(th(x)); }
+        /* the edge letters go in the middle of a gap, clear of the rolls */
+        var zl = 0.22; if (d.type === 'supp') { zl = 0.5 / last.spans; for (i = 1; (i + 0.5) / last.spans < 0.42; i++) { if (Math.abs((i + 0.5) / last.spans - 0.22) < Math.abs(zl - 0.22)) { zl = (i + 0.5) / last.spans; } } }
+        var over = d.type === 'supp' && gp < 2 * r + 16;
+
+        /* top view: the width seen from above is the belt width times cos of the twist */
+        title(13, 'Top View');
+        el('path', { d: 'M' + (W - 42) + ' 9h36m-7 -4l7 4l-7 4', fill: 'none', stroke: DARK, 'stroke-width': 1.5 }, svg);
+        el('text', { x: W - 50, y: 13, 'text-anchor': 'end' }, svg, 'Belt travel');
+        /* a quarter turn leaves on edge, round an upright pulley against its pulley side */
+        if (qt) { el('circle', { cx: X(L), cy: c1 - R - bt / 2, r: R, fill: ROLL, stroke: LINE, 'stroke-width': 1.25 }, svg); }
+        (qt ? [0] : ends).forEach(function (x) {
+            el('rect', { x: X(x) - R, y: c1 - hl, width: 2 * R, height: 2 * hl, fill: ROLL, stroke: LINE, 'stroke-width': 1.25 }, svg);
+        });
+        var under = d.type === 'supp' || d.type === 'guided' && qt;
+        if (under) { mids.forEach(function (x) { var a = th(x); turned(X(x), c1 + offY(x), hl * Math.abs(Math.cos(a)), r, r * Math.sin(a)); }); }
+        poly([[xa, c1 - h], [X(0), c1 - h], [X(0), c1 + h], [xa, c1 + h]], { fill: CLEAN });
+        if (!qt) { poly([[X(L), c1 - h], [xb, c1 - h], [xb, c1 + h], [X(L), c1 + h]], { fill: CARRY }); }
+        var up = strip(c1, function (a) { return -h * Math.cos(a); }), dn = strip(c1, function (a) { return h * Math.cos(a); });
+        if (qt) { poly(up.concat(dn.slice().reverse()), { fill: CLEAN }); }
+        else { poly(up.slice(0, 41).concat(dn.slice(0, 41).reverse()), { fill: CLEAN }); poly(up.slice(40).concat(dn.slice(40).reverse()), { fill: CARRY }); }
+        if (under) { clipTo('beltTop', up.concat(dn.slice().reverse())); mids.forEach(function (x) { var a = th(x); turned(X(x), c1 + offY(x), hl * Math.abs(Math.cos(a)), r, r * Math.sin(a), 'beltTop'); }); }
+        poly([[xa, c1 - h]].concat(up, [[xb, qt ? c1 : c1 + h]]), { fill: 'none', stroke: INK, 'stroke-width': 1.75 });
+        poly([[xa, c1 + h]].concat(dn, [[xb, qt ? c1 : c1 - h]]), { fill: 'none', stroke: COL, 'stroke-width': 2.25 });
+        if (d.type === 'guided' && qt) { turned(X(L / 2), c1 - offY(L / 2), hl * Math.cos(d.phi / 2), r, r * Math.sin(d.phi / 2)); }
+        else if (d.type === 'guided') { [-1, 1].forEach(function (s) { var y = c1 + s * (r + bt / 2 + 0.5); el('circle', { cx: X(L / 2), cy: y, r: r, fill: ROLL, stroke: LINE, 'stroke-width': 1.25 }, svg); }); }
+        (qt ? [[zl, 1]] : [[zl, 1], [1 - zl, -1]]).forEach(function (z) { var y = (over ? hl + 2 * r : h) * Math.abs(Math.cos(d.phi * z[0])) + 6; tag(X(L * z[0]), c1 + (z[1] > 0 ? y + 9 : -y), 'A', COL); tag(X(L * z[0]), c1 + (z[1] > 0 ? -y : y + 9), 'B', INK); });
+        dimR(18, c1 - h, c1 + h, bw, true);
+        [-h, h].forEach(function (y) { ext(24, c1 + y, xa - 2, c1 + y); });
+        /* the parts of the length nearest the belt, then the whole */
+        function at2(v) { return q1('len', v, 2, 2).replace(/(\.\d)0(?=\D)/, '$1'); }      /* to 2 decimals where it needs them */
+        var half = last.spans < 2, low = c1 + hl + 4;
+        ends.forEach(function (x) { ext(X(x), qt && x ? c1 + 5 : low, X(x), dy + (parts ? 21 : -5)); });
+        if (parts && (half || d.type === 'guided')) { ext(X(L / 2), half ? c1 + 5 : qt ? c1 + offY(L / 2) + hl * Math.cos(d.phi / 2) + r + 4 : c1 + 2 * r + 5, X(L / 2), dy - 5); }
+        if (!parts) { /* a free quarter turn has no parts */ }
+        else if (half) { dimH(svg, X(0), X(L / 2), dy, (narrow ? '' : 'To mid-length ') + at2(last.Ls / 2), true); dimH(svg, X(L / 2), X(L), dy, at2(last.Ls / 2), true); }
+        else { dimH(svg, X(0), X(L), dy, last.spans + ' equal gaps of ' + at2(last.Ls / last.spans), true); mids.forEach(function (x) { el('line', { x1: X(x), x2: X(x), y1: dy - 4, y2: dy + 4, stroke: DARK, 'stroke-width': 1 }, svg); }); }
+        dimH(svg, X(0), X(L), dy + (parts ? 26 : 0), 'Turnover ' + last.LT, true);
+
+        /* sections, looking along the belt travel, each below its place in the top view */
+        title(c3 - s5 - 26, 'Sections, Looking Along the Belt Travel');
+        for (i = 0; i < 5; i++) {
+            var a = d.phi * i / 4, ca = Math.cos(a), sa = Math.sin(a), xs = X(L * i / 4), t = narrow ? 3 : 4;
+            [[-1, CARRY], [1, CLEAN]].forEach(function (z) {        /* the pulley side faces up at entry */
+                var nx = -sa * t * z[0], ny = ca * t * z[0], p = [[s5 * ca, s5 * sa], [-s5 * ca, -s5 * sa], [-s5 * ca + nx, -s5 * sa + ny], [s5 * ca + nx, s5 * sa + ny]];
+                poly(p.map(function (v) { return [xs + v[0], c3 - v[1]]; }), { fill: z[1], stroke: '#5c636a', 'stroke-width': 0.75 });
+            });
+            [[1, 'A', COL], [-1, 'B', INK]].forEach(function (z) {
+                el('circle', { cx: xs + z[0] * s5 * ca, cy: c3 - z[0] * s5 * sa, r: 2.75, fill: z[2] }, svg);
+                tag(xs + z[0] * (s5 + 10) * ca, c3 - z[0] * (s5 + 10) * sa + 4, z[1], z[2]);
+            });
+            el('text', { x: xs, y: c3 + s5 + 30, 'text-anchor': 'middle', 'class': 'calc-dark' }, svg, i * (qt ? 22.5 : 45) + ' deg');
+            el('text', { x: xs, y: c3 + s5 + 45, 'text-anchor': 'middle' }, svg, i ? i < 4 ? at2(last.Ls * i / 4) : last.LT : 'Entry');
+        }
+        $('viewNote').textContent = (qt ? 'The belt enters flat with its carrying side down and leaves on edge. ' : 'Drawn for the turnover after the head pulley, where the belt enters with its carrying side down. ') + (Math.abs(f - 1) < 1e-6 ? 'Widths and lengths are at the same scale. ' : 'Widths are drawn at ' + num(f, f < 1 ? 2 : 1).replace(/\.?0+$/, '') + ' times the length scale. ') + 'Belt sag is not drawn.';
+
+        /* tension across the belt */
+        var cT = 1 / UNIT.kNm[sys === 'met' ? 'm' : 'i'], cw = 1 / UNIT.mm[sys === 'met' ? 'm' : 'i'], lines = [], ymax = 0, ymin = 0, lims = [];
+        last.cs.forEach(function (c, n) {
+            var p = [];
+            for (i = 0; i <= 60; i++) { var r = -d.B / 2 + d.B * i / 60, t = tens(d, c.T, L, r); p.push([r * cw, t * cT]); ymax = Math.max(ymax, t); ymin = Math.min(ymin, t); }
+            lines.push({ pts: p, col: PAL[n], w: 2 });
+            if (lims.indexOf(c.edge) < 0) { lims.push(c.edge); }
+        });
+        lims.push(d.Tmin);
+        ymax = Math.max(ymax, Math.max.apply(null, lims)) * 1.08; ymin = ymin < 0 ? ymin * 1.1 : 0;
+        lims.forEach(function (v) { lines.unshift({ pts: [[-d.B / 2 * cw, v * cT], [d.B / 2 * cw, v * cT]], col: DARK, w: 1.25, dash: '5 4' }); });
+        legend('acrossKey', last.cs.map(function (c, n) { return [c.n, PAL[n], 'line']; }).concat([['Edge and centre limits', DARK, 'dash']]));
+        xyChart($('across'), { x0: -d.B / 2 * cw, x1: d.B / 2 * cw, y0: ymin * cT, y1: ymax * cT, xLab: 'Distance from the belt centre, ' + UNIT.mm[sys], yLab: 'Tension, ' + UNIT.kNm[sys], h: 280, hN: 240, lines: lines,
+            aria: 'Tension per unit width across the belt in each load case at ' + last.LT, tip: function (x) {
+                var r = x / cw; return { y: tens(d, last.cs[0].T, L, r) * cT, text: q1('mm', Math.abs(r)) + ' from the centre\n' + last.cs.map(function (c) { return c.n + ': ' + q1('kNm', tens(d, c.T, L, r)); }).join('\n') }; } });
+
+        /* the length each check needs, against belt tension */
+        var ct = 1 / UNIT.kN[sys === 'met' ? 'm' : 'i'], cl = 1 / UNIT.len[sys === 'met' ? 'm' : 'i'], lim = last.cs[0].lim, e1 = [], c1 = [], x1 = lim * d.B * 1.0, top = Math.max(last.Lreq, L, last.gd || 0) * 1.7;
+        for (i = 1; i < 160; i++) { var T = x1 * i / 160; if (T / d.B > d.Tmin * 1.001) { c1.push([T * ct, Math.min(top * 3, centL(d, T)) * cl]); } e1.push([T * ct, Math.min(top * 3, edgeL(d, T, lim * last.f)) * cl]); }
+        var ln = [{ pts: e1, col: RED, w: 2 }, { pts: c1, col: COL, w: 2 }];
+        if (last.gd) { ln.unshift({ pts: [[0, last.gd * cl], [x1 * ct, last.gd * cl]], col: DARK, w: 1.25, dash: '5 4' }); }
+        legend('winKey', [['Edge tension', RED, 'line'], ['Centre tension', COL, 'line']].concat(last.gd ? [['DIN 22101 guide length', DARK, 'dash']] : [], [['Load cases', INK, 'dot']]));
+        xyChart($('win'), { x0: 0, x1: x1 * ct, y0: 0, y1: top * cl, xLab: 'Belt tension, ' + UNIT.kN[sys], yLab: 'Turnover length, ' + UNIT.len[sys], h: 300, hN: 250, lines: ln,
+            aria: 'Length needed for the edge and centre checks against belt tension', marks: last.cs.map(function (c) { return { x: c.T * ct, y: L * cl, r: 4.5, fill: INK, stroke: '#fff', tip: c.n + '\n' + q1('kN', c.T) + ' at ' + last.LT }; }),
+            tip: function (x) { var T = x / ct; if (T / d.B < d.Tmin * 1.01 || T <= 0) { return null; } var a = edgeL(d, T, lim * last.f), c = centL(d, T); return { y: Math.max(a, c) * cl, text: 'At ' + q1('kN', T) + '\nEdge tension needs ' + qUp1('len', a) + '\nCentre tension needs ' + qUp1('len', c) }; } });
+    }
+    start(compute, render, onSelect);
+})();
+</script>
+
+</body>
+</html>

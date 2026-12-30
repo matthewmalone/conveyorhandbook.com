@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator 16 Loading Zone and Skirtboards – Modern Conveyor Handbook</title>
+    <meta name="description" content="Loading zone and skirtboard calculator: material acceleration length, skirtboard length and height, material depth against the skirts, added belt tension and power, and energy lost to slip on the belt cover.">
+    <meta name="author" content="Matthew Malone">
+    <link rel="canonical" href="https://www.conveyorhandbook.com/16-calculator-loading-zone-and-skirtboards.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Calculator 16 Loading Zone and Skirtboards – Modern Conveyor Handbook">
+    <meta property="og:description" content="Loading zone and skirtboard calculator: material acceleration length, skirtboard length and height, material depth against the skirts, added belt tension and power, and energy lost to slip on the belt cover.">
+    <meta property="og:url" content="https://www.conveyorhandbook.com/16-calculator-loading-zone-and-skirtboards.html">
+    <meta property="og:site_name" content="Modern Conveyor Handbook">
+    <meta property="og:locale" content="en_AU">
+    <meta property="article:published_time" content="2026-12-30T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:author" content="Matthew Malone">
+    <meta property="article:section" content="Engineering">
+    <meta property="article:tag" content="conveyors">
+    <meta property="article:tag" content="skirtboards">
+    <meta property="article:tag" content="loading zone">
+    <meta property="article:tag" content="transfer points">
+    <meta property="article:tag" content="engineering calculator">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Calculator 16 Loading Zone and Skirtboards – Modern Conveyor Handbook">
+    <meta name="twitter:description" content="Loading zone and skirtboard calculator: material acceleration length, skirtboard length and height, material depth against the skirts, added belt tension and power, and energy lost to slip on the belt cover.">
+
+    <link rel="icon" type="image/svg+xml" href="ico/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="ico/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="ico/apple-touch-icon.png">
+    <link rel="home" href="https://www.conveyorhandbook.com/">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "TechArticle",
+                "headline": "Calculator 16 Loading Zone and Skirtboards",
+                "description": "Loading zone and skirtboard calculator: material acceleration length, skirtboard length and height, material depth against the skirts, added belt tension and power, and energy lost to slip on the belt cover.",
+                "author": {
+                    "@type": "Person",
+                    "name": "Matthew Malone"
+                },
+                "copyrightYear": "2026",
+                "copyrightHolder": {
+                    "@type": "Person",
+                    "name": "Matthew Malone"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "@id": "https://www.conveyorhandbook.com/#organization",
+                    "name": "Modern Conveyor Handbook",
+                    "url": "https://www.conveyorhandbook.com/"
+                },
+                "datePublished": "2026-12-30",
+                "dateModified": "2026-12-31",
+                "mainEntityOfPage": "https://www.conveyorhandbook.com/16-calculator-loading-zone-and-skirtboards.html",
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "@id": "https://www.conveyorhandbook.com/#website",
+                    "name": "Modern Conveyor Handbook",
+                    "url": "https://www.conveyorhandbook.com/"
+                },
+                "inLanguage": "en-AU",
+                "about": {
+                    "@type": "Thing",
+                    "name": "Calculator 16 Loading Zone and Skirtboards"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Modern Conveyor Handbook",
+                        "item": "https://www.conveyorhandbook.com/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Calculator 16 Loading Zone and Skirtboards",
+                        "item": "https://www.conveyorhandbook.com/16-calculator-loading-zone-and-skirtboards.html"
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="bootstrap.min.css?v=626ab8d5b6bfb510b38af5d3cfed9559">
+    <link rel="stylesheet" href="handbook.css?v=4f04238096293dc50ffc1b8b1a65bfbb">
+    <style>
+        /* Calculator page: only what Bootstrap's classes and handbook.css do not cover */
+        .calc-page { padding-bottom: 6rem; }
+        .calc-group { margin: 2rem 0 0.25rem; }
+
+        /* One input or result per row: label and hint on the left, field or value on the right */
+        .calc-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            column-gap: 1.5rem;
+            row-gap: 0.35rem;
+            align-items: center;
+            padding: 0.6rem 0.5rem;
+            border-bottom: 1px solid var(--bs-border-color);
+        }
+        .calc-row > label { margin: 0; }
+        .calc-hint { display: block; margin-top: 0.1rem; font-size: 0.8125rem; font-weight: 400; color: var(--bs-secondary-color); }
+        .calc-num { font-variant-numeric: tabular-nums; }
+        #resultBody th[scope="row"] { min-width: 8.5rem; }
+        #resultBody td { min-width: 6.25rem; }
+        #barValue { white-space: normal; }
+        @media (max-width: 575.98px) {
+            .calc-row { grid-template-columns: minmax(0, 1fr); padding-left: 0; padding-right: 0; }
+        }
+        #results { scroll-margin-top: 1rem; }
+
+        /* Charts and drawings */
+        .calc-drawing { position: relative; }
+        .calc-drawing svg { display: block; width: 100%; overflow: visible; }
+        .calc-drawing text { font-size: 12px; fill: var(--bs-secondary-color); font-variant-numeric: tabular-nums; }
+        .calc-drawing text.calc-dark { fill: #212529; }
+        .calc-drawing text.calc-halo { paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 4px; stroke-linejoin: round; }
+        .calc-legend { display: flex; flex-wrap: wrap; column-gap: 1.1rem; row-gap: 0.2rem; margin-bottom: 0.4rem; font-size: 0.8125rem; color: var(--bs-secondary-color); }
+        .calc-legend svg { width: 22px; height: 10px; margin-right: 0.35rem; }
+        .calc-tip {
+            position: absolute;
+            z-index: 5;
+            padding: 0.3rem 0.55rem;
+            border: 1px solid var(--bs-border-color);
+            border-radius: var(--bs-border-radius-sm);
+            background: var(--bs-body-bg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            max-width: min(320px, 90vw);
+            width: max-content;
+            font-size: 0.8rem;
+            white-space: pre-line;
+            pointer-events: none;
+        }
+
+        /* Result bar fixed to the bottom of the window while the inputs are on screen */
+        .calc-bar {
+            position: fixed;
+            left: 260px;
+            right: 0;
+            bottom: 0;
+            z-index: 1010;
+            padding: 0.6rem 3rem;
+            border-top: 1px solid var(--bs-border-color);
+            background: var(--bs-body-bg);
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+        }
+        @media (max-width: 991.98px) {
+            .calc-bar { left: 0; padding: 0.55rem 1rem; }
+        }
+        @media print {
+            .calc-page { padding-bottom: 0; }
+            .calc-bar, .calc-tip { display: none !important; }
+            .calc-drawing svg, .calc-legend svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+        /* Calculator page: only what Bootstrap's classes and handbook.css do not cover */
+        .calc-page { padding-bottom: 6rem; }
+        .calc-group { margin: 2rem 0 0.25rem; }
+
+        /* One input or result per row: label and hint on the left, field or value on the right */
+        .calc-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            column-gap: 1.5rem;
+            row-gap: 0.35rem;
+            align-items: center;
+            padding: 0.6rem 0.5rem;
+            border-bottom: 1px solid var(--bs-border-color);
+        }
+        .calc-row > label { margin: 0; }
+        .calc-hint { display: block; margin-top: 0.1rem; font-size: 0.8125rem; font-weight: 400; color: var(--bs-secondary-color); }
+        .calc-num { font-variant-numeric: tabular-nums; }
+        #resultBody th[scope="row"] { min-width: 8.5rem; }
+        #resultBody td { min-width: 6.25rem; }
+        #barValue { white-space: normal; }
+        @media (max-width: 575.98px) {
+            .calc-row { grid-template-columns: minmax(0, 1fr); padding-left: 0; padding-right: 0; }
+        }
+        #results { scroll-margin-top: 1rem; }
+
+        /* Charts and drawings */
+        .calc-drawing { position: relative; }
+        .calc-drawing svg { display: block; width: 100%; overflow: visible; }
+        .calc-drawing text { font-size: 12px; fill: var(--bs-secondary-color); font-variant-numeric: tabular-nums; }
+        .calc-drawing text.calc-dark { fill: #212529; }
+        .calc-drawing text.calc-halo { paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 4px; stroke-linejoin: round; }
+        .calc-legend { display: flex; flex-wrap: wrap; column-gap: 1.1rem; row-gap: 0.2rem; margin-bottom: 0.4rem; font-size: 0.8125rem; color: var(--bs-secondary-color); }
+        .calc-legend svg { width: 22px; height: 10px; margin-right: 0.35rem; }
+        .calc-tip {
+            position: absolute;
+            z-index: 5;
+            padding: 0.3rem 0.55rem;
+            border: 1px solid var(--bs-border-color);
+            border-radius: var(--bs-border-radius-sm);
+            background: var(--bs-body-bg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            max-width: min(320px, 90vw);
+            width: max-content;
+            font-size: 0.8rem;
+            white-space: pre-line;
+            pointer-events: none;
+        }
+
+        /* Result bar fixed to the bottom of the window while the inputs are on screen */
+        .calc-bar {
+            position: fixed;
+            left: 260px;
+            right: 0;
+            bottom: 0;
+            z-index: 1010;
+            padding: 0.6rem 3rem;
+            border-top: 1px solid var(--bs-border-color);
+            background: var(--bs-body-bg);
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+        }
+        @media (max-width: 991.98px) {
+            .calc-bar { left: 0; padding: 0.55rem 1rem; }
+        }
+        @media print {
+            .calc-page { padding-bottom: 0; }
+            .calc-bar, .calc-tip { display: none !important; }
+            .calc-drawing svg, .calc-legend svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center bg-white border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title">Modern Conveyor Handbook</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="chapterMenuBtn" aria-expanded="false" aria-controls="chapterMenu">Chapters</button>
+    </p>
+    <div class="chapter-menu" id="chapterMenu"></div>
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="false" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-3">Table of Contents</p>
+    <div class="toc">
+        <a href="#calculator-16-loading-zone-and-skirtboards">1. Calculator 16. Loading Zone and Skirtboards</a>
+        <a href="#inputs">2. Inputs</a>
+        <a href="#results">3. Results</a>
+        <a href="#how-it-works">4. How It Works</a>
+        <a href="#data-sources">5. Data Sources</a>
+        <a href="#equations-used">6. Equations Used</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="calculator-16-loading-zone-and-skirtboards">
+        <h1 class="mb-3">1. Calculator 16. Loading Zone and Skirtboards</h1>
+        <p>Follows the material from the chute opening until it reaches belt speed. It gives the skirtboard length and height, the tension and power added at the loading point, and the energy lost to slip on the top cover.</p>
+        <noscript><div class="alert alert-warning">This calculator needs JavaScript.</div></noscript>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate>
+    <section id="inputs">
+        <h2 class="border-top pt-4 mt-5">2. Inputs</h2>
+
+        <div>
+            <div class="calc-row mt-3">
+                <label for="units">Units</label>
+                <select class="form-select" id="units">
+                    <option value="met" selected>Metric</option>
+                    <option value="imp">Imperial</option>
+                </select>
+            </div>
+
+            <h3 class="h5 calc-group">Belt and Idlers</h3>
+            <div class="calc-row">
+                <label for="B">Belt width</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="B" data-kind="mm" min="0" step="any" value="1200">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="v">Belt speed</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="v" data-kind="speed" min="0" step="any" value="4">
+                    <span class="input-group-text" data-unit="speed">m/s</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="delta">Incline at the loading zone<span class="calc-hint">Negative for a decline</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="delta" data-kind="deg" step="any" value="0">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="arr">Idler arrangement</label>
+                <select class="form-select" id="arr">
+                    <option value="flat">Flat (1 roll)</option>
+                    <option value="two">2-roll</option>
+                    <option value="three" selected>3-roll</option>
+                    <option value="four">4-roll</option>
+                    <option value="five">5-roll</option>
+                </select>
+            </div>
+            <div class="calc-row" data-show="inner">
+                <label for="lamIn">Inner roll angle<span class="calc-hint" id="lamIn-hint"></span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="lamIn" data-kind="deg" min="0" step="any" value="20">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="trough">
+                <label for="lam">Troughing angle<span class="calc-hint" id="lam-hint"></span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="lam" data-kind="deg" min="0" step="any" value="35">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="lroll">Roll length (optional)<span class="calc-hint" id="lroll-hint"></span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="lroll" data-kind="mm" min="0" step="any" value="">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Material</h3>
+            <div class="calc-row">
+                <label for="Q">Throughput</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Q" data-kind="cap" min="0" step="any" value="3000">
+                    <span class="input-group-text" data-unit="cap">t/h</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="mat">Material</label>
+                <select class="form-select" id="mat">
+                </select>
+            </div>
+            <div class="calc-row">
+                <label for="rho">Bulk density</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="rho" data-kind="dens" min="0" step="any" value="2200">
+                    <span class="input-group-text" data-unit="dens">kg/m3</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="beta">Surcharge angle</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="beta" data-kind="deg" min="0" step="any" value="20">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="phi">Angle of repose<span class="calc-hint">Sets the side pressure on the skirts. Typically 10 to 15 deg above the surcharge angle</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="phi" data-kind="deg" min="0" step="any" value="35">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="mu1">Friction, material on the belt cover<span class="calc-hint">0.5 to 0.7 dry. 0.3 to 0.5 wet or cohesive. Use the low end for length</span></label>
+                <input type="number" class="form-control" id="mu1" data-kind="n" min="0" step="any" value="0.5">
+            </div>
+            <div class="calc-row">
+                <label for="mu2">Friction, material on the skirt liners<span class="calc-hint">0.5 to 0.7</span></label>
+                <input type="number" class="form-control" id="mu2" data-kind="n" min="0" step="any" value="0.6">
+            </div>
+
+            <h3 class="h5 calc-group">Loading</h3>
+            <div class="calc-row">
+                <label for="v0">Material speed along the belt at loading<span class="calc-hint">The part of the arriving speed in the direction of belt travel. 0 for a dead box or a vertical drop</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="v0" data-kind="speed" min="0" step="any" value="1">
+                    <span class="input-group-text" data-unit="speed">m/s</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="lc">Length of the chute opening along the belt</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="lc" data-kind="len" min="0" step="any" value="1.2">
+                    <span class="input-group-text" data-unit="len">m</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Skirtboards</h3>
+            <div class="calc-row">
+                <label for="bs">Clear width between the skirts (optional)<span class="calc-hint" id="bs-hint"></span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="bs" data-kind="mm" min="0" step="any" value="">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="Ls">Skirtboard length as designed (optional)<span class="calc-hint">From the upstream end of the chute opening. Checked against the required length and used for the tension</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Ls" data-kind="len" min="0" step="any" value="">
+                    <span class="input-group-text" data-unit="len">m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="air">Airflow through the transfer<span class="calc-hint">Use the higher class for aerated or near-spherical material</span></label>
+                <select class="form-select" id="air">
+                    <option value="lo" selected>Up to 0.5 m3/s [1,000 ft3/min]</option>
+                    <option value="hi">Above 0.5 m3/s [1,000 ft3/min]</option>
+                </select>
+            </div>
+            <div class="calc-row">
+                <label for="meth">Skirt drag in the total<span class="calc-hint">ISO 5048 takes the whole load as standing between upright skirts, so it is an upper estimate. Both are shown</span></label>
+                <select class="form-select" id="meth">
+                    <option value="hs" selected>Depth against the skirts</option>
+                    <option value="iso">ISO 5048, full load depth</option>
+                </select>
+            </div>
+            <div class="calc-row">
+                <label for="fs">Seal drag, each side<span class="calc-hint">For light contact. 44 N/m [3 lbf/ft] is the usual CEMA allowance</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="fs" data-kind="npm" min="0" step="any" value="44">
+                    <span class="input-group-text" data-unit="npm">N/m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="fb">Freeboard above the material<span class="calc-hint">At least the largest lump</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="fb" data-kind="mm" min="0" step="any" value="150">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">3. Results</h2>
+        <div class="alert alert-warning mt-3" role="note">
+            <p class="mb-0"><span class="fw-semibold">Central, steady loading.</span> The stream is taken as even across the skirt width and steady in time. Off-centre loading, surges and large lumps raise the depth and the skirt pressure on one side.</p>
+        </div>
+        <div class="alert alert-danger" id="resultError" role="alert" hidden></div>
+        <div id="resultBody">
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Skirtboards</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="skBody"></tbody>
+                </table>
+            </div>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Loading Zone, Side View</figcaption>
+                <div class="calc-drawing" id="side"></div>
+                <p class="calc-hint mt-2 mb-0" id="sideNote"></p>
+            </figure>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Cross-Section at the Greatest Depth, to Scale</figcaption>
+                <div class="calc-drawing" id="sect"></div>
+            </figure>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Material Speed Along the Belt</figcaption>
+                <div class="calc-legend" id="spdKey"></div>
+                <div class="calc-drawing" id="spd"></div>
+            </figure>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Added Belt Tension and Power</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Component</th>
+                            <th scope="col">Tension</th>
+                            <th scope="col">Power</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Effect of the Loading Speed</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Loading Speed</th>
+                            <th scope="col">Acceleration Length</th>
+                            <th scope="col">Added Tension</th>
+                            <th scope="col">Slip Loss on the Cover</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cmpBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Load on the Belt</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ldBody"></tbody>
+                </table>
+            </div>
+            <div class="alert alert-warning mt-4" id="warnBox" hidden>
+                <p class="fw-semibold mb-2">Check</p>
+                <ul class="mb-0 ps-3" id="warnList"></ul>
+            </div>
+            <div class="calc-tip" id="tip" hidden></div>
+        </div>
+    </section>
+
+    <!-- calc-notes:start -->
+    <div class="calc-notes">
+    <section id="how-it-works" class="calc-acc">
+        <details>
+            <summary><h2>4. How It Works</h2></summary>
+            <ul>
+                <li>Material lands with some speed along the belt and slides on the cover until friction brings it to belt speed. While it is slower than the belt it lies deeper, so the greatest depth is near the chute.</li>
+                <li>The flow builds up evenly along the chute opening. The speed is then worked out in small steps from the push of the belt, the drag of the skirts and the slope.</li>
+                <li>Between the skirts the load has its surcharge crown over the clear width. Where the load is too large to lie clear of the skirts, the rest stands against them and presses sideways.</li>
+                <li>The side pressure rises with depth in the Rankine ratio for the angle of repose. It gives the skirt drag on both walls. ISO 5048 gives a higher drag, as it takes the full load depth as standing against the skirts.</li>
+                <li>The skirtboard length past the chute opening is the greater of the length to reach belt speed and the settling length for the belt speed and airflow.</li>
+                <li>The added tension is the force to bring the material to belt speed plus the skirt and seal drag. It is on top of the normal resistances of the conveyor. The lift of the material is not included.</li>
+                <li>Once it is at belt speed the material stays there only while the slope and the skirt drag take less than the friction of the belt cover. On a decline steeper than the friction angle it slides faster than the belt. No length or drag is given for a load that slides either way.</li>
+                <li>Past the end of the skirts the load is free to spread. Its width is worked out again over the whole belt, with a lower crown on a slope, and the page says so where the belt cannot hold it.</li>
+                <li>The least length and height decide the check and do not change with the units. The sizes to make are rounded up from them.</li>
+                <li>The push from the vertical impact of the stream is left out. It shortens the real acceleration length, so the length given is on the safe side.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="data-sources" class="calc-acc">
+        <details>
+            <summary><h2>5. Data Sources</h2></summary>
+            <ul>
+                <li>Acceleration at the loading point follows DIN 22101 and ISO 5048, with friction coefficients of 0.5 to 0.7. Here it is worked out step by step as the depth changes.</li>
+                <li>Skirt drag uses only the depth that stands against the skirts, as CEMA does, with the Rankine side pressure ratio. The ISO 5048 drag, on the full load depth, is given beside it.</li>
+                <li>The settling length is the CEMA rule of 2 ft of skirtboard for each 100 fpm of belt speed past the chute, and at least 3 ft. The same rule is in the NIOSH Dust Control Handbook for Industrial Minerals Mining and Processing. The higher airflow uses 3 ft for each 100 fpm.</li>
+                <li>Clear width between the skirts of two-thirds of the belt width is common practice. Roll lengths by belt width are typical values, with a 10 mm roll gap.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="equations-used" class="calc-acc">
+        <details>
+            <summary><h2>6. Equations Used</h2></summary>
+            <p>Each result on this page, the equation that gives it and every symbol in it with its unit. Lengths are in m, speeds in m/s, forces in N, flow in kg/s and density in kg/m3. Imperial values are turned into these units first.</p>
+            <h3 class="eq-group">Load Between the Skirts</h3>
+            <div class="eq-row">
+                <div class="eq-name">Load cross-section</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>A</mi><mo>=</mo><mfrac><mrow><mi>M</mi></mrow><mrow><mi>ρ</mi><mi>u</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>M</mi><mo>=</mo><mfrac><mrow><mi>Q</mi></mrow><mrow><mn>3.6</mn></mrow></mfrac><mspace width="0.167em" /><mi>min</mi><mspace width="0.167em" /><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mfrac><mrow><mi>x</mi></mrow><mrow><msub><mi>l</mi><mrow><mtext>c</mtext></mrow></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>A</mi></mrow></math></th><td>Load cross-section at <math display="inline"><mrow><mi>x</mi></mrow></math></td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Mass flow at <math display="inline"><mrow><mi>x</mi></mrow></math></td><td>kg/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>ρ</mi></mrow></math></th><td>Bulk density</td><td>kg/m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>u</mi></mrow></math></th><td>Material speed along the belt at <math display="inline"><mrow><mi>x</mi></mrow></math></td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Q</mi></mrow></math></th><td>Throughput</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>x</mi></mrow></math></th><td>Distance from the upstream end of the chute opening</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>l</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Length of the chute opening</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Depth against the skirts</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>h</mi><mrow><mtext>s</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>A</mi><mo>−</mo><msub><mi>A</mi><mrow><mn>0</mn></mrow></msub></mrow><mrow><msub><mi>b</mi><mrow><mtext>s</mtext></mrow></msub></mrow></mfrac><mo>≥</mo><mn>0</mn></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>A</mi><mrow><mn>0</mn></mrow></msub><mo>=</mo><msub><mi>A</mi><mrow><mtext>trough</mtext></mrow></msub><mo>+</mo><mfrac><mrow><msubsup><mi>b</mi><mrow><mtext>s</mtext></mrow><mrow><mn>2</mn></mrow></msubsup><mspace width="0.167em" /><mi>tan</mi><mspace width="0.167em" /><mi>β</mi></mrow><mrow><mn>6</mn></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>h</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Depth of material standing against each skirt</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>A</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Largest load that lies clear of the skirts</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>A</mi><mrow><mtext>trough</mtext></mrow></msub></mrow></math></th><td>Area between the belt and a level line through the belt at the skirts</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>b</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Clear width between the skirts</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>β</mi></mrow></math></th><td>Surcharge angle</td><td>deg</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Acceleration</h3>
+            <div class="eq-row">
+                <div class="eq-name">Material speed</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mfrac><mrow><mi>d</mi><mrow><mo stretchy="false">(</mo><mi>M</mi><mi>u</mi><mo stretchy="false">)</mo></mrow></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>M</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub><mo>+</mo><mrow><mo stretchy="false">(</mo><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub><mspace width="0.167em" /><mi>cos</mi><mspace width="0.167em" /><mi>δ</mi><mo>−</mo><mi>sin</mi><mspace width="0.167em" /><mi>δ</mi><mo stretchy="false">)</mo></mrow><mfrac><mrow><mi>M</mi><mi>g</mi></mrow><mrow><mi>u</mi></mrow></mfrac><mo>−</mo><msub><mi>F</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></span></div>
+                    <p class="eq-note">Solved in steps from the chute opening until <math display="inline"><mrow><mi>u</mi></mrow></math> reaches belt speed. From rest it starts as <math display="inline"><mrow><msup><mi>u</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>2</mn><mrow><mo stretchy="false">(</mo><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub><mspace width="0.167em" /><mi>cos</mi><mspace width="0.167em" /><mi>δ</mi><mo>−</mo><mi>sin</mi><mspace width="0.167em" /><mi>δ</mi><mo stretchy="false">)</mo></mrow><mi>g</mi><mi>x</mi><mo>/</mo><mn>3</mn></mrow></math>. The depth and drag still build up to the end of the opening where belt speed is reached before it. With no skirt drag, a level belt and a short opening it gives <math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>a</mtext></mrow></msub><mo>=</mo><mrow><mo stretchy="false">(</mo><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><msubsup><mi>v</mi><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mo stretchy="false">)</mo></mrow><mo>/</mo><mrow><mo stretchy="false">(</mo><mn>2</mn><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub><mi>g</mi><mo stretchy="false">)</mo></mrow></mrow></math>. Material faster than the belt is slowed in the same way</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>u</mi></mrow></math></th><td>Material speed along the belt</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Material speed along the belt at loading</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Friction of the material on the belt cover</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>δ</mi></mrow></math></th><td>Incline</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Skirt drag</td><td>N/m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Skirt drag</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>s</mtext></mrow></msub><mo>=</mo><msub><mi>μ</mi><mrow><mn>2</mn></mrow></msub><mi>K</mi><mi>ρ</mi><mi>g</mi><msubsup><mi>h</mi><mrow><mtext>s</mtext></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>K</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>sin</mi><mspace width="0.167em" /><mi>φ</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>sin</mi><mspace width="0.167em" /><mi>φ</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Drag of the material on both skirts</td><td>N/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Friction of the material on the skirt liners</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>K</mi></mrow></math></th><td>Side pressure ratio</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>φ</mi></mrow></math></th><td>Angle of repose</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>h</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Depth of material standing against each skirt</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Skirt drag by ISO 5048</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>iso</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mrow><mn>2</mn></mrow></msub><mi>ρ</mi><mi>g</mi><msup><mi>I</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><msubsup><mi>b</mi><mrow><mtext>s</mtext></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><mn>4</mn><msub><mi>l</mi><mrow><mtext>a</mtext></mrow></msub></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mi>v</mi><mo>+</mo><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>L</mi><mo>−</mo><msub><mi>l</mi><mrow><mtext>a</mtext></mrow></msub></mrow><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>l</mi><mrow><mtext>a</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><msubsup><mi>v</mi><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow><mrow><mn>2</mn><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub><mi>g</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>iso</mtext></mrow></msub></mrow></math></th><td>Drag of the material on both skirts over the skirtboard length</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Friction of the material on the skirt liners</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>ρ</mi></mrow></math></th><td>Bulk density</td><td>kg/m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>I</mi></mrow></math></th><td>Volume flow</td><td>m3/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>b</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Clear width between the skirts</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>l</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Acceleration length by the simple method</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Skirtboard length</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Material speed along the belt at loading</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Friction of the material on the belt cover</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Holding belt speed</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mo>−</mo><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub><mspace width="0.167em" /><mi>cos</mi><mspace width="0.167em" /><mi>δ</mi><mfrac><mrow><mi>M</mi><mi>g</mi></mrow><mrow><mi>v</mi></mrow></mfrac><mo>≤</mo><mfrac><mrow><mi>M</mi><mi>g</mi><mspace width="0.167em" /><mi>sin</mi><mspace width="0.167em" /><mi>δ</mi></mrow><mrow><mi>v</mi></mrow></mfrac><mo>+</mo><msub><mi>F</mi><mrow><mtext>s</mtext></mrow></msub><mo>≤</mo><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub><mspace width="0.167em" /><mi>cos</mi><mspace width="0.167em" /><mi>δ</mi><mfrac><mrow><mi>M</mi><mi>g</mi></mrow><mrow><mi>v</mi></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">The left side is checked past the skirts, where no drag holds the material back</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Friction of the material on the belt cover</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>δ</mi></mrow></math></th><td>Incline</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Mass flow</td><td>kg/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Skirt drag at belt speed, zero past the skirts</td><td>N/m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Load after the skirts</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>A</mi><mo>=</mo><msub><mi>A</mi><mrow><mtext>b</mtext></mrow></msub><mo>+</mo><mfrac><mrow><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mspace width="0.167em" /><mi>tan</mi><mspace width="0.167em" /><mi>β</mi></mrow><mrow><mn>6</mn></mrow></mfrac><msqrt><mrow><mn>1</mn><mo>−</mo><mfrac><mrow><msup><mrow><mo stretchy="false">(</mo><mi>sin</mi><mspace width="0.167em" /><mi>δ</mi><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mi>sin</mi><mspace width="0.167em" /><mi>β</mi><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></msqrt></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>A</mi></mrow></math></th><td>Load cross-section at belt speed</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>A</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Area between the belt and a level line through the edges of the load</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>b</mi></mrow></math></th><td>Width of the load, solved for. It cannot pass the belt edges</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>β</mi></mrow></math></th><td>Surcharge angle</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>δ</mi></mrow></math></th><td>Incline</td><td>deg</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Skirtboards, Tension and Power</h3>
+            <div class="eq-row">
+                <div class="eq-name">Required skirtboard length</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>L</mi><mrow><mtext>s</mtext></mrow></msub><mo>=</mo><msub><mi>l</mi><mrow><mtext>c</mtext></mrow></msub><mo>+</mo><mi>max</mi><mrow><mo stretchy="false">(</mo><msub><mi>L</mi><mrow><mtext>a</mtext></mrow></msub><mo>−</mo><msub><mi>l</mi><mrow><mtext>c</mtext></mrow></msub><mo>,</mo><mi>k</mi><mi>v</mi><mo>,</mo><mn>0.9</mn><mo stretchy="false">)</mo></mrow></mrow></math></span></div>
+                    <p class="eq-note">The size to make is the next 0.1 m or 0.5 ft above it</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Skirtboard length from the upstream end of the chute opening</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Distance to reach belt speed, from the same point</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>k</mi></mrow></math></th><td>Settling factor, 1.2 or 1.8 at the higher airflow</td><td>s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>l</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Length of the chute opening</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Added belt tension</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mi>Q</mi></mrow><mrow><mn>3.6</mn></mrow></mfrac><mrow><mo stretchy="false">(</mo><mi>v</mi><mo>−</mo><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub><mo stretchy="false">)</mo></mrow><mo>+</mo><mo>∫</mo><msub><mi>F</mi><mrow><mtext>s</mtext></mrow></msub><mi>d</mi><mi>x</mi><mo>+</mo><mn>2</mn><msub><mi>f</mi><mrow><mtext>s</mtext></mrow></msub><mi>L</mi></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension added by the loading zone</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Q</mi></mrow></math></th><td>Throughput</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Material speed along the belt at loading</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Skirt drag. <math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>iso</mtext></mrow></msub></mrow></math> replaces the integral where ISO 5048 is chosen</td><td>N/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>f</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Seal drag on each side</td><td>N/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Skirtboard length, as designed where it is entered</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Added power</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mi>v</mi></mrow><mrow><mn>1000</mn></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>P</mi></mrow></math></th><td>Power at the belt</td><td>kW</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension added by the loading zone</td><td>N</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Slip loss on the cover</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>P</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1000</mn></mrow></mfrac><mo>∫</mo><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub><mspace width="0.167em" /><mi>cos</mi><mspace width="0.167em" /><mi>δ</mi><mfrac><mrow><mi>M</mi><mi>g</mi></mrow><mrow><mi>u</mi></mrow></mfrac><mrow><mo stretchy="false">(</mo><mi>v</mi><mo>−</mo><mi>u</mi><mo stretchy="false">)</mo></mrow><mi>d</mi><mi>x</mi></mrow></math></span></div>
+                    <p class="eq-note">With a short chute opening, a level belt and no skirt drag this is <math display="inline"><mrow><mi>Q</mi><msup><mrow><mo stretchy="false">(</mo><mi>v</mi><mo>−</mo><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>/</mo><mn>7200</mn></mrow></math></p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>P</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Power lost to sliding on the top cover</td><td>kW</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Friction of the material on the belt cover</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>δ</mi></mrow></math></th><td>Incline</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Mass flow at <math display="inline"><mrow><mi>x</mi></mrow></math></td><td>kg/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>u</mi></mrow></math></th><td>Material speed along the belt</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </details>
+    </section>
+    </div>
+    <!-- calc-notes:end -->
+
+    <div class="calc-bar d-print-none" id="calcBar">
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold">Skirtboards</span>
+            <span class="fs-5 fw-semibold calc-num" id="barValue" role="status"></span>
+            <a href="#results" class="small">Results</a>
+        </div>
+    </div>
+
+    <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        Published <time datetime="2026-12-30">30 December 2026</time><br>
+        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
+    </footer>
+
+</main>
+
+<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
+<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
+<script>
+/* Calculator 16 Loading Zone and Skirtboards. Plain JavaScript. Values are held in SI units, with throughput in t/h and angles in degrees.
+   The flow builds up evenly along the chute opening. Its momentum changes with the speed it arrives with, the belt friction, the slope and the
+   skirt drag, d(M u)/dx = M' v0 + (mu1 cos d - sin d) M g / u - Fs, solved by the midpoint method from the upstream end of the opening.
+   The load has a parabolic surcharge crown over the skirt width. What does not fit under it stands against the skirts to a depth h_s, and
+   presses on them in the Rankine ratio K = (1 - sin phi) / (1 + sin phi), so the drag on both walls is mu2 K rho g h_s^2 per metre. */
+(function () {
+    'use strict';
+    var UNIT = {
+        mm:    { met: 'mm', imp: 'in', m: 0.001, i: 0.0254, dp: [0, 1] },
+        len:   { met: 'm', imp: 'ft', m: 1, i: 0.3048, dp: [2, 1] },
+        speed: { met: 'm/s', imp: 'fpm', m: 1, i: 0.00508, dp: [2, 0] },
+        dens:  { met: 'kg/m3', imp: 'lb/ft3', m: 1, i: 16.018463, dp: [0, 1] },
+        cap:   { met: 't/h', imp: 'stph', m: 1, i: 0.90718474, dp: [0, 0] },
+        npm:   { met: 'N/m', imp: 'lbf/ft', m: 1, i: 14.593903, dp: [0, 1] },
+        kN:    { met: 'kN', imp: 'lbf', m: 1000, i: 4.4482216, dp: [2, 0] },
+        kW:    { met: 'kW', imp: 'hp', m: 1000, i: 745.69987, dp: [1, 1] },
+        m2:    { met: 'm2', imp: 'ft2', m: 1, i: 0.09290304, dp: [3, 2] },
+        kgm:   { met: 'kg/m', imp: 'lb/ft', m: 1, i: 1.4881639, dp: [0, 0] }
+    };
+
+    /* ── Units and formatting ── */
+    var sys = 'met';
+    function toSI(kind, v) { var u = UNIT[kind]; return u ? v * (sys === 'met' ? u.m : u.i) : v; }
+    function fromSI(kind, v) { var u = UNIT[kind]; return u ? v / (sys === 'met' ? u.m : u.i) : v; }
+    function capS(t) { return String(t).replace(/^((?:\s|<[^>]+>)*)([a-z])/, function (m, a, b) { return a + b.toUpperCase(); }); }   /* a sentence after a full stop */
+    function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+    function num(v, dp) {
+        if (Math.abs(v) < 0.5 * Math.pow(10, -dp)) { v = 0; }
+        return v.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+    }
+    /* A value in SI as "metric [imperial]", or the other way round with imperial units chosen. dp: decimals for each */
+    function q(kind, v, dm, di) {
+        var u = UNIT[kind];
+        dm = dm === undefined ? u.dp[0] : dm;
+        di = di === undefined ? u.dp[1] : di;
+        var a = num(v / u.m, dm) + ' ' + u.met, b = num(v / u.i, di) + ' ' + u.imp;
+        return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']';
+    }
+    function q1(kind, v, dm, di) { return q(kind, v, dm, di).split(' [')[0]; }      /* the chosen units only */
+    /* A limit rounded so that it still holds when it is typed back in: a least value up, a greatest value down */
+    function qLim(kind, v, up, dm, di) {
+        var u = UNIT[kind];
+        dm = dm === undefined ? u.dp[0] : dm;
+        di = di === undefined ? u.dp[1] : di;
+        function r(x, dp) { var p = Math.pow(10, dp), y = x * p, e = 1e-9 * Math.max(1, Math.abs(y)); return num((up ? Math.ceil(y - e) : Math.floor(y + e)) / p, dp); }
+        var a = r(v / u.m, dm) + ' ' + u.met, b = r(v / u.i, di) + ' ' + u.imp;
+        return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']';
+    }
+    function qUp(kind, v, dm, di) { return qLim(kind, v, true, dm, di); }
+    function qDn(kind, v, dm, di) { return qLim(kind, v, false, dm, di); }
+    function qUp1(kind, v, dm, di) { return qUp(kind, v, dm, di).split(' [')[0]; }
+    function qDn1(kind, v, dm, di) { return qDn(kind, v, dm, di).split(' [')[0]; }
+    /* A number with as many decimals as it takes to show which side of a limit it is on */
+    function numBy(x, lim, dp) {
+        for (var n = dp; n < dp + 5; n++) { var r = Number(x.toFixed(n)); if (Math.abs(x - lim) < 1e-7 * Math.max(1, Math.abs(lim)) || (r - lim) * (x - lim) > 0) { return num(x, n); } }
+        return num(x, dp + 5);
+    }
+    function pct(x, dp) { return num(x * 100, dp || 0) + '%'; }
+    function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+
+    /* ── Elements and stored values ── */
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $('calcForm');
+    var numInputs = Array.prototype.slice.call(form.querySelectorAll('input[data-kind]'));
+    var si = {};
+    function kindOf(el) { return el.getAttribute('data-kind'); }
+    function display(el) {
+        var v = si[el.id], k = kindOf(el);
+        if (!isFinite(v)) { el.value = ''; return; }
+        var dp = UNIT[k] ? UNIT[k].dp[sys === 'met' ? 0 : 1] : 3;
+        el.value = String(Number(fromSI(k, v).toFixed(dp)));
+    }
+    function readInput(el) {
+        var t = el.value.trim();
+        si[el.id] = t === '' ? NaN : toSI(kindOf(el), parseFloat(t));
+    }
+    function has(id) { return isFinite(si[id]); }
+    function setSI(id, v) { si[id] = v; display($(id)); }
+    function show(key, on) { form.querySelectorAll('[data-show="' + key + '"]').forEach(function (e) { e.hidden = !on; }); }
+
+    /* ── Input checks: need() marks an input and names it, and bad() shows the message in place of the results ── */
+    var errs = [];
+    function startChecks() { errs = []; form.querySelectorAll('.is-invalid').forEach(function (e) { e.classList.remove('is-invalid'); }); }
+    function need(id, ok, label) { if (!ok) { $(id).classList.add('is-invalid'); errs.push(label); } }
+    function bad() {
+        $('resultError').hidden = !errs.length;
+        $('resultBody').hidden = !!errs.length;
+        if (errs.length) {
+            $('resultError').textContent = 'Check these inputs: ' + errs.map(function (t, i) { return i ? capS(t) : t; }).join('. ') + '.';
+            $('barValue').textContent = 'Check the inputs';
+        }
+        return errs.length > 0;
+    }
+    function warnings(w) {
+        $('warnList').innerHTML = w.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+        $('warnBox').hidden = !w.length;
+    }
+
+    /* ── Result rows ── */
+    var OKT = ' <span class="text-success fw-semibold">OK</span>', NOT = ' <span class="text-danger fw-semibold">Not OK</span>';
+    function hintS(t) { return t ? '<span class="calc-hint">' + t + '</span>' : ''; }
+    function row(label, value, hint, cls, lhint) {
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + label + hintS(lhint) + '</th><td><span class="calc-num">' + value + '</span>' + hintS(hint) + '</td></tr>';
+    }
+    function rowN(cells, cls) {                                    /* each cell is text or [text, hint] */
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' + cells.map(function (c, i) {
+            var a = Array.isArray(c) ? c : [c, ''];
+            return i ? '<td><span class="calc-num">' + a[0] + '</span>' + hintS(a[1]) + '</td>' : '<th scope="row">' + a[0] + hintS(a[1]) + '</th>';
+        }).join('') + '</tr>';
+    }
+
+    /* ── Drawing ── */
+    var COL = '#2a78d6', GREEN = '#1baf7a', RED = '#d6453d', GRID = '#dee2e6', DARK = '#495057', BAND = '#f1f3f5', INK = '#212529';
+    var SVGNS = 'http://www.w3.org/2000/svg';
+    function el(name, attrs, parent, text) {
+        var e = document.createElementNS(SVGNS, name);
+        Object.keys(attrs).forEach(function (key) { e.setAttribute(key, attrs[key]); });
+        if (text !== undefined) { e.textContent = text; }
+        if (parent) { parent.appendChild(e); }
+        return e;
+    }
+    function svgIn(box, H, aria) {
+        box.innerHTML = '';
+        var W = Math.max(280, box.clientWidth);
+        return el('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': aria }, box);
+    }
+    function niceStep(span, n) {
+        var raw = span / n, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10 + 1e-9)), m = raw / p;
+        return (m <= 1.0001 ? 1 : m <= 2.0001 ? 2 : m <= 2.5001 ? 2.5 : m <= 5.0001 ? 5 : 10) * p;
+    }
+    function dpOf(step) { for (var d = 0; d < 4; d++) { if (Math.abs(step * Math.pow(10, d) - Math.round(step * Math.pow(10, d))) < 1e-6) { return d; } } return 4; }
+    function legend(id, items) {                                   /* [text, colour, 'line' | 'dash' | 'area' | 'dot'] */
+        $(id).innerHTML = items.map(function (t) {
+            var g = t[2] === 'area' ? '<rect width="22" height="10" fill="' + t[1] + '"/>' : t[2] === 'dot' ? '<circle cx="11" cy="5" r="4" fill="' + t[1] + '"/>' :
+                '<path d="M0 5h22" stroke="' + t[1] + '" stroke-width="2.5"' + (t[2] === 'dash' ? ' stroke-dasharray="5 3"' : '') + '/>';
+            return '<span><svg viewBox="0 0 22 10" aria-hidden="true">' + g + '</svg>' + t[0] + '</span>';
+        }).join('');
+    }
+    var tip = $('tip');
+    function showTip(text, anchor, x, y) {
+        anchor.appendChild(tip);
+        tip.textContent = text;
+        tip.hidden = false;
+        var w = tip.offsetWidth, wrap = anchor.clientWidth;
+        tip.style.left = Math.max(0, Math.min(wrap - w, x - w / 2)) + 'px';
+        tip.style.top = (y - tip.offsetHeight - 10) + 'px';
+    }
+    function hideTip() { tip.hidden = true; }
+    function hover(node, box, text) {
+        function at(e) { var r = box.getBoundingClientRect(); showTip(text, box, e.clientX - r.left, e.clientY - r.top); }
+        node.addEventListener('mouseenter', at);
+        node.addEventListener('mousemove', at);
+        node.addEventListener('mouseleave', hideTip);
+    }
+    /* An x-y chart. o: x0, x1, y0, y1, xLab, yLab, h, hN, areas [{ pts, fill }], lines [{ pts, col, w, dash }], marks [{ x, y, r, fill, stroke, tip }],
+       xText and yText for the axis numbers, tip (x) => { text, y } for the pointer */
+    function xyChart(box, o) {
+        var W = Math.max(280, box.clientWidth), narrow = W < 560, H = narrow ? o.hN || 250 : o.h || 300;
+        var padL = o.padL || (narrow ? 48 : 56), padR = 14, padT = o.yLab ? 26 : 10, padB = 42, pw = W - padL - padR, ph = H - padT - padB;
+        var svg = svgIn(box, H, o.aria || '');
+        function X(x) { return padL + (x - o.x0) / (o.x1 - o.x0) * pw; }
+        function Y(y) { return padT + (1 - (y - o.y0) / (o.y1 - o.y0)) * ph; }
+        function P(list) { return list.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' '); }
+        var cid = box.id + 'Clip', c = el('clipPath', { id: cid }, el('defs', {}, svg));
+        el('rect', { x: padL, y: padT, width: pw, height: ph }, c);
+        var g0 = el('g', { 'clip-path': 'url(#' + cid + ')' }, svg);
+        (o.areas || []).forEach(function (a) { el('polygon', { points: P(a.pts), fill: a.fill }, g0); });
+        var ys = o.ys || niceStep(o.y1 - o.y0, narrow ? 4 : 5), xs = o.xs || niceStep(o.x1 - o.x0, narrow ? 4 : 8), v;
+        for (v = Math.ceil(o.y0 / ys - 1e-9) * ys; v <= o.y1 + 1e-9 * ys; v += ys) {
+            el('line', { x1: padL, x2: padL + pw, y1: Y(v), y2: Y(v), stroke: GRID, 'stroke-width': 1, 'stroke-dasharray': Math.abs(v - o.y0) < 1e-9 ? '' : '3 3' }, svg);
+            el('text', { x: padL - 6, y: Y(v) + 4, 'text-anchor': 'end' }, svg, o.yText ? o.yText(v) : num(v, dpOf(ys)));
+        }
+        for (v = Math.ceil(o.x0 / xs - 1e-9) * xs; v <= o.x1 + 1e-9 * xs; v += xs) {
+            var lab = o.xText ? o.xText(v) : num(v, dpOf(xs));
+            el('line', { x1: X(v), x2: X(v), y1: padT, y2: padT + ph, stroke: GRID, 'stroke-width': 1, 'stroke-dasharray': Math.abs(v - o.x0) < 1e-9 ? '' : '3 3' }, svg);
+            el('text', { x: X(v), y: padT + ph + 16, 'text-anchor': X(v) + lab.length * 3.4 > W - 1 ? 'end' : 'middle' }, svg, lab);
+        }
+        if (o.yLab) { el('text', { x: Math.min(padL - 6, 8), y: 12, 'text-anchor': 'start' }, svg, o.yLab); }
+        el('text', { x: padL + pw / 2, y: H - 5, 'text-anchor': 'middle' }, svg, o.xLab);
+        var g1 = el('g', { 'clip-path': 'url(#' + cid + ')' }, svg);
+        (o.lines || []).forEach(function (l) {
+            if (l.pts.length) { el('polyline', { points: P(l.pts), fill: 'none', stroke: l.col, 'stroke-width': l.w || 2, 'stroke-dasharray': l.dash || '', 'stroke-linejoin': 'round' }, g1); }
+        });
+        var guide, dot;
+        if (o.tip) {
+            guide = el('line', { x1: 0, x2: 0, y1: padT, y2: padT + ph, stroke: DARK, 'stroke-width': 1, visibility: 'hidden' }, svg);
+            dot = el('circle', { cx: 0, cy: 0, r: 4.5, fill: o.tipCol || COL, stroke: '#fff', 'stroke-width': 1.5, visibility: 'hidden' }, svg);
+            var hit = el('rect', { x: padL, y: padT, width: pw, height: ph, fill: 'transparent' }, svg);
+            var at = function (e) {
+                var pt = e.touches ? e.touches[0] : e, b = svg.getBoundingClientRect(), x = clamp((pt.clientX - b.left - padL) / pw, 0, 1) * (o.x1 - o.x0) + o.x0, t = o.tip(x);
+                if (!t) { off(); return; }
+                var xx = t.x === undefined ? x : t.x;
+                guide.setAttribute('x1', X(xx)); guide.setAttribute('x2', X(xx)); guide.setAttribute('visibility', 'visible');
+                dot.setAttribute('cx', X(xx)); dot.setAttribute('cy', Y(clamp(t.y, o.y0, o.y1))); dot.setAttribute('visibility', 'visible');
+                showTip(t.text, box, X(xx), Y(clamp(t.y, o.y0, o.y1)));
+            }, off = function () { hideTip(); guide.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); };
+            hit.addEventListener('mousemove', at);
+            hit.addEventListener('mouseleave', off);
+            hit.addEventListener('touchstart', at, { passive: true });
+            hit.addEventListener('touchmove', at, { passive: true });
+        }
+        (o.marks || []).forEach(function (m) {
+            var n = el('circle', { cx: X(m.x), cy: Y(m.y), r: m.r || 4, fill: m.fill || '#fff', stroke: m.stroke || COL, 'stroke-width': 1.75 }, svg);
+            if (m.tip) { hover(n, box, m.tip); }
+        });
+        return { svg: svg, X: X, Y: Y, padL: padL, padT: padT, pw: pw, ph: ph, narrow: narrow, W: W, H: H };
+    }
+    /* A dimension line between two points on the screen, with end ticks and its text beside it */
+    function dimH(svg, xa, xb, y, text, below) {
+        el('line', { x1: xa, x2: xb, y1: y, y2: y, stroke: DARK, 'stroke-width': 1 }, svg);
+        [xa, xb].forEach(function (x) { el('line', { x1: x, x2: x, y1: y - 4, y2: y + 4, stroke: DARK, 'stroke-width': 1 }, svg); });
+        var hw = text.length * 3.3, w = svg.viewBox ? svg.viewBox.baseVal.width : 1e6;                     /* the text stays inside the drawing */
+        el('text', { x: Math.max(hw, Math.min(w - hw, (xa + xb) / 2)), y: below ? y + 15 : y - 6, 'text-anchor': 'middle' }, svg, text);
+    }
+    function dimV(svg, x, ya, yb, text, left) {
+        el('line', { x1: x, x2: x, y1: ya, y2: yb, stroke: DARK, 'stroke-width': 1 }, svg);
+        [ya, yb].forEach(function (y) { el('line', { x1: x - 4, x2: x + 4, y1: y, y2: y, stroke: DARK, 'stroke-width': 1 }, svg); });
+        el('text', { x: left ? x - 7 : x + 7, y: (ya + yb) / 2 + 4, 'text-anchor': left ? 'end' : 'start' }, svg, text);
+    }
+
+    /* ── Events, the share link and the first run. compute works the page out, render draws it, after (id) runs before compute on a change of a select ── */
+    function start(compute, render, onSelect, auto) {
+        numInputs.forEach(function (e) {
+            e.addEventListener('input', function () {
+                readInput(e);
+                if (auto && auto.hasOwnProperty(e.id)) { auto[e.id] = e.value.trim() === ''; }   /* a cleared box goes back to the suggestion */
+                compute();
+            });
+            if (auto && auto.hasOwnProperty(e.id)) { e.addEventListener('change', function () { if (auto[e.id]) { display(e); } }); }
+        });
+        form.querySelectorAll('input:not([data-kind])').forEach(function (e) { e.addEventListener('input', compute); });
+        form.querySelectorAll('select').forEach(function (s) {
+            s.addEventListener('change', function () {
+                if (s.id === 'units') {
+                    sys = s.value;
+                    numInputs.forEach(display);
+                    document.querySelectorAll('[data-unit]').forEach(function (t) { t.textContent = UNIT[t.getAttribute('data-unit')][sys]; });
+                } else if (onSelect) { onSelect(s.id); }
+                compute();
+            });
+        });
+        form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+        /* The values at full precision and the inputs the page sets itself, for the share link and the kept settings (handbook.js) */
+        form.calcModel = { si: si, toSI: toSI, compute: compute };
+        if (auto) {
+            form.calcModel.auto = function (a) {
+                if (a) { Object.keys(auto).forEach(function (id) { auto[id] = !!a[id]; }); }
+                var o = {};
+                Object.keys(auto).forEach(function (id) { o[id] = auto[id]; });
+                return o;
+            };
+        }
+
+        /* The bottom result bar hides while the results are on screen */
+        var bar = $('calcBar');
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { bar.hidden = e.isIntersecting; });
+            }, { rootMargin: '0px 0px -15% 0px' }).observe($('results'));
+        }
+        var timer = null, lastW = 0;
+        window.addEventListener('resize', function () {
+            clearTimeout(timer);
+            timer = setTimeout(function () { var w = $('resultBody').clientWidth; if (w !== lastW) { lastW = w; hideTip(); render(); } }, 120);
+        });
+
+        /* Start from the example values (metric), whatever the browser restored */
+        form.querySelectorAll('input').forEach(function (e) {
+            var v = e.getAttribute('value');
+            e.value = v === null ? '' : v;
+            if (e.hasAttribute('data-kind')) { readInput(e); }
+        });
+        form.querySelectorAll('select').forEach(function (s) {
+            var o = s.querySelector('option[selected]');
+            if (o) { s.value = o.value; }
+        });
+        if (onSelect) { onSelect(''); }
+        compute();
+        lastW = $('resultBody').clientWidth;
+    }
+
+    var G = 9.81;
+    /* Material: name, bulk density kg/m3 [low, high], surcharge angle deg [low, high], maximum incline deg [low, high] or null */
+    var MATERIALS = [
+        ["Acid Phosphate", 1540, 1540, 10, 10, null],
+        ["Alum (Lump)", 800, 960, 10, 10, null],
+        ["Alum (Pulverised)", 720, 800, 25, 25, null],
+        ["Alumina", 800, 960, 5, 5, [12, 12]],
+        ["Ashes (Boiler-house, dry, loose)", 560, 690, 25, 25, null],
+        ["Asphalt", 1280, 1360, 30, 30, null],
+        ["Bagasse (Dry, loose)", 80, 80, 25, 25, null],
+        ["Bagasse (Fresh, moist)", 120, 120, 25, 25, null],
+        ["Barytes (15 mm screenings)", 2080, 2320, 20, 20, null],
+        ["Barytes (50 to 75 mm lumps)", 2320, 2400, 25, 25, null],
+        ["Barytes (Dust)", 1760, 2080, 15, 15, null],
+        ["Basalt (15 mm screenings)", 2080, 2320, 20, 20, null],
+        ["Basalt (50 to 75 mm lumps)", 1680, 1760, 25, 25, null],
+        ["Bauxite (Crushed)", 1200, 1360, 15, 15, [15, 15]],
+        ["Borax (Solid, 40 to 50 mm lumps)", 880, 960, 20, 30, null],
+        ["Borax (Solid, 50 to 100 mm lumps)", 960, 1040, 30, 30, null],
+        ["Brewers' Grain (Dry)", 400, 480, 30, 30, null],
+        ["Brewers' Grain (Wet)", 880, 960, 30, 30, null],
+        ["Brick (Hard)", 2000, 2000, 20, 30, null],
+        ["Brick (Soft)", 1600, 1600, 20, 30, null],
+        ["Carbon Black (Pellets)", 400, 400, 5, 5, null],
+        ["Cement (Portland, Dry)", 1200, 1360, 10, 10, [20, 20]],
+        ["Cement Clinker", 1280, 1520, 25, 25, null],
+        ["Cement Slurry", 1440, 1440, 5, 5, null],
+        ["Chalk (40 to 50 mm lumps)", 1200, 1280, 30, 30, null],
+        ["Chalk (50 to 75 mm lumps)", 1280, 1360, 30, 30, null],
+        ["Clay (Brick, ground fine)", 1760, 1760, 15, 15, null],
+        ["Clay (Dry, loose)", 1010, 1440, 15, 25, null],
+        ["Coal (150 mm domestic sizes)", 830, 900, 25, 25, null],
+        ["Coal (Bituminous, Run-of-Mine (ROM))", 720, 880, 20, 25, [16, 18]],
+        ["Coal (Lignite/Brown)", 640, 800, 25, 25, [18, 18]],
+        ["Coal (Pulverised for coking)", 480, 590, 10, 10, null],
+        ["Coal (Slack)", 690, 800, 25, 25, null],
+        ["Coke (Breeze)", 380, 560, 20, 20, [20, 20]],
+        ["Coke (Screened)", 400, 480, 25, 25, [15, 15]],
+        ["Concrete (Wet, on conveyor)", 1760, 2400, 5, 5, null],
+        ["Copper Ore (Crushed)", 2080, 2400, 25, 25, null],
+        ["Corn Grits", 670, 670, 20, 30, null],
+        ["Cryolite (15 mm screenings)", 1440, 1600, 15, 15, null],
+        ["Cryolite (50 to 75 mm lumps)", 1600, 1680, 20, 20, null],
+        ["Cryolite (Dust)", 1200, 1440, 5, 5, null],
+        ["Dolomite (Lump)", 1440, 1600, 20, 20, null],
+        ["Earth (Dry, loose)", 1120, 1280, 20, 25, [18, 20]],
+        ["Earth (Wet, mud)", 1600, 1760, 5, 5, null],
+        ["Foundry Refuse (Old sand, cores)", 960, 1280, 15, 15, null],
+        ["Garbage (Household)", 800, 800, 20, 20, null],
+        ["Glass (Batch)", 1680, 1680, 10, 10, null],
+        ["Glass (Broken)", 1280, 1600, 20, 30, null],
+        ["Grains (Wheat/Corn)", 720, 770, 10, 10, [12, 14]],
+        ["Granite (15 mm screenings)", 1280, 1440, 10, 10, null],
+        ["Granite (40 to 50 mm lumps)", 1360, 1440, 20, 20, null],
+        ["Granite (Broken)", 1520, 1600, 20, 20, null],
+        ["Gravel (Dry, sharp)", 1440, 1600, 25, 25, [15, 15]],
+        ["Gravel (Wet)", 1600, 1920, 25, 25, null],
+        ["Gypsum (15 mm screenings)", 1120, 1280, 15, 15, null],
+        ["Gypsum (50 to 75 mm lumps)", 1200, 1280, 20, 20, null],
+        ["Gypsum (Dust)", 960, 1120, 30, 30, null],
+        ["Hops (Brewery, moist)", 560, 560, 20, 30, null],
+        ["Ice (Crushed)", 640, 640, 5, 5, null],
+        ["Iron Ore (Crushed)", 2200, 2900, 20, 25, [18, 18]],
+        ["Iron Pyrites (50 to 75 mm lumps)", 2160, 2320, 20, 20, null],
+        ["Lead Ore (Varies with lead content)", 3200, 4320, 15, 15, null],
+        ["Limestone (50 to 75 mm lumps)", 1440, 1520, 25, 25, null],
+        ["Limestone (Crushed)", 1280, 1440, 20, 20, [15, 15]],
+        ["Limestone (Dust)", 1200, 1280, 5, 5, null],
+        ["Manganese Ore", 2000, 2240, 25, 25, null],
+        ["Paper Pulp", 640, 960, 5, 5, null],
+        ["Petroleum Coke", 560, 640, 10, 10, null],
+        ["Phosphate Rock", 1360, 1360, 10, 10, null],
+        ["Quartz (Dust)", 1120, 1280, 30, 30, null],
+        ["Quartz (Solid, 40 to 50 mm lumps)", 1360, 1440, 20, 20, null],
+        ["Quartz (Solid, 50 to 75 mm lumps)", 1440, 1520, 20, 20, null],
+        ["Rock (Soft, excavated)", 1600, 1760, 20, 20, null],
+        ["Rubber", 930, 930, 25, 25, null],
+        ["Rubber (Reclaim)", 560, 560, 20, 20, null],
+        ["Salt (Coarse)", 640, 900, 25, 25, null],
+        ["Salt (Fines)", 720, 720, 5, 5, null],
+        ["Salt (Lump, for stock)", 1600, 1600, 25, 25, null],
+        ["Sand (Beach or river, wet)", 1600, 2080, 5, 15, null],
+        ["Sand (Damp)", 1600, 2080, 25, 25, [20, 20]],
+        ["Sand (Dry)", 1440, 1600, 15, 15, [15, 15]],
+        ["Sand (Foundry, loose)", 1280, 1440, 15, 15, null],
+        ["Sand (Foundry, rammed lumps)", 1600, 1760, 10, 10, null],
+        ["Sandstone", 1360, 1440, 20, 20, null],
+        ["Sawdust", 160, 200, 25, 25, null],
+        ["Shale (Broken)", 1440, 1600, 20, 30, null],
+        ["Shale (Crushed)", 1360, 1440, 25, 25, null],
+        ["Slag (Blast furnace, crushed)", 1280, 1440, 25, 25, null],
+        ["Slag (Granulated, dry)", 960, 1040, 10, 10, null],
+        ["Slag (Granulated, wet)", 1440, 1600, 10, 10, null],
+        ["Slate (15 mm screenings)", 1280, 1440, 20, 20, null],
+        ["Slate (40 to 75 mm lumps)", 1360, 1520, 20, 20, null],
+        ["Soda Ash", 800, 1040, 20, 20, null],
+        ["Sugar (Raw)", 880, 1040, 25, 25, null],
+        ["Sugar (Refined)", 880, 880, 10, 10, null],
+        ["Sulphur (15 mm screenings)", 1200, 1360, 15, 15, null],
+        ["Sulphur (50 to 75 mm lumps)", 1360, 1440, 25, 25, null],
+        ["Talc (Dust)", 1220, 1280, 30, 30, null],
+        ["Woodchips", 190, 480, 25, 25, [23, 25]],
+        ["Woodchips (Yellow pine)", 320, 400, 25, 25, null],
+        ["Zinc Ore (Crushed)", 2400, 2560, 20, 20, null],
+        ["Zinc Oxide (Heavy)", 480, 560, 10, 10, null],
+        ["Zinc Oxide (Light)", 160, 480, 10, 10, null]
+    ];
+    /* Roll length (mm) by belt width (mm) for each idler arrangement; all rolls in a set are the same length.
+       4-roll sets take a length between the 3-roll and 5-roll values (see stdRoll). */
+    var ROLLS = {
+        flat:  [[400, 500], [500, 600], [650, 750], [800, 950], [1000, 1150], [1200, 1400], [1400, 1600], [1600, 1800], [1800, 2000], [2000, 2200], [2200, 2500]],
+        two:   [[400, 250], [500, 315], [650, 380], [800, 465], [1000, 600], [1200, 700], [1400, 800], [1600, 900], [1800, 1000], [2000, 1100], [2200, 1250], [2400, 1400], [2600, 1500]],
+        three: [[400, 160], [500, 200], [650, 250], [800, 315], [1000, 380], [1200, 465], [1400, 530], [1600, 600], [1800, 670], [2000, 750], [2200, 800], [2400, 900], [2600, 950]],
+        five:  [[800, 165], [1000, 205], [1200, 250], [1400, 290], [1600, 340], [1800, 380], [2000, 420], [2200, 460], [2400, 500], [2600, 540]]
+    };
+    var NAME = { flat: 'flat', two: '2-roll', three: '3-roll', four: '4-roll', five: '5-roll' };
+
+    /* ── Belt profile on the idlers ── */
+    function tableRoll(key, B) {     /* roll length (mm) from the table, interpolated, or in proportion beyond its ends */
+        var t = ROLLS[key], n = t.length;
+        if (B <= t[0][0]) { return t[0][1] * B / t[0][0]; }
+        if (B >= t[n - 1][0]) { return t[n - 1][1] * B / t[n - 1][0]; }
+        for (var i = 0; i < n - 1; i++) { if (B <= t[i + 1][0]) { return t[i][1] + (t[i + 1][1] - t[i][1]) * (B - t[i][0]) / (t[i + 1][0] - t[i][0]); } }
+        return NaN;
+    }
+    function stdRoll(arr, Bm) {
+        var B = Bm * 1000, x = arr === 'four' ? (3 * tableRoll('three', B) + 5 * tableRoll('five', B)) / 8 : tableRoll(arr, B);
+        return Math.round(x / 5) * 5 / 1000;
+    }
+    var GAP = 0.01;
+    function profile(arr, lam, lamIn, l, half) {                   /* belt line from the centre outwards, over the developed half-width */
+        var g = GAP, segs = arr === 'flat' ? [[9, 0]] : arr === 'two' ? [[9, lam]] : arr === 'three' ? [[(l + g) / 2, 0], [9, lam]] :
+            arr === 'four' ? [[l + g, lamIn], [9, lam]] : [[(l + g) / 2, 0], [l + g, lamIn], [9, lam]];
+        var P = [[0, 0]], x = 0, y = 0, rem = half;
+        for (var i = 0; i < segs.length && rem > 1e-12; i++) {
+            var s = Math.min(segs[i][0], rem), a = segs[i][1] * Math.PI / 180;
+            x += s * Math.cos(a); y += s * Math.sin(a); rem -= s; P.push([x, y]);
+        }
+        return P;
+    }
+    function beltY(P, x) {
+        for (var i = 1; i < P.length; i++) { if (x <= P[i][0] + 1e-12) { return P[i - 1][1] + (P[i][1] - P[i - 1][1]) * (x - P[i - 1][0]) / (P[i][0] - P[i - 1][0]); } }
+        return P[P.length - 1][1];
+    }
+    function devel(P, x) {                                         /* developed distance from the centre to x */
+        var s = 0;
+        for (var i = 1; i < P.length; i++) {
+            var dx = P[i][0] - P[i - 1][0], dl = Math.sqrt(dx * dx + Math.pow(P[i][1] - P[i - 1][1], 2));
+            if (x <= P[i][0]) { return s + dl * (x - P[i - 1][0]) / dx; }
+            s += dl;
+        }
+        return s;
+    }
+    function clearArea(d, xe) {                                    /* load with its edges on the belt at xe: trough below the edge level plus the crown */
+        var P = d.P, ye = beltY(P, xe), sum = 0;
+        for (var i = 1; i < P.length; i++) {
+            var x0 = P[i - 1][0], x1 = Math.min(P[i][0], xe);
+            if (x1 <= x0) { break; }
+            sum += (x1 - x0) * (ye - (beltY(P, x0) + beltY(P, x1)) / 2);
+        }
+        return 2 * sum + 4 * xe * xe * d.tanb / 6;
+    }
+    function lie(d, A) {                                           /* how a load of area A lies: edge position, depth on the skirts, depth at the centre */
+        if (A >= d.A0) { var hs = (A - d.A0) / (2 * d.e); return { xe: d.e, ye: beltY(d.P, d.e) + hs, hs: hs, hc: beltY(d.P, d.e) + hs + d.e * d.tanb / 2 }; }
+        var lo = 0, hi = d.e;
+        for (var i = 0; i < 45; i++) { var m = (lo + hi) / 2; if (clearArea(d, m) < A) { lo = m; } else { hi = m; } }
+        return { xe: hi, ye: beltY(d.P, hi), hs: 0, hc: beltY(d.P, hi) + hi * d.tanb / 2 };
+    }
+
+    /* The load past the end of the skirts, free to spread over the whole belt. The crown is lower on a slope: its height keeps the share
+       sqrt(1 - (sin d / sin b)^2), as in the standard incline reduction. over: the belt is flooded edge to edge and still holds less than the load */
+    function freeLie(d, A) {
+        var xm = d.P[d.P.length - 1][0], lo = 0, hi = xm, z = { P: d.P, tanb: d.tanb * d.crown };
+        if (A > clearArea(z, xm) * (1 + 1e-9)) { return { over: true, max: clearArea(z, xm), xe: xm, hc: beltY(d.P, xm) + xm * z.tanb / 2, hs: 0 }; }
+        for (var i = 0; i < 45; i++) { var m = (lo + hi) / 2; if (clearArea(z, m) < A) { lo = m; } else { hi = m; } }
+        return { over: false, max: clearArea(z, xm), xe: hi, hc: beltY(d.P, hi) + hi * z.tanb / 2, hs: 0 };
+    }
+
+    /* ── Material speed along the belt, by the midpoint method ──
+       stall: 'run' the material slides faster than the belt on a decline, 'hold' friction cannot keep it at belt speed, 'slow' it stops or settles below belt speed,
+       'limit' it is still slower than the belt at the end of the search. */
+    var X_MAX = 1000;
+    function march(d, v0) {
+        var up = v0 < d.v - 1e-9, down = v0 > d.v + 1e-9, a = (up ? 1 : -1) * d.mu1 * d.cosd - d.sind;
+        var o = { x: [0], u: [v0], xa: NaN, drag: [0], slip: 0, hmax: 0, xh: 0, stall: '' };
+        var ds, x = 0, p = 0, u = v0, dg = 0;
+        function flow(s) { return d.md * Math.min(1, s / d.lc); }
+        function hs(M, w) { return Math.max(0, (M / (d.rho * w) - d.A0) / (2 * d.e)); }
+        function dp(s, w) { var M = flow(s), h = hs(M, w); return (s < d.lc ? d.md / d.lc * v0 : 0) + a * M * G / w - d.kf * h * h; }
+        function peak(xm, Mm, w, h) { if (h > o.hmax + 1e-9) { o.hmax = h; o.xh = xm; } var A = Mm / w; if (A > (o.Amax || 0)) { o.Amax = A; o.xA = xm; } }
+        /* at belt speed: the force the belt has to give each metre of load to hold it there, forwards positive, against the friction it has. The skirt drag always acts backwards */
+        var As = d.md / (d.rho * d.v), h1 = Math.max(0, (As - d.A0) / (2 * d.e)), wt = As * d.rho * G, fric = d.mu1 * d.cosd * wt;
+        o.h1 = h1; o.f1 = d.kf * h1 * h1; o.As = As; o.need = d.sind * wt + o.f1; o.fric = fric;
+        if (-d.sind * wt > fric * (1 + 1e-9)) { o.stall = 'run'; return o; }          /* past the skirts nothing but the belt friction holds it back */
+        if (o.need > fric * (1 + 1e-9)) { o.stall = up ? 'slow' : 'hold'; return o; }
+        if (!up && !down) { o.xa = 0; return finish(); }
+        if (v0 === 0) {                                           /* from rest: near the start u^2 = 2 a g x / 3, as the load and its speed build up together */
+            ds = Math.min(0.005, d.lc / 100);
+            x = ds; u = Math.sqrt(2 / 3 * a * G * x); p = flow(x) * u;
+            o.slip += d.mu1 * d.cosd * d.md / d.lc * G * x * (d.v * 2 / 3 * x / u - x / 2);
+            peak(x, flow(x), u, hs(flow(x), u));
+            o.x.push(x); o.u.push(u); o.drag.push(0);
+        }
+        for (var n = 0; n < 60000; n++) {
+            ds = x < d.lc * 0.999 ? Math.min(0.005, d.lc / 100, Math.max(1e-6, d.lc - x)) : Math.max(0.005, 0.003 * x);
+            var xm = x + ds / 2, pm = p + dp(x > 0 ? x : xm, u) * ds / 2, um = pm / flow(xm);
+            if (!(um > 1e-6)) { o.stall = 'slow'; return o; }
+            var pn = p + dp(xm, um) * ds, xn = x + ds, un = pn / flow(xn), Mm = flow(xm), h = hs(Mm, um);
+            if (!(un > 1e-6)) { o.stall = 'slow'; return o; }
+            if ((up && un >= d.v) || (down && un <= d.v)) {
+                var fr = Math.abs(un - u) > 1e-12 ? clamp((d.v - u) / (un - u), 0, 1) : 1;
+                o.slip += d.mu1 * d.cosd * Mm * G / um * Math.abs(d.v - (u + d.v) / 2) * ds * fr;
+                o.xa = x + ds * fr;
+                o.x.push(o.xa); o.u.push(d.v); dg += d.kf * h * h * ds * fr; o.drag.push(dg);
+                break;
+            }
+            if (x >= d.lc && Math.abs(un - u) < 1e-9 * d.v) { o.stall = 'slow'; return o; }      /* a steady speed below that of the belt */
+            o.slip += d.mu1 * d.cosd * Mm * G / um * Math.abs(d.v - um) * ds;
+            dg += d.kf * h * h * ds;
+            peak(xm, Mm, um, h);
+            x = xn; p = pn; u = un;
+            o.x.push(x); o.u.push(u); o.drag.push(dg);
+            if (x > X_MAX) { o.stall = 'limit'; return o; }
+        }
+        if (isNaN(o.xa)) { o.stall = 'limit'; return o; }
+        return finish();
+        function finish() {                                        /* where the opening runs on past the point of belt speed, the load and its depth still build up to the end of it */
+            var x0 = o.xa, N = x0 < d.lc ? 200 : 0, st = (d.lc - x0) / N;
+            for (var i = 0; i < N; i++) {
+                var ha = hs(flow(x0 + i * st), d.v), hm = hs(flow(x0 + (i + 0.5) * st), d.v), hb = hs(flow(x0 + (i + 1) * st), d.v);
+                dg += d.kf * (ha * ha + 4 * hm * hm + hb * hb) / 6 * st;
+                o.x.push(x0 + (i + 1) * st); o.u.push(d.v); o.drag.push(dg);
+            }
+            o.xEnd = o.x[o.x.length - 1];
+            if (h1 > o.hmax) { o.hmax = h1; o.xh = Math.max(d.lc, o.xa); }
+            if (!(o.Amax / d.rho > As)) { o.Amax = As * d.rho; o.xA = Math.max(d.lc, o.xa); }
+            o.Am = o.Amax / d.rho;
+            return o;
+        }
+    }
+    function uAt(o, d, x) {
+        if (x >= o.xa) { return d.v; }
+        var n = o.x.length, i = clamp(Math.round(x / o.xEnd * (n - 1)), 1, n - 1);
+        while (i > 1 && o.x[i - 1] > x) { i--; }
+        while (i < n - 1 && o.x[i] < x) { i++; }
+        return o.u[i - 1] + (o.u[i] - o.u[i - 1]) * clamp((x - o.x[i - 1]) / Math.max(1e-9, o.x[i] - o.x[i - 1]), 0, 1);
+    }
+    function dragTo(o, d, L) {                                     /* skirt drag over the skirtboard length, N */
+        if (L >= o.xEnd) { return o.drag[o.drag.length - 1] + o.f1 * (L - o.xEnd); }
+        for (var i = 1; i < o.x.length; i++) { if (o.x[i] >= L) { return o.drag[i - 1] + (o.drag[i] - o.drag[i - 1]) * (L - o.x[i - 1]) / Math.max(1e-12, o.x[i] - o.x[i - 1]); } }
+        return 0;
+    }
+    function isoDrag(d, v0, L) {                                   /* ISO 5048: the full load depth against the skirts, at the mean speed while it accelerates, N */
+        var Iv = d.md / d.rho, la = Math.min(L, Math.abs(d.v * d.v - v0 * v0) / (2 * G * d.mu1)), b = 2 * d.e;
+        return d.mu2 * d.rho * G * Iv * Iv / (b * b) * (la / Math.pow((d.v + v0) / 2, 2) + (L - la) / (d.v * d.v));
+    }
+    function areaAt(o, d, x) { return x <= 0 ? 0 : d.md * Math.min(1, x / d.lc) / (d.rho * uAt(o, d, x)); }
+
+    /* ── Material and roll suggestions ── */
+    var auto = { bs: true };
+    (function () {
+        var s = $('mat');
+        MATERIALS.forEach(function (m, i) { var o = document.createElement('option'); o.value = String(i); o.textContent = m[0]; if (m[0] === 'Iron Ore (Crushed)') { o.setAttribute('selected', ''); } s.appendChild(o); });
+        var o = document.createElement('option'); o.value = 'other'; o.textContent = 'Other (enter values)'; s.appendChild(o);
+    })();
+    function onSelect(id) {
+        if (id === 'mat' || id === '') { var m = MATERIALS[parseInt($('mat').value, 10)]; if (m) { setSI('rho', m[1]); setSI('beta', m[3]); setSI('phi', m[3] + 15); } }
+        if (id === 'arr' || id === '') {
+            var a = $('arr').value;
+            if (id) { setSI('lam', { two: 20, three: 35, four: 45, five: 45 }[a] || 0); setSI('lamIn', { four: 15, five: 20 }[a] || 20); }
+            show('trough', a !== 'flat'); show('inner', a === 'four' || a === 'five');
+            $('lam-hint').textContent = { two: 'Typically 10 to 30 deg', three: 'Typically 20 to 45 deg', four: 'Outer rolls, typically 40 to 60 deg', five: 'Outer rolls, typically 45 to 60 deg' }[a] || '';
+            $('lamIn-hint').textContent = { four: 'Typically 10 to 20 deg', five: 'Typically 20 to 30 deg' }[a] || '';
+        }
+    }
+
+    var last = null;
+    function compute() {
+        startChecks();
+        var arr = $('arr').value;
+        need('B', si.B >= 0.2 && si.B <= 4, 'belt width');
+        need('v', si.v > 0 && si.v <= 15, 'belt speed, up to ' + q1('speed', 15));
+        need('delta', Math.abs(si.delta) <= 30, 'incline, within 30 deg');
+        if (arr !== 'flat') { need('lam', si.lam >= 0 && si.lam <= 70, 'troughing angle'); }
+        if (arr === 'four' || arr === 'five') { need('lamIn', si.lamIn >= 0 && si.lamIn <= si.lam, 'inner roll angle, up to the troughing angle'); }
+        need('lroll', !has('lroll') || si.lroll > 0, 'roll length');
+        need('Q', si.Q > 0, 'throughput');
+        need('rho', si.rho > 0, 'bulk density');
+        need('beta', si.beta >= 0 && si.beta < 50, 'surcharge angle');
+        need('phi', si.phi > 0 && si.phi < 70, 'angle of repose');
+        need('mu1', si.mu1 > 0 && si.mu1 < 2, 'friction on the belt cover');
+        need('mu2', si.mu2 >= 0 && si.mu2 < 2, 'friction on the skirt liners');
+        need('v0', si.v0 >= 0 && si.v0 <= 30, 'loading speed, up to ' + q1('speed', 30));
+        need('lc', si.lc > 0 && si.lc <= 30, 'chute opening length, up to ' + q1('len', 30));
+        need('fs', si.fs >= 0, 'seal drag');
+        need('fb', si.fb >= 0, 'freeboard');
+        need('Ls', !has('Ls') || si.Ls > 0 && si.Ls <= 200, 'skirtboard length, up to ' + q1('len', 200));
+        if (si.B > 0) {
+            var sb = Math.round(si.B * 2 / 3 / 0.005) * 0.005;
+            if (auto.bs) { si.bs = sb; if (document.activeElement !== $('bs')) { display($('bs')); } }
+            $('bs-hint').textContent = 'Typically two-thirds of the belt width, ' + q1('mm', sb);
+            $('lroll-hint').textContent = 'Typical for this belt width: ' + q1('mm', stdRoll(arr, si.B));
+        }
+        if (bad()) { last = null; return; }
+        var l = has('lroll') ? si.lroll : stdRoll(arr, si.B), P = profile(arr, si.lam, si.lamIn, l, si.B / 2), rad = Math.PI / 180;
+        need('bs', si.bs > 0.05 && si.bs / 2 < P[P.length - 1][0] - 0.01, 'clear width between the skirts, inside the troughed belt width of ' + q1('mm', 2 * P[P.length - 1][0]));
+        if (bad()) { last = null; return; }
+        var sp = Math.sin(si.phi * rad), K = (1 - sp) / (1 + sp);
+        var d = { arr: arr, lam: arr === 'flat' ? 0 : si.lam, lamIn: si.lamIn, l: l, B: si.B, P: P, v: si.v, md: si.Q / 3.6, rho: si.rho, tanb: Math.tan(si.beta * rad), e: si.bs / 2, mu1: si.mu1, mu2: si.mu2, K: K,
+            kf: si.mu2 * K * si.rho * G, cosd: Math.cos(si.delta * rad), sind: Math.sin(si.delta * rad), lc: si.lc };
+        d.crown = si.beta > 0 ? Math.abs(si.delta) >= si.beta ? 0 : Math.sqrt(Math.max(0, 1 - Math.pow(d.sind / Math.sin(si.beta * rad), 2))) : 1;
+        d.A0 = clearArea(d, d.e);
+        var o = march(d, si.v0);
+        if (o.stall) {
+            $('resultError').hidden = false; $('resultBody').hidden = true;
+            var why = (o.f1 > 0 && d.sind > 0.01 ? 'incline and the skirt drag' : d.sind > 0.01 ? 'incline' : 'skirt drag');
+            var msg = {
+                run: ['The material slides down the decline faster than the belt. The slope pulls it with ' + num(-d.sind / (d.mu1 * d.cosd), 2) + ' times the friction of the belt cover, so it does not settle at belt speed and no skirtboard length or drag is given. A slope up to ' + num(Math.floor(Math.atan(d.mu1) / rad * 10) / 10, 1) + ' deg holds it.', 'Material slides past the belt'],
+                hold: ['The material cannot hold belt speed. The ' + why + (/ and /.test(why) ? ' take' : ' takes') + ' more than the friction of the belt cover, so it slides back on the belt and no skirtboard length is given. Widen the skirts, or lower the incline or throughput.', 'Material slides back on the belt'],
+                slow: ['The material does not reach belt speed. The belt friction cannot overcome the ' + why + '. Widen the skirts, raise the loading speed or lower the incline or throughput.', 'Material does not reach belt speed'],
+                limit: ['The material gains speed too slowly. It is still slower than the belt after ' + q1('len', X_MAX, 0, 0) + ', which is as far as it is followed. Raise the loading speed or the friction, or lower the incline.', 'Belt speed not reached within ' + q1('len', X_MAX, 0, 0)]
+            }[o.stall];
+            $('resultError').textContent = msg[0];
+            $('barValue').textContent = msg[1]; last = null; return;
+        }
+        var k = $('air').value === 'hi' ? 1.8 : 1.2, settle = Math.max(k * d.v, 0.9), acc = Math.max(0, o.xa - d.lc);
+        /* the least length and height, the same in any units. They decide the check, the drag and the drawing. The sizes to make are rounded up from them */
+        var Lreq = d.lc + Math.max(acc, settle), L = has('Ls') ? si.Ls : Lreq, Hs = o.hmax + si.fb, okL = L >= Lreq - 1e-6;
+        function ceilTo(x, st) { return Math.ceil(x / st - 1e-6) * st; }
+        var Lmake = ceilTo(Lreq, sys === 'met' ? 0.1 : 0.1524), Hmake = ceilTo(Hs, sys === 'met' ? 0.01 : 0.0127);
+
+        var b = [];
+        b.push(row('Required skirtboard length', qUp('len', Lreq), 'The least, from the upstream end of the chute opening. Set by the ' + (acc > settle ? 'length to reach belt speed' : 'settling length') + '. To make, ' + q1('len', Lmake, 1, 1), 'table-primary fw-semibold'));
+        if (has('Ls')) { b.push(row('Skirtboard length as designed', q('len', L) + (okL ? OKT : NOT), okL ? '' : 'Short by ' + qUp1('len', Lreq - L), okL ? '' : 'table-danger')); }
+        b.push(row('Material reaches belt speed after', q('len', o.xa), o.xa > d.lc ? q1('len', acc) + ' past the chute opening' : 'Within the chute opening'));
+        b.push(row('Settling length past the chute opening', q('len', settle), num(k, 1) + ' m for each 1 m/s of belt speed, and at least 0.9 m'));
+        b.push(row('Skirtboard height above the belt', qUp('mm', Hs), 'To make, ' + q1('mm', Hmake) + '. At the skirt line: ' + q1('mm', o.hmax) + ' of material plus ' + q1('mm', si.fb) + ' of freeboard'));
+        b.push(row('Greatest depth against the skirts', o.hmax > 0.0005 ? q('mm', o.hmax) : 'None', o.hmax > 0.0005 ? q1('len', o.xh) + ' from the upstream end of the chute opening' : 'The load lies clear of the skirts'));
+        b.push(row('Depth against the skirts at belt speed', o.h1 > 0.0005 ? q('mm', o.h1) : 'None', o.h1 > 0.0005 ? 'The load rubs on the skirts for their whole length' : 'The load lies clear of the skirts once it is at belt speed'));
+        $('skBody').innerHTML = b.join('');
+
+        var Tm = d.md * (d.v - si.v0), Tds = dragTo(o, d, L), Tiso = isoDrag(d, si.v0, L), iso = $('meth').value === 'iso', Ts = iso ? Tiso : Tds, Tl = 2 * si.fs * L, Tt = Tm + Ts + Tl;
+        function te(n, T, h, c) { return rowN([n, [q('kN', T), h || ''], q('kW', T * d.v)], c); }
+        $('teBody').innerHTML = te(Tm >= 0 ? 'Bringing the material to belt speed' : 'Slowing the material to belt speed', Tm, Tm < 0 ? 'The faster stream pushes the belt' : '') +
+            te('Material drag on the skirts', Ts, 'Over ' + q1('len', L) + ' of skirtboard. ' + (iso ? 'By the depth against the skirts it is ' + q1('kN', Tds) : 'By ISO 5048 it is ' + q1('kN', Tiso))) + te('Seal drag', Tl, 'Both sides') + te('Total', Tt, 'Added to the normal conveyor resistances', 'table-primary fw-semibold');
+
+        var opts = [0, 0.25, 0.5, 0.75, 1], me = si.v0 / d.v, rows = opts.map(function (r) { return [r * d.v, false]; });
+        if (!opts.some(function (r) { return Math.abs(r - me) < 1e-6; })) { rows.push([si.v0, true]); rows.sort(function (a, c) { return a[0] - c[0]; }); } else { rows.forEach(function (r) { r[1] = Math.abs(r[0] - si.v0) < 1e-6; }); }
+        $('cmpBody').innerHTML = rows.map(function (r) {
+            var z = r[1] ? o : march(d, r[0]), h = pct(r[0] / d.v) + ' of belt speed' + (r[1] ? ', entered' : '');
+            if (z.stall) { return rowN([[q('speed', r[0]), h], 'Not reached', '', '']); }
+            var T = d.md * (d.v - r[0]) + (iso ? isoDrag(d, r[0], L) : dragTo(z, d, L)) + Tl;
+            return rowN([[q('speed', r[0]), h], z.xa > 0 ? q('len', z.xa) : 'None', q('kN', T), [q('kW', z.slip), num(z.slip / d.md, 1) + ' kJ/t']], r[1] ? 'table-primary' : '');
+        }).join('');
+
+        var fre = freeLie(d, o.As), edge = fre.over ? NaN : d.B / 2 - devel(P, fre.xe), std = d.B <= 2 ? 0.05 * d.B + 0.025 : 0.125, sm = lie(d, o.Am);
+        $('ldBody').innerHTML = row('Load at belt speed', q('kgm', d.md / d.v), 'Cross-section ' + q1('m2', o.As)) +
+            row('Largest load in the loading zone', q('kgm', o.Am * d.rho), 'Cross-section ' + q1('m2', o.Am) + ', ' + num(o.Am / o.As, 1) + ' times the load at belt speed') +
+            row('Load that lies clear of the skirts', q('m2', d.A0), 'Cross-section with the crown edges at the skirts') +
+            row('Side pressure ratio', num(K, 3), 'Highest side pressure ' + num(K * d.rho * G * o.hmax / 1000, 2) + ' kPa at the foot of the skirt') +
+            row('Edge clearance after the skirts', fre.over ? '<span class="text-danger fw-semibold">None. The belt overflows</span>' : q('mm', edge), fre.over ? 'The load needs ' + q1('m2', o.As) + '. With no skirts the belt holds at most ' + q1('m2', fre.max) + ', loaded edge to edge' + (d.crown < 1 ? ' on this slope' : '') :
+                'Belt outside the load at belt speed, once it is free to spread. The usual least value is ' + q1('mm', std)) +
+            row('Load the belt holds after the skirts', q('m2', fre.max), 'Cross-section from edge to edge, with no edge clearance' + (d.crown < 1 ? '. The slope lowers the crown to ' + pct(d.crown) + ' of its level height' : '')) +
+            row('Belt outside the skirts', q('mm', d.B / 2 - devel(P, d.e)), 'On each side, for the seals');
+
+        $('barValue').textContent = qUp1('len', Lreq) + ' long, ' + qUp1('mm', Hs) + ' high, ' + q1('kN', Tt) + ' added' + (fre.over ? ', the belt overflows after the skirts' : '');
+        var w = [];
+        if (!okL) { w.push('The skirtboard as designed is shorter than required. Material leaves it before it has ' + (L < o.xa ? 'reached belt speed' : 'settled') + '.'); }
+        if (fre.over) { w.push('Past the skirts the belt cannot hold the load and spills. The load needs ' + q1('m2', o.As) + ' and the belt holds at most ' + q1('m2', fre.max) + '. Raise the belt speed, deepen the trough, widen the belt or lower the throughput.'); }
+        else if (edge < std - 0.001) { w.push('The load at belt speed leaves less than the usual edge clearance once it is out of the skirts. Check the belt capacity.'); }
+        if (o.h1 > 0.0005) { w.push('The material still stands against the skirts at belt speed. This adds drag and liner wear along the whole skirtboard. A wider skirt spacing or a faster belt avoids it.'); }
+        if (si.v0 > d.v * 1.02) { w.push('The material arrives faster than the belt. It slides forward on the cover and can roll or bounce.'); }
+        if (d.B / 2 - devel(P, d.e) < 0.075) { w.push('Little belt is left outside the skirts for the seals.'); }
+        if (Math.max(Math.abs(o.need), Math.abs(d.sind) * o.As * d.rho * G) > 0.9 * o.fric) { w.push('Holding the material at belt speed takes ' + pct(Math.max(Math.abs(o.need), Math.abs(d.sind) * o.As * d.rho * G) / o.fric) + ' of the friction on the belt cover. A wet or dusty cover can let it slide ' + (o.need < 0 ? 'forward' : 'back') + '.'); }
+        if (acc > settle) { w.push('Impact or closely spaced idlers are needed as far as the point where the material reaches belt speed.'); }
+        warnings(w);
+        last = { d: d, o: o, L: L, Lreq: Lreq, Hs: Hs, sm: sm, okL: okL, hsT: qUp1('mm', Hs), LT: has('Ls') ? q1('len', L) : qUp1('len', L) };
+        render();
+    }
+
+    /* ── Drawing ── */
+    function render() {
+        if (!last) { return; }
+        var d = last.d, o = last.o, L = last.L, Hs = last.Hs, i;
+        /* side view: heights at the same scale as lengths where there is room */
+        var box = $('side'), W = Math.max(280, box.clientWidth), xEnd = Math.max(L, o.xa, d.lc) + 0.9, x0 = -0.7, k = (W - 8) / (xEnd - x0), ye = beltY(d.P, d.e), top = ye + Hs;
+        var kv = Math.max(k, Math.min(70 / top, 400)), f = kv / k, chH = 62, padT = chH + 8, belt = padT + top * kv, H = belt + 124;
+        var svg = svgIn(box, H, 'Side view of the loading zone: chute opening ' + q1('len', d.lc) + ', belt speed reached after ' + q1('len', o.xa) + ', skirtboard ' + last.LT);
+        function X(x) { return 4 + (x - x0) * k; }
+        function Y(y) { return belt - y * kv; }
+        var r = clamp(0.076 * k, 4, 12), xi;
+        for (xi = 0; xi <= Math.max(d.lc, 0.3) + 0.2; xi += 0.45) { el('circle', { cx: X(xi), cy: belt + r + 2.5, r: r, fill: '#ced4da', stroke: '#868e96', 'stroke-width': 1 }, svg); }
+        for (xi += 0.6; xi < xEnd - 0.1; xi += 1.2) { el('circle', { cx: X(xi), cy: belt + r + 2.5, r: r, fill: '#f1f3f5', stroke: '#868e96', 'stroke-width': 1 }, svg); }
+        /* skirt plate behind the material */
+        hover(el('rect', { x: X(0), y: Y(top), width: L * k, height: Hs * kv - 3, fill: '#e9ecef', stroke: '#868e96', 'stroke-width': 1.25 }, svg), box, 'Skirtboard ' + last.LT + ' long and ' + last.hsT + ' high at the skirt line');
+        for (xi = 0.9; xi < L - 0.2; xi += 0.9) { el('line', { x1: X(xi), x2: X(xi), y1: Y(top), y2: Y(ye) - 3, stroke: '#adb5bd', 'stroke-width': 2 }, svg); }
+        var pts = [[0, 0]], N = 120;
+        for (i = 1; i <= N; i++) { var xx = xEnd * i / N; pts.push([xx, (xx > L ? freeLie : lie)(d, areaAt(o, d, xx)).hc]); }
+        hover(el('polygon', { points: pts.concat([[xEnd, 0]]).map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' '), fill: '#a3a9b0', stroke: '#5c636a', 'stroke-width': 1 }, svg), box,
+            'Material depth at the belt centre\nGreatest ' + q1('mm', last.sm.hc) + '\nAt belt speed ' + q1('mm', lie(d, o.As).hc));
+        /* chute and stream */
+        el('polygon', { points: [[X(0) + 5, 0], [X(d.lc) - 5, 0], [X(d.lc) - 5, Y(pts[Math.max(1, Math.round(d.lc / xEnd * N))][1])], [X(0) + 5, Y(0)]].map(function (p) { return p.join(','); }).join(' '), fill: '#c3c8cd' }, svg);
+        [[0, -1], [d.lc, 1]].forEach(function (c) { el('path', { d: 'M' + X(c[0]) + ' 0V' + Y(top), stroke: DARK, 'stroke-width': 3, fill: 'none' }, svg); });
+        el('line', { x1: X(x0), x2: X(xEnd), y1: belt, y2: belt, stroke: '#343a40', 'stroke-width': 4 }, svg);
+        el('path', { d: 'M' + (X(xEnd) - 46) + ' ' + (belt - 0) + 'm0 ' + (2 * r + 14) + 'h36m-7 -4l7 4l-7 4', fill: 'none', stroke: DARK, 'stroke-width': 1.5 }, svg);
+        var yd = belt + 2 * r + 24;
+        [[d.lc, W < 560 ? '' : 'Opening '], [o.xa, 'Belt speed reached '], [L, 'Skirtboard ']].filter(function (z) { return z[0] > 0.02; }).sort(function (z, t) { return z[0] - t[0]; }).forEach(function (z, n) {
+            dimH(svg, X(0), X(z[0]), yd + 26 * n, z[1] + (z[1] === 'Skirtboard ' ? last.LT : q1('len', z[0])), true);   /* the shortest nearest the belt */
+        });
+        $('sideNote').textContent = f > 1.05 ? 'Heights are drawn at ' + num(f, 1) + ' times the length scale.' : 'Heights and lengths are at the same scale.';
+
+        /* cross-section at the greatest depth, equal scale */
+        var P = d.P, xm = P[P.length - 1][0], sm = last.sm, wd = d.B * 0.11;
+        box = $('sect'); W = Math.max(280, box.clientWidth);
+        var rolls = [], xr = xm, g = GAP / 2, l = d.l, rr = Math.PI / 180;
+        function roll(x, y, ang, side) {                           /* the four corners of a roll set a little below the belt line */
+            var a = ang * rr, ux = side * Math.cos(a), uy = Math.sin(a), nx = -side * Math.sin(a), ny = Math.cos(a), sh = 0.012, o1 = [x - sh * nx, y - sh * ny];
+            var c = [o1, [o1[0] + l * ux, o1[1] + l * uy], [o1[0] + l * ux - wd * nx, o1[1] + l * uy - wd * ny], [o1[0] - wd * nx, o1[1] - wd * ny]];
+            c.forEach(function (z) { xr = Math.max(xr, Math.abs(z[0])); });
+            rolls.push(c);
+        }
+        if (d.arr === 'two') { [1, -1].forEach(function (s) { roll(s * g, 0, d.lam, s); }); }
+        else if (d.arr === 'four') {
+            var s4 = l + GAP;
+            [1, -1].forEach(function (s) { roll(s * s4 * Math.cos(d.lamIn * rr), s4 * Math.sin(d.lamIn * rr), d.lam, s); roll(s * g, 0, d.lamIn, s); });
+        } else {
+            if (d.arr === 'five') {
+                var b1 = l / 2 + g, b2x = b1 + (l + GAP) * Math.cos(d.lamIn * rr), b2y = (l + GAP) * Math.sin(d.lamIn * rr);
+                [1, -1].forEach(function (s) { roll(s * b2x, b2y, d.lam, s); roll(s * b1, 0, d.lamIn, s); });
+            }
+            if (d.arr === 'three') { [1, -1].forEach(function (s) { roll(s * (l / 2 + GAP), 0, d.lam, s); }); }
+            roll(-l / 2, 0, 0, 1);
+        }
+        var narrow = W < 560, side = narrow ? 76 : 142, yMax = Math.max(ye + Hs, P[P.length - 1][1]), kk = Math.min((W - side - 8) / (2 * xr), 330 / (yMax + wd)), pT = 34, HH = pT + (yMax + wd) * kk + 10;
+        var x00 = Math.max(4 + xr * kk, (W - side) / 2);
+        svg = svgIn(box, HH, 'Cross-section between the skirts at the greatest depth');
+        function XX(x) { return x00 + x * kk; }
+        function YY(y) { return pT + (yMax - y) * kk; }
+        function poly(a, at) { at.points = a.map(function (p) { return XX(p[0]).toFixed(1) + ',' + YY(p[1]).toFixed(1); }).join(' '); return el('polygon', at, svg); }
+        rolls.forEach(function (c) { poly(c, { fill: '#f1f3f5', stroke: '#868e96', 'stroke-width': 1 }); });
+        var load = [], n;
+        for (n = 0; n <= 40; n++) { var a1 = -sm.xe + 2 * sm.xe * n / 40; load.push([a1, sm.ye + sm.xe * d.tanb / 2 * (1 - Math.pow(a1 / sm.xe, 2))]); }
+        for (n = 0; n <= 40; n++) { var a2 = sm.xe - 2 * sm.xe * n / 40; load.push([a2, beltY(P, Math.abs(a2))]); }
+        hover(poly(load, { fill: '#a3a9b0', stroke: '#5c636a', 'stroke-width': 1 }), box, 'Greatest load, ' + q1('m2', o.Am) + '\nDepth at the centre ' + q1('mm', sm.hc) + '\nDepth against the skirts ' + q1('mm', sm.hs));
+        var line = P.slice(1).reverse().map(function (p) { return [-p[0], p[1]]; }).concat(P);
+        el('polyline', { points: line.map(function (p) { return XX(p[0]).toFixed(1) + ',' + YY(p[1]).toFixed(1); }).join(' '), fill: 'none', stroke: '#343a40', 'stroke-width': Math.max(4, 0.016 * kk), 'stroke-linejoin': 'round' }, svg);
+        [1, -1].forEach(function (s) {                             /* steel plate with its seal strip outside */
+            var t = Math.max(0.01, 3.5 / kk), y0 = ye + 0.02;
+            poly([[s * d.e, y0], [s * (d.e + t), y0], [s * (d.e + t), ye + Hs], [s * d.e, ye + Hs]], { fill: '#868e96', stroke: '#495057', 'stroke-width': 0.75 });
+            var ts = Math.max(0.015, 5 / kk), ys = beltY(P, d.e + t + ts) + 0.004;
+            poly([[s * (d.e + t), beltY(P, d.e + t) + 0.004], [s * (d.e + t + ts), ys], [s * (d.e + t + ts), ys + Math.min(0.16, Hs * 0.5)], [s * (d.e + t), ys + Math.min(0.16, Hs * 0.5)]], { fill: '#343a40' });
+        });
+        dimH(svg, XX(-d.e), XX(d.e), pT - 12, 'Between skirts ' + q1('mm', 2 * d.e));
+        [-d.e, d.e].forEach(function (x) { el('line', { x1: XX(x), x2: XX(x), y1: pT - 8, y2: YY(ye + Hs) - 2, stroke: '#adb5bd', 'stroke-width': 0.75 }, svg); });
+        var xd = XX(xr) + 14;
+        [ye, ye + Hs].forEach(function (y) { el('line', { x1: XX(d.e) + 12, x2: xd + 4, y1: YY(y), y2: YY(y), stroke: '#adb5bd', 'stroke-width': 0.75, 'stroke-dasharray': '3 3' }, svg); });
+        dimV(svg, xd, YY(ye + Hs), YY(ye), narrow ? last.hsT : 'Skirt height ' + last.hsT);
+
+        /* speed */
+        legend('spdKey', [['Material', COL, 'line'], ['Belt', DARK, 'dash'], ['End of the chute opening', '#adb5bd', 'line']]);
+        var cl = 1 / UNIT.len[sys === 'met' ? 'm' : 'i'], cs = 1 / UNIT.speed[sys === 'met' ? 'm' : 'i'], ln = [], vm = Math.max(d.v, si.v0) * 1.15;
+        for (i = 0; i <= 200; i++) { var xq = xEnd * i / 200; ln.push([xq * cl, uAt(o, d, xq) * cs]); }
+        xyChart($('spd'), { x0: 0, x1: xEnd * cl, y0: 0, y1: vm * cs, xLab: 'Distance along the belt, ' + UNIT.len[sys], yLab: 'Speed, ' + UNIT.speed[sys], h: 240, hN: 220,
+            aria: 'Material speed along the belt, reaching belt speed after ' + q1('len', o.xa),
+            lines: [{ pts: [[d.lc * cl, 0], [d.lc * cl, vm * cs]], col: '#adb5bd', w: 1.5 }, { pts: [[0, d.v * cs], [xEnd * cl, d.v * cs]], col: DARK, w: 1.5, dash: '5 4' }, { pts: ln, col: COL, w: 2.25 }],
+            tip: function (x) { var z = x / cl, u = uAt(o, d, z), s = (z > L ? freeLie : lie)(d, areaAt(o, d, z)); return { y: u * cs, text: q1('len', z) + '\nMaterial ' + q1('speed', u) + '\nDepth at the centre ' + q1('mm', s.hc) + '\nDepth against the skirts ' + q1('mm', s.hs) }; } });
+    }
+    start(compute, render, onSelect, auto);
+})();
+</script>
+
+</body>
+</html>

@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-24T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-22T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-24",
-                "dateModified": "2026-12-22",
+                "dateModified": "2026-12-31",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/08-calculator-stockpile-capacity.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -404,7 +404,7 @@
             <ul>
                 <li>Every level section of the pile lies a fixed distance inside the toe, so the plan area changes smoothly with height. The volume is taken from the areas at the base, mid height and top, which is exact for these shapes.</li>
                 <li>A conical, elongated, kidney, ring or wall pile is all the points within a set distance of its ridge, which is a point, a line, an arc, a circle or a line against a wall. A dozed pile is a rectangle that narrows with height on each side.</li>
-                <li>Each feeder opening draws down a crater whose surface rises from the edge of the opening at the draw-down angle. Material above the lowest crater surface drains to the feeders and is live. The rest is dead. An opening counts where any of it lies under the pile, and one wholly outside draws nothing.</li>
+                <li>Each feeder opening draws down a crater whose surface rises from the edge of the opening at the draw-down angle. Material above the lowest crater surface drains to the feeders and is live. The rest is dead. An opening counts where any of it lies under the pile, and one wholly outside draws nothing. Every pair of openings is checked for overlap, with each opening turned to the line of the tunnel.</li>
                 <li>The live volume is summed on a fine grid over the plan as the pile height less the crater height, wherever that is above zero. The grid covers the part of each crater within the pile and is made finer until the volume settles.</li>
                 <li>Mass is volume times the bulk density in the pile. The times are the capacity over the stacking rate and the live and total capacity over the plant feed rate. Times with the plant running are given only where a feeder reclaims from the pile.</li>
             </ul>
@@ -590,13 +590,13 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-24">24 November 2026</time><br>
-        Updated <time datetime="2026-12-22">22 December 2026</time><br>
+        Updated <time datetime="2026-12-31">31 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
 </main>
 
-<script src="chapters.js?v=038fb008bf58a14de3fced74e6ec7175"></script>
+<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
 <script>
 /* Calculator 8 Stockpile Capacity. Plain JavaScript; every value is held in SI units (m, kg/m3, t, t/h, deg).
    Pile volume: every horizontal section of these piles lies a fixed horizontal distance inside the toe, so its area is quadratic in
@@ -915,6 +915,21 @@
         }
         return list;
     }
+    /* the pairs of openings that overlap: two turned rectangles are clear of each other when a side of either separates them */
+    function clashes(fs) {
+        var out = [];
+        for (var i = 0; i < fs.length; i++) {
+            for (var j = i + 1; j < fs.length; j++) {
+                var p = fs[i], q = fs[j], dx = q.x - p.x, dy = q.y - p.y;
+                if (Math.hypot(dx, dy) >= (Math.hypot(p.a, p.w) + Math.hypot(q.a, q.w)) / 2) { continue; }
+                var c = Math.abs(p.tx * q.tx + p.ty * q.ty), s = Math.abs(p.tx * q.ty - p.ty * q.tx);      /* the turn between them */
+                var gap = Math.max(Math.abs(dx * p.tx + dy * p.ty) - (p.a + q.a * c + q.w * s) / 2, Math.abs(-dx * p.ty + dy * p.tx) - (p.w + q.a * s + q.w * c) / 2,
+                    Math.abs(dx * q.tx + dy * q.ty) - (q.a + p.a * c + p.w * s) / 2, Math.abs(-dx * q.ty + dy * q.tx) - (q.w + p.a * s + p.w * c) / 2);
+                if (gap < -1e-9) { out.push([i, j, Math.hypot(dx, dy)]); }
+            }
+        }
+        return out;
+    }
     function cover(g, f) {                                        /* the share of a feeder opening with pile above it. No share, no gravity feed */
         var n = 0, m = 40;
         for (var i = 0; i <= m; i++) {
@@ -1049,6 +1064,7 @@
         var sp = nf > 1 ? si.fsp : 0, fa = si.fa, fw = si.fw, delta = si.delta, td = nf > 0 ? Math.tan(delta * RAD) : 0;
         var fs = nf > 0 ? mkFeeders(g, nf, sp, fa, fw) : [];
         fs.forEach(function (f) { f.cov = cover(g, f); });
+        var hit = clashes(fs), wraps = (shape === 'kidney' || shape === 'ring') && nf > 1 && (nf - 1) * sp >= 2 * Math.PI * si.Rc - 1e-9, noFit = hit.length > 0 || wraps;
         var act = fs.filter(function (f) { return f.cov > 0; }), part = act.filter(function (f) { return f.cov < 1; }).length;     /* the openings with pile above them, and those partly past the toe */
         var Vt = g.V, Mt = Vt * rhoT;
         var Vl = nf > 0 ? Math.min(liveOf(g, act, td, H, 240), Vt) : NaN;
@@ -1061,7 +1077,7 @@
         cb.push(rowN('Capacity', [[tonnes(Mt), 'At ' + first(dens(si.rho))], [vol(Vt), '']], 'table-primary fw-semibold'));
         if (nf > 0) {
             var nIn = act.length;                                 /* feeders with their opening under the pile, or partly: the others draw nothing */
-            cb.push(rowN('Live capacity', [[tonnes(Ml), pct(share * 100) + ' of the capacity. ' + (nIn === 0 ? 'No feeder opening lies under the pile' : 'Drains to the ' + (nIn === 1 ? 'feeder' : nIn + ' feeders') + (nIn < nf ? ' under the pile' : '') + (part ? '. ' + (part === nIn ? (part === 1 ? 'Its opening is' : 'Their openings are') : part + (part === 1 ? ' opening is' : ' openings are')) + ' partly past the toe' : ''))], [vol(Vl), '']], 'fw-semibold'));
+            cb.push(rowN('Live capacity', [[tonnes(Ml) + (noFit ? ' ' + bad('Feeders do not fit') : ''), pct(share * 100) + ' of the capacity. ' + (nIn === 0 ? 'No feeder opening lies under the pile' : 'Drains to the ' + (nIn === 1 ? 'feeder' : nIn + ' feeders') + (nIn < nf ? ' under the pile' : '') + (part ? '. ' + (part === nIn ? (part === 1 ? 'Its opening is' : 'Their openings are') : part + (part === 1 ? ' opening is' : ' openings are')) + ' partly past the toe' : ''))], [vol(Vl), '']], 'fw-semibold'));
             cb.push(rowN('Dead capacity', [[tonnes(Md), pct((1 - share) * 100) + ' of the capacity. Stays outside the draw-down craters'], [vol(Vd), '']]));
             if (nIn > 0) { cb.push(rowN('Live capacity per feeder', [[tonnes(Ml / nIn), nIn < nf ? 'Average of the ' + nIn + ' under the pile' : 'Average'], [vol(Vl / nIn), '']])); }
         } else {
@@ -1129,6 +1145,11 @@
                 if (k !== nf) { fk.forEach(function (f) { f.cov = cover(g, f); }); }
                 if (k === nf) { lv = Vl; }
                 else { lv = Math.min(liveOf(g, fk.filter(function (f) { return f.cov > 0; }), td, H, 160), Vt); }
+                var tight = clashes(fk).length > 0 || (shape === 'kidney' || shape === 'ring') && k > 1 && (k - 1) * spC >= 2 * Math.PI * si.Rc - 1e-9;
+                if (tight) {
+                    cmpRows.push(rowN(String(k), [[bad('Does not fit'), (k === nf ? 'Entered. ' : '') + 'The openings overlap'], ['–', ''], ['–', '']], k === nf ? 'table-primary fw-semibold' : '', first(dist(spC)) + ' apart, centred on the ridge'));
+                    continue;
+                }
                 var on = k === nf, outK = fk.filter(function (f) { return !(f.cov > 0); }).length;   /* centred, so the outer ones can run off the pile */
                 cmpRows.push(rowN(String(k), [[tonnes(lv * rhoT), (on ? 'Entered' : '') + (outK ? (on ? '. ' : '') + (outK === k ? 'All' : outK) + ' outside the pile' : '')],
                     [pct(lv / Vt * 100), ''], [lv > 1e-9 * Vt ? hrs(lv * rhoT / Qp) : 'None', '']], on ? 'table-primary fw-semibold' : '',
@@ -1147,13 +1168,22 @@
             var outside = nf - act.length;
             if (outside) { warn.push((outside === nf ? 'Every feeder lies' : outside + ' of the ' + nf + ' feeders lie') + ' outside the pile footprint. Reduce the spacing or the number of feeders.'); }
             if (part) { warn.push((part === 1 ? 'One feeder opening is' : part + ' feeder openings are') + ' partly past the toe of the pile. The live capacity counts only what lies above and behind the part under the pile.'); }
-            if (nf > 1 && sp < fa - 1e-9) { warn.push('The feeder openings overlap: the spacing is less than the opening length.'); }
-            if ((shape === 'kidney' || shape === 'ring') && nf > 1 && (nf - 1) * sp >= 2 * Math.PI * si.Rc) { warn.push('The feeders wrap past a full turn of the ridge.'); }
+            if (hit.length) {
+                var clear = NaN, stepS = sys === 'met' ? 0.1 : 0.03048, fits = function (s) { return !clashes(mkFeeders(g, nf, s, fa, fw)).length && !((shape === 'kidney' || shape === 'ring') && (nf - 1) * s >= 2 * Math.PI * si.Rc); };
+                for (var kd = 1; kd <= 400 && !isFinite(clear); kd++) {          /* the nearest spacing that clears every pair, shorter first */
+                    var sd = (Math.ceil(sp / stepS - 1e-9) - kd) * stepS, su = (Math.floor(sp / stepS + 1e-9) + kd) * stepS;
+                    if (sd > 0 && fits(sd)) { clear = sd; } else if (fits(su)) { clear = su; }
+                }
+                var far = hit.filter(function (h) { return h[1] - h[0] > 1; })[0], h0 = far || hit[0];
+                warn.push('Feeder openings ' + (h0[0] + 1) + ' and ' + (h0[1] + 1) + ' overlap' + (far ? ' across the gap between the ends of the tunnel' : '') + ', with their centres ' + first(pair(num(h0[2], 2) + ' m', num(h0[2] / 0.3048, 2) + ' ft')) + ' apart' +
+                    (hit.length > 1 ? '. ' + hit.length + ' pairs overlap in all' : '') + '. The feeders do not fit' + (isFinite(clear) ? '. A spacing of ' + first(dist(clear)) + ' clears them' : ' at any spacing. Use fewer feeders or smaller openings') + '.');
+            }
+            if (wraps) { warn.push('The feeders wrap past a full turn of the ridge.'); }
         }
         $('warnList').innerHTML = warn.map(function (t) { return '<li>' + t + '</li>'; }).join('');
         $('warnBox').hidden = !warn.length;
 
-        $('barValue').textContent = first(tonnes(Mt)) + (nf > 0 ? ', ' + first(tonnes(Ml)) + ' live' : '');
+        $('barValue').textContent = first(tonnes(Mt)) + (nf > 0 ? ', ' + first(tonnes(Ml)) + ' live' + (noFit ? ', feeders do not fit' : '') : '');
 
         last = { g: g, fs: fs, act: act, rec: rec, td: td, nf: nf, Mt: Mt, Ml: Ml, Md: Md, Vt: Vt, share: share, rhoT: rhoT, Qs: Qs, Qp: Qp, tFill: tFill, tLive: tLive, shape: shape, hText: hText };
         renderAll();
@@ -1551,7 +1581,7 @@
 })();
 </script>
 
-<script src="handbook.js?v=023514546f20527cdfdda7f9ca17fa74"></script>
+<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
 
 </body>
 </html>

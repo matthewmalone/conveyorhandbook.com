@@ -1,4 +1,4 @@
-/* handbook.js – Google Tag Manager, sidebar search, calculator share link, mobile sidebar, chapter and calculator menu toggles, sidebar scroll position, calculator sections that open and close, scrollspy */
+/* handbook.js – Google Tag Manager, sidebar search, calculator save, load and share link, mobile sidebar, chapter and calculator menu toggles, sidebar scroll position, calculator sections that open and close, scrollspy */
 
 /* ── Google Tag Manager on every page (not loaded when a page is opened from a local file) ── */
 window.dataLayer = window.dataLayer || [];
@@ -400,7 +400,7 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
     });
 })();
 
-/* ── Calculator pages: share link, print and reset, with the values kept in this browser ──
+/* ── Calculator pages: save and load, share link, print and reset, with the values kept in this browser ──
    Every input and select on a calculator page is read by its id. The link carries the values in the address. The last
    values are also kept in this browser for the page, until the page is updated. On opening, the values in a link come
    first, then the kept values. They go in after the page's own script has set its example values: the units first, then
@@ -411,26 +411,32 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
      auto     () gives { id: true while the page sets that input itself }, and (map) sets the same
      compute  () works the page out again
    A value that the shown text does not give exactly goes with the link as well (_x), and so do the names of the inputs the
-   page was setting itself (_a), so the page opens on the same numbers and the same choices. */
+   page was setting itself (_a), so the page opens on the same numbers and the same choices.
+   Save writes the same three sets of values to a file. Load reads one, checks that it is for this calculator, passes it
+   through this browser tab and opens the page again, so the values go in on the example values as they do from a link. */
 (function () {
     var form = document.getElementById('calcForm'), results = document.getElementById('results'), main = document.getElementById('main');
     if (!form || !results || !main) { return; }
     var KEY = 'calc:' + (location.pathname.split('/').pop() || 'index.html');
     var meta = document.querySelector('meta[property="article:modified_time"]');
     var VER = meta ? String(meta.getAttribute('content')).slice(0, 10) : '';
-    var NOTE = 'The link opens this page with the same values. Your settings are kept in this browser.';
+    var NOTE = 'Save keeps the inputs in a file and Load opens one. The link opens this page with the same values. Your settings are also kept in this browser.';
+    var PAGE = window.Handbook ? window.Handbook.pageName(location.pathname) : location.pathname.split('/').pop(), FILE = 'calc:file';
 
     /* the section goes in now, so that the contents list and its highlighting below include it */
     var toc = document.querySelector('.sidebar .toc');
-    var heading = (toc ? toc.querySelectorAll('a').length + 1 : 4) + '. Share';
+    var heading = (toc ? toc.querySelectorAll('a').length + 1 : 4) + '. Save and Share';
     var sec = document.createElement('section');
     sec.id = 'share';
     sec.className = 'd-print-none';
     sec.innerHTML = '<h2 class="border-top pt-4 mt-5">' + heading + '</h2>' +
         '<div class="d-flex flex-wrap gap-2 mt-3">' +
-        '<button type="button" class="btn btn-primary" id="shareCopy">Copy link</button>' +
+        '<button type="button" class="btn btn-primary" id="shareSave">Save</button>' +
+        '<button type="button" class="btn btn-outline-primary" id="shareLoad">Load</button>' +
+        '<button type="button" class="btn btn-outline-primary" id="shareCopy">Copy link</button>' +
         '<button type="button" class="btn btn-outline-primary" id="sharePrint">Print</button>' +
         '<button type="button" class="btn btn-outline-secondary" id="shareReset">Reset to defaults</button>' +
+        '<input type="file" class="d-none" id="shareFile" accept=".json,application/json" aria-label="Saved calculator file" tabindex="-1">' +
         '</div>' +
         '<p class="text-body-secondary small mt-3 mb-0" id="shareNote" role="status">' + NOTE + '</p>';
     var notes = main.querySelector('.calc-notes'), after = notes || results;   /* below How It Works, Data Sources and Equations Used */
@@ -442,6 +448,11 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
         toc.appendChild(tocLink);
     }
     var note = document.getElementById('shareNote'), copyBtn = document.getElementById('shareCopy');
+    function say(text, wrong) {
+        note.textContent = text;
+        note.classList.toggle('text-danger', !!wrong);
+        note.classList.toggle('text-body-secondary', !wrong);
+    }
 
     function fields() {
         return Array.prototype.filter.call(main.querySelectorAll('input[id], select[id]'), function (el) {
@@ -540,6 +551,16 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
     function restore() {
         var known = {}, fromLink = null, linkVer = null, x = null, a = null;
         fields().forEach(function (el) { known[el.id] = true; });
+        var file = null;
+        try { file = JSON.parse(sessionStorage.getItem(FILE)); sessionStorage.removeItem(FILE); } catch (e) { /* no file on its way in */ }
+        if (file && file.p === PAGE && file.s) {
+            apply(file.s, file.a);
+            settle(file.x, file.a);
+            save();
+            say('Loaded ' + file.n + '.' + (file.v === VER ? '' : ' It was saved on another version of this page. Check the values.'));
+            sec.scrollIntoView({ block: 'center' });
+            return;
+        }
         if (location.search.length > 1 && window.URLSearchParams) {
             new URLSearchParams(location.search).forEach(function (val, id) {
                 if (id === '_v') { linkVer = val; }
@@ -551,7 +572,7 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
         if (fromLink) {
             apply(fromLink, a);
             settle(x, a);
-            if (linkVer !== null && linkVer !== VER) { note.textContent = 'This link was made on an earlier version of this page. Check the values.'; }
+            if (linkVer !== null && linkVer !== VER) { say('This link was made on an earlier version of this page. Check the values.'); }
             save();
             try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* the address keeps the link */ }
             return;
@@ -562,10 +583,76 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
     }
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', restore); } else { setTimeout(restore, 0); }
 
+    /* Save: a small text file with the inputs, named for the page and the day. The browser asks where to put it where it can */
+    document.getElementById('shareSave').addEventListener('click', function () {
+        var d = new Date(), two = function (n) { return (n < 10 ? '0' : '') + n; }, h1 = main.querySelector('h1');
+        var name = PAGE.replace(/\.html$/, '').replace(/^\d+-calculator-/, '') + '-' + d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + '.json';
+        var text = JSON.stringify({ site: 'conveyorhandbook.com', page: PAGE, title: h1 ? h1.textContent.trim() : '', version: VER, saved: d.toISOString(), inputs: state(), exact: exact(), auto: autos() }, null, 2);
+        function download() {
+            var a = document.createElement('a'), url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+            a.href = url;
+            a.download = name;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+            say('Saved as ' + name + '. Use Load on this page to open it.');
+        }
+        if (!window.showSaveFilePicker) { download(); return; }
+        var made = null;
+        window.showSaveFilePicker({ suggestedName: name, types: [{ description: 'Calculator inputs', accept: { 'application/json': ['.json'] } }] }).then(function (h) {
+            made = h;
+            return h.createWritable();
+        }).then(function (w) {
+            return w.write(text).then(function () { return w.close(); });
+        }).then(function () {
+            say('Saved as ' + made.name + '. Use Load on this page to open it.');
+        }).catch(function (e) {
+            if (!e || e.name !== 'AbortError') { download(); }      /* cancelled by the user, or a browser that does not allow it here */
+        });
+    });
+
+    var picker = document.getElementById('shareFile');
+    document.getElementById('shareLoad').addEventListener('click', function () { picker.value = ''; picker.click(); });
+    picker.addEventListener('change', function () {
+        var f = picker.files && picker.files[0];
+        if (!f) { return; }
+        var WRONG = f.name + ' is not a saved calculator file.';
+        if (f.size > 1e6) { say(WRONG, true); return; }
+        var reader = new FileReader();
+        reader.onerror = function () { say(f.name + ' could not be read.', true); };
+        reader.onload = function () {
+            var o = null, s = {}, x = {};
+            try { o = JSON.parse(reader.result); } catch (e) { /* not this kind of file */ }
+            if (!o || typeof o.page !== 'string' || !o.inputs || typeof o.inputs !== 'object') { say(WRONG, true); return; }
+            if (o.page !== PAGE) {
+                var other = window.Handbook ? window.Handbook.pages.filter(function (p) { return window.Handbook.pageName(p.file) === o.page; })[0] : null;
+                say(f.name + ' is for ' + (other ? 'the ' + other.title + ' calculator' : 'another calculator') + '. Load it on that page.', true);
+                return;
+            }
+            fields().forEach(function (el) { if (typeof o.inputs[el.id] === 'string') { s[el.id] = o.inputs[el.id]; } });
+            if (o.exact && typeof o.exact === 'object') { x = o.exact; }
+            var a = Array.isArray(o.auto) ? o.auto.filter(function (id) { return typeof id === 'string'; }) : [];
+            resetting = true;                    /* the values on the page now are not kept again on the way out */
+            clearTimeout(timer);
+            var base = location.href.split(/[?#]/)[0];
+            try {
+                sessionStorage.setItem(FILE, JSON.stringify({ p: PAGE, n: f.name, v: String(o.version || ''), s: s, x: x, a: a }));
+            } catch (e) {                        /* storage is off: the values go in the address instead */
+                var q = ['_v=' + encodeURIComponent(String(o.version || '')), '_a=' + encodeURIComponent(a.join(',')), '_x=' + encodeURIComponent(JSON.stringify(x))];
+                Object.keys(s).forEach(function (id) { q.push(encodeURIComponent(id) + '=' + encodeURIComponent(s[id])); });
+                location.replace(base + '?' + q.join('&'));
+                return;
+            }
+            if (location.search || location.hash) { location.replace(base); } else { location.reload(); }
+        };
+        reader.readAsText(f);
+    });
+
     copyBtn.addEventListener('click', function () {
         var url = link();
         function done(ok) {
-            if (!ok) { note.textContent = 'Copy this link: ' + url; return; }
+            if (!ok) { say('Copy this link: ' + url); return; }
             copyBtn.textContent = 'Link copied';
             setTimeout(function () { copyBtn.textContent = 'Copy link'; }, 2000);
         }

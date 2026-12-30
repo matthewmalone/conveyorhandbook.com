@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-22T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-22T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-22",
-                "dateModified": "2026-12-22",
+                "dateModified": "2026-12-31",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/03-calculator-belt-capacity.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -362,7 +362,7 @@
             <summary><h2>4. How It Works</h2></summary>
             <ul>
                 <li>The belt lies on the rolls of the idler set. The load sits on the top surface of the belt over the loaded width, which is the belt width less the edge clearance on each side.</li>
-                <li>The load cross-section has two parts. The lower part is the area between the belt surface and a level line through the load edges. The upper part is a parabolic surcharge on that line, set by the surcharge angle.</li>
+                <li>The load cross-section has two parts. The lower part is the area between the belt surface and a level line through the load edges. The upper part is a parabolic surcharge on that line, set by the surcharge angle. Where the load reaches past the end of the outer roll, the rolls do not support it. That capacity is flagged and is left out of the comparison.</li>
                 <li>On an incline the surcharge is reduced and the lower part is kept. The incline reduction factor is the reduced section over the horizontal section.</li>
                 <li>Volumetric capacity is the cross-section times the belt speed. Mass capacity is the volumetric capacity times the bulk density.</li>
                 <li>The flooded load spreads to the belt edges with no edge clearance. The required throughput is drawn as the narrower load that carries it at the same surcharge angle.</li>
@@ -551,14 +551,14 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-22">22 November 2026</time><br>
-        Updated <time datetime="2026-12-22">22 December 2026</time><br>
+        Updated <time datetime="2026-12-31">31 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
 </main>
 
-<script src="chapters.js?v=038fb008bf58a14de3fced74e6ec7175"></script>
-<script src="handbook.js?v=023514546f20527cdfdda7f9ca17fa74"></script>
+<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
+<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
 <script>
 /* Calculator 3 Belt Capacity. Plain JavaScript; every value is held in SI units (m, m/s, kg/m3, t/h, deg).
    The load cross-section is a polygon on the idler profile within the loaded width, topped by a
@@ -906,10 +906,10 @@
                  base: pts[0][1], h: e[0] * tb / 2, A1: A1, A2: A2, A: A1 + A2, ok: ok && A2 > -1e-12 };
     }
     function surchargeFactor(delta, beta) {   /* share of the surcharge kept on the incline */
-        if (beta <= 0) { return 1; }
+        if (beta <= 0 || delta <= 0) { return 1; }
         if (delta >= beta) { return 0; }
-        var cd = Math.cos(delta * Math.PI / 180), cb = Math.cos(beta * Math.PI / 180);
-        return Math.sqrt((cd * cd - cb * cb) / (1 - cb * cb));
+        var r = Math.sin(delta * Math.PI / 180) / Math.sin(beta * Math.PI / 180);      /* the same as (cos2 d - cos2 b) / (1 - cos2 b), and sound at very small angles */
+        return Math.sqrt(Math.max(0, 1 - r * r));
     }
     function inclineK(s, delta, beta) { return s.A > 0 ? 1 - s.A1 / s.A * (1 - surchargeFactor(delta, beta)) : 1; }
 
@@ -988,7 +988,8 @@
         need('lroll', blank('lroll') || fin('lroll') && si.lroll > 0, 'roll length');
         var lChk = fin('lroll') ? si.lroll : lStd;
         if (arr !== 'flat') {
-            need('gap', fin('gap') && (!isFinite(lChk) || (arr === 'two' ? si.gap >= 0 : si.gap > -lChk / 2) && si.gap < lChk),
+            if (arr === 'two' && fin('B') && si.gap >= si.B - 1e-9) { need('gap', false, 'roll gap (the gap of ' + first(mm(si.gap)) + ' is not less than the belt width, so neither roll supports the belt)'); }
+            else need('gap', fin('gap') && (!isFinite(lChk) || (arr === 'two' ? si.gap >= 0 : si.gap > -lChk / 2) && si.gap < lChk),
                 arr === 'two' ? 'roll gap (zero or more for a 2-roll set)' : 'roll gap (more than minus half the roll length)');
         }
         need('clear', blank('clear') || fin('clear') && si.clear >= 0 && (!fin('B') || si.clear < si.B / 2), 'edge clearance (less than half the belt width)');
@@ -1026,6 +1027,9 @@
         var Qvf = 3600 * sf.A * v * kf, Qmf = Qvf * rho / 1000, QvfH = 3600 * sf.A * v, QmfH = QvfH * rho / 1000;
         var load = q / Qm * 100, vReq = q / (3.6 * s.A * k * rho);
 
+        function past(sc) { return Math.max(0, sc.b / 2 - sc.segs.reduce(function (sum, sg) { return sum + sg[0]; }, 0)); }      /* load beyond the outer roll ends, each side */
+        var unsup = past(s) > 1e-9;
+
         /* the narrower load that carries the required throughput, with the same surcharge angle: solve the edge clearance */
         function loadFor(target, onIncline) {
             var kk = function (sc) { return onIncline ? inclineK(sc, delta, beta) : 1; };
@@ -1058,7 +1062,8 @@
         function depth(sc, ff) { return mm(sc.ye + sc.h * ff - sc.base); }
         var t = [];
         t.push(group('Nominal Load'));
-        t.push(cap('Mass capacity', qm(Qm), qm(QmH), 'table-primary fw-semibold'));
+        t.push(unsup ? cap('Mass capacity, not supported', [qm(Qm), 'Do not use. The load reaches ' + first(mm(past(s))) + ' past the rolls on each side'], qm(QmH), 'table-danger fw-semibold') :
+            cap('Mass capacity', qm(Qm), qm(QmH), 'table-primary fw-semibold'));
         t.push(cap('Volumetric capacity', qv(Qv), qv(QvH)));
         t.push(cap('Load cross-section', area(s.A * k), area(s.A)));
         t.push(cap('Load width at the surface', mm(s.w), mm(s.w)));
@@ -1105,7 +1110,11 @@
         $('arrCaption').textContent = 'Idler Arrangements at the Entered Belt Speed' + onInc;
         var a = [], matched = false;
         function arrRow(label, lr, sc, cls) {
-            var kc = inclineK(sc, delta, beta), qmc = 3600 * sc.A * v * kc * rho / 1000, ld = q / qmc * 100;
+            var kc = inclineK(sc, delta, beta), qmc = 3600 * sc.A * v * kc * rho / 1000, ld = q / qmc * 100, un = past(sc);
+            if (un > 1e-9) {
+                return cells([label, first(mm(lr)), first(area(sc.A * kc)), '<span class="text-danger fw-semibold">Not supported</span><span class="calc-hint">Load ' + first(mm(un)) + ' past the rolls on each side</span>',
+                    '', ''], cls, true);
+            }
             return cells([label, first(mm(lr)), first(area(sc.A * kc)), qm(qmc),
                 isFinite(q) ? loadCell(ld) : '', isFinite(q) ? speedUp(q / (3.6 * sc.A * kc * rho)) : ''], cls, true);
         }
@@ -1113,7 +1122,7 @@
             var ci = cf.length > 2 ? cf[2] : cf[1] / 2;
             var gc = cf[0] === 'flat' ? 0 : cf[0] === 'two' ? Math.max(0, g) : g;      /* a 2-roll set takes no overlap */
             var lc = stdRoll(cf[0], B), sc = section(B, cf[0], cf[1], ci, lc, gc, tk, c, beta);
-            if (!sc.ok || (cf[0] !== 'two' && cf[0] !== 'flat' && !(g > -lc / 2 && g < lc))) { return; }
+            if (!sc.ok || cf[0] === 'two' && gc >= B - 1e-9 || (cf[0] !== 'two' && cf[0] !== 'flat' && !(g > -lc / 2 && g < lc))) { return; }
             var sel = cf[0] === arr && (cf[0] === 'flat' || Math.abs(cf[1] - lam) < 1e-9) && (!multi(arr) || Math.abs(ci - lamIn) < 1e-9) &&
                 Math.abs(lc - l) < 1e-9;
             if (sel) { matched = true; }
@@ -1125,7 +1134,7 @@
         $('arrBody').innerHTML = a.join('');
 
         /* the selected arrangement at evenly spaced belt speeds from 0.5 m/s, with the entered speed in the middle */
-        $('speedCaption').textContent = 'Belt Speeds, ' + arrLabel(arr, lam, lamIn) + onInc;
+        $('speedCaption').textContent = 'Belt Speeds, ' + arrLabel(arr, lam, lamIn) + onInc + (unsup ? '. Load Not Supported by the Rolls' : '');
         var steps = speedSteps(v), sp = [];
         steps.list.forEach(function (vs, i) {
             var qvs = 3600 * s.A * vs * k, qms = qvs * rho / 1000, ld = q / qms * 100;
@@ -1134,7 +1143,7 @@
         });
         $('speedBody').innerHTML = sp.join('');
 
-        $('barValue').textContent = first(qm(Qm)) + (isFinite(q) ? ', ' + (isFinite(load) ? pct(load) + ' loaded' : 'no capacity') : '');
+        $('barValue').textContent = unsup ? 'Load not supported by the rolls' : first(qm(Qm)) + (isFinite(q) ? ', ' + (isFinite(load) ? pct(load) + ' loaded' : 'no capacity') : '');
 
         /* warnings */
         var warn = [];

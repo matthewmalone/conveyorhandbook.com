@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-24T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-22T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-24",
-                "dateModified": "2026-12-22",
+                "dateModified": "2026-12-31",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/09-calculator-belt-rating-converter.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -447,7 +447,7 @@
                 <li>The allowable working tension is the working tension reduced for mechanical fasteners and for severe or extreme operating conditions. The allowable peak tension on starting or braking is a set percentage above it.</li>
                 <li>A belt tension and width give the breaking strength needed, and the next standard class above it. Where no listed class is strong enough, only the strength needed is given. Equivalent classes in the other carcass types carry the same working tension at their own safety factors.</li>
                 <li>Minimum pulley diameters come from the table row for the class, in the band for the tension ratio, which is the maximum belt tension over the rated working tension. A belt with a number of plies that is not listed at its rating shows the nearest row as a reference only.</li>
-                <li>The top cover for the duty comes from the abrasiveness, the lump size and the cycle time, which is twice the conveyor centres over the belt speed. Solid woven belts are held to the thickest cover made, and no belt specification is given where that is below the duty. Belt thickness and mass are the carcass plus the covers at the cover mass factor of the compound.</li>
+                <li>The top cover for the duty comes from the abrasiveness, the lump size and the cycle time, which is twice the conveyor centres over the belt speed. Solid woven belts are held to the thickest cover made, and no belt specification is given where that is below the duty. Steel cord belts also need a minimum cover on each side to protect the cords. A thinner cover is not suitable, and no belt specification is given for it. Belt thickness and mass are the carcass plus the covers at the cover mass factor of the compound.</li>
             </ul>
         </details>
     </section>
@@ -642,13 +642,13 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-24">24 November 2026</time><br>
-        Updated <time datetime="2026-12-22">22 December 2026</time><br>
+        Updated <time datetime="2026-12-31">31 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
 </main>
 
-<script src="chapters.js?v=038fb008bf58a14de3fced74e6ec7175"></script>
+<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
 <script>
 /* Calculator 9 Belt Rating Converter. Plain JavaScript. Strengths and tensions per unit width are held in kN/m (equal to N/mm),
    tensions in kN, widths in m and cover thicknesses in mm.
@@ -903,7 +903,7 @@
     }
 
     /* ── Classes ── */
-    var TOL = 1e-6, MATCH = 0.005;                                /* a rating within 0.5% of a class is that class (tabulated values are rounded) */
+    var TOL = 1e-9, MATCH = 0.005;                                /* one tolerance for finding a class and for checking it, for round-off only. A rating within 0.5% of a class is that class (tabulated values are rounded) */
     function isPlied(c) { return ['ep', 'cf', 'dw', 'nn', 'ee', 'cc'].indexOf(c) >= 0; }                    /* multi-ply fabric */
     function isFabric(c) { return isPlied(c) || c === 'wp' || c === 'ar'; }                                 /* textile carcasses with plies */
     function isSW(c) { return c === 'sw' || c === 'pvg'; }                                                    /* solid woven */
@@ -1183,10 +1183,10 @@
         }
         if (hasT && hasB) {
             var ut = tpw / Wa;
-            wb.push(rowN('Maximum belt tension', [[kNm(tpw), pctU(ut * 100) + ' of the allowable' + (ut > 1 + 1e-9 ? '. ' + capS(bad('above it')) : '') +
+            wb.push(rowN('Maximum belt tension', [[kNm(tpw), pctU(ut * 100) + ' of the allowable' + (ut > 1 + TOL ? '. ' + capS(bad('above it')) : '') +
                 (tpw >= weak * (1 - 1e-9) ? '. ' + capS(bad('at or above the ' + weakName)) : '')], [kN(T), 'Entered']], 'fw-semibold'));
             wb.push(rowN('Safety factor at this tension', [[ratio(ult / tpw), 'Breaking strength over the belt tension'], ['', '']]));
-            if (ut > 1 + 1e-9) {
+            if (ut > 1 + TOL) {
                 var kT = tpw * sf / (fSp * fCo), cT = nextClass(c, kT);
                 wb.push(rowN('Breaking strength for this tension', [[kNmUp(kT), 'At least. ' + (cT ? 'Next class ' + className(c, cT) : bad('No matching class'))], ['', '']]));
             }
@@ -1263,7 +1263,14 @@
         var lim = COVMAX[c], need1 = duty ? duty.top : NaN, stop = !nxt ? 'No standard class at this rating. Ask the supplier for the construction' :
             lim && hasCov && (ctop > lim[0] + 1e-9 || cbot > lim[1] + 1e-9) ? 'These covers are not made. ' + (c === 'sw' ? 'PVC covers reach 3 mm a side' : 'PVG covers reach 6 mm top and 2 mm bottom') :
             lim && need1 > lim[0] + 1e-9 ? 'This belt cannot meet the duty. The top cover needs ' + first(cov(need1)) + ' and ' + (c === 'sw' ? 'PVC' : 'PVG') + ' covers reach ' + first(cov(lim[0])) : '';
-        var fails = hasT && hasB && tpw > Wa * (1 + 1e-9), specNote = [fails ? bad('does not carry the ' + first(kN(T)) + ' entered') : '', duty && hasCov && ctop < need1 - 1e-9 ? bad('the top cover is below the ' + first(cov(need1)) + ' for the duty') : '',
+        /* steel cord: the least cover over the cords is a limit on the belt, and the cover for impact is flagged on the enquiry */
+        var cordRow = c === 'st' && nxt ? ST.filter(function (r) { return r[0] === nxt[0]; })[0] : null, cordMin = cordRow && cordRow[3] ? cordRow[3] : 0, impMin = cordRow ? 1.5 * cordRow[1] : 0;
+        var thinCord = hasCov && Math.min(ctop, cbot) < cordMin - 1e-9;
+        if (thinCord && !stop) {
+            stop = 'Not suitable as entered: ' + (hasB ? first(mm(B)) + ' ' : '') + designation + ', ' + cv(ctop) + ' + ' + cv(cbot) + (sys === 'met' ? ' mm' : ' in') + '. Each cover needs at least ' + first(cov(cordMin)) + ' over the cords' +
+                (ctop < impMin - 1e-9 ? ', and the top cover at least ' + first(cov(impMin)) + ' for impact' : '');
+        }
+        var fails = hasT && hasB && tpw > Wa * (1 + TOL), specNote = [fails ? bad('does not carry the ' + first(kN(T)) + ' entered') : '', duty && hasCov && ctop < need1 - 1e-9 ? bad('the top cover is below the ' + first(cov(need1)) + ' for the duty') : '', hasCov && ctop < impMin - 1e-9 ? bad('the top cover is below the ' + first(cov(impMin)) + ' for impact on the cords') : '',
             !cls && nxt ? 'not a standard class, so confirm it with the supplier' : odd ? 'not a listed number of plies, so confirm the construction with the supplier' : ''].filter(Boolean).map(capS);
         if (stop) { cb.unshift(rowN('Belt specification', [[bad('None'), stop]], 'fw-semibold')); }
         else if (hasCov) {
@@ -1302,8 +1309,8 @@
             cb.push(rowN('Top cover for the duty', [[cov(duty.top), 'The upper value' + (duty.adds.length ? '. ' + capS(capRest(duty.adds).join('. ')) : '') + '. Rounded up to 0.5 mm']], 'fw-semibold'));
         }
         if (hasCov) {
-            var cmass = (ctop + cbot) * comp[1];
-            cb.push(rowN('Covers', [[pair(num(ctop, 1) + ' mm top, ' + num(cbot, 1) + ' mm bottom', num(ctop / 25.4, 2) + ' in top, ' + num(cbot / 25.4, 2) + ' in bottom'),
+            var cmass = (ctop + cbot) * comp[1], bare = ctop > 0 && cbot > 0 ? '' : ctop > 0 ? 'No bottom cover' : cbot > 0 ? 'No top cover' : 'No covers';
+            cb.push(rowN('Covers', [[bare ? bare + (ctop > 0 ? '. Top ' + cov(ctop) : cbot > 0 ? '. Bottom ' + cov(cbot) : '') : pair(num(ctop, 1) + ' mm top, ' + num(cbot, 1) + ' mm bottom', num(ctop / 25.4, 2) + ' in top, ' + num(cbot / 25.4, 2) + ' in bottom'),
                 pair(num(cmass, 1) + ' kg/m2 at ' + num(comp[1], 2) + ' kg/m2 per mm', num(cmass * 0.2048161, 2) + ' lb/ft2 at ' + num(comp[1] * 5.2023, 1) + ' lb/ft2 per in') + (c === 'sw' ? ', in all' : '')]]));
             if (isFinite(ttk)) {
                 cb.push(rowN('Belt thickness', [[cov(ttk), c === 'sw' ? 'Nominal, with these covers' : 'Carcass and covers']], 'fw-semibold'));
@@ -1311,17 +1318,18 @@
                 var tTol = ttk <= 10 + 1e-9 ? 1 : 0.1 * ttk;
                 cb.push(rowN('Thickness tolerance', [[pair('plus or minus ' + num(tTol, 1) + ' mm', 'plus or minus ' + num(tTol / 25.4, 3) + ' in'), 'Total thickness: 1.0 mm up to 10 mm, 10% when thicker']]));
             }
-            var cTol = function (x) { return x <= 4 + 1e-9 ? [1, 0.2] : [0.05 * x, 0.05 * x]; }, tT = cTol(ctop), tB = cTol(cbot);
+            var cTol = function (x) { return !(x > 0) ? [0, 0] : x <= 4 + 1e-9 ? [1, Math.min(0.2, x)] : [0.05 * x, 0.05 * x]; }, tT = cTol(ctop), tB = cTol(cbot);
             var d1 = function (v) { return num(v, Math.abs(v * 10 - Math.round(v * 10)) < 1e-6 ? 1 : 2); };
             var tolTxt = function (t, u) {
+                if (!(t[0] > 0)) { return 'none, as there is no cover'; }
                 if (Math.abs(t[0] - t[1]) < 1e-9) { return 'plus or minus ' + (u === 'mm' ? d1(t[0]) + ' mm' : num(t[0] / 25.4, 3) + ' in'); }
                 return u === 'mm' ? 'plus ' + d1(t[0]) + ', minus ' + d1(t[1]) + ' mm' : 'plus ' + num(t[0] / 25.4, 3) + ', minus ' + num(t[1] / 25.4, 3) + ' in';
             };
             var hard = abr === 'heavy' || abr === 'ext';
-            cb.push(rowN('Cover tolerance', [[pair('Top ' + tolTxt(tT, 'mm') + '. Bottom ' + tolTxt(tB, 'mm'), 'Top ' + tolTxt(tT, 'in') + '. Bottom ' + tolTxt(tB, 'in')),
-                'Plus 1.0, minus 0.2 mm up to 4 mm, 5% when thicker. Least top cover delivered ' + first(cov(ctop - tT[1])) +
+            if (ctop > 0 || cbot > 0) cb.push(rowN('Cover tolerance', [[pair('Top ' + tolTxt(tT, 'mm') + '. Bottom ' + tolTxt(tB, 'mm'), 'Top ' + tolTxt(tT, 'in') + '. Bottom ' + tolTxt(tB, 'in')),
+                'Plus 1.0, minus 0.2 mm up to 4 mm, 5% when thicker, and never below zero. ' + (ctop > 0 ? 'Least top cover delivered ' + first(cov(Math.max(0, ctop - tT[1]))) : 'No top cover') +
                 (hasDuty && hard ? '. For this abrasive duty, specify a zero negative cover tolerance' : '')]]));
-            if (fab && ctop / Math.max(cbot, 1e-9) > 3 + 1e-9) { cb.push(rowN('Cover ratio', [[num(ctop / Math.max(cbot, 1e-9), 1) + ':1', bad('Above 3:1. The belt can cup and lift at the edges')]])); }
+            if (fab && cbot > 0 && ctop / cbot > 3 + 1e-9) { cb.push(rowN('Cover ratio', [[num(ctop / cbot, 1) + ':1', bad('Above 3:1. The belt can cup and lift at the edges')]])); }
         }
         if (c === 'st') {
             var sr2 = nxt ? ST.filter(function (r) { return r[0] === nxt[0]; })[0] : ST[ST.length - 1];
@@ -1367,7 +1375,7 @@
         if (fab && fSp < 1 && ult > 1000 + 1e-9) { warn.push('Mechanical fasteners are not recommended above EP 1000.'); }
         if (c === 'st' && sf < 6.7 - 1e-9) { warn.push('A steel cord safety factor below 6.7:1 needs controlled soft-start drives, a dynamic analysis of starting and stopping, and a splice checked for the peak tension.'); }
         if (c !== 'st' && sf < 10 - 1e-9) { warn.push('The safety factor is below the 10:1 used for fabric and solid woven belts.'); }
-        if (hasT && hasB && tpw > Wa * (1 + 1e-9)) { warn.push('The belt tension is ' + pctU(tpw / Wa * 100) + ' of the allowable working tension.'); }
+        if (hasT && hasB && tpw > Wa * (1 + TOL)) { warn.push('The belt tension is ' + pctU(tpw / Wa * 100) + ' of the allowable working tension.'); }
         var topA = c !== 'st' && isFinite(Wp) ? Wp : Wa;
         if (topA >= weak * (1 - 1e-9)) { warn.push('At ' + ratio(sf) + ' the allowable ' + (topA === Wp ? 'peak' : 'working') + ' tension reaches the ' + weakName + ' of ' + first(kNm(weak)) + '. Raise the safety factor.'); }
         if (hasT && hasB && tpw >= weak * (1 - 1e-9)) { warn.push('The belt tension reaches the ' + weakName + ' of ' + first(kNm(weak)) + '.'); }
@@ -1377,7 +1385,8 @@
             if (srw[3] && Math.min(ctop, cbot) < srw[3] - 1e-9) { warn.push('The ' + (ctop < srw[3] - 1e-9 && cbot < srw[3] - 1e-9 ? 'covers are' : ctop < srw[3] - 1e-9 ? 'top cover is' : 'bottom cover is') + ' thinner than the ' + first(cov(srw[3])) + ' least cover over the cords of ' + className('st', nxt) + '.'); }
             if (ctop < 1.5 * srw[1] - 1e-9) { warn.push('The top cover is thinner than 1.5 times the cord diameter, ' + first(cov(1.5 * srw[1])) + ', for impact.'); }
         }
-        if (fab && hasCov && ctop / Math.max(cbot, 1e-9) > 3 + 1e-9) { warn.push('The top cover is more than 3 times the bottom cover. The belt can cup and lift at the edges.'); }
+        if (fab && hasCov && cbot > 0 && ctop / cbot > 3 + 1e-9) { warn.push('The top cover is more than 3 times the bottom cover. The belt can cup and lift at the edges.'); }
+        if (hasCov && !(ctop > 0 && cbot > 0)) { warn.push(ctop > 0 ? 'The belt has no bottom cover, so the bare carcass runs on the idlers and pulleys.' : cbot > 0 ? 'The belt has no top cover, so the bare carcass carries the material.' : 'The belt has no covers. The bare carcass carries the material and runs on the idlers and pulleys.'); }
         if (fab && plies === 2 && ult > 400 + 1e-9 && c === 'ep') { warn.push('A two-ply plain weave belt above EP 400 is not a standard construction.'); }
         if (c === 'ep' && dUlt > 1600 * (1 + 1e-6)) { warn.push("Plain weave fabric is not generally made above EP 1600. EP 2000 and above are usually crow's foot or straight-warp."); }
         if (hasPF && !plyFab) { warn.push('Each ply would need more than ' + fc + ' 630 fabric. Use more plies.'); }
@@ -1396,7 +1405,7 @@
         $('warnBox').hidden = !warn.length;
 
         $('barLabel').textContent = need ? 'Class needed' : 'Rating';
-        $('barValue').textContent = designation + ', ' + first(kNm(ult)) + ', ' + first(kNm(Wa)) + ' allowable' + (fails ? ', below the tension' : !nxt ? ', no standard class' : stop ? (lim && need1 > lim[0] + 1e-9 ? ', covers below the duty' : ', covers not made') : '');
+        $('barValue').textContent = designation + ', ' + first(kNm(ult)) + ', ' + first(kNm(Wa)) + ' allowable' + (fails ? ', below the tension' : !nxt ? ', no standard class' : stop ? (thinCord ? ', covers too thin' : lim && need1 > lim[0] + 1e-9 ? ', covers below the duty' : ', covers not made') : '');
 
         last = { c: c, ult: ult, sf: sf, ownClass: nxt && (!fab || c === 'ep') ? nxt[0] : NaN, Wr: Wr, Wa: Wa, Wp: Wp, tpw: hasT && hasB ? tpw : NaN, designation: designation, eqs: eqs, fSp: fSp, fCo: fCo, peakF: peakF };
         renderAll();
@@ -1552,6 +1561,7 @@
         $('basis').value = 'ult';
         prevBasis = 'ult';
         compute();
+        $('basis').dispatchEvent(new Event('change', { bubbles: true }));      /* the settings kept in the browser follow, as for a typed change */
     });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     $('units').addEventListener('change', function () {
@@ -1591,7 +1601,7 @@
     compute();
 })();
 </script>
-<script src="handbook.js?v=023514546f20527cdfdda7f9ca17fa74"></script>
+<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
 
 </body>
 </html>

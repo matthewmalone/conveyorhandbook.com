@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-25T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-22T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-25",
-                "dateModified": "2026-12-22",
+                "dateModified": "2026-12-31",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/10-calculator-belt-pull.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -560,9 +560,9 @@
             <summary><h2>4. How It Works</h2></summary>
             <ul>
                 <li>The belt is followed along its route from its trailing end to the winch or drive. Its tension starts at the back tension and grows along each side with the idler friction and the lift, or the slider bed friction where it slides.</li>
-                <li>Each pulley at the far end of a loop multiplies the tension by one plus the pulley resistance. Horizontal curves multiply it by a capstan factor midway along each side. An intermediate puller takes the tension built up behind it and leaves the back tension ahead.</li>
+                <li>Each pulley at the far end of a loop multiplies the tension by one plus the pulley resistance. Horizontal curves multiply it by a capstan factor midway along each side. An intermediate puller takes the tension built up behind it and leaves the back tension ahead. Its least and greatest pull are both kept, as a puller on a downhill run can change from pulling to holding back while the new belt replaces the old.</li>
                 <li>With a winch pulling the belt on, the pull is the tension at the front of the belt, worked out for the front at every point of the route. With the drive the old belt pulls the new one, so the pull is at the end of the route with old belt ahead of the new. Pulling off, the pull is at the winch with the free end at every point.</li>
-                <li>Breakaway raises the friction terms by the breakaway factor for a restart. The winch is sized at the peak breakaway pull plus the margin, and the drive needs a slack side tension that stops it slipping.</li>
+                <li>Breakaway raises the friction terms by the breakaway factor for a restart. The winch is sized at the peak breakaway pull plus the margin, and the drive needs a slack side tension that stops it slipping. Too little lets it slip forward at the peak pull. Too much lets the belt slip the other way where the incoming tension is lowest. Both limits are taken at every point of the pull, running and at breakaway, and the page says so where no single tension meets them all.</li>
                 <li>The least back tension keeps the belt in tension along the whole route and holds the sag between idlers within its limit. Where it is above the back tension set, the results use it. Automatic pullers move as the back tension rises, so the two are repeated until they agree. The let-off brake torque is the back tension times the roll radius.</li>
                 <li>Each clamp holds its load times the safety factor by friction on two faces.</li>
             </ul>
@@ -686,12 +686,14 @@
             <div class="eq-row">
                 <div class="eq-name">Slack side tension and drive force</div>
                 <div class="eq-body">
-                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>T</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mrow><mtext>pk</mtext></mrow></msub></mrow><mrow><msup><mtext>e</mtext><mrow><mi>μ</mi><mi>φ</mi></mrow></msup></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>d</mtext></mrow></msub><mo>=</mo><msub><mi>F</mi><mrow><mtext>pk</mtext></mrow></msub><mo>−</mo><msub><mi>T</mi><mn>2</mn></msub></mrow></math></span></div>
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mfrac><mrow><msub><mi>F</mi><mrow><mtext>in</mtext></mrow></msub></mrow><mrow><msup><mi>e</mi><mrow><mi>μ</mi><mi>φ</mi></mrow></msup></mrow></mfrac><mo>≤</mo><msub><mi>T</mi><mrow><mn>2</mn></mrow></msub><mo>≤</mo><msub><mi>F</mi><mrow><mtext>in</mtext></mrow></msub><msup><mi>e</mi><mrow><mi>μ</mi><mi>φ</mi></mrow></msup></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>T</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mrow><mtext>pk</mtext></mrow></msub></mrow><mrow><msup><mi>e</mi><mrow><mi>μ</mi><mi>φ</mi></mrow></msup></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>d</mtext></mrow></msub><mo>=</mo><msub><mi>F</mi><mrow><mtext>pk</mtext></mrow></msub><mo>−</mo><msub><mi>T</mi><mrow><mn>2</mn></mrow></msub></mrow></math></span></div>
+                    <p class="eq-note">The first holds at every point of the pull, running and at breakaway. The least slack side tension is set by the peak pull and the most by the lowest arriving tension</p>
                     <table class="eq-sym"><tbody>
-                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Slack side tension needed at the drive</td><td>kN</td></tr>
-                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>pk</mtext></mrow></msub></mrow></math></th><td>Peak breakaway pull</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>in</mtext></mrow></msub></mrow></math></th><td>Belt tension arriving at the drive, at each point of the pull</td><td>kN</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>μ</mi></mrow></math></th><td>Lagging friction</td><td>-</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>φ</mi></mrow></math></th><td>Drive wrap angle</td><td>rad</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Slack side tension at the drive</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>pk</mtext></mrow></msub></mrow></math></th><td>Peak breakaway pull</td><td>kN</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Drive force</td><td>kN</td></tr>
                     </tbody></table>
                 </div>
@@ -798,13 +800,13 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-25">25 November 2026</time><br>
-        Updated <time datetime="2026-12-22">22 December 2026</time><br>
+        Updated <time datetime="2026-12-31">31 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
 </main>
 
-<script src="chapters.js?v=038fb008bf58a14de3fced74e6ec7175"></script>
+<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
 <script>
 /* Calculator 10 Belt Pull. Plain JavaScript. Lengths are held in m, widths in m, belt mass in kg/m2, idler mass in kg, rating in
    kN/m, speed in m/min and forces in kN.
@@ -883,6 +885,8 @@
         return num(h, 0) + ' h' + (r ? ' ' + r + ' min' : '');
     }
     function cap1(text) { return text.charAt(0).toUpperCase() + text.slice(1); }
+    function kNs(q) { return q[1] - q[0] < 5e-3 ? kN(q[1]) : pair(sig(q[0]) + ' to ' + sig(q[1]) + '\u00a0kN', sig(q[0] * 224.80894) + ' to ' + sig(q[1] * 224.80894) + '\u00a0lbf'); }   /* least and greatest */
+    function ok(text) { return '<span class="text-success fw-semibold">' + text + '</span>'; }
     function bad(text) { return '<span class="text-danger fw-semibold">' + text + '</span>'; }
     function plural(n, one, many) { return num(n, 0) + ' ' + (n === 1 ? one : many); }
     function uniq(a) {
@@ -1132,21 +1136,36 @@
         }
         var C = xs.length ? makeC(rt, P, xs) : base, pk = peaks(C, T0);
         var o = { rt: rt, base: base, C: C, xs: xs, T0: T0, peakR: pk.R, peakB: pk.B };
-        o.T2 = C.drive ? pk.B.T / Math.exp(P.mud * P.wrap * Math.PI / 180) : NaN;
+        /* the drive grips while neither side is more than e^(mu phi) times the other. Both limits on the slack side are taken at every front position,
+           running and at breakaway, and a fixed slack side tension has to lie within all of them */
+        var grip = C.drive ? Math.exp(P.mud * P.wrap * Math.PI / 180) : NaN;
+        o.grip = grip; o.trac = null;
+        if (C.drive) {
+            var tr = { lo: -Infinity, hi: Infinity };
+            bounds(C).forEach(function (s) {
+                [false, true].forEach(function (brk) {
+                    var v = devPull(C, s, brk, true, T0);
+                    if (v / grip > tr.lo + 1e-12) { tr.lo = v / grip; tr.loT = v; tr.loS = s; tr.loB = brk; }
+                    if (v * grip < tr.hi - 1e-12) { tr.hi = v * grip; tr.hiT = v; tr.hiS = s; tr.hiB = brk; }
+                });
+            });
+            tr.ok = tr.lo <= tr.hi * (1 + 1e-9) && tr.hi > 0;
+            o.trac = tr;
+        }
+        o.T2 = C.drive ? pk.B.T / grip : NaN;
         o.peak0 = xs.length ? peaks(base, T0) : pk;                /* the winch or drive alone */
         o.front0 = C.off ? o.peak0 : peaks(base, T0, true);        /* for the section table */
         o.joint = C.drive ? peaks(C, T0, true).B.T : NaN;
         var B = bounds(C), ST = states(C);
         o.pullers = xs.map(function (x) {
-            var fr = 0, fb = 0, firstOne = true;
+            var R0 = [Infinity, -Infinity], B0 = [Infinity, -Infinity];      /* least and greatest pull, signed: below zero the puller holds the belt back */
             ST.forEach(function (st) {
                 if (st[1] > x - EPS) { return; }                   /* no belt at the puller yet */
                 var r = tensionAt(C, x, st[0], false, true, T0, st[1], st[2]) - T0, b = tensionAt(C, x, st[0], true, true, T0, st[1], st[2]) - T0;
-                if (firstOne || Math.abs(r) > Math.abs(fr)) { fr = r; }
-                if (firstOne || Math.abs(b) > Math.abs(fb)) { fb = b; }
-                firstOne = false;
+                R0 = [Math.min(R0[0], r), Math.max(R0[1], r)]; B0 = [Math.min(B0[0], b), Math.max(B0[1], b)];
             });
-            return { x: x, R: fr, B: fb, size: winchFor(Math.max(Math.abs(fr), Math.abs(fb)) * (1 + P.wm / 100)) };   /* running or breakaway, whichever is larger */
+            var pull = Math.max(0, R0[1], B0[1]), hold = Math.max(0, -R0[0], -B0[0]);
+            return { x: x, R: R0, B: B0, pull: pull, hold: hold > 1e-9 ? hold : 0, size: winchFor(Math.max(pull, hold) * (1 + P.wm / 100)) };   /* running or breakaway, pulling or holding, whichever is larger */
         });
         /* highest and least belt tension, and the least back tension (the tension is a * T0 + b everywhere) */
         var hi = -Infinity, lo = { T: Infinity }, needRA = 0, needSag = 0;
@@ -1367,7 +1386,8 @@
         }
         if (staged) {
             R.pullers.forEach(function (pk, k) {
-                stb.push(rowN('Puller ' + (k + 1), [[kN(pk.R), pk.R < -1e-9 || pk.B < -1e-9 ? bad('Holds the belt back') : ''], [kN(pk.B), pk.size ? tsize(pk.size) + ' puller with the margin' : bad('Above 200 t')]], '',
+                stb.push(rowN('Puller ' + (k + 1), [[kNs(pk.R), pk.hold ? bad(pk.pull > 1e-9 ? 'Pulls, then holds back' : 'Holds the belt back') + '. Holdback for ' + first(kN(pk.hold * (1 + P.wm / 100))) + ' with the margin' : ''],
+                    [kNs(pk.B), pk.size ? tsize(pk.size) + ' puller with the margin' : bad('Above 200 t')]], '',
                     describe(pk.x, rt, P) + stepNote(pk.x) + (loop ? ', ' + first(len(pk.x)) + ' along the route' : '')));
             });
             stb.push(rowN(cap1(dev), [[kN(R.peakR.T), ''], [kN(R.peakB.T), '']], 'table-primary fw-semibold', 'Peak over the pull, with the pullers'));
@@ -1388,9 +1408,18 @@
             if (wt) { wb.push(rowN('Wire rope', [[kN(5 * wt * TF), 'Minimum breaking force, 5 times the winch line pull']])); }
             wb.push(rowN('Winch power', [[kw(need * P.vp / 60 / ETA), 'At the winch pull needed and ' + first(speed(P.vp)) + ', 80% efficient']]));
         } else {
-            var dF = R.peakB.T - R.T2;
+            var dF = R.peakB.T - R.T2, tr = R.trac, k0 = R.grip;
+            var frontAt = function (s) { return s <= 1e-6 ? 'at the start, with old belt only' : s >= rt.total - 1e-6 ? 'with new belt all the way' : 'with the front ' + first(len(s)) + ' along the route'; };
             wb.push(rowN('Slack side tension needed', [[kN(R.T2), 'Stops the drive slipping at ' + trim(P.mud) + ' lagging friction and ' + trim(P.wrap) + ' deg wrap. From the take-up or a rewinder on the old belt']], 'table-primary fw-semibold'));
+            wb.push(rowN('Most slack side tension', [[kN(tr.hi) + ' ' + (tr.ok ? ok('OK') : bad('Below the tension needed')), 'Above it the belt slips the other way, as the incoming side falls to ' + first(kN(tr.hiT)) + ' ' + frontAt(tr.hiS)]], 'fw-semibold'));
+            if (!tr.ok) {
+                wb.push(rowN('Slack side schedule', [[bad('No single tension works'), tr.hiT > 0 ? 'The rewinder tension has to change through the pull: ' + first(kN(tr.hiT / k0)) + ' to ' + first(kN(tr.hi)) + ' ' + frontAt(tr.hiS) + ', and ' + first(kN(tr.lo)) + ' to ' + first(kN(tr.loT * k0)) + ' ' + frontAt(tr.loS) :
+                    'The incoming side goes slack ' + frontAt(tr.hiS) + '. Raise the back tension']]));
+            }
             wb.push(rowN('Drive force', [[kN(dF), 'Tight side less slack side, at breakaway']]));
+            if (tr.ok && tr.hiT < R.T2 - 1e-9) {
+                wb.push(rowN('Drive braking force', [[kN(R.T2 - tr.hiT), 'With the slack side held at ' + first(kN(R.T2)) + ', the drive holds the belt back ' + frontAt(tr.hiS)]]));
+            }
             wb.push(rowN('Drive power', [[kw(dF * P.vp / 60 / ETA), 'At the drive force and ' + first(speed(P.vp)) + ', 80% efficient']]));
             wb.push(rowN('Joint between the belts', [[kN(R.joint), 'Peak breakaway pull at the joint. Rate it above ' + first(kN(R.joint * (1 + P.wm / 100))) + ' with the margin']]));
         }
@@ -1449,7 +1478,7 @@
                 var z = here ? Z : settle(Object.assign({}, P, { fi: f, bf: b })), Q = z.R, w = winchFor(Q.peakB.T * (1 + P.wm / 100));   /* the same path as the main result */
                 function one(x) { return first(kN(x)).replace(' ', '\u00a0'); }
                 if (!z.ok) { return ['–', 'No rating', here ? 'table-primary fw-semibold' : '']; }
-                return [one(Q.peakB.T), (drive ? 'Slack side ' + one(Q.T2) : w ? tsize(w) + ' winch' : 'Above 200 t') + (z.low ? '. Back tension ' + one(z.T0) : ''), here ? 'table-primary fw-semibold' : ''];
+                return [one(Q.peakB.T), (drive ? (Q.trac.ok ? 'Slack side ' + one(Q.T2) : 'No single slack side tension') : w ? tsize(w) + ' winch' : 'Above 200 t') + (z.low ? '. Back tension ' + one(z.T0) : ''), here ? 'table-primary fw-semibold' : ''];
             }), '', Math.abs(f - P.fi) < EPS ? 'As set' : '');
         }).join('');
 
@@ -1474,7 +1503,14 @@
         if (isFinite(allow) && R.hiB > allow + 1e-9) { warn.push('The highest belt tension is above the belt working tension. Stage the pull or ease the resistance.'); }
         if (!drive && !wt) { warn.push('The pull needs more than a 200 t winch. Stage the pull with intermediate pullers.'); }
         if (staged && R.pullers.some(function (p) { return !p.size; })) { warn.push('A puller needs more than 200 t. Add pullers or move them.'); }
-        if (staged && R.pullers.some(function (p) { return p.R < -1e-9 || p.B < -1e-9; })) { warn.push('A puller after a downhill run would have to hold the belt back. Move it further along the route.'); }
+        if (staged) {
+            R.pullers.forEach(function (p, k) {
+                if (p.hold) { warn.push('Puller ' + (k + 1) + (p.pull > 1e-9 ? ' pulls with up to ' + first(kN(p.pull)) + ' and at other times has to hold the belt back with up to ' : ' has to hold the belt back with up to ') + first(kN(p.hold)) + '. Fit a holdback or brake for both directions, or move it further along the route.'); }
+            });
+        }
+        if (drive && !R.trac.ok) {
+            warn.push('No single slack side tension stops the drive slipping. It needs at least ' + first(kN(R.trac.lo)) + ' at the peak pull and at most ' + first(kN(R.trac.hi)) + ' at the lowest. Control the rewinder tension through the pull, or raise the wrap, the lagging friction or the back tension.');
+        }
         if (!off && (tRoll < 0.005 || tRoll > 0.06)) { warn.push('The roll diameters and belt on each roll imply a ' + first(mmF(tRoll)) + ' thick belt. Check them.'); }
         if (P.fi >= 0.1) { warn.push('An idler friction factor of 0.1 or more suggests stiff or seized idlers. Free them before the pull.'); }
         $('sugList').innerHTML = sug.map(function (t) { return '<li>' + t + '</li>'; }).join('');
@@ -1483,7 +1519,7 @@
         $('warnBox').hidden = !warn.length;
 
         $('barLabel').textContent = drive ? 'Drive' : 'Winch';
-        $('barValue').textContent = drive ? 'Pull ' + first(kN(R.peakB.T)) + ', slack side ' + first(kN(R.T2)) + ', clamp ' + first(kN(dsg[0])) + (low ? '. Raise the back tension' : '') :
+        $('barValue').textContent = drive ? 'Pull ' + first(kN(R.peakB.T)) + (R.trac.ok ? ', slack side ' + first(kN(R.T2)) : ', no single slack side tension works') + ', clamp ' + first(kN(dsg[0])) + (low ? '. Raise the back tension' : '') :
             (wt ? tsize(wt) + ' winch' : 'Above 200 t') + ', peak ' + first(kN(R.peakB.T)) + ', clamp ' + first(kN(dsg[0])) + (low ? '. Raise the back tension' : '');
         $('chartCap').textContent = (drive ? 'Drive' : 'Winch') + ' Pull' + (off ? ' as the Belt Comes Off' : ' Along the Route');
         last = { P: P, R: R, T0: Tu, dsg: dsg };
@@ -1548,7 +1584,7 @@
         [['tail', xT, yT], ['head', xH, yH]].forEach(function (c) {
             var isDrive = drive && c[0] === finishEnd;
             var pul = el('circle', { cx: c[1], cy: c[2], r: r, fill: isDrive ? '#dee2e6' : '#fff', stroke: DARK, 'stroke-width': isDrive ? 2.5 : 1.5 }, svg);
-            if (isDrive) { hoverOn(box, pul, 'Drive pulley\nTight side ' + kN(R.peakB.T) + ' at breakaway\nSlack side at least ' + kN(R.T2)); }
+            if (isDrive) { hoverOn(box, pul, 'Drive pulley\nTight side ' + kN(R.peakB.T) + ' at breakaway\nSlack side at least ' + kN(R.T2) + '\nand at most ' + kN(R.trac.hi)); }
         });
         var endLab = {};                                           /* end names between the sides; clamps stay clear of them */
         function midY(x) { return yT + (yH - yT) * (x - xT) / (xH - xT); }   /* halfway between the sides */
@@ -1640,7 +1676,7 @@
             svg.appendChild(win);
             el('circle', { cx: fi.x, cy: fi.cy, r: 14, fill: '#e9ecef', stroke: DARK, 'stroke-width': 1.5 }, win);
             el('circle', { cx: fi.x, cy: fi.cy, r: 3, fill: DARK }, win);
-            hoverOn(box, win, 'Old belt out to a rewinder\nSlack side at least ' + kN(R.T2));
+            hoverOn(box, win, 'Old belt out to a rewinder\nSlack side at least ' + kN(R.T2) + '\nand at most ' + kN(R.trac.hi));
             taken.push(boxOf(fi.x - 15, fi.cy - 15, fi.x + 15, fi.cy + 15));
         } else {
             fi.cy = fi.atEnd ? fi.tp[1] : fi.p[1] + fi.up * 34; fi.rad = 10;
@@ -1720,7 +1756,7 @@
         (R.pullers || []).forEach(function (pk, k) {
             var q = offPulley(routePt(pk.x), legAt(rt, pk.x));
             var g = el('rect', { x: q[0] - 5, y: q[1] - 5, width: 10, height: 10, rx: 2, fill: '#fff', stroke: DARK, 'stroke-width': 2 }, svg);
-            hoverOn(box, g, 'Puller ' + (k + 1) + '\n' + describe(pk.x, rt, P) + '\nForce ' + kN(pk.R) + ', breakaway ' + kN(pk.B));
+            hoverOn(box, g, 'Puller ' + (k + 1) + '\n' + describe(pk.x, rt, P) + '\nForce ' + kNs(pk.R) + ', breakaway ' + kNs(pk.B));
         });
         el('text', { x: W / 2, y: H - 6, 'text-anchor': 'middle' }, svg).textContent = 'Darker is higher tension. Not to scale';
     }
@@ -1817,7 +1853,7 @@
     compute();
 })();
 </script>
-<script src="handbook.js?v=023514546f20527cdfdda7f9ca17fa74"></script>
+<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
 
 </body>
 </html>

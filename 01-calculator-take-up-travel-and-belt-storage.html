@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-22T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-22T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-22",
-                "dateModified": "2026-12-22",
+                "dateModified": "2026-12-31",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/01-calculator-take-up-travel-and-belt-storage.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -479,7 +479,7 @@
             <ul>
                 <li>The belt circuit is twice the centre distance unless its length is entered. With a belt storage unit and the centre distance taken with the storage full, the stored belt is added and stretches with the rest. Elastic elongation is the circuit length times the elastic elongation at rated working tension times the tension ratio. Permanent elongation is the circuit length times the permanent elongation.</li>
                 <li>Each splice consumes its splice length. A stepped fabric splice is one step per ply less one, plus the bias. A steel cord splice is the tabled splice length plus the bias. A replacement splice counts as two.</li>
-                <li>A belt storage unit also stores the belt for the face advance, twice the advance per maintenance window times the number of windows.</li>
+                <li>A belt storage unit also stores the belt for the face advance, twice the advance per maintenance window times the number of windows. The conveyor is at its longest with the storage empty and at its shortest with it full, so the stored belt must be less than twice the longest centre distance.</li>
                 <li>The carriage moves one metre for every <math display="inline"><mrow><mi>N</mi></mrow></math> metres of belt, with two strands on a single-pulley loop and the entered number on a multilayer loop. Each belt length is divided by <math display="inline"><mrow><mi>N</mi></mrow></math> to give carriage travel.</li>
                 <li>The minimum travel is the sum of the elastic, permanent, splice, storage and dynamic travel and the two end buffers. The design travel adds the contingency and any additional carriage travel.</li>
                 <li>A gravity take-up shows the counterweight travel from the travel ratio. A winch shows the time the moving side buffer gives at the carriage velocity.</li>
@@ -673,14 +673,14 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-22">22 November 2026</time><br>
-        Updated <time datetime="2026-12-22">22 December 2026</time><br>
+        Updated <time datetime="2026-12-31">31 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
 </main>
 
-<script src="chapters.js?v=038fb008bf58a14de3fced74e6ec7175"></script>
-<script src="handbook.js?v=023514546f20527cdfdda7f9ca17fa74"></script>
+<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
+<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
 <script>
 /* Calculator 1 Take-Up Travel and Belt Storage. Plain JavaScript; every value is held in SI units. */
 (function () {
@@ -774,6 +774,7 @@
         var m = up(vm, 2) + ' m', f = up(vm / FT, 1) + ' ft';
         return sys === 'met' ? m + ' [' + f + ']' : f + ' [' + m + ']';
     }
+    function first(text) { return text.split(' [')[0]; }
     function mmLen(vm) {
         var a = num(vm * 1000, 0) + ' mm', b = num(vm / INCH, 1) + ' in';
         return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']';
@@ -957,9 +958,14 @@
             need('nw', isInt('nw') && si.nw >= 0, 'maintenance windows (a whole number)');
         }
         if (bsu && smode === 'enter') { need('BSCd', fin('BSCd') && si.BSCd >= 0, 'stored belt length'); }
-        /* the belt held in storage, and whether the centre distance leaves it out of the circuit */
+        /* the belt held in storage, and whether the centre distance leaves it out of the circuit. Every 2 m of belt stored shortens the
+           conveyor by 1 m, so with the centre distance measured at the longest position the storage must be under twice that distance */
         var BSC = bsu ? (smode === 'advance' ? 2 * si.Radv * si.nw : si.BSCd) : 0;
         var held = bsu && $('cpos').value === 'full';
+        if (bsu && !held && fin('C') && si.C > 0 && isFinite(BSC) && BSC >= 2 * si.C * (1 - 1e-9)) {
+            (smode === 'advance' ? ['Radv', 'nw'] : ['BSCd']).forEach(function (id) { $(id).classList.add('is-invalid'); });
+            bad.push('stored belt length (' + first(len(BSC)) + ' is not less than twice the longest centre distance, ' + first(len(2 * si.C)) + ', so the conveyor has no length left with the storage full)');
+        }
         $('Lbelt-hint').textContent = 'Leave blank for twice the centre distance' + (held ? ' plus the stored belt' : '') + '. Enter the installed length to include pulley wraps' + (bsu ? ', take-up loops and belt held in storage' : ' and take-up loops');
         need('Lbelt', blank('Lbelt') || fin('Lbelt') && fin('C') && si.Lbelt >= (2 * si.C + (held && isFinite(BSC) ? BSC : 0)) * (1 - 1e-9), 'belt circuit length (at least twice the centre distance' + (held ? ' plus the stored belt' : '') + ')');
         need('dret', fin('dret') && si.dret >= 0, 'fixed side end safety buffer');
@@ -1016,11 +1022,11 @@
         if (bsu) { t.push(row('Belt storage', len(tuSt))); }
         if (dyn > 0) { t.push(row('Dynamic allowance', len(dyn))); }
         t.push(row('Safety buffer, moving side end', len(si.dext)));
-        t.push(row('Minimum take-up travel', len(TUmin), 'fw-semibold'));
+        t.push(row('Minimum take-up travel', lenUp(TUmin), 'fw-semibold'));
         t.push(row('Contingency, ' + pct(cp) + (ac ? ' plus ' + len(ac) : ''), len(TUdes - TUmin)));
-        t.push(row('Design take-up travel', len(TUdes), 'table-primary fw-semibold'));
+        t.push(row('Design take-up travel', lenUp(TUdes), 'table-primary fw-semibold'));
         $('travelBody').innerHTML = t.join('');
-        $('barValue').textContent = len(TUdes);
+        $('barValue').textContent = lenUp(TUdes);
 
         /* bar parts: the buffers are fixed to the two ends */
         parts = [
@@ -1050,7 +1056,11 @@
         o.push(row('Belt elongation predicted', len(dLel + dLpm)));
         o.push(row('Belt elongation absorbed by the take-up', len(dLel + Math.min(tuPm, tuPmCalc) * N)));
         if (tuPm > tuPmCalc + 1e-9) { o.push(row('Unused travel in the override', len(tuPm - tuPmCalc), '', 'Above the travel for the predicted permanent elongation')); }
-        if (bsu) { o.push(row('Stored belt length', len(BSC))); }
+        if (bsu) {
+            o.push(row('Stored belt length', len(BSC)));
+            o.push(row('Conveyor centre distance with the storage full', len(held ? C : C - BSC / 2), '', held ? 'Entered' : 'The entered centre distance less half the stored belt'));
+            o.push(row('Conveyor centre distance with the storage empty', len(held ? C + BSC / 2 : C), '', held ? 'The entered centre distance plus half the stored belt' : 'Entered'));
+        }
         if (type === 'gravity') {
             var cw = si.cwratio * TUdes;
             o.push(row('Counterweight travel', len(cw)));

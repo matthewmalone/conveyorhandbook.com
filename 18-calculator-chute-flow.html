@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator 18 Chute Flow – Modern Conveyor Handbook</title>
+    <meta name="description" content="Chute flow calculator for preliminary checks: stream speed and thickness through a hood and spoon, a spoon or a straight chute, exit speed against belt speed, slope margin, liner wear index and the limits of the method.">
+    <meta name="author" content="Matthew Malone">
+    <link rel="canonical" href="https://www.conveyorhandbook.com/18-calculator-chute-flow.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Calculator 18 Chute Flow – Modern Conveyor Handbook">
+    <meta property="og:description" content="Chute flow calculator for preliminary checks: stream speed and thickness through a hood and spoon, a spoon or a straight chute, exit speed against belt speed, slope margin, liner wear index and the limits of the method.">
+    <meta property="og:url" content="https://www.conveyorhandbook.com/18-calculator-chute-flow.html">
+    <meta property="og:site_name" content="Modern Conveyor Handbook">
+    <meta property="og:locale" content="en_AU">
+    <meta property="article:published_time" content="2026-12-30T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:author" content="Matthew Malone">
+    <meta property="article:section" content="Engineering">
+    <meta property="article:tag" content="conveyors">
+    <meta property="article:tag" content="transfer chutes">
+    <meta property="article:tag" content="chute flow">
+    <meta property="article:tag" content="hood and spoon">
+    <meta property="article:tag" content="engineering calculator">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Calculator 18 Chute Flow – Modern Conveyor Handbook">
+    <meta name="twitter:description" content="Chute flow calculator for preliminary checks: stream speed and thickness through a hood and spoon, a spoon or a straight chute, exit speed against belt speed, slope margin, liner wear index and the limits of the method.">
+
+    <link rel="icon" type="image/svg+xml" href="ico/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="ico/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="ico/apple-touch-icon.png">
+    <link rel="home" href="https://www.conveyorhandbook.com/">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "TechArticle",
+                "headline": "Calculator 18 Chute Flow",
+                "description": "Chute flow calculator for preliminary checks: stream speed and thickness through a hood and spoon, a spoon or a straight chute, exit speed against belt speed, slope margin, liner wear index and the limits of the method.",
+                "author": {
+                    "@type": "Person",
+                    "name": "Matthew Malone"
+                },
+                "copyrightYear": "2026",
+                "copyrightHolder": {
+                    "@type": "Person",
+                    "name": "Matthew Malone"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "@id": "https://www.conveyorhandbook.com/#organization",
+                    "name": "Modern Conveyor Handbook",
+                    "url": "https://www.conveyorhandbook.com/"
+                },
+                "datePublished": "2026-12-30",
+                "dateModified": "2026-12-31",
+                "mainEntityOfPage": "https://www.conveyorhandbook.com/18-calculator-chute-flow.html",
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "@id": "https://www.conveyorhandbook.com/#website",
+                    "name": "Modern Conveyor Handbook",
+                    "url": "https://www.conveyorhandbook.com/"
+                },
+                "inLanguage": "en-AU",
+                "about": {
+                    "@type": "Thing",
+                    "name": "Calculator 18 Chute Flow"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Modern Conveyor Handbook",
+                        "item": "https://www.conveyorhandbook.com/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Calculator 18 Chute Flow",
+                        "item": "https://www.conveyorhandbook.com/18-calculator-chute-flow.html"
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="bootstrap.min.css?v=626ab8d5b6bfb510b38af5d3cfed9559">
+    <link rel="stylesheet" href="handbook.css?v=4f04238096293dc50ffc1b8b1a65bfbb">
+    <style>
+        /* Calculator page: only what Bootstrap's classes and handbook.css do not cover */
+        .calc-page { padding-bottom: 6rem; }
+        .calc-group { margin: 2rem 0 0.25rem; }
+
+        /* One input or result per row: label and hint on the left, field or value on the right */
+        .calc-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            column-gap: 1.5rem;
+            row-gap: 0.35rem;
+            align-items: center;
+            padding: 0.6rem 0.5rem;
+            border-bottom: 1px solid var(--bs-border-color);
+        }
+        .calc-row > label { margin: 0; }
+        .calc-hint { display: block; margin-top: 0.1rem; font-size: 0.8125rem; font-weight: 400; color: var(--bs-secondary-color); }
+        .calc-num { font-variant-numeric: tabular-nums; }
+        #resultBody th[scope="row"] { min-width: 8.5rem; }
+        #resultBody td { min-width: 6.25rem; }
+        #barValue { white-space: normal; }
+        @media (max-width: 575.98px) {
+            .calc-row { grid-template-columns: minmax(0, 1fr); padding-left: 0; padding-right: 0; }
+        }
+        #results { scroll-margin-top: 1rem; }
+
+        /* Charts and drawings */
+        .calc-drawing { position: relative; }
+        .calc-drawing svg { display: block; width: 100%; overflow: visible; }
+        .calc-drawing text { font-size: 12px; fill: var(--bs-secondary-color); font-variant-numeric: tabular-nums; }
+        .calc-drawing text.calc-dark { fill: #212529; }
+        .calc-drawing text.calc-halo { paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 4px; stroke-linejoin: round; }
+        .calc-legend { display: flex; flex-wrap: wrap; column-gap: 1.1rem; row-gap: 0.2rem; margin-bottom: 0.4rem; font-size: 0.8125rem; color: var(--bs-secondary-color); }
+        .calc-legend svg { width: 22px; height: 10px; margin-right: 0.35rem; }
+        .calc-tip {
+            position: absolute;
+            z-index: 5;
+            padding: 0.3rem 0.55rem;
+            border: 1px solid var(--bs-border-color);
+            border-radius: var(--bs-border-radius-sm);
+            background: var(--bs-body-bg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            max-width: min(320px, 90vw);
+            width: max-content;
+            font-size: 0.8rem;
+            white-space: pre-line;
+            pointer-events: none;
+        }
+
+        /* Result bar fixed to the bottom of the window while the inputs are on screen */
+        .calc-bar {
+            position: fixed;
+            left: 260px;
+            right: 0;
+            bottom: 0;
+            z-index: 1010;
+            padding: 0.6rem 3rem;
+            border-top: 1px solid var(--bs-border-color);
+            background: var(--bs-body-bg);
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+        }
+        @media (max-width: 991.98px) {
+            .calc-bar { left: 0; padding: 0.55rem 1rem; }
+        }
+        @media print {
+            .calc-page { padding-bottom: 0; }
+            .calc-bar, .calc-tip { display: none !important; }
+            .calc-drawing svg, .calc-legend svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+        /* Calculator page: only what Bootstrap's classes and handbook.css do not cover */
+        .calc-page { padding-bottom: 6rem; }
+        .calc-group { margin: 2rem 0 0.25rem; }
+
+        /* One input or result per row: label and hint on the left, field or value on the right */
+        .calc-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            column-gap: 1.5rem;
+            row-gap: 0.35rem;
+            align-items: center;
+            padding: 0.6rem 0.5rem;
+            border-bottom: 1px solid var(--bs-border-color);
+        }
+        .calc-row > label { margin: 0; }
+        .calc-hint { display: block; margin-top: 0.1rem; font-size: 0.8125rem; font-weight: 400; color: var(--bs-secondary-color); }
+        .calc-num { font-variant-numeric: tabular-nums; }
+        #resultBody th[scope="row"] { min-width: 8.5rem; }
+        #resultBody td { min-width: 6.25rem; }
+        #barValue { white-space: normal; }
+        @media (max-width: 575.98px) {
+            .calc-row { grid-template-columns: minmax(0, 1fr); padding-left: 0; padding-right: 0; }
+        }
+        #results { scroll-margin-top: 1rem; }
+
+        /* Charts and drawings */
+        .calc-drawing { position: relative; }
+        .calc-drawing svg { display: block; width: 100%; overflow: visible; }
+        .calc-drawing text { font-size: 12px; fill: var(--bs-secondary-color); font-variant-numeric: tabular-nums; }
+        .calc-drawing text.calc-dark { fill: #212529; }
+        .calc-drawing text.calc-halo { paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 4px; stroke-linejoin: round; }
+        .calc-legend { display: flex; flex-wrap: wrap; column-gap: 1.1rem; row-gap: 0.2rem; margin-bottom: 0.4rem; font-size: 0.8125rem; color: var(--bs-secondary-color); }
+        .calc-legend svg { width: 22px; height: 10px; margin-right: 0.35rem; }
+        .calc-tip {
+            position: absolute;
+            z-index: 5;
+            padding: 0.3rem 0.55rem;
+            border: 1px solid var(--bs-border-color);
+            border-radius: var(--bs-border-radius-sm);
+            background: var(--bs-body-bg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            max-width: min(320px, 90vw);
+            width: max-content;
+            font-size: 0.8rem;
+            white-space: pre-line;
+            pointer-events: none;
+        }
+
+        /* Result bar fixed to the bottom of the window while the inputs are on screen */
+        .calc-bar {
+            position: fixed;
+            left: 260px;
+            right: 0;
+            bottom: 0;
+            z-index: 1010;
+            padding: 0.6rem 3rem;
+            border-top: 1px solid var(--bs-border-color);
+            background: var(--bs-body-bg);
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+        }
+        @media (max-width: 991.98px) {
+            .calc-bar { left: 0; padding: 0.55rem 1rem; }
+        }
+        @media print {
+            .calc-page { padding-bottom: 0; }
+            .calc-bar, .calc-tip { display: none !important; }
+            .calc-drawing svg, .calc-legend svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center bg-white border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title">Modern Conveyor Handbook</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="chapterMenuBtn" aria-expanded="false" aria-controls="chapterMenu">Chapters</button>
+    </p>
+    <div class="chapter-menu" id="chapterMenu"></div>
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="false" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-3">Table of Contents</p>
+    <div class="toc">
+        <a href="#calculator-18-chute-flow">1. Calculator 18. Chute Flow</a>
+        <a href="#inputs">2. Inputs</a>
+        <a href="#results">3. Results</a>
+        <a href="#how-it-works">4. How It Works</a>
+        <a href="#data-sources">5. Data Sources</a>
+        <a href="#equations-used">6. Equations Used</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="calculator-18-chute-flow">
+        <h1 class="mb-3">1. Calculator 18. Chute Flow</h1>
+        <p>Follows a thin stream of free-flowing material through a hood and spoon, a spoon or a straight chute. It estimates the speed and thickness along the chute, the exit speed against the receiving belt and the slope margin at the exit.</p>
+        <div class="alert alert-danger mt-3" role="note">
+            <p class="fw-semibold mb-2">Preliminary use only. Do not use this page as the design basis for a chute.</p>
+            <ul class="mb-0 ps-3">
+                <li><span class="fw-semibold">It cannot predict a blockage.</span> A good result here does not show that the chute will flow. Blockage depends on moisture, fines, build-up, surges and stoppages, and none of these is modelled.</li>
+                <li><span class="fw-semibold">Free-flowing material only.</span> It is not valid for wet, sticky, clayey or cohesive material, or for material that builds up or packs.</li>
+                <li><span class="fw-semibold">One-dimensional.</span> The stream is one block that fills the chute width evenly. Lump paths, bounce, spread, segregation and dust are not modelled.</li>
+                <li><span class="fw-semibold">In-line transfers only.</span> A transfer that turns in plan is three-dimensional. This page cannot show off-centre loading of the receiving belt.</li>
+                <li><span class="fw-semibold">Wall friction must be measured.</span> Use tests on the actual material and liner at the worst moisture. A handbook value can be wrong by more than the margin this page reports.</li>
+                <li><span class="fw-semibold">Limited accuracy.</span> In published tests on plastic pellets, the method put the speed leaving the hood about 9% above the measured speed. The match in the spoon was poorer. Wet or lumpy ore was not tested.</li>
+                <li><span class="fw-semibold">Steady flow only.</span> Starting, stopping, surges and a flooded chute are not covered.</li>
+            </ul>
+            <p class="mt-2 mb-0">Confirm every chute by flow property tests and a discrete element model calibrated to the material, or by a proven chute on the same material and duty.</p>
+        </div>
+        <noscript><div class="alert alert-warning">This calculator needs JavaScript.</div></noscript>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate>
+    <section id="inputs">
+        <h2 class="border-top pt-4 mt-5">2. Inputs</h2>
+
+        <div>
+            <div class="calc-row mt-3">
+                <label for="units">Units</label>
+                <select class="form-select" id="units">
+                    <option value="met" selected>Metric</option>
+                    <option value="imp">Imperial</option>
+                </select>
+            </div>
+
+            <h3 class="h5 calc-group">Material</h3>
+            <div class="calc-row">
+                <label for="Q">Throughput<span class="calc-hint">The highest rate, surges included</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Q" data-kind="cap" min="0" step="any" value="2000">
+                    <span class="input-group-text" data-unit="cap">t/h</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="rho">Loose bulk density</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="rho" data-kind="dens" min="0" step="any" value="2000">
+                    <span class="input-group-text" data-unit="dens">kg/m3</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="beh">Material behaviour<span class="calc-hint">At the worst moisture expected</span></label>
+                <select class="form-select" id="beh">
+                    <option value="free" selected>Free-flowing, dry or clean</option>
+                    <option value="moist">Moist, or with fines that can build up</option>
+                    <option value="stick">Wet, sticky, clayey or cohesive</option>
+                </select>
+            </div>
+            <div class="calc-row">
+                <label for="lump">Largest lump</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="lump" data-kind="mm" min="0" step="any" value="25">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="phi">Wall friction angle<span class="calc-hint">Measured on the liner to be used. Enter the highest value tested</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="phi" data-kind="deg" min="0" step="any" value="25">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="Kv">Side pressure ratio<span class="calc-hint">Side wall pressure over pressure on the chute floor. Typically 0.4 to 0.8</span></label>
+                <input type="number" class="form-control" id="Kv" data-kind="n" min="0" step="any" value="0.5">
+            </div>
+
+            <h3 class="h5 calc-group">Chute</h3>
+            <div class="calc-row">
+                <label for="type">Chute type</label>
+                <select class="form-select" id="type">
+                    <option value="hs" selected>Hood and spoon</option>
+                    <option value="sp">Spoon only</option>
+                    <option value="st">Straight chute</option>
+                </select>
+            </div>
+            <div class="calc-row">
+                <label for="b">Inside width of the chute</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="b" data-kind="mm" min="0" step="any" value="1000">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="dep">Inside depth of the chute<span class="calc-hint">Square to the flow</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="dep" data-kind="mm" min="0" step="any" value="500">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Arriving Stream</h3>
+            <div class="calc-row">
+                <label for="v0">Stream speed at first contact<span class="calc-hint">From the discharge trajectory</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="v0" data-kind="speed" min="0" step="any" value="4.5">
+                    <span class="input-group-text" data-unit="speed">m/s</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="a0">Stream angle at first contact<span class="calc-hint">Below horizontal</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="a0" data-kind="deg" step="any" value="10">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+
+            <h3 data-show="hood" class="h5 calc-group">Hood</h3>
+            <div class="calc-row" data-show="hood">
+                <label for="Rh">Hood radius</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Rh" data-kind="len" min="0" step="any" value="1.6">
+                    <span class="input-group-text" data-unit="len">m</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="hood">
+                <label for="h1">Hood angle at first contact<span class="calc-hint">Below horizontal</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="h1" data-kind="deg" min="0" step="any" value="20">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="hood">
+                <label for="h2">Hood angle at the exit<span class="calc-hint">Below horizontal</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="h2" data-kind="deg" min="0" step="any" value="80">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="hood">
+                <label for="fall">Free fall from the hood to the spoon<span class="calc-hint">Vertical distance</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="fall" data-kind="len" min="0" step="any" value="1.5">
+                    <span class="input-group-text" data-unit="len">m</span>
+                </div>
+            </div>
+
+            <h3 data-show="flat" class="h5 calc-group">Straight Chute</h3>
+            <div class="calc-row" data-show="flat">
+                <label for="t1">Chute slope<span class="calc-hint">Below horizontal</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="t1" data-kind="deg" min="0" step="any" value="55">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="flat">
+                <label for="Lt">Chute length<span class="calc-hint">Along the slope</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Lt" data-kind="len" min="0" step="any" value="3">
+                    <span class="input-group-text" data-unit="len">m</span>
+                </div>
+            </div>
+
+            <h3 data-show="spoon" class="h5 calc-group">Spoon</h3>
+            <div class="calc-row" data-show="spoon">
+                <label for="Rs">Spoon radius</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Rs" data-kind="len" min="0" step="any" value="2.5">
+                    <span class="input-group-text" data-unit="len">m</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="spoon">
+                <label for="s1">Spoon angle at first contact<span class="calc-hint">Below horizontal</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="s1" data-kind="deg" min="0" step="any" value="75">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="spoon">
+                <label for="s2">Spoon angle at the exit<span class="calc-hint">Below horizontal</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="s2" data-kind="deg" min="0" step="any" value="40">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Receiving Belt</h3>
+            <div class="calc-row">
+                <label for="vb">Belt speed</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="vb" data-kind="speed" min="0" step="any" value="5">
+                    <span class="input-group-text" data-unit="speed">m/s</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="delta">Belt incline<span class="calc-hint">Negative for a decline</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="delta" data-kind="deg" step="any" value="0">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Limits</h3>
+            <div class="calc-row">
+                <label for="mar">Slope margin over the friction angle<span class="calc-hint">Least margin at the flattest part of the chute, so that stopped material starts to move again</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="mar" data-kind="deg" min="0" step="any" value="5">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">3. Results</h2>
+        <div class="alert alert-warning mt-3" role="note">
+            <p class="mb-0"><span class="fw-semibold">Not a flow guarantee.</span> These results are a first estimate for a thin, steady stream of free-flowing material. Read them with the method limits below. Blockage, build-up, spillage and belt loading must be proven by other means.</p>
+        </div>
+        <div class="alert alert-danger" id="resultError" role="alert" hidden></div>
+        <div id="resultBody">
+            <div class="alert mt-3" id="limBox" role="status"></div>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Limits of the Method</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Limit</th>
+                            <th scope="col">This Chute</th>
+                            <th scope="col">Result</th>
+                        </tr>
+                    </thead>
+                    <tbody id="limBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Stream at the Receiving Belt</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Estimate</th>
+                        </tr>
+                    </thead>
+                    <tbody id="exBody"></tbody>
+                </table>
+            </div>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Chute and Stream to Scale</figcaption>
+                <div class="calc-drawing" id="view"></div>
+                <p class="calc-hint mt-2 mb-0" id="viewNote"></p>
+            </figure>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Stream Along the Chute</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Position</th>
+                            <th scope="col">Slope</th>
+                            <th scope="col">Speed</th>
+                            <th scope="col">Thickness</th>
+                            <th scope="col">Chute Fill</th>
+                        </tr>
+                    </thead>
+                    <tbody id="posBody"></tbody>
+                </table>
+            </div>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Stream Speed Along the Chute</figcaption>
+                <div class="calc-legend" id="spdKey"></div>
+                <div class="calc-drawing" id="spd"></div>
+            </figure>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Liner Wear Index Along the Chute</figcaption>
+                <div class="calc-drawing" id="wear"></div>
+            </figure>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Effect of the Wall Friction Angle</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Wall Friction Angle</th>
+                            <th scope="col">Exit Speed</th>
+                            <th scope="col">Speed Along the Belt</th>
+                            <th scope="col">Slope Margin</th>
+                        </tr>
+                    </thead>
+                    <tbody id="phiBody"></tbody>
+                </table>
+            </div>
+            <div data-spoon>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Effect of the Spoon Exit Angle</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Exit Angle</th>
+                            <th scope="col">Speed Along the Belt</th>
+                            <th scope="col">Speed Into the Belt</th>
+                            <th scope="col">Slope Margin</th>
+                        </tr>
+                    </thead>
+                    <tbody id="exitBody"></tbody>
+                </table>
+            </div>
+            </div>
+            <div class="alert alert-warning mt-4" id="warnBox" hidden>
+                <p class="fw-semibold mb-2">Check</p>
+                <ul class="mb-0 ps-3" id="warnList"></ul>
+            </div>
+            <div class="calc-tip" id="tip" hidden></div>
+        </div>
+    </section>
+
+    <!-- calc-notes:start -->
+    <div class="calc-notes">
+    <section id="how-it-works" class="calc-acc">
+        <details>
+            <summary><h2>4. How It Works</h2></summary>
+            <ul>
+                <li>The stream is followed in small steps along the chute. Gravity speeds it up along the slope and friction on the liner slows it down.</li>
+                <li>In the hood the stream presses outwards on the plate above it. In the spoon it presses on the plate below, from its weight and from the turn. The harder it presses, the greater the friction.</li>
+                <li>Stream thickness follows from throughput, density, width and speed. Side wall friction is added through an equivalent friction coefficient that rises with the thickness.</li>
+                <li>At each contact the stream keeps the part of its speed along the plate, less the friction of the impact. The rest is lost. The stream has to come onto the plate. It must be no steeper than a hood plate above it and no flatter than a spoon or chute plate below it. Where it points away the estimate stops, as the later contact is not followed.</li>
+                <li>Between the hood and the spoon the stream falls freely as a projectile. Air drag is left out.</li>
+                <li>The slope margin is the flattest slope of the chute less the equivalent friction angle there. With no margin, material that stops does not start again.</li>
+                <li>The liner wear index is the friction power on each square metre of liner. It compares positions and layouts for one material and liner. It is not a wear rate.</li>
+                <li>The limits of the method are tested with the entered values. A result outside any limit is not usable. A result inside them all is still only an estimate.</li>
+                <li>The thickness limits use the arriving stream and both sides of each contact as well as the stream along the chute. A stream that leaves flatter than the receiving belt does not land at the exit, and its impact is not given because the position of the belt is not entered.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="data-sources" class="calc-acc">
+        <details>
+            <summary><h2>5. Data Sources</h2></summary>
+            <ul>
+                <li>Rapid flow of a thin stream with an equivalent friction coefficient, after A. W. Roberts, An Investigation of the Gravity Flow of Noncohesive Granular Materials Through Discharge Chutes, and Roberts, Chute Performance and Design for Rapid Flow Conditions.</li>
+                <li>The loss at a contact and the acceleration along a plate are the equations of Stuart-Dick and Royal, Design Principles for Chutes to Handle Bulk Solids.</li>
+                <li>The largest contact angle of 20 deg and the slope margin of 5 deg are the values in 10 Commandments for Reliable Transfer Chute Design, TUNRA Bulk Solids. Chute Design Essentials, Beltcon 18, gives the same 5 deg margin over the equivalent friction angle.</li>
+                <li>A chute area of at least four times the stream area is the CEMA rule. A chute at least three lumps wide is the rule in the NIOSH Dust Control Handbook for Industrial Minerals Mining and Processing.</li>
+                <li>The limit of half the chute width on the stream thickness is from Roberts. The limit of one lump on the stream thickness follows from treating the stream as one body.</li>
+                <li>The accuracy given in the warning is from Validated Computer Simulation Modelling for Complete Conveyor Transfer Design, Hastie and Wypych, University of Wollongong.</li>
+                <li>Wall friction and the side pressure ratio are entered values. Take the wall friction from tests.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="equations-used" class="calc-acc">
+        <details>
+            <summary><h2>6. Equations Used</h2></summary>
+            <p>Each result on this page, the equation that gives it and every symbol in it with its unit. Lengths are in m, speeds in m/s, flow in kg/s and density in kg/m3. Slopes are in degrees below horizontal. Imperial values are turned into these units first.</p>
+            <h3 class="eq-group">Stream</h3>
+            <div class="eq-row">
+                <div class="eq-name">Stream thickness</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>h</mi><mo>=</mo><mfrac><mrow><mi>Q</mi></mrow><mrow><mn>3.6</mn><mi>ρ</mi><mi>b</mi><mi>v</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>h</mi></mrow></math></th><td>Thickness of the stream, square to the flow</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Q</mi></mrow></math></th><td>Throughput</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>ρ</mi></mrow></math></th><td>Loose bulk density</td><td>kg/m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>b</mi></mrow></math></th><td>Inside width of the chute</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Stream speed</td><td>m/s</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Equivalent friction</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>μ</mi><mrow><mtext>e</mtext></mrow></msub><mo>=</mo><mi>tan</mi><mspace width="0.167em" /><mi>φ</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>K</mi><mfrac><mrow><mi>h</mi></mrow><mrow><mi>b</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Equivalent friction coefficient, floor and side walls</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>φ</mi></mrow></math></th><td>Wall friction angle</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>K</mi></mrow></math></th><td>Side pressure ratio</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>h</mi></mrow></math></th><td>Stream thickness</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>b</mi></mrow></math></th><td>Inside width of the chute</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Speed along the chute</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mfrac><mrow><mi>d</mi><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>d</mi><mi>s</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mrow><mo stretchy="false">(</mo><mi>g</mi><mspace width="0.167em" /><mi>sin</mi><mspace width="0.167em" /><mi>θ</mi><mo>−</mo><msub><mi>μ</mi><mrow><mtext>e</mtext></mrow></msub><mi>N</mi><mo stretchy="false">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Stream speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>s</mi></mrow></math></th><td>Distance along the chute</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>θ</mi></mrow></math></th><td>Slope of the chute at <math display="inline"><mrow><mi>s</mi></mrow></math></td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Equivalent friction coefficient</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>N</mi></mrow></math></th><td>Force on the liner for each kilogram of stream</td><td>m/s2</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Force on the liner</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>N</mi><mo>=</mo><mfrac><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>R</mi></mrow></mfrac><mo>−</mo><mi>g</mi><mspace width="0.167em" /><mi>cos</mi><mspace width="0.167em" /><mi>θ</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>N</mi><mo>=</mo><mfrac><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>R</mi></mrow></mfrac><mo>+</mo><mi>g</mi><mspace width="0.167em" /><mi>cos</mi><mspace width="0.167em" /><mi>θ</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>N</mi><mo>=</mo><mi>g</mi><mspace width="0.167em" /><mi>cos</mi><mspace width="0.167em" /><mi>θ</mi></mrow></math></span></div>
+                    <p class="eq-note">In the hood, in the spoon and on a straight chute. Below zero in the hood the stream has left the plate</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>N</mi></mrow></math></th><td>Force on the liner for each kilogram of stream</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Radius of the hood or spoon</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Stream speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>θ</mi></mrow></math></th><td>Slope of the chute</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration</td><td>m/s2</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Speed after a contact</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub><mrow><mo stretchy="false">(</mo><mi>cos</mi><mspace width="0.167em" /><mi>Δ</mi><mo>−</mo><mi>tan</mi><mspace width="0.167em" /><mi>φ</mi><mspace width="0.167em" /><mi>sin</mi><mspace width="0.167em" /><mi>Δ</mi><mo stretchy="false">)</mo></mrow></mrow></math></span></div>
+                    <p class="eq-note">Only where <math display="inline"><mrow><mi>Δ</mi></mrow></math> is zero or more</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Speed before the contact</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Speed after the contact</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Δ</mi></mrow></math></th><td>Angle at which the stream comes onto the plate. The plate angle less the stream angle at a hood, and the stream angle less the plate angle at a spoon or straight chute</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>φ</mi></mrow></math></th><td>Wall friction angle</td><td>deg</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Free fall</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msubsup><mi>v</mi><mrow><mtext>y</mtext></mrow><mrow><mn>2</mn></mrow></msubsup><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub><mspace width="0.167em" /><mi>sin</mi><mspace width="0.167em" /><msub><mi>θ</mi><mrow><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>g</mi><mi>H</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mtext>x</mtext></mrow></msub><mo>=</mo><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub><mspace width="0.167em" /><mi>cos</mi><mspace width="0.167em" /><msub><mi>θ</mi><mrow><mn>1</mn></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>y</mtext></mrow></msub></mrow></math></th><td>Downward speed at the spoon</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>x</mtext></mrow></msub></mrow></math></th><td>Sideways speed, unchanged in the fall</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Speed leaving the hood</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>θ</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Slope leaving the hood</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>H</mi></mrow></math></th><td>Vertical distance of the fall</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Exit and Liner</h3>
+            <div class="eq-row">
+                <div class="eq-name">Speed along and into the belt</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mtext>a</mtext></mrow></msub><mo>=</mo><msub><mi>v</mi><mrow><mtext>e</mtext></mrow></msub><mspace width="0.167em" /><mi>cos</mi><mrow><mo stretchy="false">(</mo><msub><mi>θ</mi><mrow><mtext>e</mtext></mrow></msub><mo>+</mo><mi>δ</mi><mo stretchy="false">)</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mtext>n</mtext></mrow></msub><mo>=</mo><msub><mi>v</mi><mrow><mtext>e</mtext></mrow></msub><mspace width="0.167em" /><mi>sin</mi><mrow><mo stretchy="false">(</mo><msub><mi>θ</mi><mrow><mtext>e</mtext></mrow></msub><mo>+</mo><mi>δ</mi><mo stretchy="false">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Speed along the receiving belt</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>n</mtext></mrow></msub></mrow></math></th><td>Speed into the receiving belt. The stream meets the belt at the exit only where it is above zero</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Speed leaving the chute</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>θ</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Slope leaving the chute</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>δ</mi></mrow></math></th><td>Incline of the receiving belt</td><td>deg</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Slope margin</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>M</mi><mo>=</mo><mi>θ</mi><mo>−</mo><mi>arctan</mi><mspace width="0.167em" /><msub><mi>μ</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Slope margin, the least value along the spoon or straight chute</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>θ</mi></mrow></math></th><td>Slope of the chute</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Equivalent friction coefficient</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Liner wear index</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>W</mi><mo>=</mo><mfrac><mrow><mi>Q</mi><mspace width="0.167em" /><mi>tan</mi><mspace width="0.167em" /><mi>φ</mi><mi>N</mi></mrow><mrow><mn>3600</mn><mi>b</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>W</mi></mrow></math></th><td>Friction power on the liner</td><td>kW/m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Q</mi></mrow></math></th><td>Throughput</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>φ</mi></mrow></math></th><td>Wall friction angle</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>N</mi></mrow></math></th><td>Force on the liner for each kilogram of stream</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>b</mi></mrow></math></th><td>Inside width of the chute</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </details>
+    </section>
+    </div>
+    <!-- calc-notes:end -->
+
+    <div class="calc-bar d-print-none" id="calcBar">
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold">Estimate</span>
+            <span class="fs-5 fw-semibold calc-num" id="barValue" role="status"></span>
+            <a href="#results" class="small">Results</a>
+        </div>
+    </div>
+
+    <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        Published <time datetime="2026-12-30">30 December 2026</time><br>
+        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
+    </footer>
+
+</main>
+
+<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
+<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
+<script>
+/* Calculator 18 Chute Flow. Plain JavaScript. Values are held in SI units, with throughput in t/h and angles in degrees below horizontal.
+   A thin stream of free-flowing material is one block of thickness h = Q / (rho b v). Along the liner d(v^2)/ds = 2 (g sin th - mu_e N), with
+   mu_e = tan phi (1 + K h / b) and N the force on the liner per kilogram: v^2/R - g cos th in the hood, v^2/R + g cos th in the spoon and
+   g cos th on a straight chute. A contact at an angle D leaves v (cos D - tan phi sin D). D is signed: the stream must be flatter than a hood plate above
+   it, or steeper than a spoon or chute plate below it, or it moves away and there is no contact. The page tests its own limits and says so where
+   the result is not usable. It does not predict blockage. */
+(function () {
+    'use strict';
+    var UNIT = {
+        cap:   { met: 't/h', imp: 'stph', m: 1, i: 0.90718474, dp: [0, 0] },
+        dens:  { met: 'kg/m3', imp: 'lb/ft3', m: 1, i: 16.018463, dp: [0, 1] },
+        mm:    { met: 'mm', imp: 'in', m: 0.001, i: 0.0254, dp: [0, 1] },
+        len:   { met: 'm', imp: 'ft', m: 1, i: 0.3048, dp: [2, 2] },
+        speed: { met: 'm/s', imp: 'fpm', m: 1, i: 0.00508, dp: [2, 0] },
+        wear:  { met: 'kW/m2', imp: 'hp/ft2', m: 1, i: 8.0265, dp: [1, 2] }
+    };
+
+    /* ── Units and formatting ── */
+    var sys = 'met';
+    function toSI(kind, v) { var u = UNIT[kind]; return u ? v * (sys === 'met' ? u.m : u.i) : v; }
+    function fromSI(kind, v) { var u = UNIT[kind]; return u ? v / (sys === 'met' ? u.m : u.i) : v; }
+    function capS(t) { return String(t).replace(/^((?:\s|<[^>]+>)*)([a-z])/, function (m, a, b) { return a + b.toUpperCase(); }); }   /* a sentence after a full stop */
+    function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+    function num(v, dp) {
+        if (Math.abs(v) < 0.5 * Math.pow(10, -dp)) { v = 0; }
+        return v.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+    }
+    /* A value in SI as "metric [imperial]", or the other way round with imperial units chosen. dp: decimals for each */
+    function q(kind, v, dm, di) {
+        var u = UNIT[kind];
+        dm = dm === undefined ? u.dp[0] : dm;
+        di = di === undefined ? u.dp[1] : di;
+        var a = num(v / u.m, dm) + ' ' + u.met, b = num(v / u.i, di) + ' ' + u.imp;
+        return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']';
+    }
+    function q1(kind, v, dm, di) { return q(kind, v, dm, di).split(' [')[0]; }      /* the chosen units only */
+    /* A limit rounded so that it still holds when it is typed back in: a least value up, a greatest value down */
+    function qLim(kind, v, up, dm, di) {
+        var u = UNIT[kind];
+        dm = dm === undefined ? u.dp[0] : dm;
+        di = di === undefined ? u.dp[1] : di;
+        function r(x, dp) { var p = Math.pow(10, dp), y = x * p, e = 1e-9 * Math.max(1, Math.abs(y)); return num((up ? Math.ceil(y - e) : Math.floor(y + e)) / p, dp); }
+        var a = r(v / u.m, dm) + ' ' + u.met, b = r(v / u.i, di) + ' ' + u.imp;
+        return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']';
+    }
+    function qUp(kind, v, dm, di) { return qLim(kind, v, true, dm, di); }
+    function qDn(kind, v, dm, di) { return qLim(kind, v, false, dm, di); }
+    function qUp1(kind, v, dm, di) { return qUp(kind, v, dm, di).split(' [')[0]; }
+    function qDn1(kind, v, dm, di) { return qDn(kind, v, dm, di).split(' [')[0]; }
+    /* A number with as many decimals as it takes to show which side of a limit it is on */
+    function numBy(x, lim, dp) {
+        for (var n = dp; n < dp + 5; n++) { var r = Number(x.toFixed(n)); if (Math.abs(x - lim) < 1e-7 * Math.max(1, Math.abs(lim)) || (r - lim) * (x - lim) > 0) { return num(x, n); } }
+        return num(x, dp + 5);
+    }
+    function pct(x, dp) { return num(x * 100, dp || 0) + '%'; }
+    function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+
+    /* ── Elements and stored values ── */
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $('calcForm');
+    var numInputs = Array.prototype.slice.call(form.querySelectorAll('input[data-kind]'));
+    var si = {};
+    function kindOf(el) { return el.getAttribute('data-kind'); }
+    function display(el) {
+        var v = si[el.id], k = kindOf(el);
+        if (!isFinite(v)) { el.value = ''; return; }
+        var dp = UNIT[k] ? UNIT[k].dp[sys === 'met' ? 0 : 1] : 3;
+        el.value = String(Number(fromSI(k, v).toFixed(dp)));
+    }
+    function readInput(el) {
+        var t = el.value.trim();
+        si[el.id] = t === '' ? NaN : toSI(kindOf(el), parseFloat(t));
+    }
+    function has(id) { return isFinite(si[id]); }
+    function setSI(id, v) { si[id] = v; display($(id)); }
+    function show(key, on) { form.querySelectorAll('[data-show="' + key + '"]').forEach(function (e) { e.hidden = !on; }); }
+
+    /* ── Input checks: need() marks an input and names it, and bad() shows the message in place of the results ── */
+    var errs = [];
+    function startChecks() { errs = []; form.querySelectorAll('.is-invalid').forEach(function (e) { e.classList.remove('is-invalid'); }); }
+    function need(id, ok, label) { if (!ok) { $(id).classList.add('is-invalid'); errs.push(label); } }
+    function bad() {
+        $('resultError').hidden = !errs.length;
+        $('resultBody').hidden = !!errs.length;
+        if (errs.length) {
+            $('resultError').textContent = 'Check these inputs: ' + errs.map(function (t, i) { return i ? capS(t) : t; }).join('. ') + '.';
+            $('barValue').textContent = 'Check the inputs';
+        }
+        return errs.length > 0;
+    }
+    function warnings(w) {
+        $('warnList').innerHTML = w.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+        $('warnBox').hidden = !w.length;
+    }
+
+    /* ── Result rows ── */
+    var OKT = ' <span class="text-success fw-semibold">OK</span>', NOT = ' <span class="text-danger fw-semibold">Not OK</span>';
+    function hintS(t) { return t ? '<span class="calc-hint">' + t + '</span>' : ''; }
+    function row(label, value, hint, cls, lhint) {
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + label + hintS(lhint) + '</th><td><span class="calc-num">' + value + '</span>' + hintS(hint) + '</td></tr>';
+    }
+    function rowN(cells, cls) {                                    /* each cell is text or [text, hint] */
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' + cells.map(function (c, i) {
+            var a = Array.isArray(c) ? c : [c, ''];
+            return i ? '<td><span class="calc-num">' + a[0] + '</span>' + hintS(a[1]) + '</td>' : '<th scope="row">' + a[0] + hintS(a[1]) + '</th>';
+        }).join('') + '</tr>';
+    }
+
+    /* ── Drawing ── */
+    var COL = '#2a78d6', GREEN = '#1baf7a', RED = '#d6453d', GRID = '#dee2e6', DARK = '#495057', BAND = '#f1f3f5', INK = '#212529';
+    var SVGNS = 'http://www.w3.org/2000/svg';
+    function el(name, attrs, parent, text) {
+        var e = document.createElementNS(SVGNS, name);
+        Object.keys(attrs).forEach(function (key) { e.setAttribute(key, attrs[key]); });
+        if (text !== undefined) { e.textContent = text; }
+        if (parent) { parent.appendChild(e); }
+        return e;
+    }
+    function svgIn(box, H, aria) {
+        box.innerHTML = '';
+        var W = Math.max(280, box.clientWidth);
+        return el('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': aria }, box);
+    }
+    function niceStep(span, n) {
+        var raw = span / n, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10 + 1e-9)), m = raw / p;
+        return (m <= 1.0001 ? 1 : m <= 2.0001 ? 2 : m <= 2.5001 ? 2.5 : m <= 5.0001 ? 5 : 10) * p;
+    }
+    function dpOf(step) { for (var d = 0; d < 4; d++) { if (Math.abs(step * Math.pow(10, d) - Math.round(step * Math.pow(10, d))) < 1e-6) { return d; } } return 4; }
+    function legend(id, items) {                                   /* [text, colour, 'line' | 'dash' | 'area' | 'dot'] */
+        $(id).innerHTML = items.map(function (t) {
+            var g = t[2] === 'area' ? '<rect width="22" height="10" fill="' + t[1] + '"/>' : t[2] === 'dot' ? '<circle cx="11" cy="5" r="4" fill="' + t[1] + '"/>' :
+                '<path d="M0 5h22" stroke="' + t[1] + '" stroke-width="2.5"' + (t[2] === 'dash' ? ' stroke-dasharray="5 3"' : '') + '/>';
+            return '<span><svg viewBox="0 0 22 10" aria-hidden="true">' + g + '</svg>' + t[0] + '</span>';
+        }).join('');
+    }
+    var tip = $('tip');
+    function showTip(text, anchor, x, y) {
+        anchor.appendChild(tip);
+        tip.textContent = text;
+        tip.hidden = false;
+        var w = tip.offsetWidth, wrap = anchor.clientWidth;
+        tip.style.left = Math.max(0, Math.min(wrap - w, x - w / 2)) + 'px';
+        tip.style.top = (y - tip.offsetHeight - 10) + 'px';
+    }
+    function hideTip() { tip.hidden = true; }
+    function hover(node, box, text) {
+        function at(e) { var r = box.getBoundingClientRect(); showTip(text, box, e.clientX - r.left, e.clientY - r.top); }
+        node.addEventListener('mouseenter', at);
+        node.addEventListener('mousemove', at);
+        node.addEventListener('mouseleave', hideTip);
+    }
+    /* An x-y chart. o: x0, x1, y0, y1, xLab, yLab, h, hN, areas [{ pts, fill }], lines [{ pts, col, w, dash }], marks [{ x, y, r, fill, stroke, tip }],
+       xText and yText for the axis numbers, tip (x) => { text, y } for the pointer */
+    function xyChart(box, o) {
+        var W = Math.max(280, box.clientWidth), narrow = W < 560, H = narrow ? o.hN || 250 : o.h || 300;
+        var padL = o.padL || (narrow ? 48 : 56), padR = 14, padT = o.yLab ? 26 : 10, padB = 42, pw = W - padL - padR, ph = H - padT - padB;
+        var svg = svgIn(box, H, o.aria || '');
+        function X(x) { return padL + (x - o.x0) / (o.x1 - o.x0) * pw; }
+        function Y(y) { return padT + (1 - (y - o.y0) / (o.y1 - o.y0)) * ph; }
+        function P(list) { return list.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' '); }
+        var cid = box.id + 'Clip', c = el('clipPath', { id: cid }, el('defs', {}, svg));
+        el('rect', { x: padL, y: padT, width: pw, height: ph }, c);
+        var g0 = el('g', { 'clip-path': 'url(#' + cid + ')' }, svg);
+        (o.areas || []).forEach(function (a) { el('polygon', { points: P(a.pts), fill: a.fill }, g0); });
+        var ys = o.ys || niceStep(o.y1 - o.y0, narrow ? 4 : 5), xs = o.xs || niceStep(o.x1 - o.x0, narrow ? 4 : 8), v;
+        for (v = Math.ceil(o.y0 / ys - 1e-9) * ys; v <= o.y1 + 1e-9 * ys; v += ys) {
+            el('line', { x1: padL, x2: padL + pw, y1: Y(v), y2: Y(v), stroke: GRID, 'stroke-width': 1, 'stroke-dasharray': Math.abs(v - o.y0) < 1e-9 ? '' : '3 3' }, svg);
+            el('text', { x: padL - 6, y: Y(v) + 4, 'text-anchor': 'end' }, svg, o.yText ? o.yText(v) : num(v, dpOf(ys)));
+        }
+        for (v = Math.ceil(o.x0 / xs - 1e-9) * xs; v <= o.x1 + 1e-9 * xs; v += xs) {
+            var lab = o.xText ? o.xText(v) : num(v, dpOf(xs));
+            el('line', { x1: X(v), x2: X(v), y1: padT, y2: padT + ph, stroke: GRID, 'stroke-width': 1, 'stroke-dasharray': Math.abs(v - o.x0) < 1e-9 ? '' : '3 3' }, svg);
+            el('text', { x: X(v), y: padT + ph + 16, 'text-anchor': X(v) + lab.length * 3.4 > W - 1 ? 'end' : 'middle' }, svg, lab);
+        }
+        if (o.yLab) { el('text', { x: Math.min(padL - 6, 8), y: 12, 'text-anchor': 'start' }, svg, o.yLab); }
+        el('text', { x: padL + pw / 2, y: H - 5, 'text-anchor': 'middle' }, svg, o.xLab);
+        var g1 = el('g', { 'clip-path': 'url(#' + cid + ')' }, svg);
+        (o.lines || []).forEach(function (l) {
+            if (l.pts.length) { el('polyline', { points: P(l.pts), fill: 'none', stroke: l.col, 'stroke-width': l.w || 2, 'stroke-dasharray': l.dash || '', 'stroke-linejoin': 'round' }, g1); }
+        });
+        var guide, dot;
+        if (o.tip) {
+            guide = el('line', { x1: 0, x2: 0, y1: padT, y2: padT + ph, stroke: DARK, 'stroke-width': 1, visibility: 'hidden' }, svg);
+            dot = el('circle', { cx: 0, cy: 0, r: 4.5, fill: o.tipCol || COL, stroke: '#fff', 'stroke-width': 1.5, visibility: 'hidden' }, svg);
+            var hit = el('rect', { x: padL, y: padT, width: pw, height: ph, fill: 'transparent' }, svg);
+            var at = function (e) {
+                var pt = e.touches ? e.touches[0] : e, b = svg.getBoundingClientRect(), x = clamp((pt.clientX - b.left - padL) / pw, 0, 1) * (o.x1 - o.x0) + o.x0, t = o.tip(x);
+                if (!t) { off(); return; }
+                var xx = t.x === undefined ? x : t.x;
+                guide.setAttribute('x1', X(xx)); guide.setAttribute('x2', X(xx)); guide.setAttribute('visibility', 'visible');
+                dot.setAttribute('cx', X(xx)); dot.setAttribute('cy', Y(clamp(t.y, o.y0, o.y1))); dot.setAttribute('visibility', 'visible');
+                showTip(t.text, box, X(xx), Y(clamp(t.y, o.y0, o.y1)));
+            }, off = function () { hideTip(); guide.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); };
+            hit.addEventListener('mousemove', at);
+            hit.addEventListener('mouseleave', off);
+            hit.addEventListener('touchstart', at, { passive: true });
+            hit.addEventListener('touchmove', at, { passive: true });
+        }
+        (o.marks || []).forEach(function (m) {
+            var n = el('circle', { cx: X(m.x), cy: Y(m.y), r: m.r || 4, fill: m.fill || '#fff', stroke: m.stroke || COL, 'stroke-width': 1.75 }, svg);
+            if (m.tip) { hover(n, box, m.tip); }
+        });
+        return { svg: svg, X: X, Y: Y, padL: padL, padT: padT, pw: pw, ph: ph, narrow: narrow, W: W, H: H };
+    }
+    /* A dimension line between two points on the screen, with end ticks and its text beside it */
+    function dimH(svg, xa, xb, y, text, below) {
+        el('line', { x1: xa, x2: xb, y1: y, y2: y, stroke: DARK, 'stroke-width': 1 }, svg);
+        [xa, xb].forEach(function (x) { el('line', { x1: x, x2: x, y1: y - 4, y2: y + 4, stroke: DARK, 'stroke-width': 1 }, svg); });
+        var hw = text.length * 3.3, w = svg.viewBox ? svg.viewBox.baseVal.width : 1e6;                     /* the text stays inside the drawing */
+        el('text', { x: Math.max(hw, Math.min(w - hw, (xa + xb) / 2)), y: below ? y + 15 : y - 6, 'text-anchor': 'middle' }, svg, text);
+    }
+    function dimV(svg, x, ya, yb, text, left) {
+        el('line', { x1: x, x2: x, y1: ya, y2: yb, stroke: DARK, 'stroke-width': 1 }, svg);
+        [ya, yb].forEach(function (y) { el('line', { x1: x - 4, x2: x + 4, y1: y, y2: y, stroke: DARK, 'stroke-width': 1 }, svg); });
+        el('text', { x: left ? x - 7 : x + 7, y: (ya + yb) / 2 + 4, 'text-anchor': left ? 'end' : 'start' }, svg, text);
+    }
+
+    /* ── Events, the share link and the first run. compute works the page out, render draws it, after (id) runs before compute on a change of a select ── */
+    function start(compute, render, onSelect, auto) {
+        numInputs.forEach(function (e) {
+            e.addEventListener('input', function () {
+                readInput(e);
+                if (auto && auto.hasOwnProperty(e.id)) { auto[e.id] = e.value.trim() === ''; }   /* a cleared box goes back to the suggestion */
+                compute();
+            });
+            if (auto && auto.hasOwnProperty(e.id)) { e.addEventListener('change', function () { if (auto[e.id]) { display(e); } }); }
+        });
+        form.querySelectorAll('input:not([data-kind])').forEach(function (e) { e.addEventListener('input', compute); });
+        form.querySelectorAll('select').forEach(function (s) {
+            s.addEventListener('change', function () {
+                if (s.id === 'units') {
+                    sys = s.value;
+                    numInputs.forEach(display);
+                    document.querySelectorAll('[data-unit]').forEach(function (t) { t.textContent = UNIT[t.getAttribute('data-unit')][sys]; });
+                } else if (onSelect) { onSelect(s.id); }
+                compute();
+            });
+        });
+        form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+        /* The values at full precision and the inputs the page sets itself, for the share link and the kept settings (handbook.js) */
+        form.calcModel = { si: si, toSI: toSI, compute: compute };
+        if (auto) {
+            form.calcModel.auto = function (a) {
+                if (a) { Object.keys(auto).forEach(function (id) { auto[id] = !!a[id]; }); }
+                var o = {};
+                Object.keys(auto).forEach(function (id) { o[id] = auto[id]; });
+                return o;
+            };
+        }
+
+        /* The bottom result bar hides while the results are on screen */
+        var bar = $('calcBar');
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { bar.hidden = e.isIntersecting; });
+            }, { rootMargin: '0px 0px -15% 0px' }).observe($('results'));
+        }
+        var timer = null, lastW = 0;
+        window.addEventListener('resize', function () {
+            clearTimeout(timer);
+            timer = setTimeout(function () { var w = $('resultBody').clientWidth; if (w !== lastW) { lastW = w; hideTip(); render(); } }, 120);
+        });
+
+        /* Start from the example values (metric), whatever the browser restored */
+        form.querySelectorAll('input').forEach(function (e) {
+            var v = e.getAttribute('value');
+            e.value = v === null ? '' : v;
+            if (e.hasAttribute('data-kind')) { readInput(e); }
+        });
+        form.querySelectorAll('select').forEach(function (s) {
+            var o = s.querySelector('option[selected]');
+            if (o) { s.value = o.value; }
+        });
+        if (onSelect) { onSelect(''); }
+        compute();
+        lastW = $('resultBody').clientWidth;
+    }
+
+    var G = 9.81, RAD = Math.PI / 180;
+    function deg(x, dp) { return num(x, dp === undefined ? 0 : dp) + ' deg'; }
+
+    /* ── The stream, step by step. Points hold the distance s, position x and y (up), slope th, speed v, thickness h, liner force N and part ── */
+    function flow(d) {
+        var mu = Math.tan(d.phi * RAD), md = d.Q / 3.6, o = { pts: [], marks: [], stop: '', off: NaN, inc: [], margin: Infinity }, s = 0, x = 0, y = 0, v = d.v0, th = d.a0;
+        function thick(w) { return md / (d.rho * d.b * w); }
+        function put(part, N) { o.pts.push({ s: s, x: x, y: y, th: th, v: v, h: thick(v), N: N, part: part }); }
+        function mark(name) { o.marks.push({ name: name, s: s, x: x, y: y, th: th, v: v, h: thick(v) }); }
+        function hit(plate, name) {
+            var D = name === 'Hood' ? plate - th : th - plate;       /* the angle at which the stream comes onto the plate. Below zero it moves away from it */
+            if (D < -1e-6) { o.stop = 'away'; o.at = name; o.D = -D; return; }
+            D = Math.max(0, D);
+            o.inc.push({ name: name, D: D });
+            v = v * (Math.cos(D * RAD) - mu * Math.sin(D * RAD));
+            th = plate;
+            if (!(v > 1e-6)) { o.stop = 'rest'; o.at = name; }
+        }
+        function part(kind, th0, th1, R, L) {
+            var n = 600, len = kind === 'st' ? L : R * Math.abs(th1 - th0) * RAD, ds = len / n;
+            for (var i = 0; i < n && !o.stop; i++) {
+                var tm = th0 + (th1 - th0) * (i + 0.5) / n, a = tm * RAD;
+                function rate(w) {                                 /* half of d(v^2)/ds at speed w */
+                    var N = kind === 'hood' ? w * w / R - G * Math.cos(a) : kind === 'spoon' ? w * w / R + G * Math.cos(a) : G * Math.cos(a);
+                    return [G * Math.sin(a) - mu * (1 + d.Kv * thick(w) / d.b) * Math.max(0, N), N];
+                }
+                var r1 = rate(v), um = v * v + r1[0] * ds, vm = um > 0 ? Math.sqrt(um) : NaN, r2 = um > 0 ? rate(vm) : r1, u = um > 0 ? v * v + 2 * r2[0] * ds : -1;
+                if (i === 0) { th = th0; put(kind, r1[1]); }
+                if (kind === 'hood' && r2[1] < 0 && isNaN(o.off)) { o.off = tm; }
+                if (kind !== 'hood') { o.margin = Math.min(o.margin, tm - Math.atan(mu * (1 + d.Kv * thick(um > 0 ? vm : v) / d.b)) / RAD); }
+                if (!(u > 1e-10)) {                                /* the model brings it to rest only where the floor friction alone does. Else it is the side wall term of a stream too thick for the model */
+                    o.stop = G * Math.sin(a) - mu * Math.max(0, r1[1]) < 0 ? 'rest' : 'thick'; o.at = kind === 'st' ? 'Chute' : kind === 'hood' ? 'Hood' : 'Spoon'; th = tm; break;
+                }
+                v = Math.sqrt(u); s += ds; x += ds * Math.cos(a); y -= ds * Math.sin(a); th = th0 + (th1 - th0) * (i + 1) / n;
+                put(kind, r2[1]);
+            }
+            if (!o.stop && kind !== 'hood') { o.margin = Math.min(o.margin, th - Math.atan(mu * (1 + d.Kv * thick(v) / d.b)) / RAD); }
+        }
+        mark('Arriving stream');
+        if (d.type === 'hs') {
+            hit(d.h1, 'Hood'); if (o.stop) { return o; }
+            mark('After the hood contact');
+            part('hood', d.h1, d.h2, d.Rh); if (o.stop) { return o; }
+            mark('Leaving the hood');
+            if (d.fall > 0) {
+                var vx = v * Math.cos(th * RAD), vy = v * Math.sin(th * RAD), T = (Math.sqrt(vy * vy + 2 * G * d.fall) - vy) / G, x0 = x, y0 = y, s0 = s, px = x, py = y;
+                for (var j = 1; j <= 60; j++) {
+                    var t = T * j / 60, w = vy + G * t;
+                    x = x0 + vx * t; y = y0 - vy * t - G * t * t / 2; s += Math.sqrt(Math.pow(x - px, 2) + Math.pow(y - py, 2)); px = x; py = y;
+                    v = Math.sqrt(vx * vx + w * w); th = Math.atan2(w, vx) / RAD;
+                    put('fall', 0);
+                }
+            }
+            mark('End of the free fall');
+        }
+        if (d.type === 'st') { hit(d.t1, 'Chute'); if (o.stop) { return o; } mark('After the contact'); part('st', d.t1, d.t1, 0, d.Lt); }
+        else { hit(d.s1, 'Spoon'); if (o.stop) { return o; } mark('After the spoon contact'); part('spoon', d.s1, d.s2, d.Rs); }
+        if (!o.stop) { mark('Leaving the chute'); }
+        o.v = v; o.th = th; o.h = thick(v);
+        o.va = v * Math.cos((th + d.delta) * RAD); o.vn = v * Math.sin((th + d.delta) * RAD);
+        o.drop = -y;
+        return o;
+    }
+    function copy(d, k, v) { var c = {}; Object.keys(d).forEach(function (n) { c[n] = d[n]; }); c[k] = v; return c; }
+
+    function onSelect(id) {
+        if (id && id !== 'type') { return; }
+        var t = $('type').value;
+        show('hood', t === 'hs'); show('spoon', t !== 'st'); show('flat', t === 'st');
+    }
+    var last = null;
+    function compute() {
+        startChecks();
+        var t = $('type').value, beh = $('beh').value;
+        need('Q', si.Q > 0, 'throughput');
+        need('rho', si.rho > 0, 'bulk density');
+        need('lump', si.lump >= 0, 'largest lump');
+        need('phi', si.phi > 0 && si.phi < 60, 'wall friction angle, up to 60 deg');
+        need('Kv', si.Kv >= 0 && si.Kv <= 1.5, 'side pressure ratio');
+        need('b', si.b > 0, 'chute width');
+        need('dep', si.dep > 0, 'chute depth');
+        need('v0', si.v0 > 0, 'stream speed');
+        need('a0', si.a0 > -45 && si.a0 <= 90, 'stream angle');
+        if (t === 'hs') {
+            need('Rh', si.Rh > 0, 'hood radius');
+            need('h1', si.h1 >= 0 && si.h1 < 90, 'hood angle at first contact');
+            need('h2', si.h2 > si.h1 && si.h2 <= 90, 'hood angle at the exit, steeper than at first contact and up to 90 deg');
+            need('fall', si.fall >= 0, 'free fall');
+        }
+        if (t === 'st') { need('t1', si.t1 > 0 && si.t1 <= 90, 'chute slope'); need('Lt', si.Lt > 0, 'chute length'); }
+        else { need('Rs', si.Rs > 0, 'spoon radius'); need('s1', si.s1 > 0 && si.s1 <= 90, 'spoon angle at first contact'); need('s2', si.s2 >= 0 && si.s2 < si.s1, 'spoon angle at the exit, flatter than at first contact'); }
+        need('vb', si.vb > 0, 'belt speed');
+        need('delta', Math.abs(si.delta) <= 30, 'belt incline, within 30 deg');
+        need('mar', si.mar >= 0 && si.mar < 45, 'slope margin');
+        if (bad()) { last = null; return; }
+        var d = { type: t };
+        ['Q', 'rho', 'phi', 'Kv', 'b', 'v0', 'a0', 'Rh', 'h1', 'h2', 'fall', 't1', 'Lt', 'Rs', 's1', 's2', 'delta'].forEach(function (k) { d[k] = si[k]; });
+        var o = flow(d), box = $('limBox');
+        if (o.stop) {
+            $('resultError').hidden = false; $('resultBody').hidden = true;
+            var plate = { Hood: 'hood', Spoon: 'spoon', Chute: 'chute plate' }[o.at];
+            var msg = {
+                away: ['The stream points ' + deg(o.D || 0, 1) + ' away from the ' + plate + ' at first contact, so it does not meet the plate there. It would fly to a later contact, which this page does not follow, and no speed is given. Set the ' + plate + ' at first contact ' + (o.at === 'Hood' ? 'steeper' : 'flatter') + ' than the stream, or change the angle of the stream.', 'The stream does not meet the ' + plate],
+                rest: ['The sliding model brings the stream to rest in the ' + plate + '. The slope is too flat or the contact angle too large for this wall friction angle. A layout like this can block even with free-flowing material.', 'The stream comes to rest in the ' + plate],
+                thick: ['The estimate is not resolved. At this low speed the stream gets so thick in the ' + plate + ' that the side wall friction of the model stops it, which is outside a thin stream method. This does not show that the chute blocks or that it flows. Use a higher speed, a wider chute or another method.', 'Not resolved. The stream is too slow and thick']
+            }[o.stop];
+            $('resultError').textContent = msg[0];
+            $('barValue').textContent = msg[1]; last = null; return;
+        }
+
+        /* the limits of the method */
+        var hs = o.pts.concat(o.marks).map(function (p) { return p.h; }), thk = Math.max.apply(null, hs), thn = Math.min.apply(null, hs),        /* the arriving stream and both sides of each contact as well */
+            meets = o.vn > 1e-9, worst = o.inc.reduce(function (a, b) { return b.D > a.D ? b : a; });
+        var lim = [], fails = 0;
+        function test(name, hint, value, ok, bads) { if (!ok) { fails++; } lim.push(rowN([[name, hint], value, ok ? '<span class="text-success fw-semibold">Within</span>' : '<span class="text-danger fw-semibold">' + (bads || 'Outside') + '</span>'], ok ? '' : 'table-danger')); }
+        test('Free-flowing material', 'No build-up, packing or cohesion', { free: 'Free-flowing', moist: 'Moist or with fines', stick: 'Sticky or cohesive' }[beh], beh === 'free', 'Not valid');
+        test('Thin stream', 'Thickness up to half the chute width', [num(thk / si.b, 2) + ' of the width', 'Thickest ' + q1('mm', thk)], thk <= 0.5 * si.b);
+        test('Chute area four times the stream', 'Chute no more than a quarter full', pct(thk / si.dep) + ' full', thk <= 0.25 * si.dep);
+        test('Lumps within the stream', 'Largest lump up to the thinnest stream', [q1('mm', si.lump) + ' lump', 'Thinnest stream ' + q1('mm', thn)], si.lump <= thn);
+        test('Lumps against the chute size', 'At least three lumps wide and deep', si.lump > 0 ? num(Math.min(si.b, si.dep) / si.lump, 1) + ' lumps' : 'No lumps', si.lump === 0 || Math.min(si.b, si.dep) >= 3 * si.lump);
+        test('Glancing contact', 'Up to 20 deg between the stream and the plate', [deg(worst.D, 1), worst.name], worst.D <= 20 + 1e-9);
+        if (t === 'hs') { test('Stream held on the hood', 'The turn presses the stream on the plate', isNaN(o.off) ? 'Held' : ['Leaves the hood', 'At a slope of ' + deg(o.off)], isNaN(o.off)); }
+        test('Stream meets the belt', 'It leaves the chute at a steeper angle than the belt', meets ? deg(o.th + d.delta, 1) + ' onto the belt' : deg(-(o.th + d.delta), 1) + ' away from the belt', meets, 'Flies off');
+        test('Slope margin', 'At least ' + deg(si.mar, 1) + ' over the friction angle', deg(o.margin, 1), o.margin >= si.mar - 1e-9);
+        lim.push(rowN([['Blockage, build-up and surges', 'Outside what this method can show'], 'Not modelled', '<span class="fw-semibold">Prove by other means</span>']));
+        lim.push(rowN([['Off-centre loading and turns in plan', 'Outside what this method can show'], 'Not modelled', '<span class="fw-semibold">Prove by other means</span>']));
+        $('limBody').innerHTML = lim.join('');
+        box.className = 'alert mt-3 ' + (fails ? 'alert-danger' : 'alert-warning');
+        box.innerHTML = fails ? '<p class="fw-semibold mb-1">Outside the limits of this method. Do not use these results.</p><p class="mb-0">' + (fails === 1 ? 'One limit is' : num(fails, 0) + ' limits are') + ' not met, as listed below. The numbers that follow are shown only to help change the layout.</p>' :
+            '<p class="fw-semibold mb-1">Within the limits of this method. Still an estimate only.</p><p class="mb-0">This does not show that the chute will flow without blocking. Confirm the design by flow property tests and a calibrated discrete element model.</p>';
+
+        /* at the belt */
+        var gap = o.va - si.vb, wmax = o.pts.reduce(function (a, b) { return b.N > a.N ? b : a; }), wi = function (N) { return d.Q / 3600 * Math.tan(d.phi * RAD) * Math.max(0, N) / d.b; };
+        $('exBody').innerHTML = row('Speed leaving the chute', q('speed', o.v), 'At ' + deg(o.th) + ' below horizontal') +
+            row('Speed along the belt', q('speed', o.va), o.va < 0 ? '<span class="text-danger fw-semibold">Against the belt travel</span>. The belt has to turn the stream round' : pct(o.va / si.vb) + ' of the belt speed. The stream is ' + q1('speed', Math.abs(gap)) + (gap >= 0 ? ' faster' : ' slower') + ' than the belt', 'table-primary fw-semibold') +
+            row('Range to allow for', q('speed', Math.min(0.9 * o.va, 1.1 * o.va)) + ' to ' + q('speed', Math.max(0.9 * o.va, 1.1 * o.va)), 'Speed along the belt, 10% either way, as published tests differ from the method by about this much' + (o.va < 0 ? '. Below zero is against the belt travel' : '')) +
+            row('Speed into the belt', meets ? q('speed', o.vn) : '<span class="text-danger fw-semibold">None at the exit</span>', meets ? 'Equal to a drop of ' + q1('len', o.vn * o.vn / 2 / G) + '. It drives impact and cover damage' :
+                'The stream leaves flatter than the belt and flies before it lands. The impact depends on where the belt is, which this page does not hold, so no drop is given') +
+            row('Slope margin', deg(o.margin, 1), 'Flattest slope less the equivalent friction angle. Required ' + deg(si.mar, 1)) +
+            row('Greatest liner wear index', q('wear', wi(wmax.N)), 'In the ' + { hood: 'hood', spoon: 'spoon', st: 'chute', fall: 'fall' }[wmax.part] + ' at a slope of ' + deg(wmax.th) + '. For comparing layouts only') +
+            row('Height of the chute', q('len', o.drop), 'From first contact to the exit');
+
+        $('posBody').innerHTML = o.marks.map(function (m, i) { return rowN([(i + 1) + '. ' + m.name, deg(m.th), q('speed', m.v), q('mm', m.h), pct(m.h / si.dep)]); }).join('');
+        function line(c, first, me) {
+            var z = flow(c);
+            return z.stop ? rowN([first, { away: 'Misses the plate', rest: 'Comes to rest', thick: 'Not resolved' }[z.stop], '', ''], 'table-danger') : { z: z, first: first, me: me };
+        }
+        $('phiBody').innerHTML = [-5, -2.5, 0, 2.5, 5, 10].map(function (k) {
+            var p = d.phi + k; if (p <= 0) { return ''; }
+            var r = line(copy(d, 'phi', p), k ? deg(p, 1) : [deg(p, 1), 'Entered']); if (typeof r === 'string') { return r; }
+            return rowN([r.first, q('speed', r.z.v), [q('speed', r.z.va), r.z.va < 0 ? 'Against the belt travel' : pct(r.z.va / si.vb) + ' of the belt speed'], deg(r.z.margin, 1) + (r.z.margin >= si.mar - 1e-9 ? '' : NOT)], k ? '' : 'table-primary');
+        }).join('');
+        document.querySelector('[data-spoon]').hidden = t === 'st';
+        if (t !== 'st') {
+            $('exitBody').innerHTML = [15, 10, 5, 0, -5, -10, -15].map(function (k) {
+                var e = d.s2 + k; if (e < 0 || e >= d.s1) { return ''; }
+                var r = line(copy(d, 's2', e), k ? deg(e, 1) : [deg(e, 1), 'Entered']); if (typeof r === 'string') { return r; }
+                return rowN([r.first, [q('speed', r.z.va), r.z.va < 0 ? 'Against the belt travel' : pct(r.z.va / si.vb) + ' of the belt speed'], r.z.vn > 1e-9 ? q('speed', r.z.vn) : 'Flies off', deg(r.z.margin, 1) + (r.z.margin >= si.mar - 1e-9 ? '' : NOT)], k ? '' : 'table-primary');
+            }).join('');
+        }
+
+        $('barValue').textContent = fails ? 'Outside the limits of the method. Do not use' : q1('speed', Math.abs(o.va)) + (o.va < 0 ? ' against the belt' : ' along the belt') + ', margin ' + deg(o.margin, 1) + '. Preliminary only';
+        var w = [], hi = flow(copy(d, 'phi', d.phi + 5));
+        if (beh === 'moist') { w.push('Material that is moist or carries fines builds up on flat and curved plates. Build-up changes the shape and friction of the chute, so these results do not apply once it starts.'); }
+        if (beh === 'stick') { w.push('Sticky or cohesive material can hang on a plate at any slope and does not flow as a thin stream. This method has no meaning for it. Use flow property tests and a chute designed from them.'); }
+        if (hi.stop || hi.margin < si.mar) { w.push('A wall friction angle 5 deg higher ' + (hi.stop === 'rest' ? 'brings the stream to rest' : hi.stop ? 'takes the stream outside this method' : 'takes the slope margin below the limit') + '. Moisture, a worn liner or corrosion can raise it by that much.'); }
+        if (!meets) { w.push('The stream leaves the chute flatter than the belt, so it lands further along. Work out the landing point and speed from the position of the belt.'); }
+        if (o.va < 0) { w.push('The stream leaves the chute against the direction of belt travel. This wears the cover, unsettles the load and can spill.'); }
+        else if (Math.abs(gap) > 0.1 * si.vb) { w.push('The stream is more than 10% ' + (gap > 0 ? 'faster' : 'slower') + ' than the belt along its direction. This wears the cover and unsettles the load.'); }
+        w.push('Check the chute for a stopped receiving belt, a start with material held in the chute and the highest surge. None of these is covered here.');
+        warnings(w);
+        last = { d: d, o: o, wi: wi, dep: si.dep };
+        render();
+    }
+
+    /* ── Drawing ── */
+    function render() {
+        if (!last) { return; }
+        var d = last.d, o = last.o, box = $('view'), W = Math.max(280, box.clientWidth), pts = o.pts, i;
+        var lead = 0.5, a0 = d.a0 * RAD, sx = -lead * Math.cos(a0), sy = lead * Math.sin(a0), end = pts[pts.length - 1];
+        var xs = pts.map(function (p) { return p.x; }), xmin = Math.min.apply(null, xs.concat([sx])) - 0.35, xmax = Math.max.apply(null, xs) + 1.1, ytop = Math.max(0.35, sy + 0.25), ybot = end.y - 0.55;
+        var k = Math.min((W - 70) / (xmax - xmin), 460 / (ytop - ybot)), H = (ytop - ybot) * k + 16, ox = (W - 60 - (xmax - xmin) * k) / 2 + 4;
+        var svg = svgIn(box, H, 'Chute and stream, ' + q1('len', o.drop) + ' high, leaving at ' + q1('speed', o.v));
+        function X(x) { return ox + (x - xmin) * k; }
+        function Y(y) { return 8 + (ytop - y) * k; }
+        function P(a) { return a.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' '); }
+        function off(p, e) { var a = p.th * RAD; return [p.x + e * Math.sin(a), p.y + e * Math.cos(a)]; }     /* e above the path, square to it */
+        /* the stream lies under the hood plate and on the spoon or chute plate */
+        var top = [], bot = [], h0 = o.marks[0].h, sgn = d.type === 'hs' ? -1 : 1, hx = Math.sin(a0) * h0, hy = Math.cos(a0) * h0;
+        el('polygon', { points: P(sgn < 0 ? [[sx, sy], [0, 0], [-hx, -hy], [sx - hx, sy - hy]] : [[sx, sy], [0, 0], [hx, hy], [sx + hx, sy + hy]]), fill: '#a3a9b0' }, svg);
+        var nf = pts.filter(function (p) { return p.part === 'fall'; }).length, fi = 0;
+        pts.forEach(function (p) {
+            var u = p.part === 'hood' ? 0 : p.part === 'fall' ? (fi++) / Math.max(1, nf - 1) : 1;                 /* moves across in the fall */
+            top.push(off(p, u * p.h)); bot.push(off(p, (u - 1) * p.h));
+        });
+        hover(el('polygon', { points: P(top.concat(bot.reverse())), fill: '#a3a9b0', stroke: '#5c636a', 'stroke-width': 0.75 }, svg), box, 'Stream, ' + q1('mm', Math.min.apply(null, pts.map(function (p) { return p.h; }))) + ' to ' + q1('mm', Math.max.apply(null, pts.map(function (p) { return p.h; }))) + ' thick');
+        ['hood', 'spoon', 'st'].forEach(function (n) {
+            var q0 = pts.filter(function (p) { return p.part === n; }); if (!q0.length) { return; }
+            var e = 3 / k * (n === 'hood' ? 1 : -1);
+            el('polyline', { points: P(q0.map(function (p) { return off(p, e); })), fill: 'none', stroke: INK, 'stroke-width': 4.5, 'stroke-linecap': 'round' }, svg);
+            el('polyline', { points: P(q0.map(function (p) { return off(p, (n === 'hood' ? -1 : 1) * last.dep); })), fill: 'none', stroke: '#adb5bd', 'stroke-width': 2 }, svg);
+        });
+        /* receiving belt on its idlers */
+        var bx0 = end.x - 1.2, bx1 = xmax, by = function (x) { return end.y - 0.18 + (x - end.x) * Math.tan(d.delta * RAD); };
+        el('line', { x1: X(bx0), y1: Y(by(bx0)), x2: X(bx1), y2: Y(by(bx1)), stroke: '#343a40', 'stroke-width': 5 }, svg);
+        for (i = 0; i < 6; i++) { var xi = bx0 + 0.15 + i * 0.42; if (xi < bx1 - 0.05) { el('circle', { cx: X(xi), cy: Y(by(xi)) + clamp(0.07 * k, 3, 10) + 3, r: clamp(0.07 * k, 3, 10), fill: '#f1f3f5', stroke: '#868e96', 'stroke-width': 1 }, svg); } }
+        var ax = X(bx1) - 46, ay = Y(by(bx1)) + 2 * clamp(0.07 * k, 3, 10) + 14;
+        el('path', { d: 'M' + ax + ' ' + ay + 'h36m-7 -4l7 4l-7 4', fill: 'none', stroke: DARK, 'stroke-width': 1.5 }, svg);
+        /* numbered positions, on the open side of the plate */
+        var seen = [];
+        o.marks.forEach(function (m, n) {
+            var e = m.name.indexOf('hood') >= 0 || n === 0 && d.type === 'hs' ? 17 / k : m.name.indexOf('fall') >= 0 || n === o.marks.length - 1 ? 20 / k + m.h : -19 / k, p = off(m, e), px = X(p[0]), py = Y(p[1]);
+            if (n === 0) { px = X(sx) + 4; py = Y(sy) + (d.type === 'hs' ? -16 : 20); }
+            seen.forEach(function (z) { if (Math.abs(z[0] - px) < 19 && Math.abs(z[1] - py) < 19) { px = z[0] + (m.name.indexOf('spoon') >= 0 ? -21 : 21); } });
+            seen.push([px, py]);
+            el('circle', { cx: px, cy: py, r: 9, fill: '#fff', stroke: COL, 'stroke-width': 1.5 }, svg);
+            el('text', { x: px, y: py + 4, 'text-anchor': 'middle', 'class': 'calc-dark' }, svg, String(n + 1));
+        });
+        var xd = Math.min(W - 58, X(xmax) + 8);
+        dimV(svg, xd, Y(0), Y(end.y), q1('len', o.drop));
+        $('viewNote').textContent = 'Numbers are the positions in the Stream Along the Chute table. The grey lines are the open side of the chute at its inside depth.';
+
+        /* speed and wear index against distance */
+        var cl = 1 / UNIT.len[sys === 'met' ? 'm' : 'i'], cs = 1 / UNIT.speed[sys === 'met' ? 'm' : 'i'], cw = 1 / UNIT.wear[sys === 'met' ? 'm' : 'i'], S = end.s;
+        function near(x) { var b = pts[0]; pts.forEach(function (p) { if (Math.abs(p.s - x) < Math.abs(b.s - x)) { b = p; } }); return b; }
+        var bands = [], run = null;
+        pts.forEach(function (p) { if (p.part === 'fall') { run = run || [p.s, p.s]; run[1] = p.s; } });
+        var vmax = Math.max.apply(null, pts.map(function (p) { return p.v; }).concat([si.vb])) * 1.12;
+        if (run) { bands = function (m) { return [{ pts: [[run[0] * cl, 0], [run[1] * cl, 0], [run[1] * cl, m], [run[0] * cl, m]], fill: BAND }]; }; } else { bands = function () { return []; }; }
+        legend('spdKey', [['Stream', COL, 'line'], ['Receiving belt', DARK, 'dash']].concat(run ? [['Free fall', '#e4e7ea', 'area']] : []));
+        xyChart($('spd'), { x0: 0, x1: S * cl, y0: 0, y1: vmax * cs, xLab: 'Distance along the chute, ' + UNIT.len[sys], yLab: 'Speed, ' + UNIT.speed[sys], h: 250, hN: 220, areas: bands(vmax * cs),
+            aria: 'Stream speed along the chute', lines: [{ pts: [[0, si.vb * cs], [S * cl, si.vb * cs]], col: DARK, w: 1.5, dash: '5 4' }, { pts: pts.map(function (p) { return [p.s * cl, p.v * cs]; }), col: COL, w: 2.25 }],
+            tip: function (x) { var p = near(x / cl); return { x: p.s * cl, y: p.v * cs, text: q1('len', p.s) + ' along, slope ' + deg(p.th) + '\nSpeed ' + q1('speed', p.v) + '\nThickness ' + q1('mm', p.h) }; } });
+        var wm = Math.max.apply(null, pts.map(function (p) { return last.wi(p.N); })) * 1.15 || 1;
+        xyChart($('wear'), { x0: 0, x1: S * cl, y0: 0, y1: wm * cw, xLab: 'Distance along the chute, ' + UNIT.len[sys], yLab: 'Wear index, ' + UNIT.wear[sys], h: 220, hN: 200, areas: bands(wm * cw), tipCol: '#d9822b',
+            aria: 'Liner wear index along the chute', lines: [{ pts: pts.map(function (p) { return [p.s * cl, last.wi(p.N) * cw]; }), col: '#d9822b', w: 2.25 }],
+            tip: function (x) { var p = near(x / cl); return { x: p.s * cl, y: last.wi(p.N) * cw, text: q1('len', p.s) + ' along, slope ' + deg(p.th) + '\nWear index ' + q1('wear', last.wi(p.N)) }; } });
+    }
+    start(compute, render, onSelect);
+})();
+</script>
+
+</body>
+</html>

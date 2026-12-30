@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-23T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-22T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-23",
-                "dateModified": "2026-12-22",
+                "dateModified": "2026-12-31",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/05-calculator-vertical-curve-radius.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -351,7 +351,7 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="v">Belt speed<span class="calc-hint">Used with the throughput, for the material on the belt and, over a crest, whether the load stays seated</span></label>
+                <label for="v">Belt speed<span class="calc-hint">Used with the throughput for the material on the belt, and over a crest for whether the load and the moving belt stay seated. Over a crest, leave blank only for a belt at rest</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="v" data-kind="speed" min="0" step="any" value="4">
                     <span class="input-group-text" data-unit="speed">m/s</span>
@@ -492,7 +492,7 @@
                 <li>A concave curve is where the slope increases in the direction of travel. The belt tension tries to lift the belt off the idlers, and it stays down while the weight of the belt, and any material on it, is enough for the radius.</li>
                 <li>Through a curve each strip of the troughed belt sits at its own height, so the edges and the centre are stretched by different amounts. A concave curve lowers the edge tension and raises the centre tension. A convex curve does the opposite.</li>
                 <li>The rise in tension is checked against the allowable tension, and the fall against the minimum edge and centre tension. An edge allowance applies to a band of the entered width at each belt edge, and the ordinary limit to the rest. The belt height across its width comes from the roll lengths, roll gap and trough angles of the idler set, and the rolls must reach the belt edges unless an overhang is entered.</li>
-                <li>On a convex curve the load must stay on the belt over the crest at belt speed, and each idler set carries an extra load from the belt tension turning through the curve.</li>
+                <li>On a convex curve the load must stay on the belt over the crest at belt speed. The belt itself stays on the idlers only while its tension is more than its mass per metre times the belt speed squared. A load case with less is outside this method, and no radius is given for it. Each idler set carries an extra load from the belt tension turning through the curve.</li>
                 <li>Every check is made in every load case: running full, part loaded, running empty, starting and stopping. The largest radius found is the required radius.</li>
                 <li>The curve length, tangent length, rise and offset follow from the radius and the two slopes.</li>
             </ul>
@@ -669,6 +669,18 @@
                 </div>
             </div>
             <div class="eq-row">
+                <div class="eq-name">Belt contact over a crest</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>T</mi><mo>&gt;</mo><mfrac><mrow><msub><mi>m</mi><mrow><mtext>b</mtext></mrow></msub><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>1000</mn></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">No radius is enough where this is not met</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension at the curve in the load case</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Belt mass</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
                 <div class="eq-name">Load on each idler set</div>
                 <div class="eq-body">
                     <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><mi>w</mi><mi>g</mi><mi>s</mi></mrow><mrow><mn>1000</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>T</mi><mi>s</mi></mrow><mrow><mi>R</mi></mrow></mfrac></mrow></math></span></div>
@@ -763,13 +775,13 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-23">23 November 2026</time><br>
-        Updated <time datetime="2026-12-22">22 December 2026</time><br>
+        Updated <time datetime="2026-12-31">31 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
 </main>
 
-<script src="chapters.js?v=038fb008bf58a14de3fced74e6ec7175"></script>
+<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
 <script>
 /* Calculator 5 Vertical Curve Radius. Plain JavaScript; every value is held in SI units (m, kg/m, kN, kN/m).
    Lift-off (concave curves): the belt tension pulls the belt off the idlers once T / R exceeds the weight per metre of the
@@ -919,6 +931,7 @@
     function dist(m) { return pair(num(m, 1) + ' m', num(m / 0.3048, 0) + ' ft'); }
     function len(m) { return pair(num(m * 1000, 0) + ' mm', num(m / 0.0254, 1) + ' in'); }
     function force(kN) { return pair(num(kN, 1) + ' kN', num(kN * 224.80894, 0) + ' lbf'); }
+    function force2(kN) { return pair(num(kN, 2) + ' kN', num(kN * 224.80894, 0) + ' lbf'); }
     function tpw(kNm) { return pair(num(kNm, 1) + ' kN/m', num(kNm * 5.7101471, 0) + ' PIW'); }
     function kgm(m) { return pair(num(m, 1) + ' kg/m', num(m * 0.6719690, 1) + ' lb/ft'); }
     function pct(p) { return num(p, 0) + '%'; }
@@ -1115,6 +1128,11 @@
         var idlOn = !conc && fin('sp') && isFinite(rating);           /* convex idler load against the set rating, where both are entered */
         if (idlOn) { CHECKS.push({ key: 'idl', name: 'Idler load' }); }
         function setW(c) { return c.w * G / 1000 * si.sp; }            /* belt and material weight on one idler set, kN */
+        /* over a crest the moving belt needs a tension of m v^2 just to follow the curve. With less, the idlers would have to pull it down at any radius,
+           so the load case is outside the method. The material adds nothing, as its own check keeps it seated */
+        var Tseat = !conc && fin('v') && si.v > 0 ? mb * si.v * si.v / 1000 : 0;
+        function flies(c) { return Tseat > 0 && c.T <= Tseat * (1 + 1e-12); }
+        if (cases.some(flies)) { CHECKS.push({ key: 'seat', name: 'Belt contact' }); }
         function baseFail(c) {                                     /* the belt tension itself, before any curve, outside its limits */
             return c.t > c.Ta * (1 + 1e-9) ? 'high' : c.t < Tmin * (1 - 1e-9) ? 'low' : '';
         }
@@ -1131,8 +1149,13 @@
             var e = { v: c.t + E * t.de / R, lim: c.TaE, inner: false }, si2 = innerShift(t), i = { v: c.t + E * si2 / R, lim: c.Ta, inner: true };
             return si2 > 0 && i.lim - i.v < e.lim - e.v ? i : e;
         }
+        function strip(k, c, t) {                                 /* the strip and limit that leave no radius: the inner side of the edge band where the ordinary limit is already reached, or the edge */
+            var inner = k.key === 'edge' && !k.falls && innerShift(t) > 0 && c.t >= c.Ta * (1 - 1e-12);
+            return { inner: inner, lim: k.falls ? Tmin : inner ? c.Ta : limitOf(k, c), name: k.falls ? 'minimum edge and centre tension' : limName(c, k.key === 'edge' && !inner) };
+        }
         function limitOf(k, c) { return k.falls ? Tmin : k.key === 'edge' ? c.TaE : c.Ta; }
         function passes(k, c, t, R) {                             /* the check at radius R */
+            if (k.key === 'seat') { return !flies(c); }
             if (k.key === 'mat') { return !c.loaded || R >= matR * (1 - 1e-12); }
             if (k.key === 'lift') { return Fl * c.T <= R * c.wh * G / 1000 * cosS * (1 + 1e-12); }
             if (k.key === 'idl') { return setW(c) + c.T * si.sp / R <= rating * (1 + 1e-9); }
@@ -1143,6 +1166,7 @@
             return k.falls ? c.t - sh >= Tmin - 1e-9 : c.t + sh <= limitOf(k, c) + 1e-9;
         }
         function req(k, c, t) {                                   /* required radius for one check in one load case */
+            if (k.key === 'seat') { return flies(c) ? Infinity : 0; }
             if (k.key === 'mat') { return c.loaded ? matR : 0; }
             if (k.key === 'lift') { return Fl * c.T / (c.wh * G / 1000 * cosS); }
             if (k.key === 'idl') { return rating > setW(c) ? c.T * si.sp / (rating - setW(c)) : Infinity; }
@@ -1175,7 +1199,9 @@
         var factorText = Fl !== 1 ? ', with the lift-off design factor of ' + num(Fl, 2) : '';
 
         /* required radius by check */
+        function seatText(c) { return c.name + ': the moving belt needs more than ' + first(force2(Tseat)) + ' of tension to stay on the idlers over a crest at ' + first(speedText(si.v)) + ', and has ' + first(force2(c.T)); }
         function checkHint(k) {
+            if (k.key === 'seat') { return seatText(k.c); }
             if (k.key === 'mat') {
                 return k.r > 0 ? k.c.name + ': the load starts to lift off the belt over the crest at ' + first(speedText(vBelt)) + ' below this radius. Allow a margin' : 'The belt is empty in every load case';
             }
@@ -1193,13 +1219,15 @@
             var lim = limitOf(k, c), eb = k.key === 'edge' && !k.falls && isFinite(R) ? edgeWorst(c, tr, R) : null;
             if (eb && eb.inner) { return c.name + ': ' + first(len(W / 2 - bandFrom())) + ' in from the edge, where the edge allowance ends, the tension rises from ' + first(tpw(c.t)) + ' to ' + first(tpw(c.Ta)) + ', the ' + limName(c, false); }
             if (!isFinite(R)) {
-                return c.name + ': the tension per unit width, ' + first(tpw(c.t)) + ', is ' + (k.falls ? 'not above the minimum edge and centre tension of '
-                    : 'not below the ' + limName(c, k.key === 'edge') + ' of ') + first(tpw(lim));
+                var sp0 = strip(k, c, tr);
+                return c.name + ': the tension per unit width, ' + first(tpw(c.t)) + ', is ' + (k.falls ? 'not above the ' : 'not below the ') + sp0.name + ' of ' + first(tpw(sp0.lim)) +
+                    (sp0.inner ? ', which applies from ' + first(len(W / 2 - bandFrom())) + ' in from the edge, where the edge allowance ends' : '');
             }
             return c.name + ': ' + who + ' tension ' + (k.falls ? 'falls' : 'rises') + ' from ' + first(tpw(c.t)) + ' to ' + first(tpw(lim)) +
                 (k.falls ? '' : ', the ' + limName(c, k.key === 'edge'));
         }
         function atNominal(k) {                                   /* the check at the nominal radius, in the load case that is worst there */
+            if (k.key === 'seat') { return [bad('Lifts off'), seatText(k.c)]; }
             if (k.key === 'mat') {
                 var lc = cases.filter(function (c) { return c.loaded; })[0];
                 if (!lc) { return ['No limit', 'The belt is empty in every load case']; }
@@ -1335,6 +1363,7 @@
         if (mm > 0) { tn.push(row('Material mass per metre', kgm(mm), '', 'From the throughput and belt speed. With the belt, ' + first(kgm(mb + mm)))); }
         tn.push(row('Allowable working tension', tpw(Ta), '', 'When running'));
         if (fin('TaT')) { tn.push(row('Allowable starting and stopping tension', tpw(TaT))); }
+        if (Tseat > 0) { tn.push(row('Least tension that holds the moving belt on the crest', force2(Tseat), '', 'Belt mass times the belt speed squared. ' + (cases.some(flies) ? 'Not met in every load case' : 'Met in every load case'))); }
         if (allow > 0) { tn.push(row('Allowable edge tension', tpw(Ta * edgeF) + (fin('TaT') ? '. ' + capS(first(tpw(TaT * edgeF))) : ''), '', num(allow, allow % 1 ? 1 : 0) + '% above the allowable tension' + (fin('TaT') ? '. Running, then starting and stopping' : ''))); }
         if (allow > 0 && !tr.flat) { tn.push(row('Width of the edge allowance', len(W / 2 - bandFrom()), '', 'In from each belt edge. The ordinary limit applies to the rest')); }
         var suN = support(arr, lam, lamIn, l, g, W);
@@ -1355,8 +1384,13 @@
                 angles.sort(function (a, b) { return a - b; });
             }
             $('cmpBody').innerHTML = angles.map(function (a) {
-                var inner = multiRoll ? lamIn * a / lam : 0, s = solve(a, inner), entered = Math.abs(a - lam) < 1e-9;
+                var inner = multiRoll ? lamIn * a / lam : 0, entered = Math.abs(a - lam) < 1e-9;
                 var noteText = capRest([entered ? 'Entered' : '', multiRoll ? 'Inner rolls ' + deg(inner) : ''].filter(Boolean)).join('. ');
+                if (multiRoll && inner >= 80 - 1e-9) {            /* the same limit as the inputs */
+                    return '<tr><th scope="row">' + deg(a) + '</th><td colspan="2" class="text-body-secondary">Not compared. The inner rolls would be at ' + deg(inner) +
+                        ', and must be below 80°. Enter a smaller inner roll angle, or a larger outer roll angle</td></tr>';
+                }
+                var s = solve(a, inner);
                 return '<tr' + (entered ? ' class="table-primary fw-semibold"' : '') + '><th scope="row">' + deg(a) +
                     (noteText ? '<span class="calc-hint">' + noteText + '</span>' : '') + '</th>' + cell(len(s.t.h)) +
                     cell(radText(s.gov.r), s.gov.r > 0 && isFinite(s.gov.r) ? s.gov.name + ' when ' + lc1(s.gov.c.name) : '') + '</tr>';
@@ -1369,9 +1403,11 @@
         checks.forEach(function (k) {
             cases.forEach(function (c, i) {
                 if (isFinite(k.per[i]) || (baseFail(c) && (k.key === 'edge' || k.key === 'cent'))) { return; }
+                if (k.key === 'seat') { warn.push(seatText(c) + '. No radius is enough, and the load case is outside this method. Raise the take-up tension or lower the belt speed.'); return; }
                 if (k.key === 'idl') { warn.push(c.name + ': the weight on each idler set alone reaches the load rating, so no radius is enough. Close up the idler spacing.'); return; }
-                warn.push(c.name + ': the tension per unit width is ' + (k.falls ? 'at or below the minimum edge and centre tension' : 'at or above the ' + limName(c, k.key === 'edge')) +
-                    ', so no radius keeps the belt ' + (k.key === 'edge' ? 'edge' : 'centre') + (k.falls ? ' above it. Raise the take-up tension.' : ' within it.'));
+                var sp0 = strip(k, c, tr);
+                warn.push(c.name + ': the tension per unit width, ' + first(tpw(c.t)) + ', is ' + (k.falls ? 'at or below the ' : 'at or above the ') + sp0.name + ' of ' + first(tpw(sp0.lim)) +
+                    ', so no radius keeps the belt ' + (sp0.inner ? first(len(W / 2 - bandFrom())) + ' in from the edge' : k.key === 'edge' ? 'edge' : 'centre') + (k.falls ? ' above it. Raise the take-up tension.' : ' within it.'));
             });
         });
         if (multiRoll && lamIn >= lam) { warn.push('The inner roll angle is not less than the outer roll angle.'); }
@@ -1781,7 +1817,7 @@
     compute();
 })();
 </script>
-<script src="handbook.js?v=023514546f20527cdfdda7f9ca17fa74"></script>
+<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
 
 </body>
 </html>

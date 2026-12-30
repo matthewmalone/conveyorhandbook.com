@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-12-12T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-22T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-12-12",
-                "dateModified": "2026-12-22",
+                "dateModified": "2026-12-31",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/11-calculator-material-trajectory.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -403,8 +403,8 @@
                 <li>As the trough flattens between the last idler set and the head pulley, each column of the load stays on the strip of belt beneath it. That gives the load shape on the flat belt, its depth at the belt centre and the height of its centre of mass.</li>
                 <li>A raised pulley lifts the belt over the distance from the last idler set, so the belt meets the pulley at the conveyor incline plus that rise.</li>
                 <li>A layer of the load leaves the belt at the tangent point when its speed is enough to carry it clear of the pulley. Otherwise it turns with the pulley and leaves where its weight no longer holds it on, at the top or past it. The upper surface leaves first and the belt side last.</li>
-                <li>On a rising approach a layer thrown off at the tangent point comes down again, so it needs more speed to clear the pulley than to lift off. Every path is checked against the belt on the pulley, and no throw or drawing is given for a belt that meets the pulley at more than 45 degrees.</li>
-                <li>Each layer then falls freely along a parabola. The throw, impact speed and impact angle are taken at the receiving level for the upper surface, the centre of mass and the belt side.</li>
+                <li>On a rising approach a layer thrown off at the tangent point comes down again, so it needs more speed to clear the pulley than to lift off. The speed for the whole burden is found with all three layers, and the load depth is worked out again at each speed. Every path is checked against the belt on the pulley, and no throw or drawing is given for a belt that meets the pulley at more than 45 degrees.</li>
+                <li>Each layer then falls freely along a parabola. The throw, impact speed and impact angle are taken at the receiving level for the upper surface, the centre of mass and the belt side. The page looks for crossings between these paths. Where they cross the load does not stay in layers, so no stream width is given.</li>
                 <li>Air drag, adhesion and cohesion are not included, so fine, sticky or very light materials fall shorter than shown.</li>
             </ul>
         </details>
@@ -661,14 +661,14 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-12-12">12 December 2026</time><br>
-        Updated <time datetime="2026-12-22">22 December 2026</time><br>
+        Updated <time datetime="2026-12-31">31 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
 </main>
 
-<script src="chapters.js?v=038fb008bf58a14de3fced74e6ec7175"></script>
-<script src="handbook.js?v=023514546f20527cdfdda7f9ca17fa74"></script>
+<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
+<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
 <script>
 /* Calculator 11 Material Trajectory. Plain JavaScript; every value is held in SI units (m, m/s, kg/m3, t/h, deg).
    The load cross-section A = Q / (3.6 v rho) sets the edge distance on the troughed belt (spillage once it reaches zero).
@@ -818,6 +818,7 @@
     }
     function area(m2) { return pair(num(m2, 3) + ' m2', num(m2 * 10.763910, 2) + ' ft2'); }
     function qm(th) { return pair(num(th, 0) + ' t/h', num(th * 1.1023113, 0) + ' stph'); }
+    function speedUp(v) { return isFinite(v) ? pair(num(Math.ceil(v * 100 - 1e-7) / 100, 2) + ' m/s', num(Math.ceil(v * 196.8504 - 1e-6), 0) + ' fpm') : 'Not possible'; }   /* a required speed, never short of it */
     function speed(v) { return isFinite(v) ? pair(num(v, 2) + ' m/s', num(v * 196.8504, 0) + ' fpm') : 'Not possible'; }
     function dens(r) { return pair(num(r, 0) + ' kg/m3', num(r * 0.06242796, 1) + ' lb/ft3'); }
     function deg(a) { return num(a, 1) + ' deg'; }
@@ -1026,10 +1027,10 @@
         return { A1: A1, A: A1 + A2 };
     }
     function surchargeFactor(delta, beta) {   /* share of the surcharge kept on the incline */
-        if (beta <= 0) { return 1; }
+        if (beta <= 0 || delta <= 0) { return 1; }
         if (delta >= beta) { return 0; }
-        var cd = Math.cos(delta * Math.PI / 180), cb = Math.cos(beta * Math.PI / 180);
-        return Math.sqrt((cd * cd - cb * cb) / (1 - cb * cb));
+        var r = Math.sin(delta * Math.PI / 180) / Math.sin(beta * Math.PI / 180);      /* the same as (cos2 d - cos2 b) / (1 - cos2 b), and sound at very small angles */
+        return Math.sqrt(Math.max(0, 1 - r * r));
     }
     function beltSection(p) {
         var l = stdRoll(p.arr, p.B), segs = profile(p.arr, p.lam, p.lamIn, l, 0.01), f = surchargeFactor(Math.abs(p.alpha), p.beta);
@@ -1176,9 +1177,24 @@
             }, Infinity);
             return l;
         }
-        var L = { up: layer(Ru), cg: layer(Rc), lo: layer(Rb) };
+        var L = { up: layer(Ru), cg: layer(Rc), lo: layer(Rb) }, cross = null;
+        /* where two layers cross in flight, over the stretch where both are in the air: the difference of two parabolas in x is a quadratic. The highest one is kept */
+        [['up', 'cg'], ['cg', 'lo'], ['up', 'lo']].forEach(function (pr) {
+            var A1 = L[pr[0]], B1 = L[pr[1]], x0 = Math.max(A1.x0, B1.x0), x1 = Math.min(A1.xEnd, B1.xEnd);
+            if (!(A1.vx > 0 && B1.vx > 0 && x1 > x0)) { return; }
+            function co(l) { var s = l.vy / l.vx, k = G / (2 * l.vx * l.vx), X = l.x0 - x0; return [l.y0 - s * X - k * X * X, s + 2 * k * X, -k]; }      /* y = c0 + c1 u + c2 u^2 with u from x0 */
+            var a1 = co(A1), b1 = co(B1), c0 = a1[0] - b1[0], c1 = a1[1] - b1[1], c2 = a1[2] - b1[2], us = [], span = x1 - x0;
+            if (Math.abs(c2) * span * span < 1e-12) { if (Math.abs(c1) * span > 1e-12) { us.push(-c0 / c1); } }
+            else { var D = c1 * c1 - 4 * c2 * c0; if (D > 0) { us.push((-c1 - Math.sqrt(D)) / (2 * c2), (-c1 + Math.sqrt(D)) / (2 * c2)); } }
+            us.forEach(function (u) {
+                if (!(u > 1e-6 && u < span - 1e-6)) { return; }
+                var y = a1[0] + a1[1] * u + a1[2] * u * u;
+                if (!cross || y > cross.y) { cross = { a: pr[0], b: pr[1], x: x0 + u, y: y }; }
+            });
+        });
+        var ends = [L.up.xEnd, L.cg.xEnd, L.lo.xEnd];
         return { v: v, Rp: Rp, Rb: Rb, Aq: Aq, A: A, spill: spill, c: c, b: b, h: h, sh: sh, Rc: Rc, Ru: Ru, w: w, vc: L.cg.sp,
-                 ratio: L.cg.ratio, a: a, ca: ca, tangent: L.cg.tangent, hop: L.cg.hop, phi: L.cg.phi, phiC: -a, yr: yr, L: L };
+                 ratio: L.cg.ratio, a: a, ca: ca, tangent: L.cg.tangent, hop: L.cg.hop, phi: L.cg.phi, phiC: -a, yr: yr, L: L, cross: cross, xMin: Math.min.apply(null, ends), xMax: Math.max.apply(null, ends) };
     }
     /* lowest belt speed at which a condition holds, by bisection (the condition must hold at the top of the range) */
     function lowestSpeed(p, ok) {
@@ -1355,7 +1371,7 @@
         }
         var cStd = stdClear(p.B);
         var vTan = lowestSpeed(p, function (q) { return q.tangent; });
-        var vTanAll = Math.sqrt(p.alphaEff > 0 ? G * r.Rb / r.ca : G * r.Rb * r.ca);     /* the belt side leaves at the tangent point, and clears the pulley, from this speed */
+        var vTanAll = lowestSpeed(p, function (q) { return q.L.up.tangent && q.L.cg.tangent && q.L.lo.tangent; });      /* every layer leaves at the tangent point, with the load depth found again at each speed */
         var vStd = p.Q / (3.6 * p.rho * p.bs.std), vFlood = p.Q / (3.6 * p.rho * p.bs.flooded);
         var arrText = arr === 'flat' ? 'flat idlers' : { two: '2-roll', three: '3-roll', four: '4-roll', five: '5-roll' }[arr] + ' idlers at ' +
             (many ? num(p.lamIn, p.lamIn % 1 ? 1 : 0) + ' / ' : '') + deg(p.lam);
@@ -1381,7 +1397,7 @@
         d.push(row('Edge distance at this belt speed', r.spill ? '<span class="text-danger fw-semibold">None, the load spills</span>' :
             (r.c < cStd - 5e-4 ? '<span class="text-danger fw-semibold">' + mm(r.c) + '</span>' : mm(r.c)), 'fw-semibold',
             'Standard ' + mm(cStd) + ' on ' + arrText + ', ' + mm(p.bs.l) + ' rolls'));
-        d.push(row('Belt speed for the standard edge distance', speed(vStd), '', 'The load reaches the belt edges and spills below ' + speed(vFlood)));
+        d.push(row('Belt speed for the standard edge distance', speedUp(vStd), '', 'The load reaches the belt edges and spills below ' + speedUp(vFlood)));
         d.push(row('Load cross-section', area(r.A), '', r.spill ? 'The throughput needs ' + area(r.Aq) + ' at this speed. The belt carries at most ' + area(r.A) + ' and the rest spills.' :
             'Throughput ' + qm(p.Q) + ' at ' + speed(r.v)));
         var qTurn = r.w * r.w * r.Rc / G, up = r.a > 1e-9, caTxt = up ? '1' : 'the cosine of the belt angle, ' + num(r.ca, 2);
@@ -1391,8 +1407,8 @@
             : !up && r.ratio >= r.ca - 1e-12 ? 'At the centre of mass and belt speed. At or above ' + caTxt + ', so the load leaves at the tangent point at belt speed'
             : r.tangent ? 'At the centre of mass and belt speed, below ' + caTxt + '. Turning with the pulley would take the load to ' + first(speed(r.w * r.Rc)) + ' and the ratio to ' + num(qTurn, 2) + ', so it still leaves at the tangent point'
             : 'At the centre of mass and belt speed. Turning with the pulley at ' + first(speed(r.w * r.Rc)) + ' the ratio is ' + num(qTurn, 2) + (qTurn < 1 ? ', below ' + caTxt + ', so the load stays on past the top' : ', so the load leaves at the top as its speed rises')));
-        d.push(row('Belt speed for discharge at the tangent point', speed(vTan), '',
-            'Centre of mass. The whole burden, belt side included, from ' + speed(vTanAll) + (p.alphaEff > 0 ? '. Below these the load would fall back onto the belt or stay on it' : '')));
+        d.push(row('Belt speed for discharge at the tangent point', speedUp(vTan), '',
+            'Centre of mass. The whole burden, from the belt side to the upper surface, from ' + speedUp(vTanAll) + (p.alphaEff > 0 ? '. Below these the load would fall back onto the belt or stay on it' : '')));
         d.push(row('Position of the centre of mass at discharge', mm(Math.abs(L.cg.x0)) + (L.cg.x0 < -5e-4 ? ' behind, ' : ' ahead, ') + mm(L.cg.y0) + ' above', '',
             'From the pulley centre'));
         d.push(row('Radius to the centre of mass', mm(r.Rc), '', 'Pulley radius ' + mm(r.Rp) + ', belt ' + mm(p.t) + ', centre of mass ' + mm(r.sh.ycg) + ' above the belt'));
@@ -1416,18 +1432,23 @@
             ['Highest point above the pulley centre'].concat(each(function (l) { return mm(l.yTop); })),
             ['Distance ahead at the pulley centre level'].concat(each(function (l) { return mm(l.xMid); }))
         ];
-        $('streamBody').innerHTML = streamRows.map(function (rw, i) { return cells(rw, i === 0 ? 'table-primary fw-semibold' : '', true); }).join('');
+        var LN = { up: 'upper surface', cg: 'centre of mass', lo: 'belt side' };
+        var crossText = r.cross ? 'The paths of the ' + LN[r.cross.a] + ' and the ' + LN[r.cross.b] + ' cross ' + mm(r.cross.x) + ' ahead of the pulley centre and ' + mm(Math.abs(r.cross.y)) + (r.cross.y < 0 ? ' below' : ' above') + ' it' : '';
+        var streamHtml = streamRows.map(function (rw, i) { return cells(rw, i === 0 ? 'table-primary fw-semibold' : '', true); });
+        streamHtml.splice(2, 0, '<tr><th scope="row">' + (r.cross ? 'Spread of the paths at the receiving level' : 'Width of the stream at the receiving level') + '</th><td colspan="3"><span class="calc-num">' + mm(r.xMax - r.xMin) +
+            '</span><span class="calc-hint">' + (r.cross ? 'Not a stream width, as the paths cross in flight' : 'Between the outer paths') + ', ' + first(mm(r.xMin)) + ' to ' + first(mm(r.xMax)) + ' ahead of the pulley centre</span></td></tr>');
+        $('streamBody').innerHTML = streamHtml.join('');
 
         $('barValue').textContent = first(mm(L.cg.xEnd)) + ', ' + (r.spill ? 'the load spills' : r.tangent ? 'leaves at the tangent point' : 'leaves ' + offTop(phiDeg));
 
         /* warnings */
         var warn = [];
         if (r.spill) {
-            warn.push('The load reaches the belt edges at this belt speed. The belt cannot carry ' + qm(p.Q) + ' below ' + speed(vFlood) +
-                ' and spills. The drawing shows the load the belt can carry. A belt speed of at least ' + speed(vStd) + ' gives the standard edge distance of ' + mm(cStd) + '.');
+            warn.push('The load reaches the belt edges at this belt speed. The belt cannot carry ' + qm(p.Q) + ' below ' + speedUp(vFlood) +
+                ' and spills. The drawing shows the load the belt can carry. A belt speed of at least ' + speedUp(vStd) + ' gives the standard edge distance of ' + mm(cStd) + '.');
         } else if (r.c < cStd - 5e-4) {
             warn.push('The edge distance is ' + mm(r.c) + ' at this belt speed, below the standard ' + mm(cStd) + ', so spillage along the conveyor is likely. ' +
-                'A belt speed of at least ' + speed(vStd) + ' gives the standard edge distance.');
+                'A belt speed of at least ' + speedUp(vStd) + ' gives the standard edge distance.');
         }
         if (many && p.lamIn >= p.lam) { warn.push('The inner roll angle is not less than the outer roll angle.'); }
         if (Math.abs(p.alpha) >= p.beta) {
@@ -1440,6 +1461,9 @@
         }
         if (!r.tangent && phiDeg > 20) {
             warn.push('The load wraps ' + deg(phiDeg) + ' past the top before it leaves. At low discharge speeds wet or sticky material leaves later and falls closer to the pulley than shown.');
+        }
+        if (r.cross) {
+            warn.push(crossText + '. Beyond there the load does not stay in layers and mixes in flight, so no stream width is given. The throws show only how far the paths spread. Check the chute against a wider stream.');
         }
         if (p.H < r.Rb) {
             warn.push('The receiving level is within the pulley radius of the pulley centre. Check the clearance between the head pulley and the receiving belt.');
@@ -1454,6 +1478,7 @@
             mm(p.depth) + ' trough depth), belt line ' + mm(p.zNA) + ' above the bottom of the trough') +
             '. Belt angle at the pulley ' + deg(p.alphaEff) + '.',
             'Discharge of the centre of mass: ' + where(phiDeg, r.tangent, p.alphaEff) + '. Burden depth ' + mm(r.h) + ', centre of mass ' + mm(r.sh.ycg) + ' above the belt.'];
+        if (r.cross) { notes.push(crossText + '. No stream width is given beyond there.'); }
         last = { p: p, r: r, phiDeg: phiDeg, notes: notes, scene: buildScene(p, r, phiDeg), sec: buildSections(p, r) };
         renderDrawing();
     }
@@ -1538,11 +1563,13 @@
             var l2 = Math.sqrt(dx * dx + dy * dy) || 1, f = i <= 1 ? 0 : (i - 1) / (beltTop.length - 2), dep = hI + (r.h - hI) * f;
             return [q[0] - dy / l2 * dep, q[1] + dx / l2 * dep];
         });
-        var body = beltTop.concat(arc(r.Rb, fc, fLo, 32).slice(1), lo.slice(1), up.slice().reverse(), arc(r.Ru, fUp, fc, 32).slice(1),
+        /* where paths cross, the burden is filled only as far as the first crossing */
+        function upTo(pts) { var o = pts.filter(function (q, i) { return !r.cross || i === 0 || q[0] <= r.cross.x; }); return r.cross ? o.concat([[r.cross.x, r.cross.y]]) : o; }
+        var body = beltTop.concat(arc(r.Rb, fc, fLo, 32).slice(1), upTo(lo).slice(1), upTo(up).reverse(), arc(r.Ru, fUp, fc, 32).slice(1),
                                   loadTop.slice().reverse().slice(1));
         S.push({ k: 'poly', pts: body, closed: true, layer: 'MATERIAL', fill: '#c3c8ce', stroke: '#495057', width: 1,
-                 tip: 'Burden ' + first(mm(r.h)) + ' deep, cross-section ' + first(area(r.A)) + '. At the receiving level the stream is ' +
-                      first(mm(L.up.xEnd - L.lo.xEnd)) + ' wide, ' + first(signed(L.lo.xEnd - L.cg.xEnd)) + ' to ' + first(signed(L.up.xEnd - L.cg.xEnd)) +
+                 tip: 'Burden ' + first(mm(r.h)) + ' deep, cross-section ' + first(area(r.A)) + '. ' + (r.cross ? 'The paths cross in flight, so no stream width is given. At the receiving level they spread ' : 'At the receiving level the stream is ' +
+                      first(mm(r.xMax - r.xMin)) + ' wide, ') + first(signed(r.xMin - L.cg.xEnd)) + ' to ' + first(signed(r.xMax - L.cg.xEnd)) +
                       ' from the centre of mass.' });
         /* belt edge: up at the wing rolls on the idlers, down to the flat belt at the pulley; and the belt line */
         var hEdge = offsetTop(walk(sh.segs, p.B / 2), p.t).pop()[1];
@@ -1626,12 +1653,12 @@
                  tip: 'Centre of mass reaches the receiving level ' + first(mm(L.cg.xEnd)) + ' ahead of the pulley centre' });
         /* width of the stream at the receiving level, behind (negative) and ahead (positive) of the centre of mass throw.
            A figure too wide for its dimension sits against the centre of mass side instead. */
-        var dN = L.lo.xEnd - L.cg.xEnd, dP = L.up.xEnd - L.cg.xEnd;
+        var dN = r.xMin - L.cg.xEnd, dP = r.xMax - L.cg.xEnd;
         if (dN < -5e-4) {
-            S.push({ k: 'dim', a: [L.lo.xEnd, yr], b: [L.cg.xEnd, yr], o: [0, -1.5], to: [0, -1.25], fit: 'b', layer: 'DIMENSIONS', text: first(signed(dN)) });
+            S.push({ k: 'dim', a: [r.xMin, yr], b: [L.cg.xEnd, yr], o: [0, -1.5], to: [0, -1.25], fit: 'b', layer: 'DIMENSIONS', text: first(signed(dN)) });
         }
         if (dP > 5e-4) {
-            S.push({ k: 'dim', a: [L.cg.xEnd, yr], b: [L.up.xEnd, yr], o: [0, -1.5], to: [0, -1.25], fit: 'a', layer: 'DIMENSIONS', text: first(signed(dP)) });
+            S.push({ k: 'dim', a: [L.cg.xEnd, yr], b: [r.xMax, yr], o: [0, -1.5], to: [0, -1.25], fit: 'a', layer: 'DIMENSIONS', text: first(signed(dP)) });
         }
         S.push({ k: 'dim', a: [0, yr], b: [L.cg.xEnd, yr], o: [0, -3.6], to: [0, -1.25], anchor: 'middle', layer: 'DIMENSIONS',
                  text: 'Throw ' + first(mm(L.cg.xEnd)) });

@@ -46,7 +46,13 @@
         ['11-calculator-material-trajectory.html', 'Calculator 11', 'Material Trajectory', 'Discharge point, load cross-section and stream trajectories to scale, throw and impact at the receiving belt, spillage check and DXF export.', 'trajectory'],
         ['12-calculator-vvvf-starting-profile.html', 'Calculator 12', 'VVVF Starting Profile', 'VVVF starting curve with creep, pre-tension, jerk-limited S-curve and holds, and speed points for the drive.', 'startcurve'],
         ['13-calculator-idler-design.html', 'Calculator 13', 'Idler Design', 'Belt capacity, roll loads, bearing life, shaft, shell and wear checks for carry, impact and return idlers, flooded, vertical curve, falling lump and seized roll cases, and the base frame member.', 'idlerload'],
-        ['14-calculator-pulley-design.html', 'Calculator 14', 'Pulley Design', 'Coming soon. Pulley shaft, shell, end discs, locking assemblies and bearings.', 'pulley']
+        ['14-calculator-pulley-design.html', 'Calculator 14', 'Pulley Design', 'Coming soon. Pulley shaft, shell, end discs, locking assemblies and bearings.', 'pulley'],
+        ['15-calculator-belt-flap.html', 'Calculator 15', 'Belt Flap', 'Belt span natural frequency against roll rotation, resonant tensions, and the spacing, roll or tension change that clears it.', 'flap'],
+        ['16-calculator-loading-zone-and-skirtboards.html', 'Calculator 16', 'Loading Zone and Skirtboards', 'Material acceleration length, skirtboard length and height, added belt tension and power, and slip on the belt cover.', 'skirt'],
+        ['17-calculator-belt-turnover.html', 'Calculator 17', 'Belt Turnover', 'Turnover length for edge and centre tension in each load case, with the DIN 22101 guide length, belt sag and support spans.', 'turnover'],
+        ['18-calculator-chute-flow.html', 'Calculator 18', 'Chute Flow', 'Preliminary stream speed and thickness through a hood, spoon or straight chute, exit speed against belt speed, and method limits.', 'chute'],
+        ['19-calculator-belt-cover-wear-and-life.html', 'Calculator 19', 'Belt Cover Wear and Life', 'Cover wear rate from thickness readings, replacement and order dates, and belt life and cost per tonne for two options.', 'wear'],
+        ['20-calculator-system-availability.html', 'Calculator 20', 'System Availability', 'Monte Carlo simulation of conveyors in line with surge storage: annual tonnes, chance of meeting a target and lost tonnes by item.', 'surgeline']
     ];
 
     /* Icons: 24 x 24 line drawings in two colours. The outline is dark and the parts with class "r" are red
@@ -87,7 +93,13 @@
         trajectory: '<circle cx="6.5" cy="8" r="3.5"/><path d="M1.5 4.5h5M1.5 11.5h5"/><path class="r" d="M6.5 4.5c5.5 0 10 4 11.5 13"/><path d="M12 20.5h10"/><circle class="rf" cx="18.3" cy="17.6" r="1.1"/>',
         tension: '<path d="M3 3v18h18"/><path class="r" d="M5.5 16 14 7v10l5.5-1.5"/><circle class="kf" cx="14" cy="7" r="1.1"/>',
         startcurve: '<path d="M3 3v18h18"/><path d="M5.5 8h14.5" stroke-dasharray="2 2.5"/><path class="r" d="M5.5 18H8c4.5 0 4.5-10 9-10h3"/>',
-        idlerload: '<rect x="8.25" y="15.5" width="7.5" height="3" rx="1.5"/><rect x="-3.75" y="-1.5" width="7.5" height="3" rx="1.5" transform="translate(4.6 13.2) rotate(35)"/><rect x="-3.75" y="-1.5" width="7.5" height="3" rx="1.5" transform="translate(19.4 13.2) rotate(-35)"/><path d="M2.5 21.5h19"/><path class="r" d="M12 2.5v9"/><path class="r" d="m9 8.5 3 3 3-3"/>'
+        idlerload: '<rect x="8.25" y="15.5" width="7.5" height="3" rx="1.5"/><rect x="-3.75" y="-1.5" width="7.5" height="3" rx="1.5" transform="translate(4.6 13.2) rotate(35)"/><rect x="-3.75" y="-1.5" width="7.5" height="3" rx="1.5" transform="translate(19.4 13.2) rotate(-35)"/><path d="M2.5 21.5h19"/><path class="r" d="M12 2.5v9"/><path class="r" d="m9 8.5 3 3 3-3"/>',
+        flap: '<path class="r" d="M3 11c3-6.5 6-6.5 9 0s6 6.5 9 0"/><path d="M3 11c3 6.5 6 6.5 9 0s6-6.5 9 0" stroke-dasharray="2 2.5"/><circle cx="3.2" cy="18.5" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/><circle cx="20.8" cy="18.5" r="1.7"/>',
+        skirt: '<path class="rt" d="M6.5 13.4 9.3 17h5.4l2.8-3.6V10c-3.2-1.9-7.8-1.9-11 0z"/><path d="m2.5 8.5 6.6 9h5.8l6.6-9"/><path class="r" d="M6.5 3.5v8.7M17.5 3.5v8.7"/><path d="M8.5 20.5h7"/>',
+        turnover: '<path class="rt" d="M2.5 6.5v11C7 17.5 9.7 14.7 12 12 9.7 9.3 7 6.5 2.5 6.5z"/><path d="M2.5 6.5c8.5 0 10.5 11 19 11"/><path d="M2.5 17.5c8.5 0 10.5-11 19-11"/><path class="r" d="M2.5 5v14M21.5 5v14"/>',
+        chute: '<path d="M5 3.5c6 0 9.5 3 9.5 8.5"/><path d="M10.5 12.5c0 4.2 2.5 6.6 7.5 7"/><path class="r" d="M3 6.5c5.7 0 8.9 1.7 9.4 6.5.3 2.6 2 3.8 5.6 4.2"/><path d="M12.5 22.3h9.5"/>',
+        wear: '<path d="M3 3v18h18"/><path class="r" d="M5.5 6 19 15.5"/><path d="M5.5 16h14.5" stroke-dasharray="2 2.5"/><circle class="rf" cx="9" cy="8.4" r="1"/><circle class="rf" cx="13.5" cy="11.6" r="1"/>',
+        surgeline: '<rect x="1.5" y="9" width="5.5" height="6" rx="1"/><rect x="17" y="9" width="5.5" height="6" rx="1"/><path class="rt" d="M9 5h6v9.5L12 18l-3-3.5z"/><path class="r" d="M9 5h6v9.5L12 18l-3-3.5z"/><path d="M7 12h2M15 12h2"/>'
     };
 
     /* An icon as an <svg> element. The markup above is fixed text in this file, never page or user content. */

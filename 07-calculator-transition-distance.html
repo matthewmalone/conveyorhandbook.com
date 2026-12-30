@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-24T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-22T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-24",
-                "dateModified": "2026-12-22",
+                "dateModified": "2026-12-31",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/07-calculator-transition-distance.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -458,8 +458,8 @@
                 <li>Between the last troughed idler and the terminal pulley each strip of belt runs straight from its place on the idler rolls to its place on the flat pulley face. The edge strips travel further than the centre, so they stretch more.</li>
                 <li>The belt tension is shared across the width. Each strip carries the mean tension plus the belt modulus times the difference between its strain and the mean strain.</li>
                 <li>The edge tension check keeps the highest strip tension within the allowable tension. An edge allowance applies to a band of the entered width at each belt edge, and the ordinary limit to the rest. The mean tension must be within the ordinary limit before any transition. The centre slack check keeps the lowest strip tension at or above the minimum tension. The required length is the shortest that passes every check in every load case.</li>
-                <li>Raising the pulley above the centre roll shortens the edge paths and lengthens the centre path. Full trough, half trough, the entered lift and the lift that gives the shortest transition are compared.</li>
-                <li>Transition idlers take the roll angles of the straight belt paths. The belt keeps its full width on their rolls, so its edge sits a little off the straight path and each strip is slightly longer. The tensions are found again with the strips running from set to set, and that is a check of its own.</li>
+                <li>Raising the pulley above the centre roll shortens the edge paths and lengthens the centre path. Full trough, half trough, the entered lift and the lift that gives the shortest transition are compared. The last is found with all three checks.</li>
+                <li>Transition idlers take the roll angles of the straight belt paths. The belt keeps its full width on their rolls, so its edge sits a little off the straight path and each strip is slightly longer. The tensions are found again with the strips running from set to set, and that is a check of its own. The lowest tension usually falls part way along a roll, and is found at its exact position.</li>
                 <li>The rolls must reach the belt edges unless an overhang is entered. An overhang is taken in line with the outer roll.</li>
             </ul>
         </details>
@@ -606,13 +606,13 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-24">24 November 2026</time><br>
-        Updated <time datetime="2026-12-22">22 December 2026</time><br>
+        Updated <time datetime="2026-12-31">31 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
 </main>
 
-<script src="chapters.js?v=038fb008bf58a14de3fced74e6ec7175"></script>
+<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
 <script>
 /* Calculator 7 Transition Distance. Plain JavaScript; every value is held in SI units (m, kN, kN/m, deg).
    Strain-based method: between the first fully troughed idler and the terminal pulley each strip of belt, at s along the belt from its
@@ -850,8 +850,8 @@
         need('ovh', blank('ovh') || fin('ovh') && si.ovh >= 0, 'permitted belt overhang');
         need('droll', blank('droll') || fin('droll') && si.droll > 0, 'roll diameter');
         need('Dp', blank('Dp') || fin('Dp') && si.Dp > 0, 'pulley diameter');
-        need('Ln', blank('Ln') || fin('Ln') && si.Ln > 0, 'design transition length');
-        need('spc', fin('spc') && si.spc > 0, 'carrying idler spacing');
+        need('Ln', blank('Ln') || fin('Ln') && si.Ln > 0 && !(fin('spc') && si.spc > 0 && si.Ln > 60 * si.spc), 'design transition length (up to 60 times the carrying idler spacing)');
+        need('spc', fin('spc') && si.spc >= 0.3 - 1e-9 && si.spc <= 10, 'carrying idler spacing (' + first(dist(0.3)) + ' to ' + first(dist(10)) + ')');
         need('TrF', fin('TrF') && si.TrF > 0, 'belt tension when running full');
         need('TrE', fin('TrE') && si.TrE > 0, 'belt tension when running empty');
         need('TtH', blank('TtH') || fin('TtH') && si.TtH > 0, 'highest belt tension when starting or stopping');
@@ -868,6 +868,7 @@
         /* the belt must lie on the rolls that the profile is taken from */
         var ovh = fin('ovh') ? si.ovh : 0, over = P ? W / 2 - P.end : NaN;
         if (P) {
+            if (arr === 'two') { need('gap', W / 2 > g / 2 + 1e-9, 'roll gap (the gap of ' + first(len(g)) + ' is not less than the belt width, so neither roll supports the belt)'); }
             need('lroll', arr === 'two' || W / 2 > P.junc[P.junc.length - 1] + Math.max(0, g) / 2 + 1e-9, 'roll length (the belt does not reach the outer rolls, so it does not trough. Use shorter rolls)');
             need('lroll', over <= ovh + 1e-9, 'roll length (the belt overhangs the rolls by ' + first(len(over)) + ' on each side' + (ovh > 0 ? ', more than the ' + first(len(ovh)) + ' permitted' : '') + '. Use longer rolls, or enter a permitted overhang)');
         }
@@ -916,6 +917,7 @@
         function allowName(c) { return c.transient && fin('TaT') ? 'allowable starting and stopping tension' : 'allowable working tension'; }
         function hiName(c) { return (allow > 0 ? 'allowable edge tension' : allowName(c)); }
 
+        var NODES = 16;                                           /* Simpson intervals on each roll, for the mean */
         /* path geometry for a pulley lift: D(s) along each roll as (A1 + B1 u)^2 + (A2 + B2 u)^2, u from the roll's start;
            Simpson nodes for the mean, and the strips with the longest and shortest paths */
         function geom(lv) {
@@ -934,7 +936,7 @@
                     var u = -(sg.A1 * sg.B1 + sg.A2 * sg.B2) / den;
                     if (u > 0 && u < b - a) { cand.push({ s: a + u, sg: sg }); }
                 }
-                var m = 16, hh = (b - a) / m;
+                var m = NODES, hh = (b - a) / m;
                 for (var j = 0; j <= m; j++) {
                     var w = j === 0 || j === m ? 1 : j % 2 ? 4 : 2;
                     nodes.push({ s: a + j * hh, D: Dseg(sg, a + j * hh), w: w * hh / 3 / half });
@@ -988,6 +990,17 @@
                 return sum / L;
             }
             G.nodes.forEach(function (nd) { var v = extra(nd.s); e.push([nd.s, v]); m += nd.w * v; });
+            /* along one roll each short line's length is a convex function of the position, and so is their sum: the longest path is at an end of the roll
+               and the shortest is found between the nodes on either side of the lowest one */
+            G.segs.forEach(function (sg, k0) {
+                var j0 = k0 * (NODES + 1), jm = 0, hh = (sg.b - sg.a) / NODES, gr = (Math.sqrt(5) - 1) / 2;
+                for (var j = 1; j <= NODES; j++) { if (e[j0 + j][1] < e[j0 + jm][1]) { jm = j; } }
+                var ga = sg.a + Math.max(0, jm - 1) * hh, gb = sg.a + Math.min(NODES, jm + 1) * hh, c1 = gb - gr * (gb - ga), c2 = ga + gr * (gb - ga), f1 = extra(c1), f2 = extra(c2);
+                for (j = 0; j < 24; j++) {
+                    if (f1 < f2) { gb = c2; c2 = c1; f2 = f1; c1 = gb - gr * (gb - ga); f1 = extra(c1); } else { ga = c1; c1 = c2; f1 = f2; c2 = ga + gr * (gb - ga); f2 = extra(c2); }
+                }
+                e.push(f1 < f2 ? [c1, f1] : [c2, f2]);
+            });
             e.push([bandS, extra(bandS)]);
             e.forEach(function (q) {
                 if (q[0] <= bandS + 1e-9) { if (!hiI || q[1] > hiI[1]) { hiI = q; } } else if (!hiB || q[1] > hiB[1]) { hiB = q; }
@@ -1030,10 +1043,16 @@
                 var r0 = Math.max(edge.per[i], slack.per[i]);
                 if (!isFinite(r0)) { return Infinity; }
                 function okR(L) { return rollChk(G, c, L).m >= -1e-9; }
-                var lo = Math.max(r0 * 0.8, 1e-4), hi = lo, j;
+                /* the strains fall as the length grows with the same number of sets, and step where the length takes one more set. Each number of sets is tried in turn */
+                var lo = Math.max(r0 * 0.8, 1e-4), n = setCount(lo), hi = NaN, j;
                 if (okR(lo)) { return lo <= 1e-4 ? 0 : lo; }
-                for (j = 0; j < 60 && !okR(hi); j++) { lo = hi; hi *= 1.1; }
-                if (j === 60) { return Infinity; }
+                for (j = 0; j < 400; j++) {
+                    var end = (n + 1) * spc;
+                    if (end > lo && okR(end)) { hi = end; break; }
+                    lo = Math.max(lo, end * (1 + 1e-9)); n += 1;
+                    if (okR(lo)) { return lo; }
+                    if (n > 60) { hi = lo; while (hi < 1e6 && !okR(hi)) { lo = hi; hi *= 1.1; } if (hi >= 1e6) { return Infinity; } break; }
+                }
                 for (j = 0; j < 40; j++) { var m = (lo + hi) / 2; if (okR(m)) { hi = m; } else { lo = m; } }
                 for (j = 0; j < 400 && !okR(roundUp(hi)); j++) { hi = roundUp(hi) + 0.005; }      /* the number of sets steps with the length, so the shown value is tested as well */
                 return hi;
@@ -1043,19 +1062,23 @@
         }
         var main = solve(lift), G = main.G, checks = main.checks, gov = main.gov;
 
-        /* the pulley lift giving the shortest transition, from 0 to the trough depth */
-        function govAt(lv) { return solve(lv, true).gov.r; }
-        var best = { h: 0, r: Infinity }, NS = 40;
-        for (var i = 0; i <= NS; i++) { var hv = edgeH * i / NS, rv = govAt(hv); if (rv < best.r) { best = { h: hv, r: rv, i: i }; } }
-        if (isFinite(best.r)) {
-            var ga = edgeH * Math.max(0, best.i - 1) / NS, gb = edgeH * Math.min(NS, best.i + 1) / NS, gr = (Math.sqrt(5) - 1) / 2;
-            var c1 = gb - gr * (gb - ga), c2 = ga + gr * (gb - ga), f1 = govAt(c1), f2 = govAt(c2);
-            for (var it = 0; it < 40; it++) {
-                if (f1 < f2) { gb = c2; c2 = c1; f2 = f1; c1 = gb - gr * (gb - ga); f1 = govAt(c1); }
-                else { ga = c1; c1 = c2; f1 = f2; c2 = ga + gr * (gb - ga); f2 = govAt(c2); }
-            }
-            var hm = (ga + gb) / 2, rm = govAt(hm);
-            if (rm < best.r) { best = { h: hm, r: rm }; }
+        /* the pulley lift giving the shortest transition with all three checks, from 0 to the trough depth, on a grid of 1 mm or 0.1 in so that the
+           lift shown gives the length shown. A lift is solved in full only where it passes at a length shorter than the best so far: just below it,
+           or at the longest length for a smaller number of sets */
+        var grid = sys === 'met' ? 0.001 : 0.00254, NG = Math.floor(edgeH / grid + 1e-6), best = { h: 0, r: gov.r, i: -1 };
+        if (lift > 0) { best = { h: 0, r: solve(0).gov.r, i: 0 }; } else { best.i = 0; }
+        function passAt(Gx, L) { return cases.every(function (c) { return !baseHigh(c) && hiChk(Gx, c, L).m >= -1e-12 * c.hi && tLo(Gx, c, L) >= Tmin - 1e-12 && rollChk(Gx, c, L).m >= -1e-9; }); }
+        function tryLift(i) {
+            if (i < 0 || i > NG || i === best.i) { return; }
+            var Gx = geom(i * grid), Lb = isFinite(best.r) ? best.r - 5e-4 : 1e5, good = passAt(Gx, Lb);
+            for (var n = setCount(Lb) - 1; !good && n >= nMin && n > setCount(Lb) - 4; n--) { good = passAt(Gx, (n + 1) * spc); }
+            if (good) { var r1 = solve(i * grid).gov.r; if (r1 < best.r) { best = { h: i * grid, r: r1, i: i }; } }
+        }
+        for (var st0 = Math.max(1, Math.ceil(NG / 60)), i0 = 0; i0 <= NG; i0 += st0) { tryLift(i0); }
+        for (var it = 0; it < 12; it++) {                         /* every lift around the best, until it stays put */
+            var b0 = best.i;
+            for (var j0 = b0 - st0; j0 <= b0 + st0; j0++) { tryLift(j0); }
+            if (best.i === b0) { break; }
         }
 
         /* the length laid out and drawn: the design length, or the required length rounded up */
@@ -1218,7 +1241,7 @@
         var t8Hint = (btype === 'steel' ? 'Steel cord' : 'Fabric') + ', running tension ' + (high ? 'above 60%' : '60% or less') + ' of the allowable';
         var opts = [{ key: 'full', name: 'Full trough', h: 0, note: 'Flush with the centre roll', t8: t8('full') },
                     { key: 'half', name: 'Half trough', h: edgeH / 2, note: 'Half the trough depth', t8: t8('half') }];
-        if (isFinite(best.r)) { opts.push({ key: 'best', name: 'Shortest transition', h: best.h, note: num(best.h / edgeH * 100, 0) + '% of the trough depth', t8: NaN }); }
+        if (isFinite(best.r)) { opts.push({ key: 'best', name: 'Shortest transition', h: best.h, note: num(best.h / edgeH * 100, 0) + '% of the trough depth, to the nearest ' + first(pair('1 mm', '0.1 in')), t8: NaN }); }
         if (ph === 'lift') { opts.push({ key: 'lift', name: 'Entered lift', h: lift, note: num(lift / edgeH * 100, 0) + '% of the trough depth', t8: NaN }); }
         $('cmpHead').innerHTML = head(['Pulley Height', 'Pulley Lift', 'Required Length', 'Handbook Table 8 Estimate']);
         $('cmpBody').innerHTML = opts.map(function (o) {
@@ -1698,7 +1721,7 @@
 })();
 </script>
 
-<script src="handbook.js?v=023514546f20527cdfdda7f9ca17fa74"></script>
+<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
 
 </body>
 </html>
