@@ -281,7 +281,7 @@
                 <li><span class="fw-semibold">One-dimensional.</span> The stream is one block that fills the chute width evenly. Lump paths, bounce, spread, segregation and dust are not modelled.</li>
                 <li><span class="fw-semibold">In-line transfers only.</span> A transfer that turns in plan is three-dimensional. This page cannot show off-centre loading of the receiving belt.</li>
                 <li><span class="fw-semibold">Wall friction must be measured.</span> Use tests on the actual material and liner at the worst moisture. A handbook value can be wrong by more than the margin this page reports.</li>
-                <li><span class="fw-semibold">Limited accuracy.</span> In published tests on plastic pellets, the method put the speed leaving the hood about 9% above the measured speed. The match in the spoon was poorer. Wet or lumpy ore was not tested.</li>
+                <li><span class="fw-semibold">Limited accuracy.</span> In published tests on plastic pellets, the method gave a speed leaving the hood about 9% above the measured speed. The match in the spoon was poorer. Wet or lumpy ore was not tested.</li>
                 <li><span class="fw-semibold">Steady flow only.</span> Starting, stopping, surges and a flooded chute are not covered.</li>
             </ul>
             <p class="mt-2 mb-0">Confirm every chute by flow property tests and a discrete element model calibrated to the material, or by a proven chute on the same material and duty.</p>
@@ -588,13 +588,13 @@
             <summary><h2>4. How It Works</h2></summary>
             <ul>
                 <li>The stream is followed in small steps along the chute. Gravity speeds it up along the slope and friction on the liner slows it down.</li>
-                <li>In the hood the stream presses outwards on the plate above it. In the spoon it presses on the plate below, from its weight and from the turn. The harder it presses, the greater the friction.</li>
+                <li>In the hood the stream presses outwards on the plate above it. The plate can push but not pull, so the force is checked straight after the contact and at every step. Where it falls to zero the stream leaves the hood. In the spoon it presses on the plate below, from its weight and from the turn. The harder it presses, the greater the friction.</li>
                 <li>Stream thickness follows from throughput, density, width and speed. Side wall friction is added through an equivalent friction coefficient that rises with the thickness.</li>
                 <li>At each contact the stream keeps the part of its speed along the plate, less the friction of the impact. The rest is lost. The stream has to come onto the plate. It must be no steeper than a hood plate above it and no flatter than a spoon or chute plate below it. Where it points away the estimate stops, as the later contact is not followed.</li>
                 <li>Between the hood and the spoon the stream falls freely as a projectile. Air drag is left out.</li>
                 <li>The slope margin is the flattest slope of the chute less the equivalent friction angle there. With no margin, material that stops does not start again.</li>
                 <li>The liner wear index is the friction power on each square metre of liner. It compares positions and layouts for one material and liner. It is not a wear rate.</li>
-                <li>The limits of the method are tested with the entered values. A result outside any limit is not usable. A result inside them all is still only an estimate.</li>
+                <li>The limits of the method are tested with the entered values. A result outside any limit is not usable. A result inside them all is still only an estimate. The comparison tables test every row in the same way. A row where the stream leaves the hood gives no speed.</li>
                 <li>The thickness limits use the arriving stream and both sides of each contact as well as the stream along the chute. A stream that leaves flatter than the receiving belt does not land at the exit, and its impact is not given because the position of the belt is not entered.</li>
             </ul>
         </details>
@@ -757,8 +757,8 @@
 
 </main>
 
-<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
-<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
+<script src="chapters.js?v=478df5db8fd6e2f81c5d3104b3ddc9bb"></script>
+<script src="handbook.js?v=e9cb66958cd1f9fe964350fa6ee5d7d2"></script>
 <script>
 /* Calculator 18 Chute Flow. Plain JavaScript. Values are held in SI units, with throughput in t/h and angles in degrees below horizontal.
    A thin stream of free-flowing material is one block of thickness h = Q / (rho b v). Along the liner d(v^2)/ds = 2 (g sin th - mu_e N), with
@@ -1044,7 +1044,7 @@
 
     /* ── The stream, step by step. Points hold the distance s, position x and y (up), slope th, speed v, thickness h, liner force N and part ── */
     function flow(d) {
-        var mu = Math.tan(d.phi * RAD), md = d.Q / 3.6, o = { pts: [], marks: [], stop: '', off: NaN, inc: [], margin: Infinity }, s = 0, x = 0, y = 0, v = d.v0, th = d.a0;
+        var mu = Math.tan(d.phi * RAD), md = d.Q / 3.6, o = { pts: [], marks: [], stop: '', off: NaN, inc: [], margin: Infinity, hold: Infinity }, s = 0, x = 0, y = 0, v = d.v0, th = d.a0;
         function thick(w) { return md / (d.rho * d.b * w); }
         function put(part, N) { o.pts.push({ s: s, x: x, y: y, th: th, v: v, h: thick(v), N: N, part: part }); }
         function mark(name) { o.marks.push({ name: name, s: s, x: x, y: y, th: th, v: v, h: thick(v) }); }
@@ -1058,6 +1058,12 @@
             if (!(v > 1e-6)) { o.stop = 'rest'; o.at = name; }
         }
         function part(kind, th0, th1, R, L) {
+            function held(t, w) {                                  /* the plate of a hood can only push. hold: the least push, as a share of the turning force */
+                if (kind !== 'hood') { return; }
+                var c = w * w / R, N0 = c - G * Math.cos(t * RAD);
+                o.hold = Math.min(o.hold, N0 / c);
+                if (N0 < 0 && isNaN(o.off)) { o.off = t; }
+            }
             var n = 600, len = kind === 'st' ? L : R * Math.abs(th1 - th0) * RAD, ds = len / n;
             for (var i = 0; i < n && !o.stop; i++) {
                 var tm = th0 + (th1 - th0) * (i + 0.5) / n, a = tm * RAD;
@@ -1066,13 +1072,16 @@
                     return [G * Math.sin(a) - mu * (1 + d.Kv * thick(w) / d.b) * Math.max(0, N), N];
                 }
                 var r1 = rate(v), um = v * v + r1[0] * ds, vm = um > 0 ? Math.sqrt(um) : NaN, r2 = um > 0 ? rate(vm) : r1, u = um > 0 ? v * v + 2 * r2[0] * ds : -1;
-                if (i === 0) { th = th0; put(kind, r1[1]); }
+                if (i === 0) {                                     /* the force on the plate straight after the contact, at the exact entry angle and speed */
+                    th = th0; held(th0, v); put(kind, kind === 'hood' ? v * v / R - G * Math.cos(th0 * RAD) : r1[1]);
+                }
                 if (kind === 'hood' && r2[1] < 0 && isNaN(o.off)) { o.off = tm; }
                 if (kind !== 'hood') { o.margin = Math.min(o.margin, tm - Math.atan(mu * (1 + d.Kv * thick(um > 0 ? vm : v) / d.b)) / RAD); }
                 if (!(u > 1e-10)) {                                /* the model brings it to rest only where the floor friction alone does. Else it is the side wall term of a stream too thick for the model */
                     o.stop = G * Math.sin(a) - mu * Math.max(0, r1[1]) < 0 ? 'rest' : 'thick'; o.at = kind === 'st' ? 'Chute' : kind === 'hood' ? 'Hood' : 'Spoon'; th = tm; break;
                 }
                 v = Math.sqrt(u); s += ds; x += ds * Math.cos(a); y -= ds * Math.sin(a); th = th0 + (th1 - th0) * (i + 1) / n;
+                held(th, v);
                 put(kind, r2[1]);
             }
             if (!o.stop && kind !== 'hood') { o.margin = Math.min(o.margin, th - Math.atan(mu * (1 + d.Kv * thick(v) / d.b)) / RAD); }
@@ -1141,15 +1150,23 @@
             $('resultError').hidden = false; $('resultBody').hidden = true;
             var plate = { Hood: 'hood', Spoon: 'spoon', Chute: 'chute plate' }[o.at];
             var msg = {
-                away: ['The stream points ' + deg(o.D || 0, 1) + ' away from the ' + plate + ' at first contact, so it does not meet the plate there. It would fly to a later contact, which this page does not follow, and no speed is given. Set the ' + plate + ' at first contact ' + (o.at === 'Hood' ? 'steeper' : 'flatter') + ' than the stream, or change the angle of the stream.', 'The stream does not meet the ' + plate],
+                away: ['The stream points ' + deg(o.D || 0, 1) + ' away from the ' + plate + ' at first contact, so it does not meet the plate there. It would travel to a later contact, which this page does not follow, and no speed is given. Set the ' + plate + ' at first contact ' + (o.at === 'Hood' ? 'steeper' : 'flatter') + ' than the stream, or change the angle of the stream.', 'The stream does not meet the ' + plate],
                 rest: ['The sliding model brings the stream to rest in the ' + plate + '. The slope is too flat or the contact angle too large for this wall friction angle. A layout like this can block even with free-flowing material.', 'The stream comes to rest in the ' + plate],
-                thick: ['The estimate is not resolved. At this low speed the stream gets so thick in the ' + plate + ' that the side wall friction of the model stops it, which is outside a thin stream method. This does not show that the chute blocks or that it flows. Use a higher speed, a wider chute or another method.', 'Not resolved. The stream is too slow and thick']
+                thick: ['The estimate is not resolved. At this low speed the stream becomes so thick in the ' + plate + ' that the side wall friction of the model stops it, which is outside a thin stream method. This does not show that the chute blocks or that it flows. Use a higher speed, a wider chute or another method.', 'Not resolved. The stream is too slow and thick']
             }[o.stop];
             $('resultError').textContent = msg[0];
             $('barValue').textContent = msg[1]; last = null; return;
         }
 
-        /* the limits of the method */
+        /* the limits of the method, for any one run: what each comparison row and the warning on friction test as well as the entered layout */
+        function broken(z) {
+            var p = z.pts.concat(z.marks).map(function (m) { return m.h; }), hi0 = Math.max.apply(null, p), lo0 = Math.min.apply(null, p), r = [];
+            if (hi0 > 0.5 * si.b) { r.push('stream too thick for the width'); }
+            if (hi0 > 0.25 * si.dep) { r.push('chute more than a quarter full'); }
+            if (si.lump > lo0) { r.push('lumps thicker than the stream'); }
+            if (z.inc.some(function (m) { return m.D > 20 + 1e-9; })) { r.push('contact angle above 20 deg'); }
+            return r;
+        }
         var hs = o.pts.concat(o.marks).map(function (p) { return p.h; }), thk = Math.max.apply(null, hs), thn = Math.min.apply(null, hs),        /* the arriving stream and both sides of each contact as well */
             meets = o.vn > 1e-9, worst = o.inc.reduce(function (a, b) { return b.D > a.D ? b : a; });
         var lim = [], fails = 0;
@@ -1160,7 +1177,7 @@
         test('Lumps within the stream', 'Largest lump up to the thinnest stream', [q1('mm', si.lump) + ' lump', 'Thinnest stream ' + q1('mm', thn)], si.lump <= thn);
         test('Lumps against the chute size', 'At least three lumps wide and deep', si.lump > 0 ? num(Math.min(si.b, si.dep) / si.lump, 1) + ' lumps' : 'No lumps', si.lump === 0 || Math.min(si.b, si.dep) >= 3 * si.lump);
         test('Glancing contact', 'Up to 20 deg between the stream and the plate', [deg(worst.D, 1), worst.name], worst.D <= 20 + 1e-9);
-        if (t === 'hs') { test('Stream held on the hood', 'The turn presses the stream on the plate', isNaN(o.off) ? 'Held' : ['Leaves the hood', 'At a slope of ' + deg(o.off)], isNaN(o.off)); }
+        if (t === 'hs') { test('Stream held on the hood', 'The turn presses the stream on the plate', isNaN(o.off) ? [o.hold < 0.05 ? 'Held, marginal' : 'Held', 'At least ' + pct(o.hold) + ' of the turning force reaches the plate'] : ['Leaves the hood', 'At a slope of ' + deg(o.off, 1)], isNaN(o.off)); }
         test('Stream meets the belt', 'It leaves the chute at a steeper angle than the belt', meets ? deg(o.th + d.delta, 1) + ' onto the belt' : deg(-(o.th + d.delta), 1) + ' away from the belt', meets, 'Flies off');
         test('Slope margin', 'At least ' + deg(si.mar, 1) + ' over the friction angle', deg(o.margin, 1), o.margin >= si.mar - 1e-9);
         lim.push(rowN([['Blockage, build-up and surges', 'Outside what this method can show'], 'Not modelled', '<span class="fw-semibold">Prove by other means</span>']));
@@ -1176,7 +1193,7 @@
             row('Speed along the belt', q('speed', o.va), o.va < 0 ? '<span class="text-danger fw-semibold">Against the belt travel</span>. The belt has to turn the stream round' : pct(o.va / si.vb) + ' of the belt speed. The stream is ' + q1('speed', Math.abs(gap)) + (gap >= 0 ? ' faster' : ' slower') + ' than the belt', 'table-primary fw-semibold') +
             row('Range to allow for', q('speed', Math.min(0.9 * o.va, 1.1 * o.va)) + ' to ' + q('speed', Math.max(0.9 * o.va, 1.1 * o.va)), 'Speed along the belt, 10% either way, as published tests differ from the method by about this much' + (o.va < 0 ? '. Below zero is against the belt travel' : '')) +
             row('Speed into the belt', meets ? q('speed', o.vn) : '<span class="text-danger fw-semibold">None at the exit</span>', meets ? 'Equal to a drop of ' + q1('len', o.vn * o.vn / 2 / G) + '. It drives impact and cover damage' :
-                'The stream leaves flatter than the belt and flies before it lands. The impact depends on where the belt is, which this page does not hold, so no drop is given') +
+                'The stream leaves flatter than the belt and is airborne before it lands. The impact depends on where the belt is, which this page does not hold, so no drop is given') +
             row('Slope margin', deg(o.margin, 1), 'Flattest slope less the equivalent friction angle. Required ' + deg(si.mar, 1)) +
             row('Greatest liner wear index', q('wear', wi(wmax.N)), 'In the ' + { hood: 'hood', spoon: 'spoon', st: 'chute', fall: 'fall' }[wmax.part] + ' at a slope of ' + deg(wmax.th) + '. For comparing layouts only') +
             row('Height of the chute', q('len', o.drop), 'From first contact to the exit');
@@ -1184,19 +1201,22 @@
         $('posBody').innerHTML = o.marks.map(function (m, i) { return rowN([(i + 1) + '. ' + m.name, deg(m.th), q('speed', m.v), q('mm', m.h), pct(m.h / si.dep)]); }).join('');
         function line(c, first, me) {
             var z = flow(c);
-            return z.stop ? rowN([first, { away: 'Misses the plate', rest: 'Comes to rest', thick: 'Not resolved' }[z.stop], '', ''], 'table-danger') : { z: z, first: first, me: me };
+            if (z.stop) { return rowN([first, { away: 'Misses the plate', rest: 'Comes to rest', thick: 'Not resolved' }[z.stop], '', ''], 'table-danger'); }
+            if (!isNaN(z.off)) { return rowN([first, ['<span class="text-danger fw-semibold">Leaves the hood</span>', 'At a slope of ' + deg(z.off, 1) + ', so no speed is given'], '', ''], 'table-danger'); }
+            var br = broken(z);
+            return { z: z, first: first, me: me, note: br.length ? '<br><span class="text-danger fw-semibold">Outside the limits</span>: ' + br.join(', ') : '' };
         }
         $('phiBody').innerHTML = [-5, -2.5, 0, 2.5, 5, 10].map(function (k) {
             var p = d.phi + k; if (p <= 0) { return ''; }
             var r = line(copy(d, 'phi', p), k ? deg(p, 1) : [deg(p, 1), 'Entered']); if (typeof r === 'string') { return r; }
-            return rowN([r.first, q('speed', r.z.v), [q('speed', r.z.va), r.z.va < 0 ? 'Against the belt travel' : pct(r.z.va / si.vb) + ' of the belt speed'], deg(r.z.margin, 1) + (r.z.margin >= si.mar - 1e-9 ? '' : NOT)], k ? '' : 'table-primary');
+            return rowN([r.first, q('speed', r.z.v), [q('speed', r.z.va), (r.z.va < 0 ? 'Against the belt travel' : pct(r.z.va / si.vb) + ' of the belt speed') + r.note], deg(r.z.margin, 1) + (r.z.margin >= si.mar - 1e-9 ? '' : NOT)], k ? '' : 'table-primary');
         }).join('');
         document.querySelector('[data-spoon]').hidden = t === 'st';
         if (t !== 'st') {
             $('exitBody').innerHTML = [15, 10, 5, 0, -5, -10, -15].map(function (k) {
                 var e = d.s2 + k; if (e < 0 || e >= d.s1) { return ''; }
                 var r = line(copy(d, 's2', e), k ? deg(e, 1) : [deg(e, 1), 'Entered']); if (typeof r === 'string') { return r; }
-                return rowN([r.first, [q('speed', r.z.va), r.z.va < 0 ? 'Against the belt travel' : pct(r.z.va / si.vb) + ' of the belt speed'], r.z.vn > 1e-9 ? q('speed', r.z.vn) : 'Flies off', deg(r.z.margin, 1) + (r.z.margin >= si.mar - 1e-9 ? '' : NOT)], k ? '' : 'table-primary');
+                return rowN([r.first, [q('speed', r.z.va), (r.z.va < 0 ? 'Against the belt travel' : pct(r.z.va / si.vb) + ' of the belt speed') + r.note], r.z.vn > 1e-9 ? q('speed', r.z.vn) : 'Flies off', deg(r.z.margin, 1) + (r.z.margin >= si.mar - 1e-9 ? '' : NOT)], k ? '' : 'table-primary');
             }).join('');
         }
 
@@ -1204,8 +1224,10 @@
         var w = [], hi = flow(copy(d, 'phi', d.phi + 5));
         if (beh === 'moist') { w.push('Material that is moist or carries fines builds up on flat and curved plates. Build-up changes the shape and friction of the chute, so these results do not apply once it starts.'); }
         if (beh === 'stick') { w.push('Sticky or cohesive material can hang on a plate at any slope and does not flow as a thin stream. This method has no meaning for it. Use flow property tests and a chute designed from them.'); }
-        if (hi.stop || hi.margin < si.mar) { w.push('A wall friction angle 5 deg higher ' + (hi.stop === 'rest' ? 'brings the stream to rest' : hi.stop ? 'takes the stream outside this method' : 'takes the slope margin below the limit') + '. Moisture, a worn liner or corrosion can raise it by that much.'); }
-        if (!meets) { w.push('The stream leaves the chute flatter than the belt, so it lands further along. Work out the landing point and speed from the position of the belt.'); }
+        if (t === 'hs' && isNaN(o.off) && o.hold < 0.05) { w.push('The stream is held on the hood with little margin. A slightly slower stream or slightly more friction lets it fall away from the plate. Use a smaller hood radius or a steeper first contact.'); }
+        var hiOff = !hi.stop && !isNaN(hi.off) && isNaN(o.off), hiBr = !hi.stop && !hiOff && broken(hi).length && !broken(o).length;
+        if (hi.stop || hiOff || hiBr || hi.margin < si.mar) { w.push('A wall friction angle 5 deg higher ' + (hi.stop === 'rest' ? 'brings the stream to rest' : hiOff ? 'lets the stream leave the hood' : hi.stop || hiBr ? 'takes the stream outside this method' : 'takes the slope margin below the limit') + '. Moisture, a worn liner or corrosion can raise it by that much.'); }
+        if (!meets) { w.push('The stream leaves the chute flatter than the belt, so it lands further along. Calculate the landing point and speed from the position of the belt.'); }
         if (o.va < 0) { w.push('The stream leaves the chute against the direction of belt travel. This wears the cover, unsettles the load and can spill.'); }
         else if (Math.abs(gap) > 0.1 * si.vb) { w.push('The stream is more than 10% ' + (gap > 0 ? 'faster' : 'slower') + ' than the belt along its direction. This wears the cover and unsettles the load.'); }
         w.push('Check the chute for a stopped receiving belt, a start with material held in the chute and the highest surge. None of these is covered here.');

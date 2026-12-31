@@ -311,6 +311,13 @@
                 </div>
             </div>
             <div class="calc-row" data-show="duty">
+                <label for="tut">Take-up travel available (optional)<span class="calc-hint">For belt stretch. Decides between fabric and steel cord. Leave blank for 15 m [49 ft]</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="tut" data-kind="m" min="0" step="any" value="">
+                    <span class="input-group-text" data-unit="m">m</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="duty">
                 <label for="drop">Drop height onto the belt<span class="calc-hint">Over 1.5 m adds 25% to the top cover</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="drop" data-kind="m" min="0" step="any" value="1">
@@ -322,6 +329,38 @@
                 <select class="form-select" id="brk">
                     <option value="none" selected>None: adds 3 mm to the top cover</option>
                     <option value="yes">Fitted</option>
+                </select>
+            </div>
+
+            <h3 class="h5 calc-group">Environment</h3>
+            <div class="calc-row">
+                <label for="tmax">Hottest material (optional)<span class="calc-hint">Above 70 deg C [158 deg F] needs a heat resistant cover</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="tmax" data-kind="deg" step="any" value="">
+                    <span class="input-group-text" data-unit="deg">deg C</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="tmin">Coldest air (optional)<span class="calc-hint">Below minus 30 deg C [minus 22 deg F] needs a cold weather cover</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="tmin" data-kind="deg" step="any" value="">
+                    <span class="input-group-text" data-unit="deg">deg C</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="oil">Oil in the material</label>
+                <select class="form-select" id="oil">
+                    <option value="none" selected>None</option>
+                    <option value="min">Mineral oil, or coal treated with it</option>
+                    <option value="veg">Vegetable or animal oil, or woodchip resin</option>
+                </select>
+            </div>
+            <div class="calc-row">
+                <label for="fire">Fire rating</label>
+                <select class="form-select" id="fire">
+                    <option value="none" selected>None needed</option>
+                    <option value="above">Fire resistant, above ground</option>
+                    <option value="under">Fire resistant and anti-static, underground</option>
                 </select>
             </div>
 
@@ -351,6 +390,56 @@
                 <div class="input-group">
                     <input type="number" class="form-control" id="cb" data-kind="cov" min="0" step="any" value="">
                     <span class="input-group-text" data-unit="cov">mm</span>
+                </div>
+            </div>
+            <h3 class="h5 calc-group">Belt Order</h3>
+            <div class="calc-row">
+                <label for="Le">Endless belt length (optional)<span class="calc-hint" id="Le-hint"></span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Le" data-kind="m" min="0" step="any" value="">
+                    <span class="input-group-text" data-unit="m">m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="Dp">Head and tail pulley diameter<span class="calc-hint">The average of the two, for the belt around them</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Dp" data-kind="mm" min="0" step="any" value="800">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="ext">Extra belt in the take-up, bend pulleys and trippers</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="ext" data-kind="m" min="0" step="any" value="6">
+                    <span class="input-group-text" data-unit="m">m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="Ls">Belt used by each splice<span class="calc-hint" id="Ls-hint"></span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Ls" data-kind="m" min="0" step="any" value="1">
+                    <span class="input-group-text" data-unit="m">m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="rl">Longest roll that can be delivered</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="rl" data-kind="m" min="0" step="any" value="200">
+                    <span class="input-group-text" data-unit="m">m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="was">Waste, squaring and test pieces<span class="calc-hint">Added to the whole length</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="was" data-kind="n" min="0" step="any" value="2">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="spa">Spare belt to hold<span class="calc-hint">For later repairs and splices</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="spa" data-kind="m" min="0" step="any" value="10">
+                    <span class="input-group-text" data-unit="m">m</span>
                 </div>
             </div>
         </div>
@@ -429,6 +518,46 @@
                     <tbody id="gradeBody"></tbody>
                 </table>
             </div>
+            <div class="my-4 table-responsive" id="sugBox">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Suggested Belt for the Duty</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sugBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive" id="optBox">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Belts That Carry the Tension</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Carcass</th>
+                            <th scope="col">Class</th>
+                            <th scope="col">Covers</th>
+                            <th scope="col">Thickness and Mass</th>
+                            <th scope="col">Drive Pulley</th>
+                            <th scope="col">Result</th>
+                        </tr>
+                    </thead>
+                    <tbody id="optBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive" id="ordBox">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Belt Order Length</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordBody"></tbody>
+                </table>
+            </div>
             <div class="alert alert-warning mt-4" id="warnBox" hidden>
                 <p class="fw-semibold mb-2">Check</p>
                 <ul class="mb-0 ps-3" id="warnList"></ul>
@@ -448,6 +577,9 @@
                 <li>A belt tension and width give the breaking strength needed, and the next standard class above it. Where no listed class is strong enough, only the strength needed is given. Equivalent classes in the other carcass types carry the same working tension at their own safety factors.</li>
                 <li>Minimum pulley diameters come from the table row for the class, in the band for the tension ratio, which is the maximum belt tension over the rated working tension. A belt with a number of plies that is not listed at its rating shows the nearest row as a reference only.</li>
                 <li>The top cover for the duty comes from the abrasiveness, the lump size and the cycle time, which is twice the conveyor centres over the belt speed. Solid woven belts are held to the thickest cover made, and no belt specification is given where that is below the duty. Steel cord belts also need a minimum cover on each side to protect the cords. A thinner cover is not suitable, and no belt specification is given for it. Belt thickness and mass are the carcass plus the covers at the cover mass factor of the compound.</li>
+                <li>The suggested belt needs the belt width, the maximum belt tension and the material. Each carcass takes its lowest standard class for the tension, its covers from the duty, and is checked for troughing. The first that suits is suggested: plain weave fabric in most cases, crow's foot fabric for abrasive lumps of 200 mm [8 in] or more, which can rip a belt, solid woven underground, and steel cord where a fabric belt would need more take-up travel than is available. The impact is that of a round lump of rock at 2,700 kg/m3. A plain weave belt is taken to withstand 0.3 J for each kN/m of its class, which is 190 J [140 ft-lb] for EP 630, and a straight warp belt three times that. This is about two thirds of the least blow found to do serious damage. Where the largest lump lands harder than that, the plain weave class is raised until it can take the blow, and straight warp comes first if the lumps can also rip the belt. Crow's foot weave resists rips and tears better than plain weave. Published ratings of its impact resistance run from a step below plain weave to well above it, with no figure in joules, so it is not suggested where impact sets the belt. Double weave is rated above plain weave for impact, also with no figure in joules. The impact on solid woven and steel cord belts is not calculated. The stretch is 1.5% of the centres for fabric, 1% for solid woven and 0.25% for steel cord. With no travel entered, the change to steel cord comes at 15 m [49 ft] of fabric stretch, or centres of 1,000 m [3,280 ft].</li>
+                <li>The cover compound follows the most demanding need in this order: fire, oil, heat, cold, then abrasion. A need that the compound does not cover is listed for the supplier.</li>
+                <li>Every roll adds one splice, and each splice uses its length of overlap. The order length is the endless length plus the splices, with the waste added, plus the spare belt.</li>
             </ul>
         </details>
     </section>
@@ -455,10 +587,11 @@
         <details>
             <summary><h2>5. Data Sources</h2></summary>
             <ul>
+                <li>The impact that fabric belts can take is a typical published rating that varies between manufacturers, from 0.3 J to 0.5 J for each kN/m of plain weave and about 1.4 J for straight warp. Published carcass ratings rank double weave above plain weave for impact. They agree that crow's foot resists rips best but differ on its impact resistance. In Experimental Study of the Influence of the Interaction of a Conveyor Belt Support System on Belt Damage Using Video Analysis, Applied Sciences, 2023, a 2,500 kN/m fabric belt on two rollers first took serious damage from one blow of a ball-ended hammer at 1,180 J, or 0.47 J for each kN/m. In The Regression Analysis as the Tool to Determine the Mathematical Model of Dynamic Stress of the Conveyor Belt, Mathematical Modelling and Geometry, 2016, a 1,600 kN/m fabric belt was struck by a ball-ended hammer of 50 kg to 90 kg from up to 2.6 m, or about 2,300 J at most, and only its top cover was damaged. Sharp lumps do more damage than round ones.</li>
                 <li>Unit conversions are exact: 1 kN/m = 1 N/mm = 5.710147 PIW = 1.019716 kgf/cm.</li>
                 <li>Safety factors, splice and operating condition factors and peak tension allowances follow belt selection convention. A trade size in inches is a name for the nearest metric size, not a measurement. Standard widths are from ISO 251 and the pulley diameter types and tension ratio bands from ISO 3684.</li>
                 <li>Steel cord constructions, cord diameters, pitches and minimum covers are to AS 1333, with indicative values above ST 6300. The steel cord carcass is the cord layer, the standard base belt less its minimum covers.</li>
-                <li>Fabric and solid woven carcass thickness and mass, pulley diameters, troughability and the top cover table are typical published values that vary between makers. Cover abrasion limits are to ISO 4649 test values in the grade standards. Confirm the construction with the belt supplier.</li>
+                <li>Fabric and solid woven carcass thickness and mass, pulley diameters, troughability and the top cover table are typical published values that vary between manufacturers. Cover abrasion limits are to ISO 4649 test values in the grade standards. Confirm the construction with the belt supplier.</li>
             </ul>
         </details>
     </section>
@@ -512,7 +645,7 @@
                 <div class="eq-name">Allowable working and peak tension</div>
                 <div class="eq-body">
                     <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>W</mi><mrow><mtext>a</mtext></mrow></msub><mo>=</mo><mi>W</mi><msub><mi>f</mi><mrow><mtext>s</mtext></mrow></msub><msub><mi>f</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>W</mi><mrow><mtext>p</mtext></mrow></msub><mo>=</mo><msub><mi>f</mi><mrow><mtext>p</mtext></mrow></msub><msub><mi>W</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></span></div>
-                    <p class="eq-note">Steel cord takes no conditions factor and has no tabled peak</p>
+                    <p class="eq-note">Steel cord takes no conditions factor and has no tabulated peak</p>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>W</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Allowable working tension per unit width</td><td>kN/m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>W</mi></mrow></math></th><td>Working tension per unit width</td><td>kN/m</td></tr>
@@ -627,6 +760,25 @@
                     </tbody></table>
                 </div>
             </div>
+            <h3 class="eq-group">Belt Order</h3>
+            <div class="eq-row">
+                <div class="eq-name">Order length</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>L</mi><mrow><mtext>e</mtext></mrow></msub><mo>=</mo><mn>2</mn><mi>L</mi><mo>+</mo><mi>π</mi><mi>D</mi><mo>+</mo><msub><mi>L</mi><mrow><mtext>x</mtext></mrow></msub></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>L</mi><mrow><mtext>o</mtext></mrow></msub><mo>=</mo><mrow><mo stretchy="false">(</mo><msub><mi>L</mi><mrow><mtext>e</mtext></mrow></msub><mo>+</mo><mi>n</mi><msub><mi>L</mi><mrow><mtext>s</mtext></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><mo>+</mo><msub><mi>L</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>n</mi><mo>≥</mo><mfrac><mrow><mrow><mo stretchy="false">(</mo><msub><mi>L</mi><mrow><mtext>e</mtext></mrow></msub><mo>+</mo><mi>n</mi><msub><mi>L</mi><mrow><mtext>s</mtext></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>w</mi><mo stretchy="false">)</mo></mrow></mrow><mrow><msub><mi>L</mi><mrow><mtext>m</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Endless belt length, unless entered</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Conveyor centres</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>D</mi></mrow></math></th><td>Average diameter of the head and tail pulleys</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>x</mtext></mrow></msub></mrow></math></th><td>Extra belt in the take-up, bend pulleys and trippers</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>o</mtext></mrow></msub></mrow></math></th><td>Length to order</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>Rolls and splices, the smallest whole number that fits</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Belt used by each splice</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>w</mi></mrow></math></th><td>Waste</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Spare belt</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Longest roll that can be delivered</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
         </details>
     </section>
     </div>
@@ -648,7 +800,7 @@
 
 </main>
 
-<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
+<script src="chapters.js?v=478df5db8fd6e2f81c5d3104b3ddc9bb"></script>
 <script>
 /* Calculator 9 Belt Rating Converter. Plain JavaScript. Strengths and tensions per unit width are held in kN/m (equal to N/mm),
    tensions in kN, widths in m and cover thicknesses in mm.
@@ -673,12 +825,12 @@
     var NN = EP4.filter(function (r) { return r[0] <= 2000; }), EE = EP4.filter(function (r) { return r[0] <= 800; });
     var CC = [[160, 2], [200, 2], [250, 3], [315, 3], [400, 4]];
     /* Solid woven carcass without covers (with its PVC impregnation): strength kN/m, mass kg/m2, thickness mm */
-    var CARC_SWC = [[630, 7.8, 4.6], [800, 9.5, 5.8], [1000, 11.1, 6.9], [1250, 11.7, 7.4], [1600, 13.3, 8.6], [1800, 14.5, 9.6], [2000, 16.0, 10.8], [2500, 18.5, 12.5]];
+    var CARC_SWC = [[630, 8.4, 6.1], [800, 8.4, 6.5], [1000, 9.0, 7.4], [1250, 10.4, 8.5], [1600, 12.5, 10.2], [1800, 13.7, 11.2], [2000, 15.2, 11.7], [2500, 16.7, 13.0]];
     /* What each carcass is: warp and weft, and its use */
     var CARC_USE = {
-        ep: 'Polyester warp, nylon weft. The standard construction, with low stretch, good impact resistance and fastener holding',
-        cf: "Polyester warp, nylon weft. The interlocking crow's foot weave resists rips and tears, for heavy duty and large lumps",
-        dw: 'Polyester warp, nylon weft. Each ply is a two-layer interlocked weave, for high-abuse duty and fastener holding',
+        ep: 'Polyester warp, nylon weft. The standard construction, with low stretch, very good impact resistance and fastener holding',
+        cf: "Polyester warp, nylon weft. The interlocking crow's foot weave gives the best rip and tear resistance, for heavy duty and large sharp lumps",
+        dw: 'Polyester warp, nylon weft. Each ply is a two-layer interlocked weave with a higher impact resistance than plain weave, for severe duty and fastener holding',
         nn: 'Nylon warp and weft. High stretch, used for flexibility, a low modulus or high pH resistance',
         ee: 'Polyester warp and weft. For high acid resistance, but stiffer across the belt than EP',
         cc: 'Cotton warp and weft. Low strength, for plasterboard and hot pellets. Absorbs moisture and can mildew',
@@ -792,11 +944,12 @@
         cov: { met: 'mm', imp: 'in', f: { met: 1, imp: 1 / 25.4 }, dp: { met: 1, imp: 3 } },
         m:   { met: 'm', imp: 'ft', f: { met: 1, imp: 3.2808399 }, dp: { met: 2, imp: 1 } },
         ms:  { met: 'm/s', imp: 'fpm', f: { met: 1, imp: 196.85039 }, dp: { met: 2, imp: 0 } },
+        deg: { met: 'deg C', imp: 'deg F', dp: { met: 0, imp: 0 } },
         n:   { dp: { met: 3, imp: 3 } },
         raw: { dp: { met: 3, imp: 3 } }
     };
-    function toSI(kind, v) { var u = UNIT[kind]; return u && u.f ? v / u.f[sys] : v; }
-    function fromSI(kind, v) { var u = UNIT[kind]; return u && u.f ? v * u.f[sys] : v; }
+    function toSI(kind, v) { if (kind === 'deg') { return sys === 'met' ? v : (v - 32) / 1.8; } var u = UNIT[kind]; return u && u.f ? v / u.f[sys] : v; }
+    function fromSI(kind, v) { if (kind === 'deg') { return sys === 'met' ? v : v * 1.8 + 32; } var u = UNIT[kind]; return u && u.f ? v * u.f[sys] : v; }
 
     /* ── Formatting ── */
     function num(v, dp) {
@@ -1010,6 +1163,47 @@
     }
     var coverAuto = { ct: true, cb: true };                       /* a cover follows the rating until it is typed over */
 
+    /* ── A belt for the duty ── */
+    function temp(t) { function c(x) { return (x < 0 ? 'minus ' : '') + Math.abs(Math.round(x)); } return pair(c(t) + ' deg C', c(t * 1.8 + 32) + ' deg F'); }
+    /* the compound by the most demanding need, with the reason and what it does not cover. d: { hot, cold, oil, fire, lump mm, abr } */
+    function pickCompound(d) {
+        var hot = isFinite(d.hot) ? d.hot : 20, needs = [], grade = d.lump >= 200 - 1e-9 ? [3, 'cut and gouge resistance under large lumps'] : (d.abr === 'heavy' || d.abr === 'ext') && d.lump <= 50 + 1e-9 ? [1, 'fine, sharp material that slides on the cover'] : d.abr === 'heavy' || d.abr === 'ext' ? [3, 'abrasion with impact'] : [2, 'general service'];
+        if (d.fire === 'under') { needs.push([10, 'the underground fire rating']); } else if (d.fire === 'above') { needs.push([9, 'the fire rating']); }
+        if (d.oil === 'min') { needs.push([7, 'mineral oil']); } else if (d.oil === 'veg') { needs.push([8, 'vegetable or animal oil']); }
+        if (hot > 70 + 1e-9) { needs.push([hot <= 170 + 1e-9 ? 5 : 6, 'material at ' + first(temp(hot))]); }
+        if (d.cold < -30 - 1e-9) { needs.push([4, 'air at ' + first(temp(d.cold))]); }
+        var i = needs.length ? needs[0][0] : grade[0], miss = needs.slice(1).map(function (n) { return n[1]; }).filter(function (t, k) { var n = needs[k + 1]; return !((i === 8 || i === 9 || i === 10) && n[0] === 5 && hot <= 110 || i === 7 && n[0] === 5 && hot <= 125); });
+        return { i: i, why: needs.length ? needs[0][1] : grade[1], miss: miss, tooHot: hot > 200 + 1e-9 ? hot : 0 };
+    }
+    /* one carcass type for the duty: its class, covers, thickness, mass, pulley and whether it suits */
+    var JEP = 0.3;                                                 /* J that plain weave takes for each kN/m of its class, about two thirds of the least blow found to do serious damage. Straight warp takes three times that */
+    function tryBelt(c, d) {
+        var fab = isFabric(c), sf = c === d.own ? d.sf : FAM[c].sf, f = c === 'st' ? 1 : d.fCo * (fab ? d.fSp : 1), need = d.T / d.B * sf / f, by = d.hit ? c === 'ep' ? d.hit / JEP : c === 'wp' ? d.hit / (3 * JEP) : 0 : 0, r = nextClass(c, Math.max(need, by)), o = { c: c, sf: sf, need: Math.max(need, by), why: [] };
+        if (!r) { o.why.push(by > need ? 'No class can take the impact' : 'No class is strong enough'); return o; }
+        o.cls = r; o.ult = r[0]; o.plies = fab ? r[1] : 0; o.Wa = r[0] / sf * f; o.name = className(c, r); o.use = d.T / d.B / o.Wa;
+        var top = d.top[1] * (d.drop > 1.5 + 1e-9 ? 1.25 : 1); if ((d.abr === 'heavy' || d.abr === 'ext') && (d.comp === 9 || d.comp === 10)) { top *= (d.comp === 9 ? 200 : 250) / 150; } if (c === 'st' && !d.brk) { top += 3; } top = upHalf(top);
+        var ac = autoCovers(c, r[0], r, { top: top }), rho = COMP[isSW(c) ? 10 : d.comp][1], k = c === 'st' ? CARC_ST : c === 'pvg' ? CARC_SWC : CARC_EP, s;
+        o.ct = ac[0]; o.cb = ac[1];
+        if (c === 'sw') { s = SW.filter(function (x) { return x[0] === r[1]; })[0]; o.t = s[4] + o.ct + o.cb - 2; o.m = s[5] + (o.ct + o.cb - 2) * rho; } else { s = interp(k, r[0]); o.t = s[1] + o.ct + o.cb; o.m = s[0] + (o.ct + o.cb) * rho; }
+        var p = PUL[c] ? pulleyRow(c, r[0], o.plies) : null, W = r[0] / sf, b = d.T / d.B / W > 0.6 ? 0 : d.T / d.B / W >= 0.3 ? 1 : 2; if (p && !p[3]) { o.pul = isSW(c) ? [p[2][0], p[2][1]] : p[2].slice(3 * b, 3 * b + 3); }
+        if (COVMAX[c] && top > COVMAX[c][0] + 1e-9) { o.why.push('Covers reach ' + first(cov(COVMAX[c][0])) + ' and the duty needs ' + first(cov(top))); }
+        if (c === 'ep' && r[0] > 1600) { o.why.push('Not generally made above EP 1600'); }
+        if (d.trough > 0) {
+            var ti = d.trough === 20 ? 0 : d.trough === 35 ? 1 : 2, tr = c === 'wp' ? null : fab ? TR_FAB[o.plies] : isSW(c) ? (TR_SW.filter(function (x) { return r[1] <= x[0]; })[0] || [0, 0])[1] : (TR_ST.filter(function (x) { return r[0] <= x[0]; })[0] || [0, 0])[1];
+            if (tr && d.B * 1000 < tr[ti] - 0.5) { o.why.push('Too stiff to trough at ' + d.trough + ' deg below ' + first(mm(tr[ti] / 1000)) + ' wide'); }
+            o.tr = tr ? tr[ti] / 1000 : NaN;
+        }
+        if (d.under && c !== 'sw' && c !== 'pvg') { o.note = 'Needs the underground certificate for the whole belt'; }
+        if (d.hit) {                                               /* the largest lump lands harder than the plain weave class for the tension can take */
+            if (c === 'cf') { o.ask = true; o.why.push('Best against rips. Published impact ratings differ and give no figure to test it'); }
+            else if (c === 'dw') { o.ask = true; o.why.push('Better than plain weave for impact, with no published figure to test it'); }
+            else if (c === 'ep' || c === 'wp') { if (by > need && r[0] > nextClass(c, need)[0]) { o.note = (o.note ? o.note + '. ' : '') + 'Class raised for the impact of the largest lump'; } }
+            else { o.note = (o.note ? o.note + '. ' : '') + 'Impact not calculated for this carcass. Consult the supplier'; }
+        }
+        o.ok = !o.why.length;
+        return o;
+    }
+
     /* ── Main calculation ── */
     var last = null;
     function keepNote(c, cls) {                                   /* what the rating becomes when another form is chosen: the belt entered before, unless the class is taken up */
@@ -1088,10 +1282,20 @@
         req('T', need ? fin('T') && si.T > 0 : blank('T') || fin('T') && si.T > 0, 'maximum belt tension' + (need ? ' (needed for the class)' : ''));
         if (hasDuty) {
             req('lump', fin('lump') && si.lump > 0, 'largest lump size (above 0)');
-            req('len', fin('len') && si.len > 0, 'conveyor centres (above 0)');
+            req('len', fin('len') && si.len > 0, 'conveyor centres (above 0)'); req('tut', $('tut').value.trim() === '' || fin('tut') && si.tut > 0, 'take-up travel (above 0)');
             req('spd', fin('spd') && si.spd > 0, 'belt speed (above 0)');
             req('drop', blank('drop') || fin('drop') && si.drop >= 0, 'drop height (0 or more)');
         }
+        req('tmax', blank('tmax') || fin('tmax') && si.tmax >= -60 && si.tmax <= 600, 'hottest material');
+        req('tmin', blank('tmin') || fin('tmin') && si.tmin >= -90 && si.tmin <= 60, 'coldest air');
+        req('Le', blank('Le') || fin('Le') && si.Le > 0, 'endless belt length');
+        req('Dp', fin('Dp') && si.Dp >= 0 && si.Dp <= 5, 'head and tail pulley diameter');
+        req('ext', fin('ext') && si.ext >= 0, 'extra belt');
+        req('Ls', fin('Ls') && si.Ls >= 0, 'belt used by each splice');
+        var lsW = fin('Ls') && fin('was') ? si.Ls * (1 + si.was / 100) : NaN;      /* each roll gives up its own splice and the waste on it */
+        req('rl', fin('rl') && si.rl > 0 && !(si.rl <= lsW * (1 + 1e-9)), 'longest roll (more than the belt used by its splice with the waste' + (lsW > 0 ? ', ' + first(len(lsW)) : '') + ', or no number of rolls is enough)');
+        req('was', fin('was') && si.was >= 0 && si.was <= 50, 'waste (0% to 50%)');
+        req('spa', fin('spa') && si.spa >= 0, 'spare belt');
         if (!coverAuto.ct) { req('ct', fin('ct') && si.ct >= 0, 'top cover'); }
         if (!coverAuto.cb) { req('cb', fin('cb') && si.cb >= 0, 'bottom cover'); }
         if (errs.length) {
@@ -1112,7 +1316,7 @@
         if (need) {
             reqUlt = T / B * sf / (fSp * fCo);
             cls = nextClass(c, reqUlt);
-            if (!cls) { noClass(c, F, reqUlt, T, B, sf, fSp * fCo); return; }
+            if (!cls) { ['sugBox', 'optBox', 'ordBox'].forEach(function (id) { $(id).hidden = true; }); noClass(c, F, reqUlt, T, B, sf, fSp * fCo); return; }
             ult = cls[0];
             plies = fab ? cls[1] : 0;
             keepNote(c, cls);
@@ -1260,7 +1464,7 @@
         var specGrade = c === 'sw' ? 'PVC covers' : SPEC_GRADE[parseInt($('comp').value, 10)];
         function cv(x) { return sys === 'met' ? String(Number(x.toFixed(1))) : String(Number((x / 25.4).toFixed(3))); }
         /* the enquiry line only for a belt that is made and meets the duty */
-        var lim = COVMAX[c], need1 = duty ? duty.top : NaN, stop = !nxt ? 'No standard class at this rating. Ask the supplier for the construction' :
+        var lim = COVMAX[c], need1 = duty ? duty.top : NaN, stop = !nxt ? 'No standard class at this rating. Consult the supplier for the construction' :
             lim && hasCov && (ctop > lim[0] + 1e-9 || cbot > lim[1] + 1e-9) ? 'These covers are not made. ' + (c === 'sw' ? 'PVC covers reach 3 mm a side' : 'PVG covers reach 6 mm top and 2 mm bottom') :
             lim && need1 > lim[0] + 1e-9 ? 'This belt cannot meet the duty. The top cover needs ' + first(cov(need1)) + ' and ' + (c === 'sw' ? 'PVC' : 'PVG') + ' covers reach ' + first(cov(lim[0])) : '';
         /* steel cord: the least cover over the cords is a limit on the belt, and the cover for impact is flagged on the enquiry */
@@ -1368,6 +1572,64 @@
             gb.push(rowN('Abrasion grade for the duty', [[COMP[sg[0]][0], sg[1] + (ci2 === sg[0] ? '. The compound chosen' : ci2 >= 1 && ci2 <= 3 ? '. Differs from the compound chosen' : ci2 >= 5 && ci2 <= 10 ? '. Heat, oil and fire needs come first' : '')]]));
         }
         $('gradeBody').innerHTML = gb.join('');
+
+        /* ── Suggested belt: every carcass type tried against the duty ── */
+        var sug = null, canS = hasT && hasB && !!duty;
+        $('sugBox').hidden = !hasDuty; $('optBox').hidden = !canS; $('ordBox').hidden = false;
+        if (hasDuty && !canS) { $('sugBody').innerHTML = '<tr><td colspan="2" class="text-body-secondary">Enter the belt width and the maximum belt tension for a suggested belt.</td></tr>'; }
+        if (canS) {
+            var pc = pickCompound({ hot: si.tmax, cold: si.tmin, oil: $('oil').value, fire: $('fire').value, lump: duty.lump, abr: abr }), under = $('fire').value === 'under';
+            var jl = function (v) { return first(pair(num(Number(v.toPrecision(2)), 0) + ' J', num(Number((v * 0.73756).toPrecision(2)), 0) + ' ft-lb')); };
+            var lumpKg = Math.PI / 6 * Math.pow(duty.lump / 1000, 3) * 2700, hitJ = lumpKg * 9.81 * duty.drop, epB, plainJ;      /* a round lump of rock */
+            var ds = { T: T, B: B, own: c, sf: sf, fSp: $('splice').value === 'fast' ? 0.75 : 1, fCo: cd[0], top: duty.rg, drop: duty.drop, abr: abr, comp: pc.i, brk: $('brk').value === 'yes', trough: parseInt($('trough').value, 10), under: under };
+            epB = tryBelt('ep', ds); plainJ = epB.ult ? JEP * epB.ult : Infinity;      /* J that the plain weave class for the tension takes */
+            var hard = hitJ > plainJ * (1 + 1e-9), rips = (abr === 'heavy' || abr === 'ext') && duty.lump >= 200 - 1e-9; if (hard) { ds.hit = hitJ; }
+            var seq = under ? ['sw', 'pvg', 'ep', 'cf', 'st'] : 0.015 * si.len >= (fin('tut') ? si.tut : 15) - 1e-9 ? ['st', 'ep', 'cf', 'pvg'] : hard ? rips ? ['wp', 'ep', 'dw', 'cf', 'st', 'pvg'] : ['ep', 'wp', 'dw', 'cf', 'st', 'pvg'] : rips ? ['cf', 'ep', 'st', 'pvg'] : ['ep', 'cf', 'st', 'pvg'], tries = seq.map(function (x) { return tryBelt(x, ds); });
+            if (ds.fSp < 1) { tries.forEach(function (o) { if (o.ult > 1000 && isFabric(o.c)) { o.ok = false; o.why.push('Fasteners are not recommended above EP 1000'); } if (o.c === 'st') { o.ok = false; o.why.push('Takes vulcanised splices only'); } }); }
+            sug = pc.tooHot ? null : tries.filter(function (o) { return o.ok; })[0] || null;
+            var gradeOf = function (o) { return o.c === 'sw' ? 'PVC covers' : SPEC_GRADE[pc.i]; }, cvs = function (o) { return cv(o.ct) + ' + ' + cv(o.cb) + (sys === 'met' ? ' mm' : ' in'); };
+            $('optBody').innerHTML = tries.map(function (o) {
+                return rowN(cap1(FAM[o.c].name), [[o.name || '–', o.cls ? pct(o.use * 100) + ' of its allowable tension' : 'Needs ' + first(kNmUp(o.need))], [o.cls ? cvs(o) : '–', ''], [o.cls ? first(cov(o.t)) : '–', o.cls ? first(kgm(o.m * B)) : ''], [o.pul ? first(pul(o.pul[0])[0]) : '–', ''],
+                    [o === sug ? '<span class="text-success fw-semibold">Suggested</span>' : o.ok ? 'Suits' : o.ask && o.why.length === 1 ? 'Consult the supplier' : bad('Does not suit'), o.why.length ? o.why.join('. ') : o.note || '']], o === sug ? 'table-primary' : '');
+            }).join('');
+            var sb = [];
+            if (pc.tooHot) { sb.push(rowN('Belt', [[bad('None'), 'Material at ' + first(temp(pc.tooHot)) + ' is above the ' + first(temp(200)) + ' of the hottest standard compound. Cool the material or consult the supplier']])); }
+            else if (!sug) { sb.push(rowN('Belt', [[bad('None'), 'No carcass type in the table below suits this duty. Use a wider belt or consult the supplier']])); }
+            else {
+                sb.push(rowN('Belt specification', [[first(mm(B)) + ' ' + sug.name + ', ' + cvs(sug) + ', ' + gradeOf(sug) + (sug.c === 'st' && ds.brk ? ', transverse breakers' : ''), sug.note || 'For the supplier enquiry']], 'table-primary fw-semibold'));
+                sb.push(rowN('Carcass', [[sug.name, CARC_USE[sug.c] + (sug.c === 'ep' && duty.lump >= 100 - 1e-9 && (abr === 'heavy' || abr === 'ext') ? ". With abrasive lumps this large, also specify crow's foot or straight warp fabric" : '')]]));
+                sb.push(rowN('Allowable working tension', [[kNm(sug.Wa), first(kN(sug.Wa * B)) + ' for the belt. The ' + first(kN(T)) + ' entered is ' + pct(sug.use * 100) + ' of it']]));
+                sb.push(rowN('Cover compound', [[sug.c === 'sw' ? 'PVC, fire resistant' : COMP[pc.i][0], 'For ' + pc.why + (pc.miss.length ? '. ' + capS(bad('also needs')) + ' resistance to ' + pc.miss.join(' and ') + ', so confirm the compound with the supplier' : '')]]));
+                sb.push(rowN('Covers', [[cov(sug.ct) + ' top', first(cov(sug.cb)) + ' bottom. The top cover is for ' + ABR[abr] + ' material with ' + first(mm(duty.lump / 1000)) + ' lumps and a ' + num(duty.tc, 0) + ' s belt cycle']]));
+                sb.push(rowN('Thickness and mass', [[cov(sug.t), first(kgm2(sug.m)) + ', or ' + first(kgm(sug.m * B)) + ' for this width']]));
+                if (sug.pul) { sb.push(rowN('Least pulley diameters', [[sug.pul.map(function (x) { return first(pul(x)[0]).replace(/ (mm|in)$/, ''); }).join(', ') + (sys === 'met' ? ' mm' : ' in'), isSW(sug.c) ? 'Head and drive, then tail and take-up' : 'Drive and high tension, then low tension, then snub and bend']])); }
+                sb.push(rowN('Impact of the largest lump', [[pair(num(hitJ, 0) + ' J', num(hitJ * 0.73756, 0) + ' ft-lb'), 'A ' + first(mm(duty.lump / 1000)) + ' lump of rock, about ' + pair(sig3(lumpKg) + ' kg', sig3(lumpKg / 0.45359237) + ' lb').split(' [')[0] + ', falling ' + first(len(duty.drop)) + '. ' + (!isFinite(plainJ) ? '' : hard ? 'More than the ' + jl(plainJ) + ' or so that plain weave ' + epB.name + ' can take. ' + (hitJ > 3 * JEP * WP[WP.length - 1][0] ? capS(bad('more than the strongest straight warp fabric can take')) + '. Lower the drop or load onto a bed of fines' : 'It needs plain weave of at least ' + first(kNmUp(hitJ / JEP)) + (hitJ > JEP * 1600 ? ', which is above the classes generally made,' : '') + ' or straight warp of at least ' + first(kNmUp(hitJ / (3 * JEP))) + '. A lower drop or a bed of fines also helps') : 'Within the ' + jl(plainJ) + ' or so that plain weave ' + epB.name + ' can take')]]));
+                var es = sug.c === 'st' ? 0.25 : isSW(sug.c) ? 1 : 1.5, tuN = es / 100 * si.len;
+                sb.push(rowN('Take-up travel for stretch', [[len(tuN), num(es, es < 1 ? 2 : 1) + '% of the centres, elastic and permanent. ' + (fin('tut') && tuN > si.tut * (1 + 1e-9) ? capS(bad('more than the ' + first(len(si.tut)) + ' available')) : sug.c === 'st' ? 'A fabric belt needs about ' + first(len(0.015 * si.len)) : 'Add the travel for starting, stopping and splicing')]]));
+                sb.push(rowN('Splice', [[ds.fSp < 1 ? 'Mechanical fasteners' : sug.c === 'st' ? 'Vulcanised, cords interlaced' : isSW(sug.c) ? 'Vulcanised finger splice' : 'Vulcanised, stepped', ds.fSp < 1 ? isFabric(sug.c) ? 'At 75% of the vulcanised rating' : 'Check the rating of the fastener on this carcass' : '']]));
+                sb.push(rowN('Troughing', [[ds.trough > 0 ? isFinite(sug.tr) ? 'Suits a ' + ds.trough + ' deg trough' : 'Not tabulated' : 'Flat belt', ds.trough > 0 && isFinite(sug.tr) ? 'From ' + first(mm(sug.tr)) + ' wide' : '']]));
+            }
+            $('sugBody').innerHTML = sb.join('');
+        }
+
+        /* ── Order length ── */
+        var LeA = (hasDuty && si.len > 0 ? 2 * si.len + Math.PI * si.Dp + si.ext : NaN), Le = fin('Le') ? si.Le : LeA, ob = [];
+        $('Le-hint').textContent = isFinite(LeA) ? 'Leave blank for twice the centres plus the pulleys and the extra belt, ' + first(len(LeA)) : 'Along the belt, once around the conveyor';
+        $('Ls-hint').textContent = 'From the splice drawing. Longer for more plies and for steel cord. Zero for mechanical fasteners';
+        if (Le > 0) {
+            /* n rolls hold n x roll. The need is (endless + n x splice) x (1 + waste), so n = endless x (1 + waste) / (roll - splice x (1 + waste)) */
+            var kW = 1 + si.was / 100, ns = Math.max(1, Math.ceil(Le * kW / (si.rl - si.Ls * kW) - 1e-9)), tot = (Le + ns * si.Ls) * kW;
+            var each = tot / ns, ordL = tot + si.spa, mB = isFinite(tm) && hasB ? tm * B : NaN;
+            ob.push(rowN('Length to order', [[len(ordL), 'With the splices, waste and spare belt. ' + pct((ordL / Le - 1) * 100) + ' more than the endless length']], 'table-primary fw-semibold'));
+            ob.push(rowN('Endless belt length', [[len(Le), fin('Le') ? 'Entered' : 'Twice the ' + first(len(si.len)) + ' centres, ' + first(len(Math.PI * si.Dp)) + ' around the pulleys and ' + first(len(si.ext)) + ' extra']]));
+            ob.push(rowN('Rolls and splices', [[num(ns, 0) + (ns === 1 ? ' roll and 1 splice' : ' rolls and ' + num(ns, 0) + ' splices'), ns === 1 ? 'One roll joined to itself' : 'One splice for each roll, as the last closes the loop']]));
+            ob.push(rowN('Length of each roll', [[len(each), 'Before the spare belt' + (isFinite(mB) ? '. About ' + pair(sig3(each * mB / 1000) + ' t', sig3(each * mB / 907.18474) + ' st') + ' without the core' : '')]]));
+            ob.push(rowN('Added for splices', [[len(ns * si.Ls), ns + ' at ' + first(len(si.Ls))]]));
+            ob.push(rowN('Added for waste', [[len(tot - Le - ns * si.Ls), pct(si.was) + ' for squaring, trimming and test pieces']]));
+            if (si.spa > 0) { ob.push(rowN('Spare belt', [[len(si.spa), 'Kept in stock']])); }
+            if (isFinite(mB)) { ob.push(rowN('Mass to order', [[pair(sig3(ordL * mB / 1000) + ' t', sig3(ordL * mB / 907.18474) + ' st'), 'For the belt entered, at ' + first(kgm(mB))]])); }
+        } else { ob.push('<tr><td colspan="2" class="text-body-secondary">Enter the endless belt length, or a material and the conveyor centres.</td></tr>'); }
+        $('ordBody').innerHTML = ob.join('');
 
         /* ── Warnings ── */
         var warn = [];
@@ -1601,7 +1863,7 @@
     compute();
 })();
 </script>
-<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
+<script src="handbook.js?v=e9cb66958cd1f9fe964350fa6ee5d7d2"></script>
 
 </body>
 </html>

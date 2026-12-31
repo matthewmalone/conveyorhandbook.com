@@ -35,15 +35,15 @@
     var calculators = [
         ['01-calculator-take-up-travel-and-belt-storage.html', 'Calculator 1', 'Take-Up Travel and Belt Storage', 'Minimum and design take-up travel for single-pulley loop take-ups and belt storage units.', 'takeuptravel'],
         ['02-calculator-transfer-chute-overflow-on-stopping.html', 'Calculator 2', 'Transfer Chute Overflow on Stopping', 'Material discharged into a transfer chute after a stop, chute margin and receiving belt stop delay.', 'overflow'],
-        ['03-calculator-belt-capacity.html', 'Calculator 3', 'Belt Capacity', 'Load cross-section, volumetric and mass capacity, incline reduction and loading for flat, 2, 3, 4 and 5-roll idlers.', 'trough'],
+        ['03-calculator-belt-capacity.html', 'Calculator 3', 'Belt Capacity', 'Load cross-section and capacity for flat, 2, 3, 4 and 5-roll idlers, width and speed for a target throughput, lump size and off-centre loading.', 'trough'],
         ['04-calculator-belt-roll-size.html', 'Calculator 4', 'Belt Roll Size', 'Circular and racetrack (figure 8) roll sizes, core centre distance and a truck height check.', 'rollsize'],
         ['05-calculator-vertical-curve-radius.html', 'Calculator 5', 'Vertical Curve Radius', 'Concave or convex curve radius in each load case, with a nominal radius check.', 'curve'],
         ['06-calculator-horizontal-curve-radius.html', 'Calculator 6', 'Horizontal Curve Radius', 'Radius the idler banking allows on the carry or return strand, with edge tension and belt drift.', 'hcurve'],
         ['07-calculator-transition-distance.html', 'Calculator 7', 'Transition Distance', 'Strain-based transition length for full or half trough pulleys, with the transition idler layout.', 'transition'],
-        ['08-calculator-stockpile-capacity.html', 'Calculator 8', 'Stockpile Capacity', 'Capacity of six pile shapes, live and dead capacity over the reclaim feeders, and stacking and reclaim times.', 'stockpile'],
-        ['09-calculator-belt-rating-converter.html', 'Calculator 9', 'Belt Rating Converter', 'Belt ratings in kN/m and PIW, equivalent classes across carcasses, allowable tensions, and cover thickness and grade.', 'convert'],
+        ['08-calculator-stockpile-capacity.html', 'Calculator 8', 'Stockpile Capacity', 'Capacity of six pile shapes, pile size for a target, live and dead capacity over the reclaim feeders, and stacking and reclaim times.', 'stockpile'],
+        ['09-calculator-belt-rating-converter.html', 'Calculator 9', 'Belt Rating Converter', 'Belt ratings in kN/m and PIW, equivalent classes, belt specification from the duty, cover thickness and grade, and belt order length.', 'convert'],
         ['10-calculator-belt-pull.html', 'Calculator 10', 'Belt Pull', 'Winch or drive pull through each section, staged pulling, least back tension, let-off brake torque and clamp loads.', 'pull'],
-        ['11-calculator-material-trajectory.html', 'Calculator 11', 'Material Trajectory', 'Discharge point, load cross-section and stream trajectories to scale, throw and impact at the receiving belt, spillage check and DXF export.', 'trajectory'],
+        ['11-calculator-material-trajectory.html', 'Calculator 11', 'Material Trajectory', 'Discharge point and stream trajectories to scale, lumps and fines, hood or deflector plate, moving head, spillage check and DXF export.', 'trajectory'],
         ['12-calculator-vvvf-starting-profile.html', 'Calculator 12', 'VVVF Starting Profile', 'VVVF starting curve with creep, pre-tension, jerk-limited S-curve and holds, and speed points for the drive.', 'startcurve'],
         ['13-calculator-idler-design.html', 'Calculator 13', 'Idler Design', 'Belt capacity, roll loads, bearing life, shaft, shell and wear checks for carry, impact and return idlers, flooded, vertical curve, falling lump and seized roll cases, and the base frame member.', 'idlerload'],
         ['14-calculator-pulley-design.html', 'Calculator 14', 'Pulley Design', 'Coming soon. Pulley shaft, shell, end discs, locking assemblies and bearings.', 'pulley'],
@@ -52,7 +52,12 @@
         ['17-calculator-belt-turnover.html', 'Calculator 17', 'Belt Turnover', 'Turnover length for edge and centre tension in each load case, with the DIN 22101 guide length, belt sag and support spans.', 'turnover'],
         ['18-calculator-chute-flow.html', 'Calculator 18', 'Chute Flow', 'Preliminary stream speed and thickness through a hood, spoon or straight chute, exit speed against belt speed, and method limits.', 'chute'],
         ['19-calculator-belt-cover-wear-and-life.html', 'Calculator 19', 'Belt Cover Wear and Life', 'Cover wear rate from thickness readings, replacement and order dates, and belt life and cost per tonne for two options.', 'wear'],
-        ['20-calculator-system-availability.html', 'Calculator 20', 'System Availability', 'Monte Carlo simulation of conveyors in line with surge storage: annual tonnes, chance of meeting a target and lost tonnes by item.', 'surgeline']
+        ['20-calculator-chute-liner-wear-life.html', 'Calculator 20', 'Chute Liner Wear Life', 'Liner wear rate and life at each position from thickness surveys, change-out date by planned shutdown, and liner options compared.', 'liner'],
+        ['21-calculator-system-availability.html', 'Calculator 21', 'System Availability', 'Monte Carlo simulation of conveyors in line with surge storage: annual tonnes, surge needed for a target, planned shutdowns and downtime cost.', 'surgeline'],
+        ['22-calculator-idler-failures-and-spares.html', 'Calculator 22', 'Idler Failures and Spares', 'Idler roll failures expected each year, replacement budget, spare rolls to hold, and whether planned group replacement pays.', 'spares'],
+        ['23-calculator-conveyor-against-truck-and-train.html', 'Calculator 23', 'Conveyor Against Truck and Train', 'Fleet, fuel, power and capital for one haul by conveyor, truck or train, cost per tonne of each, payback, and the cheapest at each distance and tonnage.', 'haul'],
+        ['24-calculator-belt-speed-control-savings.html', 'Calculator 24', 'Belt Speed Control Savings', 'Energy, cost and belt travel saved by slowing the belt when it is part full, from the hours at each load, with payback.', 'speedctl'],
+        ['25-calculator-pocket-belt-capacity.html', 'Calculator 25', 'Pocket Belt Capacity', 'Capacity of a sidewall and cleat belt at steep inclines up to vertical, fill at the design rate, belt speed, and cleat options compared.', 'pocket']
     ];
 
     /* Icons: 24 x 24 line drawings in two colours. The outline is dark and the parts with class "r" are red
@@ -99,7 +104,12 @@
         turnover: '<path class="rt" d="M2.5 6.5v11C7 17.5 9.7 14.7 12 12 9.7 9.3 7 6.5 2.5 6.5z"/><path d="M2.5 6.5c8.5 0 10.5 11 19 11"/><path d="M2.5 17.5c8.5 0 10.5-11 19-11"/><path class="r" d="M2.5 5v14M21.5 5v14"/>',
         chute: '<path d="M5 3.5c6 0 9.5 3 9.5 8.5"/><path d="M10.5 12.5c0 4.2 2.5 6.6 7.5 7"/><path class="r" d="M3 6.5c5.7 0 8.9 1.7 9.4 6.5.3 2.6 2 3.8 5.6 4.2"/><path d="M12.5 22.3h9.5"/>',
         wear: '<path d="M3 3v18h18"/><path class="r" d="M5.5 6 19 15.5"/><path d="M5.5 16h14.5" stroke-dasharray="2 2.5"/><circle class="rf" cx="9" cy="8.4" r="1"/><circle class="rf" cx="13.5" cy="11.6" r="1"/>',
-        surgeline: '<rect x="1.5" y="9" width="5.5" height="6" rx="1"/><rect x="17" y="9" width="5.5" height="6" rx="1"/><path class="rt" d="M9 5h6v9.5L12 18l-3-3.5z"/><path class="r" d="M9 5h6v9.5L12 18l-3-3.5z"/><path d="M7 12h2M15 12h2"/>'
+        surgeline: '<rect x="1.5" y="9" width="5.5" height="6" rx="1"/><rect x="17" y="9" width="5.5" height="6" rx="1"/><path class="rt" d="M9 5h6v9.5L12 18l-3-3.5z"/><path class="r" d="M9 5h6v9.5L12 18l-3-3.5z"/><path d="M7 12h2M15 12h2"/>',
+        liner: '<path d="M3 3v18"/><path class="rt" d="M6 3v18h3.5c1.8-1.6 1-3.6-.3-5.2-1.6-2-1.7-4.3 0-6.2C10.7 8 11 5 10 3z"/><path class="r" d="M6 3v18h3.5c1.8-1.6 1-3.6-.3-5.2-1.6-2-1.7-4.3 0-6.2C10.7 8 11 5 10 3z"/><path d="m21 4-6.5 6.2M21 10l-5.5 5.2"/><circle class="kf" cx="13.3" cy="11.4" r="1.1"/><circle class="kf" cx="14.3" cy="16.4" r="1.1"/>',
+        spares: '<rect x="2.5" y="4" width="13" height="5" rx="1.5"/><rect x="2.5" y="11.5" width="13" height="5" rx="1.5"/><path class="r" d="m18.2 4.5 3.8 4M22 4.5l-3.8 4"/><path class="r" d="m17.8 14 1.7 1.9 3-3.9"/><path d="M2.5 20.5h19"/>',
+        haul: '<path d="M2 2.5h10.5L11 7.5H4.3z"/><path d="M13.5 7.5V4h3.7L20 7.5"/><path d="M4 9.3h16.5V7.5H13.5"/><circle cx="7" cy="10" r="1.7"/><circle cx="16.8" cy="10" r="1.7"/><path class="rt" d="M2 14.5h8.5l-1.3 4H3.3zM12.5 18.5v-4H17V13h4.5v5.5z"/><path class="r" d="M2 14.5h8.5l-1.3 4H3.3zM12.5 18.5v-4H17V13h4.5v5.5zM10 18.5h2.5"/><circle class="r" cx="4.7" cy="19.7" r="1"/><circle class="r" cx="7.8" cy="19.7" r="1"/><circle class="r" cx="15" cy="19.7" r="1"/><circle class="r" cx="19" cy="19.7" r="1"/><path d="M1.5 22.2h21"/>',
+        speedctl: '<path d="M4 14.5a8 8 0 0 1 16 0"/><path d="M4.8 11 6.6 11.8M8 7.6 9.2 9.2M19.2 11l-1.8.8"/><path class="r" d="M12 14.5 15.8 8.6"/><circle class="rf" cx="12" cy="14.5" r="1.3"/><rect x="2.5" y="18" width="19" height="4" rx="2"/>',
+        pocket: '<path class="rt" d="M9.4 17.6 5.2 14.7 13 12.2zM15.2 8.9 11 6 18.8 3.5z"/><path class="r" d="M5.2 14.7 13 12.2M11 6 18.8 3.5"/><path d="M6 22.5 20.5 1.5"/><path d="M8.9 18.3 2.8 14.1M14.7 9.9 8.6 5.7"/><path d="M12 22.5h9.5"/>'
     };
 
     /* An icon as an <svg> element. The markup above is fixed text in this file, never page or user content. */

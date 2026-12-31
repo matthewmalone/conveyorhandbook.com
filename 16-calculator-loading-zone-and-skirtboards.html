@@ -536,15 +536,15 @@
             <summary><h2>4. How It Works</h2></summary>
             <ul>
                 <li>Material lands with some speed along the belt and slides on the cover until friction brings it to belt speed. While it is slower than the belt it lies deeper, so the greatest depth is near the chute.</li>
-                <li>The flow builds up evenly along the chute opening. The speed is then worked out in small steps from the push of the belt, the drag of the skirts and the slope.</li>
+                <li>The flow builds up evenly along the chute opening. The speed is then calculated in small steps from the friction of the belt, the drag of the skirts and the slope.</li>
                 <li>Between the skirts the load has its surcharge crown over the clear width. Where the load is too large to lie clear of the skirts, the rest stands against them and presses sideways.</li>
                 <li>The side pressure rises with depth in the Rankine ratio for the angle of repose. It gives the skirt drag on both walls. ISO 5048 gives a higher drag, as it takes the full load depth as standing against the skirts.</li>
                 <li>The skirtboard length past the chute opening is the greater of the length to reach belt speed and the settling length for the belt speed and airflow.</li>
-                <li>The added tension is the force to bring the material to belt speed plus the skirt and seal drag. It is on top of the normal resistances of the conveyor. The lift of the material is not included.</li>
-                <li>Once it is at belt speed the material stays there only while the slope and the skirt drag take less than the friction of the belt cover. On a decline steeper than the friction angle it slides faster than the belt. No length or drag is given for a load that slides either way.</li>
-                <li>Past the end of the skirts the load is free to spread. Its width is worked out again over the whole belt, with a lower crown on a slope, and the page says so where the belt cannot hold it.</li>
+                <li>The added tension is the force to bring the material to belt speed plus the skirt and seal drag. It is in addition to the normal resistances of the conveyor. The lift of the material is not included.</li>
+                <li>Once it is at belt speed the material stays there only while the slope and the skirt drag take less than the friction of the belt cover. On a decline steeper than the friction angle it slides faster than the belt. No length or drag is given for a load that slides in either direction.</li>
+                <li>Past the end of the skirts the load is free to spread. Its width is calculated again over the whole belt, with a lower crown on a slope, and the page shows where the belt cannot hold it. This is done where the skirts end, at the speed the load has there, and again at belt speed. A load that leaves the skirts early is slower and larger.</li>
                 <li>The least length and height decide the check and do not change with the units. The sizes to make are rounded up from them.</li>
-                <li>The push from the vertical impact of the stream is left out. It shortens the real acceleration length, so the length given is on the safe side.</li>
+                <li>The added friction from the vertical impact of the stream is left out. It shortens the real acceleration length, so the length given is conservative.</li>
             </ul>
         </details>
     </section>
@@ -552,7 +552,7 @@
         <details>
             <summary><h2>5. Data Sources</h2></summary>
             <ul>
-                <li>Acceleration at the loading point follows DIN 22101 and ISO 5048, with friction coefficients of 0.5 to 0.7. Here it is worked out step by step as the depth changes.</li>
+                <li>Acceleration at the loading point follows DIN 22101 and ISO 5048, with friction coefficients of 0.5 to 0.7. Here it is calculated step by step as the depth changes.</li>
                 <li>Skirt drag uses only the depth that stands against the skirts, as CEMA does, with the Rankine side pressure ratio. The ISO 5048 drag, on the full load depth, is given beside it.</li>
                 <li>The settling length is the CEMA rule of 2 ft of skirtboard for each 100 fpm of belt speed past the chute, and at least 3 ft. The same rule is in the NIOSH Dust Control Handbook for Industrial Minerals Mining and Processing. The higher airflow uses 3 ft for each 100 fpm.</li>
                 <li>Clear width between the skirts of two-thirds of the belt width is common practice. Roll lengths by belt width are typical values, with a 10 mm roll gap.</li>
@@ -585,6 +585,7 @@
                     <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>h</mi><mrow><mtext>s</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>A</mi><mo>−</mo><msub><mi>A</mi><mrow><mn>0</mn></mrow></msub></mrow><mrow><msub><mi>b</mi><mrow><mtext>s</mtext></mrow></msub></mrow></mfrac><mo>≥</mo><mn>0</mn></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>A</mi><mrow><mn>0</mn></mrow></msub><mo>=</mo><msub><mi>A</mi><mrow><mtext>trough</mtext></mrow></msub><mo>+</mo><mfrac><mrow><msubsup><mi>b</mi><mrow><mtext>s</mtext></mrow><mrow><mn>2</mn></mrow></msubsup><mspace width="0.167em" /><mi>tan</mi><mspace width="0.167em" /><mi>β</mi></mrow><mrow><mn>6</mn></mrow></mfrac></mrow></math></span></div>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>h</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Depth of material standing against each skirt</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>A</mi></mrow></math></th><td>Area of the load at its speed there</td><td>m2</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>A</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Largest load that lies clear of the skirts</td><td>m2</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>A</mi><mrow><mtext>trough</mtext></mrow></msub></mrow></math></th><td>Area between the belt and a level line through the belt at the skirts</td><td>m2</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>b</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Clear width between the skirts</td><td>m</td></tr>
@@ -596,11 +597,14 @@
             <div class="eq-row">
                 <div class="eq-name">Material speed</div>
                 <div class="eq-body">
-                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mfrac><mrow><mi>d</mi><mrow><mo stretchy="false">(</mo><mi>M</mi><mi>u</mi><mo stretchy="false">)</mo></mrow></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>M</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub><mo>+</mo><mrow><mo stretchy="false">(</mo><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub><mspace width="0.167em" /><mi>cos</mi><mspace width="0.167em" /><mi>δ</mi><mo>−</mo><mi>sin</mi><mspace width="0.167em" /><mi>δ</mi><mo stretchy="false">)</mo></mrow><mfrac><mrow><mi>M</mi><mi>g</mi></mrow><mrow><mi>u</mi></mrow></mfrac><mo>−</mo><msub><mi>F</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></span></div>
-                    <p class="eq-note">Solved in steps from the chute opening until <math display="inline"><mrow><mi>u</mi></mrow></math> reaches belt speed. From rest it starts as <math display="inline"><mrow><msup><mi>u</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>2</mn><mrow><mo stretchy="false">(</mo><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub><mspace width="0.167em" /><mi>cos</mi><mspace width="0.167em" /><mi>δ</mi><mo>−</mo><mi>sin</mi><mspace width="0.167em" /><mi>δ</mi><mo stretchy="false">)</mo></mrow><mi>g</mi><mi>x</mi><mo>/</mo><mn>3</mn></mrow></math>. The depth and drag still build up to the end of the opening where belt speed is reached before it. With no skirt drag, a level belt and a short opening it gives <math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>a</mtext></mrow></msub><mo>=</mo><mrow><mo stretchy="false">(</mo><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><msubsup><mi>v</mi><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mo stretchy="false">)</mo></mrow><mo>/</mo><mrow><mo stretchy="false">(</mo><mn>2</mn><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub><mi>g</mi><mo stretchy="false">)</mo></mrow></mrow></math>. Material faster than the belt is slowed in the same way</p>
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mfrac><mrow><mi>d</mi><mrow><mo stretchy="false">(</mo><mi>M</mi><mi>u</mi><mo stretchy="false">)</mo></mrow></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>M</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub><mo>+</mo><mrow><mo stretchy="false">(</mo><mi>j</mi><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub><mspace width="0.167em" /><mi>cos</mi><mspace width="0.167em" /><mi>δ</mi><mo>−</mo><mi>sin</mi><mspace width="0.167em" /><mi>δ</mi><mo stretchy="false">)</mo></mrow><mfrac><mrow><mi>M</mi><mi>g</mi></mrow><mrow><mi>u</mi></mrow></mfrac><mo>−</mo><msub><mi>F</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></span></div>
+                    <p class="eq-note">Solved in steps from the chute opening until <math display="inline"><mrow><mi>u</mi></mrow></math> reaches belt speed. From rest it starts as <math display="inline"><mrow><msup><mi>u</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>2</mn><mrow><mo stretchy="false">(</mo><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub><mspace width="0.167em" /><mi>cos</mi><mspace width="0.167em" /><mi>δ</mi><mo>−</mo><mi>sin</mi><mspace width="0.167em" /><mi>δ</mi><mo stretchy="false">)</mo></mrow><mi>g</mi><mi>x</mi><mo>/</mo><mn>3</mn></mrow></math>. The depth and drag still build up to the end of the opening where belt speed is reached before it. With no skirt drag, a level belt and a short opening it gives <math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>a</mtext></mrow></msub><mo>=</mo><mrow><mo stretchy="false">(</mo><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><msubsup><mi>v</mi><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mo stretchy="false">)</mo></mrow><mo>/</mo><mrow><mo stretchy="false">(</mo><mn>2</mn><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub><mi>g</mi><mo stretchy="false">)</mo></mrow></mrow></math>. Material faster than the belt is slowed in the same way, with the friction reversed. That extension to a stream that overruns the belt is an assumption of this page</p>
                     <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Mass flow at <math display="inline"><mrow><mi>x</mi></mrow></math>, which builds up along the chute opening</td><td>kg/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>x</mi></mrow></math></th><td>Distance along the belt</td><td>m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>u</mi></mrow></math></th><td>Material speed along the belt</td><td>m/s</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Material speed along the belt at loading</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>j</mi></mrow></math></th><td>1 while the material is slower than the belt, and -1 while it is faster</td><td>-</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Friction of the material on the belt cover</td><td>-</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>δ</mi></mrow></math></th><td>Incline</td><td>deg</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
@@ -617,6 +621,8 @@
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Friction of the material on the skirt liners</td><td>-</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>K</mi></mrow></math></th><td>Side pressure ratio</td><td>-</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>φ</mi></mrow></math></th><td>Angle of repose</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>ρ</mi></mrow></math></th><td>Bulk density</td><td>kg/m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration</td><td>m/s2</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>h</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Depth of material standing against each skirt</td><td>m</td></tr>
                     </tbody></table>
                 </div>
@@ -624,7 +630,7 @@
             <div class="eq-row">
                 <div class="eq-name">Skirt drag by ISO 5048</div>
                 <div class="eq-body">
-                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>iso</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mrow><mn>2</mn></mrow></msub><mi>ρ</mi><mi>g</mi><msup><mi>I</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><msubsup><mi>b</mi><mrow><mtext>s</mtext></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><mn>4</mn><msub><mi>l</mi><mrow><mtext>a</mtext></mrow></msub></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mi>v</mi><mo>+</mo><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>L</mi><mo>−</mo><msub><mi>l</mi><mrow><mtext>a</mtext></mrow></msub></mrow><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>l</mi><mrow><mtext>a</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><msubsup><mi>v</mi><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow><mrow><mn>2</mn><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub><mi>g</mi></mrow></mfrac></mrow></math></span></div>
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>iso</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mrow><mn>2</mn></mrow></msub><mi>ρ</mi><mi>g</mi><msup><mi>I</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><msubsup><mi>b</mi><mrow><mtext>s</mtext></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><mn>4</mn><msub><mi>l</mi><mrow><mtext>a</mtext></mrow></msub></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mi>v</mi><mo>+</mo><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>L</mi><mo>−</mo><msub><mi>l</mi><mrow><mtext>a</mtext></mrow></msub></mrow><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>l</mi><mrow><mtext>a</mtext></mrow></msub><mo>=</mo><mi>min</mi><mspace width="0.167em" /><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mi>L</mi><mo>,</mo><mfrac><mrow><mrow><mo stretchy="true" fence="true" form="prefix">|</mo><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><msubsup><mi>v</mi><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow><mo stretchy="true" fence="true" form="postfix">|</mo></mrow></mrow><mrow><mn>2</mn><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub><mi>g</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>iso</mtext></mrow></msub></mrow></math></th><td>Drag of the material on both skirts over the skirtboard length</td><td>N</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Friction of the material on the skirt liners</td><td>-</td></tr>
@@ -632,7 +638,7 @@
                         <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration</td><td>m/s2</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>I</mi></mrow></math></th><td>Volume flow</td><td>m3/s</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>b</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Clear width between the skirts</td><td>m</td></tr>
-                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>l</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Acceleration length by the simple method</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>l</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Contact length while the speeds differ, by the simple method. Never more than the skirtboard</td><td>m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Skirtboard length</td><td>m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Material speed along the belt at loading</td><td>m/s</td></tr>
@@ -693,6 +699,7 @@
                         <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Material speed along the belt at loading</td><td>m/s</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Skirt drag. <math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>iso</mtext></mrow></msub></mrow></math> replaces the integral where ISO 5048 is chosen</td><td>N/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>x</mi></mrow></math></th><td>Distance along the belt</td><td>m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>f</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Seal drag on each side</td><td>N/m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Skirtboard length, as designed where it is entered</td><td>m</td></tr>
                     </tbody></table>
@@ -712,13 +719,14 @@
             <div class="eq-row">
                 <div class="eq-name">Slip loss on the cover</div>
                 <div class="eq-body">
-                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>P</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1000</mn></mrow></mfrac><mo>∫</mo><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub><mspace width="0.167em" /><mi>cos</mi><mspace width="0.167em" /><mi>δ</mi><mfrac><mrow><mi>M</mi><mi>g</mi></mrow><mrow><mi>u</mi></mrow></mfrac><mrow><mo stretchy="false">(</mo><mi>v</mi><mo>−</mo><mi>u</mi><mo stretchy="false">)</mo></mrow><mi>d</mi><mi>x</mi></mrow></math></span></div>
-                    <p class="eq-note">With a short chute opening, a level belt and no skirt drag this is <math display="inline"><mrow><mi>Q</mi><msup><mrow><mo stretchy="false">(</mo><mi>v</mi><mo>−</mo><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>/</mo><mn>7200</mn></mrow></math></p>
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>P</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1000</mn></mrow></mfrac><mo>∫</mo><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub><mspace width="0.167em" /><mi>cos</mi><mspace width="0.167em" /><mi>δ</mi><mfrac><mrow><mi>M</mi><mi>g</mi></mrow><mrow><mi>u</mi></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">|</mo><mrow><mi>v</mi><mo>−</mo><mi>u</mi></mrow><mo stretchy="true" fence="true" form="postfix">|</mo></mrow><mi>d</mi><mi>x</mi></mrow></math></span></div>
+                    <p class="eq-note">With a short chute opening, a level belt and no skirt drag this is <math display="inline"><mrow><mi>Q</mi><msup><mrow><mo stretchy="false">(</mo><mi>v</mi><mo>−</mo><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>/</mo><mn>7200</mn></mrow></math>. It is a loss whichever is faster, and zero where the material lands at belt speed</p>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>P</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Power lost to sliding on the top cover</td><td>kW</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Friction of the material on the belt cover</td><td>-</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>δ</mi></mrow></math></th><td>Incline</td><td>deg</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Mass flow at <math display="inline"><mrow><mi>x</mi></mrow></math></td><td>kg/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>x</mi></mrow></math></th><td>Distance along the belt</td><td>m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration</td><td>m/s2</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>u</mi></mrow></math></th><td>Material speed along the belt</td><td>m/s</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
@@ -746,8 +754,8 @@
 
 </main>
 
-<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
-<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
+<script src="chapters.js?v=478df5db8fd6e2f81c5d3104b3ddc9bb"></script>
+<script src="handbook.js?v=e9cb66958cd1f9fe964350fa6ee5d7d2"></script>
 <script>
 /* Calculator 16 Loading Zone and Skirtboards. Plain JavaScript. Values are held in SI units, with throughput in t/h and angles in degrees.
    The flow builds up evenly along the chute opening. Its momentum changes with the speed it arrives with, the belt friction, the slope and the
@@ -1374,7 +1382,7 @@
 
         var Tm = d.md * (d.v - si.v0), Tds = dragTo(o, d, L), Tiso = isoDrag(d, si.v0, L), iso = $('meth').value === 'iso', Ts = iso ? Tiso : Tds, Tl = 2 * si.fs * L, Tt = Tm + Ts + Tl;
         function te(n, T, h, c) { return rowN([n, [q('kN', T), h || ''], q('kW', T * d.v)], c); }
-        $('teBody').innerHTML = te(Tm >= 0 ? 'Bringing the material to belt speed' : 'Slowing the material to belt speed', Tm, Tm < 0 ? 'The faster stream pushes the belt' : '') +
+        $('teBody').innerHTML = te(Tm >= 0 ? 'Bringing the material to belt speed' : 'Slowing the material to belt speed', Tm, Tm < 0 ? 'The faster stream drives the belt' : '') +
             te('Material drag on the skirts', Ts, 'Over ' + q1('len', L) + ' of skirtboard. ' + (iso ? 'By the depth against the skirts it is ' + q1('kN', Tds) : 'By ISO 5048 it is ' + q1('kN', Tiso))) + te('Seal drag', Tl, 'Both sides') + te('Total', Tt, 'Added to the normal conveyor resistances', 'table-primary fw-semibold');
 
         var opts = [0, 0.25, 0.5, 0.75, 1], me = si.v0 / d.v, rows = opts.map(function (r) { return [r * d.v, false]; });
@@ -1387,18 +1395,24 @@
         }).join('');
 
         var fre = freeLie(d, o.As), edge = fre.over ? NaN : d.B / 2 - devel(P, fre.xe), std = d.B <= 2 ? 0.05 * d.B + 0.025 : 0.125, sm = lie(d, o.Am);
+        /* the load where the skirts end, at its own speed there. Past that point it only gains speed and gets smaller */
+        var AL = areaAt(o, d, L), uL = uAt(o, d, L), rel = freeLie(d, AL), relE = rel.over ? NaN : d.B / 2 - devel(P, rel.xe), open = L < d.lc - 1e-9, slowL = L < o.xa - 1e-9;
         $('ldBody').innerHTML = row('Load at belt speed', q('kgm', d.md / d.v), 'Cross-section ' + q1('m2', o.As)) +
             row('Largest load in the loading zone', q('kgm', o.Am * d.rho), 'Cross-section ' + q1('m2', o.Am) + ', ' + num(o.Am / o.As, 1) + ' times the load at belt speed') +
             row('Load that lies clear of the skirts', q('m2', d.A0), 'Cross-section with the crown edges at the skirts') +
             row('Side pressure ratio', num(K, 3), 'Highest side pressure ' + num(K * d.rho * G * o.hmax / 1000, 2) + ' kPa at the foot of the skirt') +
-            row('Edge clearance after the skirts', fre.over ? '<span class="text-danger fw-semibold">None. The belt overflows</span>' : q('mm', edge), fre.over ? 'The load needs ' + q1('m2', o.As) + '. With no skirts the belt holds at most ' + q1('m2', fre.max) + ', loaded edge to edge' + (d.crown < 1 ? ' on this slope' : '') :
+            row('Load where the skirts end', q('m2', AL), 'At ' + q1('speed', uL) + (slowL ? ', still slower than the belt' : ', belt speed') + '. The free belt holds at most ' + q1('m2', rel.max), open || rel.over ? 'table-danger' : '') +
+            row('Edge clearance where the skirts end', open ? '<span class="text-danger fw-semibold">Not given</span>' : rel.over ? '<span class="text-danger fw-semibold">None. The belt overflows</span>' : q('mm', relE), open ? 'The skirts end inside the chute opening, so material still falls on a belt with no side support' : rel.over ? 'Short by ' + q1('m2', AL - rel.max) + ' of cross-section' : 'With the load free to spread at its speed there') +
+            row('Edge clearance once at belt speed', fre.over ? '<span class="text-danger fw-semibold">None. The belt overflows</span>' : q('mm', edge), fre.over ? 'The load needs ' + q1('m2', o.As) + '. With no skirts the belt holds at most ' + q1('m2', fre.max) + ', loaded edge to edge' + (d.crown < 1 ? ' on this slope' : '') :
                 'Belt outside the load at belt speed, once it is free to spread. The usual least value is ' + q1('mm', std)) +
             row('Load the belt holds after the skirts', q('m2', fre.max), 'Cross-section from edge to edge, with no edge clearance' + (d.crown < 1 ? '. The slope lowers the crown to ' + pct(d.crown) + ' of its level height' : '')) +
             row('Belt outside the skirts', q('mm', d.B / 2 - devel(P, d.e)), 'On each side, for the seals');
 
-        $('barValue').textContent = qUp1('len', Lreq) + ' long, ' + qUp1('mm', Hs) + ' high, ' + q1('kN', Tt) + ' added' + (fre.over ? ', the belt overflows after the skirts' : '');
+        $('barValue').textContent = qUp1('len', Lreq) + ' long, ' + qUp1('mm', Hs) + ' high, ' + q1('kN', Tt) + ' added' + (open ? ', the skirts end inside the opening' : rel.over && !fre.over ? ', the belt overflows where the skirts end' : fre.over ? ', the belt overflows after the skirts' : '');
         var w = [];
         if (!okL) { w.push('The skirtboard as designed is shorter than required. Material leaves it before it has ' + (L < o.xa ? 'reached belt speed' : 'settled') + '.'); }
+        if (open) { w.push('The skirts end inside the chute opening. The feed past them is not contained, so no clearance is given there. Make the skirtboard longer than the opening.'); }
+        else if (rel.over && !fre.over) { w.push('Where the skirts end the load moves at ' + q1('speed', uL) + ' and needs ' + q1('m2', AL) + '. The free belt holds at most ' + q1('m2', rel.max) + ', so it spills there, although the load at belt speed fits. Make the skirtboard longer.'); }
         if (fre.over) { w.push('Past the skirts the belt cannot hold the load and spills. The load needs ' + q1('m2', o.As) + ' and the belt holds at most ' + q1('m2', fre.max) + '. Raise the belt speed, deepen the trough, widen the belt or lower the throughput.'); }
         else if (edge < std - 0.001) { w.push('The load at belt speed leaves less than the usual edge clearance once it is out of the skirts. Check the belt capacity.'); }
         if (o.h1 > 0.0005) { w.push('The material still stands against the skirts at belt speed. This adds drag and liner wear along the whole skirtboard. A wider skirt spacing or a faster belt avoids it.'); }

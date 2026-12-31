@@ -231,6 +231,15 @@
                 </div>
             </div>
             <div class="calc-row">
+                <label for="lw">Last wrap in the packaging allowance<span class="calc-hint">The end of the belt can stand up to one belt thickness proud on each side of the roll</span></label>
+                <div class="input-group">
+                    <select class="form-select" id="lw">
+                        <option value="no" selected>Not included. Add it to the roll</option>
+                        <option value="yes">Already included in the allowance</option>
+                    </select>
+                </div>
+            </div>
+            <div class="calc-row">
                 <label for="H">Maximum roll height<span class="calc-hint">Height available for the roll above the truck deck. The roll stands with the core axis horizontal</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="H" data-kind="m" min="0" step="any" value="3">
@@ -302,9 +311,9 @@
             <ul>
                 <li>A tightly wound roll holds the belt edge area, the length times the thickness, in the ring between the core and the outside of the roll. That gives the outer diameter of a circular roll.</li>
                 <li>A racetrack roll is wound around two cores. Its edge area is the same ring plus two straight runs as long as the core centre distance, so it is lower than the circular roll and longer on the deck.</li>
-                <li>The roll height is the outer diameter plus the packaging allowance. It is compared with the maximum roll height for the truck.</li>
-                <li>The core centre distance starts at the smallest value that keeps the racetrack roll within the maximum roll height, and never less than one core diameter. Where the smallest value on the 10 mm grid is too long for one full wrap around both cores, the exact value is given. A belt too short for a racetrack roll can still be wound on a single core, and the circular roll is then given on its own.</li>
-                <li>The diameters take the belt as spread evenly over the last wrap. A part last wrap can stand up to one belt thickness higher on each side, shown as the diameter with the last wrap complete. Allow for it in the packaging allowance.</li>
+                <li>The roll height is the outer diameter plus the packaging allowance. It is compared with the maximum roll height for the truck, first as it is and then with the last wrap complete.</li>
+                <li>The core centre distance starts at the smallest value that keeps the racetrack roll within the maximum roll height with its last wrap complete, and never less than one core diameter. Where the smallest value on the 10 mm grid is too long for one full wrap around both cores, the exact value is given. A belt too short for a racetrack roll can still be wound on a single core, and the circular roll is then given on its own.</li>
+                <li>The outer diameter takes the belt as spread evenly over the last wrap. The end of the belt stands proud of that by up to one belt thickness on each side. A roll that passes only on the even diameter fits only with the last wrap turned clear of the top and the deck, and is shown that way. Where the packaging allowance already covers the last wrap, select it so that the wrap is not counted twice.</li>
                 <li>The roll mass is the belt length times its mass per metre, plus the core or spool.</li>
             </ul>
         </details>
@@ -313,7 +322,7 @@
         <details>
             <summary><h2>5. Data Sources</h2></summary>
             <ul>
-                <li>Roll geometry from the area of the belt edge. The circular roll agrees with the usual belt maker rule, diameter = square root of (core diameter squared + 1.273 x length x thickness).</li>
+                <li>Roll geometry from the area of the belt edge. The circular roll agrees with the usual belt manufacturer rule, diameter = square root of (core diameter squared + 1.273 x length x thickness).</li>
                 <li>Belt thickness and mass per metre are entered from the belt data sheet. The 300 mm [12 in] core check is a typical minimum.</li>
             </ul>
         </details>
@@ -476,8 +485,8 @@
 
 </main>
 
-<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
-<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
+<script src="chapters.js?v=478df5db8fd6e2f81c5d3104b3ddc9bb"></script>
+<script src="handbook.js?v=e9cb66958cd1f9fe964350fa6ee5d7d2"></script>
 <script>
 /* Calculator 4 Belt Roll Size. Plain JavaScript; every value is held in SI units (m, kg, kg/m).
    A circular roll holds the belt in the annulus between the core and the outer diameter. A racetrack
@@ -610,7 +619,12 @@
 
         /* the core centre distance: the smallest spacing that keeps the racetrack roll within the maximum roll height,
            and at least one core diameter so the cores do not overlap, unless a value is typed in */
-        var Cmin = geomOk ? raceC(si.L, si.G, si.d, si.H - si.pack) : NaN, Cmax = geomOk ? (si.L - Math.PI * (si.d + si.G)) / 2 : NaN;   /* the height sets the least spacing and one full wrap the greatest */
+        /* the outer diameter that keeps the last wrap within the height: a whole number of wraps under the height less the packaging, or under the height
+           alone where the packaging allowance already covers the last wrap */
+        var lwIn = $('lw').value === 'yes';
+        function wholeD(h) { return si.d + 2 * si.G * Math.floor((h - si.d) / (2 * si.G) + 1e-9); }
+        var Dlim = geomOk ? lwIn ? Math.min(si.H - si.pack, wholeD(si.H)) : wholeD(si.H - si.pack) : NaN;
+        var Cmin = geomOk ? raceC(si.L, si.G, si.d, Dlim) : NaN, Cmax = geomOk ? (si.L - Math.PI * (si.d + si.G)) / 2 : NaN;   /* the height sets the least spacing and one full wrap the greatest */
         var Clo = Math.min(Math.max(Cmin, si.d), Cmax), gridOk = sys === 'met' ? upTo(Clo, 2) <= downTo(Cmax, 2) + 1e-9 : upTo(Clo / 0.3048, 2) <= downTo(Cmax / 0.3048, 2) + 1e-9;
         function fine(m) { return first(pair(num(m, 4) + ' m', num(m / 0.3048, 4) + ' ft')); }
         var only = (Cmax - Clo < 5e-5 ? 'exactly ' + fine(Cmax) : 'from ' + fine(Clo) + ' to ' + fine(Cmax)) + ', and no spacing on a ' + first(pair('10 mm', '0.01 ft')) + ' grid fits. Clear the field to use it';
@@ -644,42 +658,47 @@
 
         /* circular roll */
         var Dc = circD(L, G, d), hc = Dc + p;
-        var circFitsH = hc <= H + 1e-9;
+        function envH(D) { return lwIn ? Math.max(D + p, fullD(D, d, G)) : fullD(D, d, G) + p; }      /* the height with the last wrap complete */
+        var ec = envH(Dc), circFitsH = hc <= H + 1e-9 && ec <= H + 1e-9, circMay = hc <= H + 1e-9 && !circFitsH;      /* may fit: only with the end of the belt clear of the top and the deck */
 
         /* racetrack roll on the core centre distance */
         var Dr = raceOk ? raceD(L, G, d, Cr) : NaN, hr = Dr + p, lr = Cr + Dr + p;
-        var raceFitsH = raceOk && hr <= H + 1e-9;
+        var er = raceOk ? envH(Dr) : NaN, raceFitsH = raceOk && hr <= H + 1e-9 && er <= H + 1e-9, raceMay = raceOk && hr <= H + 1e-9 && !raceFitsH;
 
         /* longest belt in a circular roll at the maximum roll height */
-        var LcMax = lenOn(H - p, d, G, 0);
+        var LcMax = lenOn(Dlim, d, G, 0);
 
         var verdict;
-        if (circFitsH) { verdict = 'Fits as a circular roll, ' + first(dim(hc)) + ' high'; }
+        if (circFitsH) { verdict = 'Fits as a circular roll, ' + first(dimUp(ec)) + ' high'; }
+        else if (circMay) { verdict = 'Circular roll fits only with the last wrap clear. It can reach ' + first(dimUp(ec)); }
         else if (!raceOk) { verdict = 'Does not fit. The circular roll is too high and the belt is too short for a racetrack roll'; }
         else if (raceFitsH) { verdict = 'Fits as a racetrack (figure 8) roll, cores ' + first(dim(Cr)) + ' apart'; }
+        else if (raceMay) { verdict = 'Racetrack (figure 8) roll fits only with the last wrap clear. It can reach ' + first(dimUp(er)); }
         else if (!gridOk) { verdict = 'Fits as a racetrack (figure 8) roll with cores ' + (Cmax - Clo < 5e-5 ? 'exactly ' + fine(Cmax) : fine(Clo) + ' to ' + fine(Cmax)) + ' apart'; }
         else { verdict = 'Fits as a racetrack (figure 8) roll with cores at least ' + first(dimUp(Math.max(Cmin, d))) + ' apart'; }
 
         /* roll sizes */
         var r = [];
-        function heightCell(h) {
+        function heightCell(h, e) {
+            if (h <= H + 1e-9 && e > H + 1e-9) { return [dim(h), '<span class="text-warning-emphasis fw-semibold">Fits only with the last wrap clear</span> of the top and the deck']; }
             if (h > H + 1e-9) { return [dim(h), bad('Too high') + ' by ' + (h - H < 0.005 ? 'less than ' + first(dim(0.01)) : first(dim(h - H)))]; }
             return [dim(h), ok('Fits') + (H - h < 0.005 ? ', at the maximum roll height' : ', ' + first(dim(H - h)) + ' below the limit')];
         }
         var none = ['Not available', 'Needs at least ' + first(dimUp(oneWrap(d, d, G))) + ' of belt for one full wrap around two cores'];
-        r.push(row2('Roll height' + (p > 0 ? ', with packaging' : ''), heightCell(hc), raceOk ? heightCell(hr) : none, 'fw-semibold'));
+        r.push(row2('Roll height' + (p > 0 ? ', with packaging' : ''), heightCell(hc, ec), raceOk ? heightCell(hr, er) : none, 'fw-semibold'));
+        r.push(row2('Roll height with the last wrap complete' + (p > 0 ? lwIn ? ', within the packaging' : ', with packaging' : ''), [dimUp(ec), 'The most that a part last wrap can reach. ' + (ec > H + 1e-9 ? 'Above the limit by ' + first(dimUp(ec - H)) : 'Within the limit')],
+            raceOk ? [dimUp(er), er > H + 1e-9 ? 'Above the limit by ' + first(dimUp(er - H)) : 'Within the limit'] : '–', 'fw-semibold'));
         r.push(row2('Outer diameter', dim(Dc), raceOk ? [dim(Dr), 'At the rounded ends'] : '–'));
         r.push(row2('Core centre distance', '–', !raceOk ? '–' : [dim(Cr), cAuto ? (Cmin > d ? 'Set to suit the maximum roll height' : 'Cores one core diameter apart, the least so that they do not touch' + (circFitsH ? '. The circular roll fits' : '')) : 'Entered'],
             'table-primary fw-semibold'));
         r.push(row2('Roll length on the deck' + (p > 0 ? ', with packaging' : ''), dim(hc), raceOk ? dim(lr) : '–'));
         r.push(row2('Number of wraps', count(wraps(Dc, d, G)), raceOk ? count(wraps(Dr, d, G)) : '–'));
-        r.push(row2('Outer diameter with the last wrap complete', [dim(fullD(Dc, d, G)), 'The most that a part last wrap can reach'], raceOk ? dim(fullD(Dr, d, G)) : '–'));
         r.push(row2('Roll mass', [mass(M), mc > 0 ? 'Including the core' : ''], raceOk ? mass(M) : '–'));
         $('rollBody').innerHTML = r.join('');
 
         /* truck limits */
         var tr = [];
-        tr.push(row('Longest belt in a circular roll', blenDown(LcMax), '', 'Within the maximum roll height'));
+        tr.push(row('Longest belt in a circular roll', blenDown(LcMax), '', 'Within the maximum roll height, with the last wrap complete'));
         if (!cAuto && raceOk) {
             var Cfit = Math.max(Cmin, d), Cup = sys === 'met' ? upTo(Cfit, 2) : upTo(Cfit / 0.3048, 2) * 0.3048;      /* the spacing as shown, and the roll it gives */
             tr.push(row('Smallest racetrack core centre distance for the maximum roll height', Cmin > 0 ? gridOk ? dimUp(Cfit) : fine(Clo) : 'Not needed', '',
@@ -689,8 +708,9 @@
 
         /* warnings and the result bar */
         var warn = [];
-        if (raceOk && !raceFitsH) {
-            warn.push('The racetrack roll on ' + first(dim(Cr)) + ' core centres is too high. ' + (gridOk ? 'Increase the core centre distance to at least ' + dimUp(Math.max(Cmin, d)) : 'The core centre distance must be ' + only) + '.');
+        if (circMay) { warn.push('The circular roll is ' + first(dim(hc)) + ' high on average. The end of the belt stands proud, so with the last wrap complete it can reach ' + first(dimUp(ec)) + ', above the ' + first(dim(H)) + ' limit. Turn the roll so that the end is clear of the top and the deck, or allow the extra height.' + (raceFitsH ? ' The racetrack roll fits with its last wrap complete.' : '')); }
+        if (raceOk && !raceFitsH && !circFitsH) {
+            warn.push('The racetrack roll on ' + first(dim(Cr)) + ' core centres is ' + (raceMay ? 'within the limit on average, but its last wrap can reach ' + first(dimUp(er)) : 'too high') + '. ' + (gridOk ? 'Increase the core centre distance to at least ' + dimUp(Math.max(Cmin, d)) : 'The core centre distance must be ' + only) + '.');
         }
         if (!raceOk) { warn.push('The belt is too short for a racetrack roll, which needs at least ' + dimUp(oneWrap(d, d, G)) + ' for one full wrap around two cores. Only the circular roll is given.'); }
         if (d < 0.3 - 1e-9) { warn.push('The core diameter is below the typical minimum of ' + first(pair('300 mm', '12 in')) + '.'); }
@@ -833,6 +853,7 @@
             compute();
         });
     });
+    $('lw').addEventListener('change', compute);
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     $('units').addEventListener('change', function () {
         sys = this.value;

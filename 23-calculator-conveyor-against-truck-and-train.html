@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator 23 Conveyor Against Truck and Train – Modern Conveyor Handbook</title>
+    <meta name="description" content="Conveyor against truck and train haulage calculator: truck cycle and fleet, standard mining truck types, train size and locomotives, conveyor power, fuel, capital and operating cost, cost per tonne and net present cost of each, payback, and the cheapest system at each distance and tonnage.">
+    <meta name="author" content="Matthew Malone">
+    <link rel="canonical" href="https://www.conveyorhandbook.com/23-calculator-conveyor-against-truck-and-train.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Calculator 23 Conveyor Against Truck and Train – Modern Conveyor Handbook">
+    <meta property="og:description" content="Conveyor against truck and train haulage calculator: truck cycle and fleet, standard mining truck types, train size and locomotives, conveyor power, fuel, capital and operating cost, cost per tonne and net present cost of each, payback, and the cheapest system at each distance and tonnage.">
+    <meta property="og:url" content="https://www.conveyorhandbook.com/23-calculator-conveyor-against-truck-and-train.html">
+    <meta property="og:site_name" content="Modern Conveyor Handbook">
+    <meta property="og:locale" content="en_AU">
+    <meta property="article:published_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:author" content="Matthew Malone">
+    <meta property="article:section" content="Engineering">
+    <meta property="article:tag" content="conveyors">
+    <meta property="article:tag" content="overland conveyor">
+    <meta property="article:tag" content="truck haulage">
+    <meta property="article:tag" content="rail haulage">
+    <meta property="article:tag" content="haulage cost">
+    <meta property="article:tag" content="net present cost">
+    <meta property="article:tag" content="engineering calculator">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Calculator 23 Conveyor Against Truck and Train – Modern Conveyor Handbook">
+    <meta name="twitter:description" content="Conveyor against truck and train haulage calculator: truck cycle and fleet, standard mining truck types, train size and locomotives, conveyor power, fuel, capital and operating cost, cost per tonne and net present cost of each, payback, and the cheapest system at each distance and tonnage.">
+
+    <link rel="icon" type="image/svg+xml" href="ico/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="ico/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="ico/apple-touch-icon.png">
+    <link rel="home" href="https://www.conveyorhandbook.com/">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "TechArticle",
+                "headline": "Calculator 23 Conveyor Against Truck and Train",
+                "description": "Conveyor against truck and train haulage calculator: truck cycle and fleet, standard mining truck types, train size and locomotives, conveyor power, fuel, capital and operating cost, cost per tonne and net present cost of each, payback, and the cheapest system at each distance and tonnage.",
+                "author": {
+                    "@type": "Person",
+                    "name": "Matthew Malone"
+                },
+                "copyrightYear": "2026",
+                "copyrightHolder": {
+                    "@type": "Person",
+                    "name": "Matthew Malone"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "@id": "https://www.conveyorhandbook.com/#organization",
+                    "name": "Modern Conveyor Handbook",
+                    "url": "https://www.conveyorhandbook.com/"
+                },
+                "datePublished": "2026-12-31",
+                "dateModified": "2026-12-31",
+                "mainEntityOfPage": "https://www.conveyorhandbook.com/23-calculator-conveyor-against-truck-and-train.html",
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "@id": "https://www.conveyorhandbook.com/#website",
+                    "name": "Modern Conveyor Handbook",
+                    "url": "https://www.conveyorhandbook.com/"
+                },
+                "inLanguage": "en-AU",
+                "about": {
+                    "@type": "Thing",
+                    "name": "Calculator 23 Conveyor Against Truck and Train"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Modern Conveyor Handbook",
+                        "item": "https://www.conveyorhandbook.com/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Calculator 23 Conveyor Against Truck and Train",
+                        "item": "https://www.conveyorhandbook.com/23-calculator-conveyor-against-truck-and-train.html"
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="bootstrap.min.css?v=626ab8d5b6bfb510b38af5d3cfed9559">
+    <link rel="stylesheet" href="handbook.css?v=4f04238096293dc50ffc1b8b1a65bfbb">
+    <style>
+        /* Calculator page: only what Bootstrap's classes and handbook.css do not cover */
+        .calc-page { padding-bottom: 6rem; }
+        .calc-group { margin: 2rem 0 0.25rem; }
+
+        /* One input or result per row: label and hint on the left, field or value on the right */
+        .calc-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            column-gap: 1.5rem;
+            row-gap: 0.35rem;
+            align-items: center;
+            padding: 0.6rem 0.5rem;
+            border-bottom: 1px solid var(--bs-border-color);
+        }
+        .calc-row > label { margin: 0; }
+        .calc-hint { display: block; margin-top: 0.1rem; font-size: 0.8125rem; font-weight: 400; color: var(--bs-secondary-color); }
+        .calc-num { font-variant-numeric: tabular-nums; }
+        #resultBody th[scope="row"] { min-width: 8.5rem; }
+        #resultBody td { min-width: 6.25rem; }
+        #barValue { white-space: normal; }
+        @media (max-width: 575.98px) {
+            .calc-row { grid-template-columns: minmax(0, 1fr); padding-left: 0; padding-right: 0; }
+        }
+        #results { scroll-margin-top: 1rem; }
+
+        /* Charts and drawings */
+        .calc-drawing { position: relative; }
+        .calc-drawing svg { display: block; width: 100%; overflow: visible; }
+        .calc-drawing text { font-size: 12px; fill: var(--bs-secondary-color); font-variant-numeric: tabular-nums; }
+        .calc-drawing text.calc-dark { fill: #212529; }
+        .calc-drawing text.calc-halo { paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 4px; stroke-linejoin: round; }
+        .calc-legend { display: flex; flex-wrap: wrap; column-gap: 1.1rem; row-gap: 0.2rem; margin-bottom: 0.4rem; font-size: 0.8125rem; color: var(--bs-secondary-color); }
+        .calc-legend svg { width: 22px; height: 10px; margin-right: 0.35rem; }
+        .calc-tip {
+            position: absolute;
+            z-index: 5;
+            padding: 0.3rem 0.55rem;
+            border: 1px solid var(--bs-border-color);
+            border-radius: var(--bs-border-radius-sm);
+            background: var(--bs-body-bg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            max-width: min(320px, 90vw);
+            width: max-content;
+            font-size: 0.8rem;
+            white-space: pre-line;
+            pointer-events: none;
+        }
+
+        /* Result bar fixed to the bottom of the window while the inputs are on screen */
+        .calc-bar {
+            position: fixed;
+            left: 260px;
+            right: 0;
+            bottom: 0;
+            z-index: 1010;
+            padding: 0.6rem 3rem;
+            border-top: 1px solid var(--bs-border-color);
+            background: var(--bs-body-bg);
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+        }
+        @media (max-width: 991.98px) {
+            .calc-bar { left: 0; padding: 0.55rem 1rem; }
+        }
+        @media print {
+            .calc-page { padding-bottom: 0; }
+            .calc-bar, .calc-tip { display: none !important; }
+            .calc-drawing svg, .calc-legend svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+        .calc-notrain tr > :nth-child(4) { display: none; }
+        /* One line for each section of the haul road */
+        .calc-seg { display: grid; grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr)); column-gap: 0.75rem; row-gap: 0.35rem; align-items: end; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--bs-border-color); }
+        .calc-seg label { font-size: 0.8125rem; line-height: 1.25; color: var(--bs-secondary-color); margin-bottom: 0.2rem; }
+        .calc-seg .calc-name label { font-weight: 600; color: var(--bs-body-color); }
+        @media (max-width: 575.98px) {
+            .calc-seg { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-left: 0; padding-right: 0; }
+            .calc-seg .calc-name { grid-column: 1 / -1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center bg-white border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title">Modern Conveyor Handbook</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="chapterMenuBtn" aria-expanded="false" aria-controls="chapterMenu">Chapters</button>
+    </p>
+    <div class="chapter-menu" id="chapterMenu"></div>
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="false" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-3">Table of Contents</p>
+    <div class="toc">
+        <a href="#calculator-23-conveyor-against-truck-and-train">1. Calculator 23. Conveyor Against Truck and Train</a>
+        <a href="#inputs">2. Inputs</a>
+        <a href="#results">3. Results</a>
+        <a href="#how-it-works">4. How It Works</a>
+        <a href="#data-sources">5. Data Sources</a>
+        <a href="#equations-used">6. Equations Used</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="calculator-23-conveyor-against-truck-and-train">
+        <h1 class="mb-3">1. Calculator 23. Conveyor Against Truck and Train</h1>
+        <p>Compares the cost of moving the same material by conveyor, by truck and by train over the life of an operation. It calculates the truck fleet, the trains and locomotives, the conveyor power and the fuel, then gives the cost per tonne and net present cost of each, the payback, and the distance and tonnage at which the cheapest system changes.</p>
+        <noscript><div class="alert alert-warning">This calculator needs JavaScript.</div></noscript>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate>
+    <section id="inputs">
+        <h2 class="border-top pt-4 mt-5">2. Inputs</h2>
+
+        <div>
+            <div class="calc-row mt-3">
+                <label for="units">Units</label>
+                <select class="form-select" id="units">
+                    <option value="met" selected>Metric</option>
+                    <option value="imp">Imperial</option>
+                </select>
+            </div>
+
+            <h3 class="h5 calc-group">Duty</h3>
+            <div class="calc-row">
+                <label for="Q">Material moved each year</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Q" data-kind="mt" min="0" step="any" value="10">
+                    <span class="input-group-text" data-unit="mt">Mt</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="life">Life of the operation<span class="calc-hint">Whole years</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="life" data-kind="n" min="0" step="any" value="15">
+                    <span class="input-group-text">years</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="dr">Discount rate<span class="calc-hint">Without inflation, as the costs are at present prices</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="dr" data-kind="n" min="0" step="any" value="8">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="rail">Compare with a train<span class="calc-hint">A train rarely suits a haul of less than about 10 km</span></label>
+                <select class="form-select" id="rail">
+                    <option value="yes" selected>Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <h3 class="h5 calc-group">Haul Road</h3>
+            <p class="calc-hint mb-1">One way, from loading to dumping. A climb for the loaded truck is a positive grade. The empty truck returns on the same road. Rolling resistance is about 1% on a sealed road, 1.5% to 4% on a haul road, and more on soft ground. For a loaded descent, enter the safe braking speed as the speed limit. Leave the rows that are not used blank.</p>
+            <div class="calc-seg" role="group" aria-label="Road section 1">
+                <div class="calc-name"><label for="nm1">Section 1</label><input type="text" class="form-control" id="nm1" maxlength="30" value="Loading area"></div>
+                <div><label for="sl1">Length, <span data-unit="m">m</span></label><input type="number" class="form-control" id="sl1" data-kind="m" min="0" step="any" value="500"></div>
+                <div><label for="sg1">Grade, %</label><input type="number" class="form-control" id="sg1" data-kind="n" step="any" value="0"></div>
+                <div><label for="sr1">Rolling resistance, %</label><input type="number" class="form-control" id="sr1" data-kind="n" min="0" step="any" value="3"></div>
+                <div><label for="ss1">Speed limit, <span data-unit="kmh">km/h</span></label><input type="number" class="form-control" id="ss1" data-kind="kmh" min="0" step="any" value="20"></div>
+            </div>
+            <div class="calc-seg" role="group" aria-label="Road section 2">
+                <div class="calc-name"><label for="nm2">Section 2</label><input type="text" class="form-control" id="nm2" maxlength="30" value="Climb"></div>
+                <div><label for="sl2">Length, <span data-unit="m">m</span></label><input type="number" class="form-control" id="sl2" data-kind="m" min="0" step="any" value="1600"></div>
+                <div><label for="sg2">Grade, %</label><input type="number" class="form-control" id="sg2" data-kind="n" step="any" value="5"></div>
+                <div><label for="sr2">Rolling resistance, %</label><input type="number" class="form-control" id="sr2" data-kind="n" min="0" step="any" value="1.5"></div>
+                <div><label for="ss2">Speed limit, <span data-unit="kmh">km/h</span></label><input type="number" class="form-control" id="ss2" data-kind="kmh" min="0" step="any" value="60"></div>
+            </div>
+            <div class="calc-seg" role="group" aria-label="Road section 3">
+                <div class="calc-name"><label for="nm3">Section 3</label><input type="text" class="form-control" id="nm3" maxlength="30" value="Main road"></div>
+                <div><label for="sl3">Length, <span data-unit="m">m</span></label><input type="number" class="form-control" id="sl3" data-kind="m" min="0" step="any" value="21900"></div>
+                <div><label for="sg3">Grade, %</label><input type="number" class="form-control" id="sg3" data-kind="n" step="any" value="0"></div>
+                <div><label for="sr3">Rolling resistance, %</label><input type="number" class="form-control" id="sr3" data-kind="n" min="0" step="any" value="1"></div>
+                <div><label for="ss3">Speed limit, <span data-unit="kmh">km/h</span></label><input type="number" class="form-control" id="ss3" data-kind="kmh" min="0" step="any" value="80"></div>
+            </div>
+
+            <h3 class="h5 calc-group">Trucks</h3>
+            <div class="calc-row">
+                <label for="tt">Truck type<span class="calc-hint">Loads typical data for the class, from the payload to the tyre cost. Every value can then be changed. The costs are in Australian dollars</span></label>
+                <select class="form-select" id="tt">
+                    <option value="road" selected>Road train, 120 t</option>
+                    <option value="a40">Articulated truck, 40 t class</option>
+                    <option value="u60">Underground truck, 60 t class</option>
+                    <option value="r40">Rigid haul truck, 40 t class</option>
+                    <option value="r60">Rigid haul truck, 60 t class</option>
+                    <option value="r90">Rigid haul truck, 90 t class</option>
+                    <option value="r140">Rigid haul truck, 140 t class</option>
+                    <option value="r180">Rigid haul truck, 180 t class</option>
+                    <option value="r230">Rigid haul truck, 230 t class</option>
+                    <option value="r290">Rigid haul truck, 290 t class</option>
+                    <option value="r360">Rigid haul truck, 360 t class</option>
+                    <option value="custom">Custom</option>
+                </select>
+            </div>
+            <div class="calc-row">
+                <label for="pay">Payload</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="pay" data-kind="t" min="0" step="any" value="120">
+                    <span class="input-group-text" data-unit="t">t</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="emp">Empty mass</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="emp" data-kind="t" min="0" step="any" value="50">
+                    <span class="input-group-text" data-unit="t">t</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="kw">Engine power<span class="calc-hint">Gross</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="kw" data-kind="kW" min="0" step="any" value="450">
+                    <span class="input-group-text" data-unit="kW">kW</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="ts">Top speed of the truck<span class="calc-hint">Used where it is lower than the speed limit of the road</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="ts" data-kind="kmh" min="0" step="any" value="90">
+                    <span class="input-group-text" data-unit="kmh">km/h</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="eff">Efficiency from the engine to the wheels</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="eff" data-kind="n" min="0" step="any" value="85">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="avs">Average speed against top speed<span class="calc-hint">Allows for acceleration, braking and corners</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="avs" data-kind="n" min="0" step="any" value="85">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="load">Loading time</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="load" data-kind="n" min="0" step="any" value="6">
+                    <span class="input-group-text">min</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="dump">Dumping, turning and queuing time<span class="calc-hint">For the whole trip</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="dump" data-kind="n" min="0" step="any" value="8">
+                    <span class="input-group-text">min</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="sch">Hours the trucks are scheduled each year</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="sch" data-kind="n" min="0" step="any" value="8000">
+                    <span class="input-group-text">h</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="av">Truck availability</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="av" data-kind="n" min="0" step="any" value="85">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="we">Working efficiency<span class="calc-hint">83% is a 50 minute hour</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="we" data-kind="n" min="0" step="any" value="83">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="sfc">Fuel for each unit of engine work<span class="calc-hint">Typically 0.25 to 0.32 L/kWh. Also used to check the train fuel</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="sfc" data-kind="sfc" min="0" step="any" value="0.26">
+                    <span class="input-group-text" data-unit="sfc">L/kWh</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="idle">Fuel use when idling or descending</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="idle" data-kind="lph" min="0" step="any" value="8">
+                    <span class="input-group-text" data-unit="lph">L/h</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Truck Costs</h3>
+            <div class="calc-row">
+                <label for="tp">Price of one truck<span class="calc-hint">With its trailers where fitted</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="tp" data-kind="n" min="0" step="any" value="1100000">
+                    <span class="input-group-text">$</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="tl">Life of a truck<span class="calc-hint">Operating hours</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="tl" data-kind="n" min="0" step="any" value="30000">
+                    <span class="input-group-text">h</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="fp">Diesel price<span class="calc-hint">After rebates. Also used for the train</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="fp" data-kind="perL" min="0" step="any" value="1.3">
+                    <span class="input-group-text" data-unit="perL">$/L</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="tm">Maintenance and parts<span class="calc-hint">For each truck operating hour</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="tm" data-kind="n" min="0" step="any" value="55">
+                    <span class="input-group-text">$/h</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="ty">Tyres<span class="calc-hint">For each truck operating hour</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="ty" data-kind="n" min="0" step="any" value="25">
+                    <span class="input-group-text">$/h</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="op">Operators<span class="calc-hint">For each truck operating hour, with leave and relief</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="op" data-kind="n" min="0" step="any" value="95">
+                    <span class="input-group-text">$/h</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="rm">Road maintenance<span class="calc-hint">Graders, water carts and road material</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="rm" data-kind="n" min="0" step="any" value="1500000">
+                    <span class="input-group-text">$/year</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="rc">Haul road capital<span class="calc-hint">Zero where the road already exists</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="rc" data-kind="n" min="0" step="any" value="30000000">
+                    <span class="input-group-text">$</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Conveyor</h3>
+            <div class="calc-row">
+                <label for="cl">Conveyor length<span class="calc-hint">A conveyor can climb more steeply than a road or a railway, so its route is often shorter</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="cl" data-kind="m" min="0" step="any" value="23000">
+                    <span class="input-group-text" data-unit="m">m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="ch">Conveyor lift (optional)<span class="calc-hint">Leave blank for the same lift as the haul road. Negative for a decline</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="ch" data-kind="m" step="any" value="">
+                    <span class="input-group-text" data-unit="m">m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="hy">Conveyor running hours each year</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="hy" data-kind="n" min="0" step="any" value="6500">
+                    <span class="input-group-text">h</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="bs">Belt speed</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="bs" data-kind="bs" min="0" step="any" value="5.5">
+                    <span class="input-group-text" data-unit="bs">m/s</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="mm">Moving mass of belt and idlers<span class="calc-hint">For each metre of conveyor, both strands</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="mm" data-kind="kgm" min="0" step="any" value="95">
+                    <span class="input-group-text" data-unit="kgm">kg/m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="ff">Friction factor f<span class="calc-hint">0.020 is typical. 0.012 to 0.017 for long, well-aligned conveyors. 0.023 to 0.030 for poor conditions</span></label>
+                <input type="number" class="form-control" id="ff" data-kind="n" min="0" step="any" value="0.016">
+            </div>
+            <div class="calc-row">
+                <label for="ce">Drive efficiency<span class="calc-hint">Motor, drive and gearbox</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="ce" data-kind="n" min="0" step="any" value="92">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="er">Drive efficiency when it brakes<span class="calc-hint">Only for a decline where the load drives the belt. The share of the braking power that returns to the supply, usually 83% to 93%. Enter 0 where it is turned into heat</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="er" data-kind="n" min="0" step="any" value="88">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Conveyor Costs</h3>
+            <div class="calc-row">
+                <label for="cm">Capital cost for each unit of length<span class="calc-hint">Structure, belt, idlers and installation</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="cm" data-kind="perm" min="0" step="any" value="4500">
+                    <span class="input-group-text" data-unit="perm">$/m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="cf">Fixed capital cost<span class="calc-hint">Drives, crusher, transfers, power supply and engineering</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="cf" data-kind="n" min="0" step="any" value="25000000">
+                    <span class="input-group-text">$</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="mp">Maintenance each year<span class="calc-hint">As a share of the capital cost, without belt replacement</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="mp" data-kind="n" min="0" step="any" value="3">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="bc">Belt replacement for each unit of length<span class="calc-hint">Both strands, installed</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="bc" data-kind="perm" min="0" step="any" value="700">
+                    <span class="input-group-text" data-unit="perm">$/m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="bl">Belt life</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="bl" data-kind="n" min="0" step="any" value="8">
+                    <span class="input-group-text">years</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="lb">Labour<span class="calc-hint">Operators and inspection</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="lb" data-kind="n" min="0" step="any" value="1500000">
+                    <span class="input-group-text">$/year</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="cr">Crushing and extra handling<span class="calc-hint">Any crushing or rehandling that the trucks do not need</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="cr" data-kind="pert" min="0" step="any" value="0.15">
+                    <span class="input-group-text" data-unit="pert">$/t</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="ep">Electricity price</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="ep" data-kind="n" min="0" step="any" value="0.15">
+                    <span class="input-group-text">$/kWh</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="pr">Value of electricity returned<span class="calc-hint">Used only where the conveyor returns power. Enter 0 to leave it out of the cost</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="pr" data-kind="n" min="0" step="any" value="0">
+                    <span class="input-group-text">$/kWh</span>
+                </div>
+            </div>
+
+            <h3 data-show="train" class="h5 calc-group">Train</h3>
+            <div class="calc-row" data-show="train">
+                <label for="rl">Railway length<span class="calc-hint">One way. A railway needs flatter grades, so its route is often longer</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="rl" data-kind="km" min="0" step="any" value="27">
+                    <span class="input-group-text" data-unit="km">km</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="rg">Steepest climb for the loaded train<span class="calc-hint">Heavy freight lines are usually 1% or less, and up to about 1.5%</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="rg" data-kind="n" min="0" step="any" value="1">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="re">Steepest climb for the empty train</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="re" data-kind="n" min="0" step="any" value="1">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="nw">Wagons in each train</label>
+                <input type="number" class="form-control" id="nw" data-kind="n" min="0" step="any" value="60">
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="wp">Payload of a wagon</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="wp" data-kind="t" min="0" step="any" value="95">
+                    <span class="input-group-text" data-unit="t">t</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="wm">Empty mass of a wagon</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="wm" data-kind="t" min="0" step="any" value="24">
+                    <span class="input-group-text" data-unit="t">t</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="nl">Locomotives on each train (optional)<span class="calc-hint">Leave blank for the smallest number that can climb the steepest grades</span></label>
+                <input type="number" class="form-control" id="nl" data-kind="n" min="0" step="any" value="">
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="lm">Mass of a locomotive</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="lm" data-kind="t" min="0" step="any" value="134">
+                    <span class="input-group-text" data-unit="t">t</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="lk">Engine power of a locomotive</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="lk" data-kind="kW" min="0" step="any" value="3300">
+                    <span class="input-group-text" data-unit="kW">kW</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="le">Efficiency from the engine to the rail</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="le" data-kind="n" min="0" step="any" value="82">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="ad">Wheel grip that can be relied on<span class="calc-hint">Pull as a share of the locomotive weight. About 20% to 25% for DC drives and 30% to 35% for AC drives</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="ad" data-kind="n" min="0" step="any" value="30">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="rv">Average running speed<span class="calc-hint">Both ways, with slowing and waiting to cross other trains</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="rv" data-kind="kmh" min="0" step="any" value="45">
+                    <span class="input-group-text" data-unit="kmh">km/h</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="lt">Loading time for a train</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="lt" data-kind="n" min="0" step="any" value="1.5">
+                    <span class="input-group-text">h</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="ut">Unloading and waiting time<span class="calc-hint">For the whole trip</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="ut" data-kind="n" min="0" step="any" value="2.5">
+                    <span class="input-group-text">h</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="rh">Hours the trains are scheduled each year</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="rh" data-kind="n" min="0" step="any" value="8000">
+                    <span class="input-group-text">h</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="ra">Train availability</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="ra" data-kind="n" min="0" step="any" value="90">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="gf">Fuel for each 1,000 gross tonne km<span class="calc-hint">Typically 3 to 4 L for heavy freight trains on easy grades and up to 10 L in hills. Based on the total mass, loaded and empty</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="gf" data-kind="gtk" min="0" step="any" value="3">
+                    <span class="input-group-text" data-unit="gtk">L</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="li">Fuel use of an idling locomotive</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="li" data-kind="lph" min="0" step="any" value="15">
+                    <span class="input-group-text" data-unit="lph">L/h</span>
+                </div>
+            </div>
+
+            <h3 data-show="train" class="h5 calc-group">Train Costs</h3>
+            <div class="calc-row" data-show="train">
+                <label for="rk">Track capital for each unit of length<span class="calc-hint">Earthworks, track, signals and passing loops. Zero where the track already exists</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="rk" data-kind="perkm" min="0" step="any" value="4000000">
+                    <span class="input-group-text" data-unit="perkm">$/km</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="rf">Fixed capital cost<span class="calc-hint">Loading and unloading stations, balloon loops and workshop</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="rf" data-kind="n" min="0" step="any" value="45000000">
+                    <span class="input-group-text">$</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="lp">Price of a locomotive</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="lp" data-kind="n" min="0" step="any" value="6500000">
+                    <span class="input-group-text">$</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="wz">Price of a wagon</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="wz" data-kind="n" min="0" step="any" value="180000">
+                    <span class="input-group-text">$</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="ry">Life of locomotives and wagons</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="ry" data-kind="n" min="0" step="any" value="25">
+                    <span class="input-group-text">years</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="sm">Locomotive and wagon maintenance each year<span class="calc-hint">As a share of their price</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="sm" data-kind="n" min="0" step="any" value="6">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="km">Track maintenance each year<span class="calc-hint">For each unit of track length. Enter access charges here where the track is shared</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="km" data-kind="perkm" min="0" step="any" value="35000">
+                    <span class="input-group-text" data-unit="perkm">$/km</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="cw">Train crew<span class="calc-hint">For each train operating hour, with leave and relief</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="cw" data-kind="n" min="0" step="any" value="320">
+                    <span class="input-group-text">$/h</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="rb">Other labour<span class="calc-hint">Train control, loading and unloading</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="rb" data-kind="n" min="0" step="any" value="1500000">
+                    <span class="input-group-text">$/year</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="train">
+                <label for="rx">Extra handling<span class="calc-hint">Stockpiling and reclaiming that the trucks do not need</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="rx" data-kind="pert" min="0" step="any" value="0.2">
+                    <span class="input-group-text" data-unit="pert">$/t</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Emissions</h3>
+            <div class="calc-row">
+                <label for="ed">Diesel<span class="calc-hint">Carbon dioxide for each unit of fuel</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="ed" data-kind="eL" min="0" step="any" value="2.7">
+                    <span class="input-group-text" data-unit="eL">kg/L</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="eg">Electricity<span class="calc-hint">Carbon dioxide for each kWh. Use the figure for the local grid</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="eg" data-kind="n" min="0" step="any" value="0.65">
+                    <span class="input-group-text">kg/kWh</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">3. Results</h2>
+        <div class="alert alert-warning mt-3" role="note">
+            <p class="mb-0"><span class="fw-semibold">Accuracy depends on the costs entered.</span> The example costs are not quotes. Use prices for the site and the present market before deciding. The comparison leaves out tax, inflation, land access, approvals, loading at the face and the lost flexibility of a fixed route. It takes one truck size, one conveyor and one train size for the whole life.</p>
+        </div>
+        <div class="alert alert-danger" id="resultError" role="alert" hidden></div>
+        <div id="resultBody">
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Comparison</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Trucks</th>
+                            <th scope="col">Conveyor</th>
+                            <th scope="col">Train</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mainBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Result</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resBody"></tbody>
+                </table>
+            </div>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Routes</figcaption>
+                <div class="calc-drawing" id="route"></div>
+                <p class="calc-hint mt-2 mb-0" id="routeNote"></p>
+            </figure>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Cost per Tonne</figcaption>
+                <div class="calc-legend" id="splitKey"></div>
+                <div class="calc-drawing" id="split"></div>
+            </figure>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Total Cost Over the Life</figcaption>
+                <div class="calc-legend" id="cumKey"></div>
+                <div class="calc-drawing" id="cum"></div>
+            </figure>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Cost per Tonne Against Haul Distance</figcaption>
+                <div class="calc-legend" id="distKey"></div>
+                <div class="calc-drawing" id="dist"></div>
+                <p class="calc-hint mt-2 mb-0" id="distNote"></p>
+            </figure>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Cost per Tonne if the Tonnage Falls</figcaption>
+                <div class="calc-legend" id="tonKey"></div>
+                <div class="calc-drawing" id="ton"></div>
+                <p class="calc-hint mt-2 mb-0" id="tonNote"></p>
+            </figure>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">What Would Change the Result</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Change</th>
+                            <th scope="col">Trucks</th>
+                            <th scope="col">Conveyor</th>
+                            <th scope="col">Train</th>
+                            <th scope="col">Lowest Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sensBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Truck Cycle</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Section</th>
+                            <th scope="col">Loaded Speed</th>
+                            <th scope="col">Empty Speed</th>
+                            <th scope="col">Time Both Ways</th>
+                            <th scope="col">Fuel Both Ways</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cycBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive" id="trBox">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Train</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trBody"></tbody>
+                </table>
+            </div>
+            <div class="alert alert-warning mt-4" id="warnBox" hidden>
+                <p class="fw-semibold mb-2">Check</p>
+                <ul class="mb-0 ps-3" id="warnList"></ul>
+            </div>
+            <div class="calc-tip" id="tip" hidden></div>
+        </div>
+    </section>
+
+    <!-- calc-notes:start -->
+    <div class="calc-notes">
+    <section id="how-it-works" class="calc-acc">
+        <details>
+            <summary><h2>4. How It Works</h2></summary>
+            <ul>
+                <li>On each section of road the truck runs at the speed its engine can hold against the grade and rolling resistance, or at the speed limit or the top speed of the truck where that is lower. The average speed is a set share of it. Air drag is left out.</li>
+                <li>The truck type loads the payload, empty mass, engine power, top speed, idling fuel, price, life, maintenance and tyre cost of its class. A change to the payload, empty mass, engine power or top speed sets the type to Custom. Loading time, hours, operators and road costs depend on the site and stay as entered.</li>
+                <li>The truck cycle is the loaded trip, the empty return, loading, and dumping and queuing. The fleet is the smallest whole number of trucks that moves the tonnage at the entered availability and working efficiency.</li>
+                <li>Truck fuel is the engine work against the grade and rolling resistance, plus idling fuel while loading, waiting and descending. The load factor is shown as a check. Haul trucks usually average 20% to 50%.</li>
+                <li>Conveyor power covers the friction of the belt, idlers and load, with an allowance for its length, and the lift of the material. On a steep decline the load drives the belt. The electricity bought is then zero. The page shows the braking power at the pulley and the power returned to the supply, which is less by the losses of the drive. It is counted against the cost only where a value is entered for it.</li>
+                <li>The locomotives must hold the train at 15 km/h (9 mph) on the steepest climb, loaded one way and empty the other. The limit is the lower of wheel grip and engine power. Train resistance is found from the axle load and speed.</li>
+                <li>The number of trains is the smallest whole number that moves the tonnage. Train fuel is the entered rate times the total mass and distance of the loaded and empty trips, plus idling. The least fuel in theory for a steady run is shown as a check.</li>
+                <li>The net present cost is the capital and all later costs brought back to the start at the discount rate. The cost per tonne is that sum over the tonnes discounted in the same way.</li>
+                <li>Trucks are replaced at their life in hours, and locomotives and wagons at their life in years. Each replacement is paid for when it falls due, also part way through a year, and is discounted from that time. The last set of trucks or trains is credited for the life left at the end. The belt is replaced at its life in years with no credit. Nothing is replaced on the day the operation ends. The conveyor, road and track have no value at the end.</li>
+                <li>The payback is when the total discounted cost falls below that of the trucks.</li>
+                <li>The distance chart keeps the grades and scales the length of every route, the lift, and the cost of the road and track. The other fixed costs do not change. The tonnage chart keeps the same conveyor and track, and reduces the trucks and trains by whole units.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="data-sources" class="calc-acc">
+        <details>
+            <summary><h2>5. Data Sources</h2></summary>
+            <ul>
+                <li>The payload, empty mass, engine power and top speed of each truck type are averages of the published specifications of two to four trucks in the class.</li>
+                <li>Truck price, life, tyre and maintenance costs follow the 40 t, 91 t and 229 t trucks of the Troilus Feasibility Study, 2024, the 91 t and 240 t trucks of the Springpole Pre-Feasibility Study, 2025, the 227 t truck of the Mt Todd Feasibility Study, 2024, the 136 t truck of the DeLamar and Florida Mountain Technical Report, 2023, and the hourly costs in Coal Bond Calculation Guidelines, Montana Department of Environmental Quality, 2026. They are converted at US$1.00 to A$1.50. The other classes follow the trend with payload. The costs of the underground truck are the least certain.</li>
+                <li>Idling fuel is taken as 1% of the engine power in L/h. A 140 t class truck used an average of 11.3 L/h when idling (Optimisation of Off-highway Truck Fuel Consumption Through Mine Haul Road Design, University of Southern Queensland, 2015).</li>
+                <li>A check on truck speed: a 230 t class truck with an average load of 212 t was measured at 11.4 to 17.1 km/h on ramps of 9.9% to 6.3% with a rolling resistance of 2.2% (Influence of Mine Road Grade and Rolling Resistance on Haulage Productivity and Costs, 2021). The method on this page gives 12.1 to 17.3 km/h.</li>
+                <li>Truck resistance, wheel power and fuel follow Soofastaei and others on haul truck energy use, with rolling resistance of 1.5% to 4%, engine fuel use of 0.213 to 0.268 kg/kWh, average load factors of 30% to 40% and 2.7 kg of carbon dioxide for each litre of diesel.</li>
+                <li>Conveyor power is the main resistance of ISO 5048 and DIN 22101 with the length coefficient C, and the lift of the material.</li>
+                <li>The usual range of 83% to 93% for the drive when it brakes is the product of three parts. ISO 5048 and IS 11592 multiply the pulley power by 0.95 to 1.0 to give the motor shaft power of a regenerative conveyor. The motor, working as a generator, keeps about 92% to 96%, and a converter that returns power to the supply about 95% to 97%.</li>
+                <li>Train resistance is the modified Davis equation, as given in Resistance of a Freight Train to Forward Motion, US Federal Railroad Administration, 1977.</li>
+                <li>Train fuel of 3 L to 10 L for each 1,000 gross tonne km is the range reported by the Bureau of Industry Economics, 1995, for 4,000 tonne trains on modern locomotives through to trains crossing the Great Divide. National Rail reported 4.0 L in 1999 to 2001.</li>
+                <li>A check on the locomotives: Hunter Valley coal trains of 84 wagons and 7,980 t payload use three locomotives on a 1 in 80 grade (Laird, 1996).</li>
+                <li>Net present cost as in Ore Transport System Selection for the Sintoukola Potash Project, SAIMM, 2017. That study compared trucks with a 35 km conveyor in the same way at a 10% discount rate. It found a truck operating cost of $4.04 per tonne and a conveyor operating cost of $0.67 per tonne. Three supplier prices for the conveyor ran from US$83 M to US$201 M, or $2,400 to $5,700 per metre.</li>
+                <li>Road trains cost an average of 15 to 20 cents for each net tonne km with the empty return, and Pilbara railways 1 to 2 cents to operate (Freightline 2: Australian Iron Ore Freight Transport, Bureau of Infrastructure, Transport and Regional Economics, 2014). A short railway costs more for each tonne km, as loading, unloading and crew time are spread over less distance.</li>
+                <li>Over a range of tonnages and distances, a conveyor averaged about 39% of the operating cost of trucks for each ton mile, and about 72% with ownership (Evaluating Rules of Thumb Using Conveyor Costs, Canadian Mining Journal, 2020).</li>
+                <li>All truck, conveyor, train, energy and cost figures are entered.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="equations-used" class="calc-acc">
+        <details>
+            <summary><h2>6. Equations Used</h2></summary>
+            <p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first.</p>
+            <h3 class="eq-group">Trucks</h3>
+            <div class="eq-row">
+                <div class="eq-name">Speed on a section</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>v</mi><mo>=</mo><mi>min</mi><mspace width="0.167em" /><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><mn>3600</mn><mi>P</mi><mi>e</mi></mrow><mrow><mi>m</mi><mi>g</mi><mrow><mo stretchy="false">(</mo><mi>G</mi><mo>+</mo><mi>R</mi><mo stretchy="false">)</mo></mrow></mrow></mfrac><mo>,</mo><msub><mi>v</mi><mrow><mtext>max</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <p class="eq-note"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>max</mtext></mrow></msub></mrow></math> applies where <math display="inline"><mrow><mi>G</mi><mo>+</mo><mi>R</mi></mrow></math> is zero or less</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Top speed on the section</td><td>km/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>P</mi></mrow></math></th><td>Engine power</td><td>kW</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>e</mi></mrow></math></th><td>Efficiency from the engine to the wheels</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>m</mi></mrow></math></th><td>Mass of the truck, loaded or empty</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>G</mi></mrow></math></th><td>Grade, positive for a climb</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Rolling resistance</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>max</mtext></mrow></msub></mrow></math></th><td>Speed limit, or the top speed of the truck where that is lower</td><td>km/h</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Cycle time</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>T</mi><mo>=</mo><msub><mi>T</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>T</mi><mrow><mn>2</mn></mrow></msub><mo>+</mo><mo>∑</mo><mfrac><mrow><mn>0.06</mn><mi>l</mi></mrow><mrow><mi>s</mi><mi>v</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Cycle time</td><td>min</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Loading time</td><td>min</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Dumping, turning and queuing time</td><td>min</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>l</mi></mrow></math></th><td>Length of each section, loaded and then empty</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>s</mi></mrow></math></th><td>Average speed against top speed</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Top speed on the section</td><td>km/h</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Truck hours and fleet</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>H</mi><mo>=</mo><mfrac><mrow><mi>Q</mi><mi>T</mi></mrow><mrow><mn>60</mn><msub><mi>m</mi><mrow><mtext>p</mtext></mrow></msub><mi>u</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>N</mi><mo>≥</mo><mfrac><mrow><mi>H</mi></mrow><mrow><msub><mi>H</mi><mrow><mtext>s</mtext></mrow></msub><mi>a</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>H</mi></mrow></math></th><td>Truck operating hours each year</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Q</mi></mrow></math></th><td>Material moved each year</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Cycle time</td><td>min</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>p</mtext></mrow></msub></mrow></math></th><td>Payload</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>u</mi></mrow></math></th><td>Working efficiency</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>N</mi></mrow></math></th><td>Trucks in the fleet, the next whole number up</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>H</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Scheduled hours each year</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>a</mi></mrow></math></th><td>Availability</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Fuel for each trip</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>B</mi><mo>=</mo><mi>c</mi><mo>∑</mo><mfrac><mrow><mi>m</mi><mi>g</mi><mrow><mo stretchy="false">(</mo><mi>G</mi><mo>+</mo><mi>R</mi><mo stretchy="false">)</mo></mrow><mi>l</mi></mrow><mrow><mn>3600</mn><mi>e</mi></mrow></mfrac><mo>+</mo><msub><mi>B</mi><mrow><mtext>i</mtext></mrow></msub><msub><mi>t</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math></span></div>
+                    <p class="eq-note">Only sections with <math display="inline"><mrow><mi>G</mi><mo>+</mo><mi>R</mi></mrow></math> above zero count in the sum</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>B</mi></mrow></math></th><td>Fuel for each trip</td><td>L</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>c</mi></mrow></math></th><td>Fuel for each unit of engine work</td><td>L/kWh</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>m</mi></mrow></math></th><td>Mass of the truck, loaded or empty</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>G</mi></mrow></math></th><td>Grade</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Rolling resistance</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>l</mi></mrow></math></th><td>Length of the section</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>e</mi></mrow></math></th><td>Efficiency from the engine to the wheels</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>B</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math></th><td>Fuel use when idling or descending</td><td>L/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math></th><td>Time loading, waiting and descending in the trip</td><td>h</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Load factor</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>f</mi><mo>=</mo><mfrac><mrow><msub><mi>B</mi><mrow><mtext>h</mtext></mrow></msub></mrow><mrow><mn>0.3</mn><mi>P</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>f</mi></mrow></math></th><td>Load factor of the engine</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>B</mi><mrow><mtext>h</mtext></mrow></msub></mrow></math></th><td>Fuel for each operating hour</td><td>L/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>P</mi></mrow></math></th><td>Engine power</td><td>kW</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Conveyor</h3>
+            <div class="eq-row">
+                <div class="eq-name">Power</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>P</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>e</mi><mrow><mtext>c</mtext></mrow></msub></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><mi>C</mi><mi>f</mi><mi>L</mi><mi>g</mi><mrow><mo stretchy="false">(</mo><msub><mi>m</mi><mrow><mtext>m</mtext></mrow></msub><mo>+</mo><mi>q</mi><mo stretchy="false">)</mo></mrow><msub><mi>v</mi><mrow><mtext>b</mtext></mrow></msub></mrow><mrow><mn>1000</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>q</mi><msub><mi>v</mi><mrow><mtext>b</mtext></mrow></msub><mi>g</mi><msub><mi>H</mi><mrow><mtext>c</mtext></mrow></msub></mrow><mrow><mn>1000</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>P</mi><mrow><mtext>r</mtext></mrow></msub><mo>=</mo><msub><mi>e</mi><mrow><mtext>r</mtext></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">|</mo><mrow><msub><mi>e</mi><mrow><mtext>c</mtext></mrow></msub><msub><mi>P</mi><mrow><mtext>c</mtext></mrow></msub></mrow><mo stretchy="true" fence="true" form="postfix">|</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>q</mi><mo>=</mo><mfrac><mrow><mi>Q</mi></mrow><mrow><mn>3.6</mn><mi>h</mi><msub><mi>v</mi><mrow><mtext>b</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">Where <math display="inline"><mrow><msub><mi>P</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math> is below zero the load drives the belt. No electricity is bought and <math display="inline"><mrow><msub><mi>P</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math> is returned</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>P</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Electrical power</td><td>kW</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>e</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Drive efficiency</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>P</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Power returned to the supply</td><td>kW</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>e</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Drive efficiency when it brakes</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>C</mi></mrow></math></th><td>Length coefficient of ISO 5048</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>f</mi></mrow></math></th><td>Friction factor</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Conveyor length</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Moving mass of belt and idlers</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>q</mi></mrow></math></th><td>Material on the belt</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>H</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Conveyor lift</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Q</mi></mrow></math></th><td>Material moved each year</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>h</mi></mrow></math></th><td>Conveyor running hours each year</td><td>h</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Train</h3>
+            <div class="eq-row">
+                <div class="eq-name">Train resistance</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mrow><mtext>t</mtext></mrow></msub><mo>=</mo><mn>2.94</mn><mo>+</mo><mfrac><mrow><mn>89</mn></mrow><mrow><mi>a</mi></mrow></mfrac><mo>+</mo><mn>0.0305</mn><mi>v</mi><mo>+</mo><mfrac><mrow><mn>0.12</mn><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">The modified Davis equation in metric units</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>t</mtext></mrow></msub></mrow></math></th><td>Resistance of a wagon or locomotive on level track</td><td>N/t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>a</mi></mrow></math></th><td>Axle load</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Speed</td><td>km/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>m</mi></mrow></math></th><td>Mass of the wagon or locomotive</td><td>t</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Locomotives</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>n</mi><mrow><mtext>l</mtext></mrow></msub><msub><mi>m</mi><mrow><mtext>l</mtext></mrow></msub><mi>g</mi><mi>μ</mi><mo>≥</mo><mi>F</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mn>3.6</mn><msub><mi>n</mi><mrow><mtext>l</mtext></mrow></msub><msub><mi>P</mi><mrow><mtext>l</mtext></mrow></msub><msub><mi>e</mi><mrow><mtext>l</mtext></mrow></msub><mo>≥</mo><mn>15</mn><mi>F</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>F</mi><mo>=</mo><mo>∑</mo><mi>m</mi><msub><mi>R</mi><mrow><mtext>t</mtext></mrow></msub><mo>+</mo><mfrac><mrow><mi>M</mi><mi>g</mi><msub><mi>G</mi><mrow><mtext>s</mtext></mrow></msub></mrow><mrow><mn>100</mn></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">Loaded one way and empty the other</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>n</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Locomotives on each train, the smallest whole number that meets both limits</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Mass of a locomotive</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>μ</mi></mrow></math></th><td>Wheel grip that can be relied on</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>F</mi></mrow></math></th><td>Pull needed at 15 km/h on the steepest climb</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>P</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Engine power of a locomotive</td><td>kW</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>e</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Efficiency from the engine to the rail</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>m</mi></mrow></math></th><td>Mass of each wagon and locomotive</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>t</mtext></mrow></msub></mrow></math></th><td>Train resistance, in kN/t here</td><td>kN/t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Mass of the whole train</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>G</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Steepest climb</td><td>%</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Trains</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>T</mi><mrow><mtext>r</mtext></mrow></msub><mo>=</mo><msub><mi>t</mi><mrow><mtext>l</mtext></mrow></msub><mo>+</mo><msub><mi>t</mi><mrow><mtext>u</mtext></mrow></msub><mo>+</mo><mfrac><mrow><mn>2</mn><msub><mi>L</mi><mrow><mtext>r</mtext></mrow></msub></mrow><mrow><msub><mi>v</mi><mrow><mtext>r</mtext></mrow></msub></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>N</mi><mrow><mtext>r</mtext></mrow></msub><mo>≥</mo><mfrac><mrow><mi>Q</mi><msub><mi>T</mi><mrow><mtext>r</mtext></mrow></msub></mrow><mrow><msub><mi>n</mi><mrow><mtext>w</mtext></mrow></msub><msub><mi>m</mi><mrow><mtext>w</mtext></mrow></msub><msub><mi>H</mi><mrow><mtext>r</mtext></mrow></msub><msub><mi>a</mi><mrow><mtext>r</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Cycle time of a train</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Loading time</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>u</mtext></mrow></msub></mrow></math></th><td>Unloading and waiting time</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Railway length</td><td>km</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Average running speed</td><td>km/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>N</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Trains in service, the next whole number up</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Q</mi></mrow></math></th><td>Material moved each year</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>n</mi><mrow><mtext>w</mtext></mrow></msub></mrow></math></th><td>Wagons in each train</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>w</mtext></mrow></msub></mrow></math></th><td>Payload of a wagon</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>H</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Scheduled hours each year</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>a</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Availability</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Fuel for each trip</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>B</mi><mrow><mtext>r</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>b</mi><mrow><mo stretchy="false">(</mo><msub><mi>M</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>M</mi><mrow><mn>0</mn></mrow></msub><mo stretchy="false">)</mo></mrow><msub><mi>L</mi><mrow><mtext>r</mtext></mrow></msub></mrow><mrow><mn>1000</mn></mrow></mfrac><mo>+</mo><msub><mi>n</mi><mrow><mtext>l</mtext></mrow></msub><msub><mi>B</mi><mrow><mtext>l</mtext></mrow></msub><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mrow><mtext>l</mtext></mrow></msub><mo>+</mo><msub><mi>t</mi><mrow><mtext>u</mtext></mrow></msub><mo stretchy="false">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>B</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Fuel for each trip</td><td>L</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>b</mi></mrow></math></th><td>Fuel for each 1,000 gross tonne km</td><td>L</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>M</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Mass of the loaded train</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>M</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Mass of the empty train</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Railway length</td><td>km</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>n</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Locomotives on each train</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>B</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Fuel use of an idling locomotive</td><td>L/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Loading time</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>u</mtext></mrow></msub></mrow></math></th><td>Unloading and waiting time</td><td>h</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Cost</h3>
+            <div class="eq-row">
+                <div class="eq-name">Net present cost</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>K</mi><mo>=</mo><msub><mi>K</mi><mrow><mn>0</mn></mrow></msub><mo>+</mo><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mfrac><mrow><msub><mi>K</mi><mrow><mtext>j</mtext></mrow></msub></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mrow><mi>j</mi></mrow></msup></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>K</mi></mrow></math></th><td>Net present cost</td><td>$</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>K</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Capital at the start</td><td>$</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>K</mi><mrow><mtext>j</mtext></mrow></msub></mrow></math></th><td>Operating cost and replacements in year <math display="inline"><mrow><mi>j</mi></mrow></math>, less the credit for the life left in trucks, locomotives and wagons in the last year</td><td>$</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>Life of the operation</td><td>years</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>r</mi></mrow></math></th><td>Discount rate</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Cost per tonne</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>k</mi><mo>=</mo><mi>K</mi><mo>/</mo><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mfrac><mrow><mi>Q</mi></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mrow><mi>j</mi></mrow></msup></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>k</mi></mrow></math></th><td>Cost per tonne over the life</td><td>$/t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>K</mi></mrow></math></th><td>Net present cost</td><td>$</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Q</mi></mrow></math></th><td>Material moved each year</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>Life of the operation</td><td>years</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>r</mi></mrow></math></th><td>Discount rate</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </details>
+    </section>
+    </div>
+    <!-- calc-notes:end -->
+
+    <div class="calc-bar d-print-none" id="calcBar">
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold">Lowest cost</span>
+            <span class="fs-5 fw-semibold calc-num" id="barValue" role="status"></span>
+            <a href="#results" class="small">Results</a>
+        </div>
+    </div>
+
+    <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        Published <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
+    </footer>
+
+</main>
+
+<script src="chapters.js?v=478df5db8fd6e2f81c5d3104b3ddc9bb"></script>
+<script src="handbook.js?v=e9cb66958cd1f9fe964350fa6ee5d7d2"></script>
+<script>
+/* Calculator 23 Conveyor Against Truck and Train. Plain JavaScript. Lengths are held in m, masses in t, road and rail speeds in km/h, power in kW,
+   fuel in L and tonnes a year in Mt. Truck speed and fuel come from the wheel force on each section of road, conveyor power from the main resistance
+   and the lift, and the locomotives from the pull on the steepest climb. Each system is costed year by year and brought back to the start. */
+(function () {
+    'use strict';
+    var UNIT = {
+        mt:   { met: 'Mt', imp: 'Mst', m: 1, i: 0.90718474, dp: [2, 2] },
+        m:    { met: 'm', imp: 'ft', m: 1, i: 0.3048, dp: [0, 0] },
+        km:   { met: 'km', imp: 'mi', m: 1000, i: 1609.344, dp: [2, 2] },
+        t:    { met: 't', imp: 'st', m: 1, i: 0.90718474, dp: [0, 0] },
+        kmh:  { met: 'km/h', imp: 'mph', m: 1, i: 1.609344, dp: [1, 1] },
+        kW:   { met: 'kW', imp: 'hp', m: 1, i: 0.74569987, dp: [0, 0] },
+        L:    { met: 'L', imp: 'gal', m: 1, i: 3.785411784, dp: [0, 0] },
+        sfc:  { met: 'L/kWh', imp: 'gal/hp-h', m: 1, i: 5.0763204, dp: [3, 4] },
+        lph:  { met: 'L/h', imp: 'gal/h', m: 1, i: 3.785411784, dp: [0, 1] },
+        perL: { met: '$/L', imp: '$/gal', m: 1, i: 0.26417205, dp: [2, 2] },
+        eL:   { met: 'kg/L', imp: 'lb/gal', m: 1, i: 0.11982643, dp: [2, 1] },
+        perm: { met: '$/m', imp: '$/ft', m: 1, i: 3.2808399, dp: [0, 0] },
+        pert: { met: '$/t', imp: '$/st', m: 1, i: 1.1023113, dp: [2, 2] },
+        lt:   { met: 'L/t', imp: 'gal/st', m: 1, i: 4.1727021, dp: [2, 3] },
+        wt:   { met: 'kWh/t', imp: 'kWh/st', m: 1, i: 1.1023113, dp: [2, 2] },
+        et:   { met: 'kg/t', imp: 'lb/st', m: 1, i: 0.5, dp: [2, 2] },
+        bs:   { met: 'm/s', imp: 'fpm', m: 1, i: 0.00508, dp: [2, 0] },
+        perkm: { met: '$/km', imp: '$/mi', m: 1, i: 0.62137119, dp: [0, 0] },
+        gtk:  { met: 'L', imp: 'gal/1,000 st-mi', m: 1, i: 2.5928, dp: [2, 2] },
+        kgm:  { met: 'kg/m', imp: 'lb/ft', m: 1, i: 1.4881639, dp: [0, 0] }
+    };
+
+    /* ── Units and formatting ── */
+    var sys = 'met';
+    function toSI(kind, v) { var u = UNIT[kind]; return u ? v * (sys === 'met' ? u.m : u.i) : v; }
+    function fromSI(kind, v) { var u = UNIT[kind]; return u ? v / (sys === 'met' ? u.m : u.i) : v; }
+    function capS(t) { return String(t).replace(/^((?:\s|<[^>]+>)*)([a-z])/, function (m, a, b) { return a + b.toUpperCase(); }); }   /* a sentence after a full stop */
+    function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+    function num(v, dp) {
+        if (Math.abs(v) < 0.5 * Math.pow(10, -dp)) { v = 0; }
+        return v.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+    }
+    /* A value in SI as "metric [imperial]", or the other way round with imperial units chosen. dp: decimals for each */
+    function q(kind, v, dm, di) {
+        var u = UNIT[kind];
+        dm = dm === undefined ? u.dp[0] : dm;
+        di = di === undefined ? u.dp[1] : di;
+        var a = num(v / u.m, dm) + ' ' + u.met, b = num(v / u.i, di) + ' ' + u.imp;
+        return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']';
+    }
+    function q1(kind, v, dm, di) { return q(kind, v, dm, di).split(' [')[0]; }      /* the chosen units only */
+    /* A limit rounded so that it still holds when it is typed back in: a least value up, a greatest value down */
+    function qLim(kind, v, up, dm, di) {
+        var u = UNIT[kind];
+        dm = dm === undefined ? u.dp[0] : dm;
+        di = di === undefined ? u.dp[1] : di;
+        function r(x, dp) { var p = Math.pow(10, dp), y = x * p, e = 1e-9 * Math.max(1, Math.abs(y)); return num((up ? Math.ceil(y - e) : Math.floor(y + e)) / p, dp); }
+        var a = r(v / u.m, dm) + ' ' + u.met, b = r(v / u.i, di) + ' ' + u.imp;
+        return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']';
+    }
+    function qUp(kind, v, dm, di) { return qLim(kind, v, true, dm, di); }
+    function qDn(kind, v, dm, di) { return qLim(kind, v, false, dm, di); }
+    function qUp1(kind, v, dm, di) { return qUp(kind, v, dm, di).split(' [')[0]; }
+    function qDn1(kind, v, dm, di) { return qDn(kind, v, dm, di).split(' [')[0]; }
+    /* A number with as many decimals as it takes to show which side of a limit it is on */
+    function numBy(x, lim, dp) {
+        for (var n = dp; n < dp + 5; n++) { var r = Number(x.toFixed(n)); if (Math.abs(x - lim) < 1e-7 * Math.max(1, Math.abs(lim)) || (r - lim) * (x - lim) > 0) { return num(x, n); } }
+        return num(x, dp + 5);
+    }
+    function pct(x, dp) { return num(x * 100, dp || 0) + '%'; }
+    function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+
+    /* ── Elements and stored values ── */
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $('calcForm');
+    var numInputs = Array.prototype.slice.call(form.querySelectorAll('input[data-kind]'));
+    var si = {};
+    function kindOf(el) { return el.getAttribute('data-kind'); }
+    function display(el) {
+        var v = si[el.id], k = kindOf(el);
+        if (!isFinite(v)) { el.value = ''; return; }
+        var dp = UNIT[k] ? UNIT[k].dp[sys === 'met' ? 0 : 1] : 3;
+        el.value = String(Number(fromSI(k, v).toFixed(dp)));
+    }
+    function readInput(el) {
+        var t = el.value.trim();
+        si[el.id] = t === '' ? NaN : toSI(kindOf(el), parseFloat(t));
+    }
+    function has(id) { return isFinite(si[id]); }
+    function setSI(id, v) { si[id] = v; display($(id)); }
+    function show(key, on) { form.querySelectorAll('[data-show="' + key + '"]').forEach(function (e) { e.hidden = !on; }); }
+
+    /* ── Input checks: need() marks an input and names it, and bad() shows the message in place of the results ── */
+    var errs = [];
+    function startChecks() { errs = []; form.querySelectorAll('.is-invalid').forEach(function (e) { e.classList.remove('is-invalid'); }); }
+    function need(id, ok, label) { if (!ok) { $(id).classList.add('is-invalid'); errs.push(label); } }
+    function bad() {
+        $('resultError').hidden = !errs.length;
+        $('resultBody').hidden = !!errs.length;
+        if (errs.length) {
+            $('resultError').textContent = 'Check these inputs: ' + errs.map(function (t, i) { return i ? capS(t) : t; }).join('. ') + '.';
+            $('barValue').textContent = 'Check the inputs';
+        }
+        return errs.length > 0;
+    }
+    function warnings(w) {
+        $('warnList').innerHTML = w.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+        $('warnBox').hidden = !w.length;
+    }
+
+    /* ── Result rows ── */
+    var OKT = ' <span class="text-success fw-semibold">OK</span>', NOT = ' <span class="text-danger fw-semibold">Not OK</span>';
+    function hintS(t) { return t ? '<span class="calc-hint">' + t + '</span>' : ''; }
+    function row(label, value, hint, cls, lhint) {
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + label + hintS(lhint) + '</th><td><span class="calc-num">' + value + '</span>' + hintS(hint) + '</td></tr>';
+    }
+    function rowN(cells, cls) {                                    /* each cell is text or [text, hint] */
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' + cells.map(function (c, i) {
+            var a = Array.isArray(c) ? c : [c, ''];
+            return i ? '<td><span class="calc-num">' + a[0] + '</span>' + hintS(a[1]) + '</td>' : '<th scope="row">' + a[0] + hintS(a[1]) + '</th>';
+        }).join('') + '</tr>';
+    }
+
+    /* ── Drawing ── */
+    var COL = '#2a78d6', GREEN = '#1baf7a', RED = '#d6453d', GRID = '#dee2e6', DARK = '#495057', BAND = '#f1f3f5', INK = '#212529';
+    var SVGNS = 'http://www.w3.org/2000/svg';
+    function el(name, attrs, parent, text) {
+        var e = document.createElementNS(SVGNS, name);
+        Object.keys(attrs).forEach(function (key) { e.setAttribute(key, attrs[key]); });
+        if (text !== undefined) { e.textContent = text; }
+        if (parent) { parent.appendChild(e); }
+        return e;
+    }
+    function svgIn(box, H, aria) {
+        box.innerHTML = '';
+        var W = Math.max(280, box.clientWidth);
+        return el('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': aria }, box);
+    }
+    function niceStep(span, n) {
+        var raw = span / n, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10 + 1e-9)), m = raw / p;
+        return (m <= 1.0001 ? 1 : m <= 2.0001 ? 2 : m <= 2.5001 ? 2.5 : m <= 5.0001 ? 5 : 10) * p;
+    }
+    function dpOf(step) { for (var d = 0; d < 4; d++) { if (Math.abs(step * Math.pow(10, d) - Math.round(step * Math.pow(10, d))) < 1e-6) { return d; } } return 4; }
+    function legend(id, items) {                                   /* [text, colour, 'line' | 'dash' | 'area' | 'dot'] */
+        $(id).innerHTML = items.map(function (t) {
+            var g = t[2] === 'area' ? '<rect width="22" height="10" fill="' + t[1] + '"/>' : t[2] === 'dot' ? '<circle cx="11" cy="5" r="4" fill="' + t[1] + '"/>' :
+                '<path d="M0 5h22" stroke="' + t[1] + '" stroke-width="2.5"' + (t[2] === 'dash' ? ' stroke-dasharray="5 3"' : '') + '/>';
+            return '<span><svg viewBox="0 0 22 10" aria-hidden="true">' + g + '</svg>' + t[0] + '</span>';
+        }).join('');
+    }
+    var tip = $('tip');
+    function showTip(text, anchor, x, y) {
+        anchor.appendChild(tip);
+        tip.textContent = text;
+        tip.hidden = false;
+        var w = tip.offsetWidth, wrap = anchor.clientWidth;
+        tip.style.left = Math.max(0, Math.min(wrap - w, x - w / 2)) + 'px';
+        tip.style.top = (y - tip.offsetHeight - 10) + 'px';
+    }
+    function hideTip() { tip.hidden = true; }
+    function hover(node, box, text) {
+        function at(e) { var r = box.getBoundingClientRect(); showTip(text, box, e.clientX - r.left, e.clientY - r.top); }
+        node.addEventListener('mouseenter', at);
+        node.addEventListener('mousemove', at);
+        node.addEventListener('mouseleave', hideTip);
+    }
+    /* An x-y chart. o: x0, x1, y0, y1, xLab, yLab, h, hN, areas [{ pts, fill }], lines [{ pts, col, w, dash }], marks [{ x, y, r, fill, stroke, tip }],
+       xText and yText for the axis numbers, tip (x) => { text, y } for the pointer */
+    function xyChart(box, o) {
+        var W = Math.max(280, box.clientWidth), narrow = W < 560, H = narrow ? o.hN || 250 : o.h || 300;
+        var padL = o.padL || (narrow ? 48 : 56), padR = 14, padT = o.yLab ? 26 : 10, padB = 42, pw = W - padL - padR, ph = H - padT - padB;
+        var svg = svgIn(box, H, o.aria || '');
+        function X(x) { return padL + (x - o.x0) / (o.x1 - o.x0) * pw; }
+        function Y(y) { return padT + (1 - (y - o.y0) / (o.y1 - o.y0)) * ph; }
+        function P(list) { return list.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' '); }
+        var cid = box.id + 'Clip', c = el('clipPath', { id: cid }, el('defs', {}, svg));
+        el('rect', { x: padL, y: padT, width: pw, height: ph }, c);
+        var g0 = el('g', { 'clip-path': 'url(#' + cid + ')' }, svg);
+        (o.areas || []).forEach(function (a) { el('polygon', { points: P(a.pts), fill: a.fill }, g0); });
+        var ys = o.ys || niceStep(o.y1 - o.y0, narrow ? 4 : 5), xs = o.xs || niceStep(o.x1 - o.x0, narrow ? 4 : 8), v;
+        for (v = Math.ceil(o.y0 / ys - 1e-9) * ys; v <= o.y1 + 1e-9 * ys; v += ys) {
+            el('line', { x1: padL, x2: padL + pw, y1: Y(v), y2: Y(v), stroke: GRID, 'stroke-width': 1, 'stroke-dasharray': Math.abs(v - o.y0) < 1e-9 ? '' : '3 3' }, svg);
+            el('text', { x: padL - 6, y: Y(v) + 4, 'text-anchor': 'end' }, svg, o.yText ? o.yText(v) : num(v, dpOf(ys)));
+        }
+        for (v = Math.ceil(o.x0 / xs - 1e-9) * xs; v <= o.x1 + 1e-9 * xs; v += xs) {
+            var lab = o.xText ? o.xText(v) : num(v, dpOf(xs));
+            el('line', { x1: X(v), x2: X(v), y1: padT, y2: padT + ph, stroke: GRID, 'stroke-width': 1, 'stroke-dasharray': Math.abs(v - o.x0) < 1e-9 ? '' : '3 3' }, svg);
+            el('text', { x: X(v), y: padT + ph + 16, 'text-anchor': X(v) + lab.length * 3.4 > W - 1 ? 'end' : 'middle' }, svg, lab);
+        }
+        if (o.yLab) { el('text', { x: Math.min(padL - 6, 8), y: 12, 'text-anchor': 'start' }, svg, o.yLab); }
+        el('text', { x: padL + pw / 2, y: H - 5, 'text-anchor': 'middle' }, svg, o.xLab);
+        var g1 = el('g', { 'clip-path': 'url(#' + cid + ')' }, svg);
+        (o.lines || []).forEach(function (l) {
+            if (l.pts.length) { el('polyline', { points: P(l.pts), fill: 'none', stroke: l.col, 'stroke-width': l.w || 2, 'stroke-dasharray': l.dash || '', 'stroke-linejoin': 'round' }, g1); }
+        });
+        var guide, dot;
+        if (o.tip) {
+            guide = el('line', { x1: 0, x2: 0, y1: padT, y2: padT + ph, stroke: DARK, 'stroke-width': 1, visibility: 'hidden' }, svg);
+            dot = el('circle', { cx: 0, cy: 0, r: 4.5, fill: o.tipCol || COL, stroke: '#fff', 'stroke-width': 1.5, visibility: 'hidden' }, svg);
+            var hit = el('rect', { x: padL, y: padT, width: pw, height: ph, fill: 'transparent' }, svg);
+            var at = function (e) {
+                var pt = e.touches ? e.touches[0] : e, b = svg.getBoundingClientRect(), x = clamp((pt.clientX - b.left - padL) / pw, 0, 1) * (o.x1 - o.x0) + o.x0, t = o.tip(x);
+                if (!t) { off(); return; }
+                var xx = t.x === undefined ? x : t.x;
+                guide.setAttribute('x1', X(xx)); guide.setAttribute('x2', X(xx)); guide.setAttribute('visibility', 'visible');
+                dot.setAttribute('cx', X(xx)); dot.setAttribute('cy', Y(clamp(t.y, o.y0, o.y1))); dot.setAttribute('visibility', 'visible');
+                showTip(t.text, box, X(xx), Y(clamp(t.y, o.y0, o.y1)));
+            }, off = function () { hideTip(); guide.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); };
+            hit.addEventListener('mousemove', at);
+            hit.addEventListener('mouseleave', off);
+            hit.addEventListener('touchstart', at, { passive: true });
+            hit.addEventListener('touchmove', at, { passive: true });
+        }
+        (o.marks || []).forEach(function (m) {
+            var n = el('circle', { cx: X(m.x), cy: Y(m.y), r: m.r || 4, fill: m.fill || '#fff', stroke: m.stroke || COL, 'stroke-width': 1.75 }, svg);
+            if (m.tip) { hover(n, box, m.tip); }
+        });
+        return { svg: svg, X: X, Y: Y, padL: padL, padT: padT, pw: pw, ph: ph, narrow: narrow, W: W, H: H };
+    }
+    /* A dimension line between two points on the screen, with end ticks and its text beside it */
+    function dimH(svg, xa, xb, y, text, below) {
+        el('line', { x1: xa, x2: xb, y1: y, y2: y, stroke: DARK, 'stroke-width': 1 }, svg);
+        [xa, xb].forEach(function (x) { el('line', { x1: x, x2: x, y1: y - 4, y2: y + 4, stroke: DARK, 'stroke-width': 1 }, svg); });
+        var hw = text.length * 3.3, w = svg.viewBox ? svg.viewBox.baseVal.width : 1e6;                     /* the text stays inside the drawing */
+        el('text', { x: Math.max(hw, Math.min(w - hw, (xa + xb) / 2)), y: below ? y + 15 : y - 6, 'text-anchor': 'middle' }, svg, text);
+    }
+    function dimV(svg, x, ya, yb, text, left) {
+        el('line', { x1: x, x2: x, y1: ya, y2: yb, stroke: DARK, 'stroke-width': 1 }, svg);
+        [ya, yb].forEach(function (y) { el('line', { x1: x - 4, x2: x + 4, y1: y, y2: y, stroke: DARK, 'stroke-width': 1 }, svg); });
+        el('text', { x: left ? x - 7 : x + 7, y: (ya + yb) / 2 + 4, 'text-anchor': left ? 'end' : 'start' }, svg, text);
+    }
+
+    /* ── Events, the share link and the first run. compute works the page out, render draws it, after (id) runs before compute on a change of a select ── */
+    function start(compute, render, onSelect, auto) {
+        numInputs.forEach(function (e) {
+            e.addEventListener('input', function () {
+                readInput(e);
+                if (auto && auto.hasOwnProperty(e.id)) { auto[e.id] = e.value.trim() === ''; }   /* a cleared box goes back to the suggestion */
+                compute();
+            });
+            if (auto && auto.hasOwnProperty(e.id)) { e.addEventListener('change', function () { if (auto[e.id]) { display(e); } }); }
+        });
+        form.querySelectorAll('input:not([data-kind])').forEach(function (e) { e.addEventListener('input', compute); });
+        form.querySelectorAll('select').forEach(function (s) {
+            s.addEventListener('change', function () {
+                if (s.id === 'units') {
+                    sys = s.value;
+                    numInputs.forEach(display);
+                    document.querySelectorAll('[data-unit]').forEach(function (t) { t.textContent = UNIT[t.getAttribute('data-unit')][sys]; });
+                } else if (onSelect) { onSelect(s.id); }
+                compute();
+            });
+        });
+        form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+        /* The values at full precision and the inputs the page sets itself, for the share link and the kept settings (handbook.js) */
+        form.calcModel = { si: si, toSI: toSI, compute: compute };
+        if (auto) {
+            form.calcModel.auto = function (a) {
+                if (a) { Object.keys(auto).forEach(function (id) { auto[id] = !!a[id]; }); }
+                var o = {};
+                Object.keys(auto).forEach(function (id) { o[id] = auto[id]; });
+                return o;
+            };
+        }
+
+        /* The bottom result bar hides while the results are on screen */
+        var bar = $('calcBar');
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { bar.hidden = e.isIntersecting; });
+            }, { rootMargin: '0px 0px -15% 0px' }).observe($('results'));
+        }
+        var timer = null, lastW = 0;
+        window.addEventListener('resize', function () {
+            clearTimeout(timer);
+            timer = setTimeout(function () { var w = $('resultBody').clientWidth; if (w !== lastW) { lastW = w; hideTip(); render(); } }, 120);
+        });
+
+        /* Start from the example values (metric), whatever the browser restored */
+        form.querySelectorAll('input').forEach(function (e) {
+            var v = e.getAttribute('value');
+            e.value = v === null ? '' : v;
+            if (e.hasAttribute('data-kind')) { readInput(e); }
+        });
+        form.querySelectorAll('select').forEach(function (s) {
+            var o = s.querySelector('option[selected]');
+            if (o) { s.value = o.value; }
+        });
+        if (onSelect) { onSelect(''); }
+        compute();
+        lastW = $('resultBody').clientWidth;
+    }
+
+    var G = 9.81, NS = 3;
+    /* length coefficient C (ISO 5048) */
+    var CT = [[80, 1.92], [90, 1.86], [100, 1.78], [120, 1.70], [140, 1.63], [160, 1.56], [180, 1.50], [200, 1.45], [250, 1.38], [300, 1.31], [350, 1.27], [400, 1.25],
+        [500, 1.20], [550, 1.18], [600, 1.17], [700, 1.14], [800, 1.12], [900, 1.10], [1000, 1.09], [1500, 1.06], [2000, 1.05], [2500, 1.04], [5000, 1.03]];
+    function coef(L) { if (L <= 80) { return 1.92; } for (var i = 1; i < CT.length; i++) { if (L <= CT[i][0]) { var a = CT[i - 1], b = CT[i]; return a[1] + (b[1] - a[1]) * (L - a[0]) / (b[0] - a[0]); } } return 1.03; }
+    function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+    function money(v) { return (v < 0 ? '-$' : '$') + num(Math.abs(v), 0); }
+    function mil(v) { return (v < 0 ? '-$' : '$') + num(Math.abs(v) / 1e6, 1) + ' M'; }
+    function cpt(v, dp) { return '$' + num(v * (sys === 'met' ? 1 : 0.90718474), dp === undefined ? 2 : dp); }       /* a cost for each tonne, or for each short ton */
+    function per() { return sys === 'met' ? ' per t' : ' per st'; }
+    var CAT = [['cap', 'Capital', '#2a78d6'], ['en', 'Fuel or electricity', '#d9822b'], ['mt', 'Maintenance and parts', '#1baf7a'], ['wr', 'Tyres or belt', '#7a5bd0'], ['lb', 'Labour', '#e3b23c'], ['ot', 'Road, track and handling', '#868e96']];
+
+    /* the trucks: c holds the inputs in SI, k scales the lengths of the route */
+    function trucks(c, k) {
+        var T = c.load + c.dump, fuel = c.idle * T / 60, seg = [], bad = false;
+        c.seg.forEach(function (s) {
+            var o = { n: s.n, t: 0, f: 0 };
+            [1, 0].forEach(function (full) {
+                var m = c.emp + (full ? c.pay : 0), tr = (full ? s.g : -s.g) + s.r, top = Math.min(s.v, c.ts), v = top, l = s.l * k;
+                if (tr > 1e-9) { v = Math.min(v, 3600 * c.kw * c.eff / (m * 1000 * G * tr)); }
+                if (v < 2) { bad = true; }
+                var t = 0.06 * l / (c.avs * v);
+                o[full ? 'v1' : 'v0'] = v; o[full ? 'by1' : 'by0'] = v < top - 1e-9 ? 'Held by engine power' : c.ts < s.v ? 'At its top speed' : 'At the speed limit'; o.t += t;
+                o.f += tr > 1e-9 ? c.sfc * m * G * tr * l / (3600 * c.eff) : c.idle * t / 60;
+            });
+            T += o.t; fuel += o.f; seg.push(o);
+        });
+        var H = c.Q * 1e6 * T / (60 * c.pay * c.we), N = Math.max(1, Math.ceil(H / (c.sch * c.av) - 1e-9)), trips = c.Q * 1e6 / c.pay, B = trips * fuel;
+        return { T: T, fuel: fuel, seg: seg, H: H, N: N, need: H / (c.sch * c.av), B: B, trips: trips, lph: B / H, lf: B / H / (0.3 * c.kw), bad: bad };
+    }
+    function belt(c, k) {
+        var L = c.cl * k, H = c.ch * k, q = c.Qd * 1e6 / (3.6 * c.hy * c.bs), h = c.hy * c.Q / c.Qd, C = coef(L), fr = C * c.ff * L * G * (c.mm + q) * c.bs / 1000, li = q * c.bs * G * H / 1000, S = fr + li, P = S > 0 ? S / c.ce : 0, R = S < 0 ? -S * c.er : 0;      /* S: power at the pulley, below zero where the load drives the belt and the drive has to brake. P: power bought, none while it brakes. R: power returned to the supply, less than the braking power by the losses of the drive. Less tonnage runs fewer hours at the design rate */
+        return { L: L, H: H, q: q, h: h, C: C, fr: fr, li: li, S: S, P: P, R: R, E: P * h, Er: R * h, cap: c.cm * L + c.cf };
+    }
+    /* the train: resistance in N/t from the modified Davis equation, a = axle load, v = speed, m = mass of the vehicle */
+    var VMIN = 15;
+    function davis(a, v, m) { return 2.94 + 89 / a + 0.0305 * v + 0.12 * v * v / m; }
+    function pull(c, n, full, v, grade) {                          /* kN at the rail */
+        var w = c.wm + (full ? c.wp : 0), M = c.nw * w + n * c.lm;
+        return (c.nw * w * davis(w / 4, v, w) + n * c.lm * davis(c.lm / 6, v, c.lm)) / 1000 + M * G * grade;
+    }
+    function holds(c, n) { return [[1, c.rg], [0, c.re]].every(function (x) { var F = pull(c, n, x[0], VMIN, x[1]); return F <= n * c.lm * G * c.ad && F * VMIN / 3.6 <= n * c.lk * c.le; }); }
+    function trains(c, k) {
+        var L = c.rl * k, n = c.nl, H, i;
+        if (!n) { for (n = 1; n < 40 && !holds(c, n); n++) { } }
+        var T = c.lt + c.ut + 2 * L / 1000 / c.rv, load = c.nw * c.wp, trips = c.Q * 1e6 / load, M1 = c.nw * (c.wp + c.wm) + n * c.lm, M0 = c.nw * c.wm + n * c.lm;
+        H = trips * T; var need = H / (c.rh * c.ra), N = Math.max(1, Math.ceil(need - 1e-9)), fuel = c.gf * (M1 + M0) * L / 1e6 + n * c.li * (c.lt + c.ut), least = 0;
+        for (i = 1; i >= 0; i--) { var F = pull(c, n, i, c.rv, (i ? 1 : -1) * c.lift * k / L); least += Math.max(0, F) * L / 3600 / c.le * c.sfc; }      /* a steady run on the average grade */
+        return { L: L, n: n, T: T, H: H, N: N, need: need, load: load, M1: M1, M0: M0, trips: trips, fuel: fuel, B: trips * fuel, least: trips * least, stock: N * (n * c.lp + c.nw * c.wz), ok: holds(c, n), steep: Math.abs(c.lift) / c.rl > (c.lift > 0 ? c.rg : c.re) + 1e-9, F: pull(c, n, 1, VMIN, c.rg), Fe: pull(c, n, 0, VMIN, c.re) };
+    }
+    /* costs year by year. Each category is a present sum for each tonne */
+    function cost(c, k) {
+        var n = c.life, r = c.dr, j, A = 0, d = function (y) { return Math.pow(1 + r, -y); }, o = { k: k };
+        for (j = 1; j <= n; j++) { A += d(j); }
+        var tq = A * c.Q * 1e6;
+        function sys1(cap, run, spare) {                           /* spare: things replaced over the life, each { p price, y life in years, cat, credit } */
+            var op = 0, y = [cap], z = { cap: cap, en: 0, mt: 0, wr: 0, lb: 0, ot: 0 }, cum = [], sum = 0, m, more = [], ev = [];
+            Object.keys(run).forEach(function (x) { op += run[x]; z[x] += run[x] * A; });
+            for (m = 1; m <= n; m++) { y.push(op); }
+            spare.forEach(function (s1) {
+                /* one at each whole life that ends before the operation does, at the time it falls due. One that falls due as the operation ends is not bought */
+                var got = 1, T1;
+                for (; (T1 = got * s1.y) < n * (1 - 1e-9); got++) { ev.push([T1, s1.p * d(T1)]); z[s1.cat] += s1.p * d(T1); }
+                var left = clamp(got - n / s1.y, 0, 1); if (s1.credit) { y[n] -= s1.p * left; z[s1.cat] -= s1.p * left * d(n); }
+                more.push({ n: got - 1, left: left });
+            });
+            for (m = 0; m <= n; m++) { sum += y[m] * d(m); cum.push(sum + ev.reduce(function (a, e) { return a + (e[0] <= m ? e[1] : 0); }, 0)); }
+            sum = 0;
+            Object.keys(z).forEach(function (x) { z[x] /= tq; sum += z[x]; }); z.sum = sum;
+            return { cap: cap, op: op, c: z, np: cum[n], cum: cum, more: more };
+        }
+        var t = trucks(c, k), b = belt(c, k), q1y = c.Q * 1e6;
+        o.t = sys1(t.N * c.tp + c.rc * k, { en: t.B * c.fp, mt: t.H * c.tm, wr: t.H * c.ty, lb: t.H * c.op, ot: c.rm * k }, [{ p: t.N * c.tp, y: c.tl * t.N / t.H, cat: 'cap', credit: true }]); o.t.d = t;
+        o.c = sys1(b.cap, { en: b.E * c.ep - b.Er * c.pr, mt: c.mp * b.cap, lb: c.lb, ot: c.cr * q1y }, [{ p: c.bc * b.L, y: c.bl, cat: 'wr' }]); o.c.d = b;
+        if (c.rail) {
+            var x = trains(c, k);
+            o.r = sys1(x.stock + c.rk * x.L / 1000 + c.rf, { en: x.B * c.fp, mt: c.sm * x.stock, lb: x.H * c.cw + c.rb, ot: c.km * x.L / 1000 + c.rx * q1y }, [{ p: x.stock, y: c.ry, cat: 'cap', credit: true }]); o.r.d = x; o.r.no = !x.ok || x.steep;      /* a train that cannot make the climb is costed for diagnosis only */
+        }
+        o.win = Object.keys(NAME).filter(function (s2) { return o[s2] && !o[s2].no; }).sort(function (a, b2) { return o[a].np - o[b2].np; });
+        return o;
+    }
+    var NAME = { t: 'Trucks', c: 'Conveyor', r: 'Train' };
+    function km1(v) { var d = v / UNIT.km[sys === 'met' ? 'm' : 'i'] >= 10 ? 1 : 2; return q1('km', v, d, d); }
+    function edit(c, f) { var o = {}; Object.keys(c).forEach(function (x) { o[x] = c[x]; }); f(o); return o; }
+
+    /* Standard truck types: payload t, empty mass t, engine power kW, top speed km/h, idling fuel L/h, price $, life h, maintenance $/h, tyres $/h */
+    var TKEY = ['pay', 'emp', 'kw', 'ts', 'idle', 'tp', 'tl', 'tm', 'ty'], TRUCK = {
+        road: [120, 50, 450, 90, 8, 1.1e6, 30000, 55, 25],
+        a40:  [38, 33, 345, 57, 4, 1.05e6, 20000, 60, 18],
+        u60:  [64, 49, 575, 36, 6, 2.4e6, 20000, 150, 40],
+        r40:  [39, 35, 385, 70, 4, 1.2e6, 40000, 60, 12],
+        r60:  [60, 48, 585, 68, 6, 1.9e6, 45000, 90, 17],
+        r90:  [92, 72, 815, 66, 8, 2.8e6, 50000, 135, 24],
+        r140: [140, 110, 1130, 56, 12, 4.5e6, 60000, 195, 42],
+        r180: [183, 145, 1515, 59, 16, 6e6, 65000, 235, 60],
+        r230: [230, 170, 1890, 61, 20, 7.8e6, 70000, 290, 87],
+        r290: [294, 220, 2250, 60, 23, 9.3e6, 70000, 340, 117],
+        r360: [363, 263, 2800, 66, 29, 10.8e6, 70000, 375, 157]
+    };
+    function pick(id) { if (id === 'tt' && TRUCK[$('tt').value]) { TRUCK[$('tt').value].forEach(function (v, i) { setSI(TKEY[i], v); }); } }
+    function named() { var t = TRUCK[$('tt').value]; if (t && t.slice(0, 4).some(function (v, i) { return Math.abs(si[TKEY[i]] - v) > 1e-6 * v || !has(TKEY[i]); })) { $('tt').value = 'custom'; } }      /* a truck that no longer matches its class is Custom */
+
+    var last = null;
+    function compute() {
+        startChecks(); named();
+        var rail = $('rail').value === 'yes', seg = [], i, lift = 0, len = 0;
+        show('train', rail); $('trBox').hidden = !rail;
+        ['mainBody', 'sensBody'].forEach(function (id) { $(id).closest('table').classList.toggle('calc-notrain', !rail); });
+        function pos(id, l) { need(id, si[id] > 0, l); }
+        function zero(id, l) { need(id, si[id] >= 0, l + ', zero or more'); }
+        function share(id, l) { need(id, si[id] > 0 && si[id] <= 100, l + ', up to 100%'); }
+        function whole(id, a, b, l) { need(id, si[id] >= a && si[id] <= b && Math.abs(si[id] - Math.round(si[id])) < 1e-9, l + ', a whole number from ' + a + ' to ' + b); }
+        pos('Q', 'material moved each year'); whole('life', 1, 60, 'life of the operation in years');
+        need('dr', si.dr >= 0 && si.dr <= 50, 'discount rate, from 0% to 50%');
+        for (i = 1; i <= NS; i++) {
+            if (!has('sl' + i) && !has('ss' + i)) { continue; }
+            var n = $('nm' + i).value.trim() || 'Section ' + i, a = 'section ' + i;
+            need('sl' + i, si['sl' + i] > 0, a + ' length'); need('sg' + i, si['sg' + i] >= -25 && si['sg' + i] <= 25, a + ' grade, from -25% to 25%'); need('sr' + i, si['sr' + i] > 0 && si['sr' + i] <= 25, a + ' rolling resistance, up to 25%'); need('ss' + i, si['ss' + i] > 0, a + ' speed limit');
+            seg.push({ n: n, l: si['sl' + i], g: si['sg' + i] / 100, r: si['sr' + i] / 100, v: si['ss' + i] }); len += si['sl' + i]; lift += si['sl' + i] * si['sg' + i] / 100;
+        }
+        if (!errs.length && !seg.length) { need('sl1', false, 'at least one section of haul road is needed'); }
+        pos('pay', 'payload'); pos('emp', 'empty mass'); pos('kw', 'engine power'); pos('ts', 'top speed of the truck'); share('eff', 'efficiency to the wheels'); share('avs', 'average speed'); zero('load', 'loading time'); zero('dump', 'dumping time');
+        need('sch', si.sch > 0 && si.sch <= 8784, 'scheduled truck hours, up to 8784'); share('av', 'truck availability'); share('we', 'working efficiency'); pos('sfc', 'fuel for each unit of engine work'); zero('idle', 'idling fuel');
+        zero('tp', 'price of one truck'); need('tl', si.tl >= 1000, 'life of a truck, 1,000 h or more'); zero('fp', 'diesel price'); zero('tm', 'truck maintenance'); zero('ty', 'tyres'); zero('op', 'operators'); zero('rm', 'road maintenance'); zero('rc', 'haul road capital');
+        need('cl', si.cl >= 20, 'conveyor length, ' + q1('m', 20) + ' or more'); need('ch', !has('ch') || Math.abs(si.ch) < si.cl, 'conveyor lift, less than its length');
+        need('hy', si.hy > 0 && si.hy <= 8784, 'conveyor running hours, up to 8784'); pos('bs', 'belt speed'); pos('mm', 'moving mass of belt and idlers'); need('ff', si.ff >= 0.008 && si.ff <= 0.1, 'friction factor, from 0.008 to 0.1'); share('ce', 'drive efficiency');
+        zero('cm', 'conveyor capital cost for each unit of length'); zero('cf', 'conveyor fixed capital cost'); zero('mp', 'conveyor maintenance'); zero('bc', 'belt replacement'); need('bl', si.bl >= 1, 'belt life, one year or more'); zero('lb', 'conveyor labour'); zero('cr', 'crushing and extra handling'); zero('ep', 'electricity price'); need('er', si.er >= 0 && si.er <= 100, 'drive efficiency when it brakes, from 0 to 100%'); zero('pr', 'value of electricity returned'); zero('ed', 'diesel emissions'); zero('eg', 'electricity emissions');
+        if (rail) {
+            need('rl', si.rl >= 100, 'railway length, ' + km1(100) + ' or more'); [['rg', 'loaded'], ['re', 'empty']].forEach(function (x) { need(x[0], si[x[0]] >= 0 && si[x[0]] <= 6, 'steepest climb for the ' + x[1] + ' train, from 0% to 6%'); });
+            whole('nw', 1, 400, 'wagons in each train'); pos('wp', 'payload of a wagon'); pos('wm', 'empty mass of a wagon'); if (has('nl')) { whole('nl', 1, 20, 'locomotives on each train'); }
+            pos('lm', 'mass of a locomotive'); pos('lk', 'power of a locomotive'); share('le', 'efficiency to the rail'); need('ad', si.ad >= 5 && si.ad <= 50, 'wheel grip, from 5% to 50%'); need('rv', si.rv >= 5 && si.rv <= 160, 'average running speed, from ' + q1('kmh', 5) + ' to ' + q1('kmh', 160)); zero('lt', 'train loading time'); zero('ut', 'train unloading time');
+            need('rh', si.rh > 0 && si.rh <= 8784, 'scheduled train hours, up to 8784'); share('ra', 'train availability'); pos('gf', 'train fuel'); zero('li', 'idling fuel of a locomotive');
+            zero('rk', 'track capital'); zero('rf', 'fixed capital cost of the train'); zero('lp', 'price of a locomotive'); zero('wz', 'price of a wagon'); need('ry', si.ry >= 1, 'life of locomotives and wagons, one year or more'); zero('sm', 'locomotive and wagon maintenance'); zero('km', 'track maintenance'); zero('cw', 'train crew'); zero('rb', 'other train labour'); zero('rx', 'extra handling for the train');
+        }
+        if (bad()) { last = null; return; }
+        var ch = has('ch') ? si.ch : lift;
+        if (Math.abs(ch) >= si.cl) { need('cl', false, 'conveyor length, more than the lift of ' + q1('m', Math.abs(ch))); bad(); last = null; return; }
+        var c = { Q: si.Q, Qd: si.Q, life: Math.round(si.life), dr: si.dr / 100, seg: seg, lift: lift, pay: si.pay, emp: si.emp, kw: si.kw, ts: si.ts, eff: si.eff / 100, avs: si.avs / 100, load: si.load, dump: si.dump, sch: si.sch, av: si.av / 100, we: si.we / 100, sfc: si.sfc, idle: si.idle,
+            tp: si.tp, tl: si.tl, fp: si.fp, tm: si.tm, ty: si.ty, op: si.op, rm: si.rm, rc: si.rc, cl: si.cl, ch: ch, hy: si.hy, bs: si.bs, mm: si.mm, ff: si.ff, ce: si.ce / 100, er: si.er / 100, pr: si.pr, cm: si.cm, cf: si.cf, mp: si.mp / 100, bc: si.bc, bl: si.bl, lb: si.lb, cr: si.cr, ep: si.ep, rail: rail };
+        if (rail) { ['rl', 'nw', 'wp', 'wm', 'lm', 'lk', 'rv', 'lt', 'ut', 'rh', 'gf', 'li', 'rk', 'rf', 'lp', 'wz', 'ry', 'km', 'cw', 'rb', 'rx'].forEach(function (x) { c[x] = si[x]; }); ['rg', 're', 'le', 'ad', 'ra', 'sm'].forEach(function (x) { c[x] = si[x] / 100; }); c.nl = has('nl') ? Math.round(si.nl) : 0; }
+        var z = cost(c, 1), t = z.t.d, b = z.c.d, x = rail ? z.r.d : null;
+        if (t.bad) { need('kw', false, 'the truck cannot climb a section of the road at a useful speed. Use more engine power or a flatter grade'); bad(); last = null; return; }
+        if (x && !c.nl && !x.ok) { need('rg', false, 'the locomotives cannot pull this train up the steepest climb. Use a flatter grade, a shorter train or more wheel grip'); bad(); last = null; return; }
+
+        var qy = c.Q * 1e6, win = z.win[0], next = z.win[1], S = z.win.slice(), W = 'table-primary fw-semibold';
+        var CO = { t: t.B * si.ed, c: b.E * si.eg, r: x ? x.B * si.ed : 0 };
+        function cells(name, f, cls) { return rowN([name].concat(['t', 'c', 'r'].map(function (s) { return z[s] ? f(s, z[s]) : ''; })), cls); }
+        function again(o, one, many) { return o.more[0].n ? [num(o.more[0].n, 0) + ' ' + (o.more[0].n === 1 ? one : many), pct(o.more[0].left) + ' of the last life is left and credited'] : ['None', pct(o.more[0].left) + ' of the life is left and credited']; }
+        $('mainBody').innerHTML = [
+            cells('Cost per tonne over the life', function (s, o) { return cpt(o.c.sum) + per() + (s === win ? ' <span class="text-success fw-semibold">Lowest</span>' : o.no ? ' <span class="text-danger fw-semibold">Not feasible</span>' : ''); }, W),
+            cells('Cost for each ' + (sys === 'met' ? 'tonne km' : 'ton mile'), function (s, o) { var d = (s === 't' ? len : s === 'c' ? b.L : x.L) / 1000, k = 100 / d * (sys === 'met' ? 1 : 0.90718474 * 1.609344); return [num(o.c.sum * k, 1) + ' c', num(o.op / qy * k, 1) + ' c to operate, over ' + km1(d * 1000)]; }),
+            cells('Net present cost', function (s, o) { return mil(o.np); }),
+            cells('Capital at the start', function (s, o) { return [mil(o.cap), s === 't' ? num(t.N, 0) + (t.N === 1 ? ' truck' : ' trucks') + (c.rc ? ' and the road' : '') : s === 'c' ? km1(b.L) + ' of conveyor and fixed costs' : num(x.N, 0) + (x.N === 1 ? ' train' : ' trains') + (c.rk ? ', ' + km1(x.L) + ' of track' : '') + ' and fixed costs']; }),
+            cells('Operating cost each year', function (s, o) { return [mil(o.op), cpt(o.op / qy) + per() + (s === 'c' ? ', without belt replacement' : '')]; }),
+            cells('Replacements over the life', function (s, o) { return s === 't' ? again(o, 'new fleet', 'new fleets') : s === 'r' ? again(o, 'new set of trains', 'new sets of trains') : o.more[0].n ? [num(o.more[0].n, 0) + (o.more[0].n === 1 ? ' new belt' : ' new belts'), mil(c.bc * b.L) + (o.more[0].n === 1 ? ', at ' : ' each, the first at ') + num(c.bl, 1) + ' years'] : 'None'; }),
+            cells('Rate', function (s) { return s === 't' ? [q('t', c.pay * c.we * 60 / t.T) + ' per hour each', num(t.need, 1) + ' trucks needed, ' + num(t.N, 0) + ' in the fleet'] : s === 'c' ? [q('t', qy / c.hy) + ' per hour', q1('kgm', b.q) + ' on the belt'] : [q('t', x.load) + ' each train', num(x.need, 1) + ' trains needed, ' + num(x.N, 0) + ' in service']; }),
+            cells('Energy each year', function (s) { return s === 'c' ? [num(b.E / 1000, 0) + ' MWh', q1('wt', b.E / qy) + ', ' + (b.S < 0 ? 'no power bought. The drive brakes ' + q1('kW', -b.S) + ' at the pulley when running' + (b.R > 0 ? ' and returns ' + q1('kW', b.R) + ', or ' + num(b.Er / 1000, 0) + ' MWh a year' : '') : q1('kW', b.P) + ' when running')] : [q('L', +(s === 't' ? t : x).B.toPrecision(4)), q1('lt', (s === 't' ? t : x).B / qy) + ' of diesel']; }),
+            cells('Carbon dioxide each year', function (s) { return [num(CO[s] / 1000, 0) + ' t', q1('et', CO[s] / qy)]; })
+        ].join('');
+
+        /* payback, and where the cheapest system changes */
+        function payback(o) {
+            var A = o.cum, B = z.t.cum, j;
+            if (A[0] <= B[0] && A[c.life] <= B[c.life]) { return 0; }
+            for (j = c.life; j > 0; j--) { var g0 = A[j - 1] - B[j - 1], g1 = A[j] - B[j]; if (g1 > 0) { return NaN; } if (g0 > 0) { return j - 1 + g0 / (g0 - g1); } }
+            return 0;
+        }
+        function bands(f, a, b2) {                                 /* [[system, from, to], …] for the cheapest system over a range */
+            var M = 160, xs = [], w = [], j, out = [], at = function (v) { return f(v).win[0]; };
+            for (j = 0; j <= M; j++) { xs.push(a * Math.pow(b2 / a, j / M)); w.push(at(xs[j])); }
+            for (j = 0; j <= M; j++) { if (!out.length || out[out.length - 1][0] !== w[j]) { out.push([w[j], j, j]); } else { out[out.length - 1][2] = j; } }
+            for (j = 1; j < out.length; j++) { if (xs[out[j][2]] / xs[out[j][1]] < 1.06 && !(out[j][1] <= 0 || out[j][2] >= M)) { out.splice(j, 1); if (out[j] && out[j][0] === out[j - 1][0]) { out[j - 1][2] = out[j][2]; out.splice(j, 1); } j--; } }      /* a short run is a step in the number of trucks or trains */
+            return out.map(function (o, i2) {
+                function edge(p) { var lo = xs[p[1] - 1], hi = xs[p[1]], h; for (h = 0; h < 30; h++) { var m = (lo + hi) / 2; if (at(m) === p[0]) { hi = m; } else { lo = m; } } return hi; }
+                return [o[0], i2 ? edge(o) : a, out[i2 + 1] ? edge(out[i2 + 1]) : b2];
+            });
+        }
+        function say(B, txt, top) {
+            if (B.length === 1) { return [NAME[B[0][0]], 'From ' + txt(B[0][1]) + ' to ' + txt(B[0][2])]; }
+            return B.map(function (o, i2) { return NAME[o[0]] + (i2 === 0 ? ' below ' + txt(o[2]) : i2 === B.length - 1 ? ' above ' + txt(o[1]) : ' from ' + txt(o[1]) + ' to ' + txt(o[2])); }).join('<br>');
+        }
+        var far = 8, bd = bands(function (k) { return cost(c, k); }, Math.max(0.02, 25 / c.cl), far), bq = bands(function (s) { return cost(edit(c, function (o) { o.Q = c.Q * s; }), 1); }, 0.03, 1);
+        var r = [], save = z[next].np - z[win].np, dt = say(bd, function (k) { return km1(len * k); }), qt = say(bq, function (s) { return q1('mt', c.Q * s); });
+        r.push(row('Lowest cost over ' + c.life + (c.life === 1 ? ' year' : ' years'), NAME[win], NAME[next] + ' next, ' + mil(save) + ' or ' + pct(save / z[win].np) + ' more in net present cost', W));
+        ['c', 'r'].forEach(function (s) { if (!z[s]) { return; } if (z[s].no) { r.push(row(NAME[s] + ' payback against trucks', 'Not feasible', 'The train cannot make the climb as entered. Its costs are shown for diagnosis and left out of every comparison', 'table-danger')); return; } var p = payback(z[s]); z[s].pb = p; r.push(row(NAME[s] + ' payback against trucks', p > 0 ? num(p, 1) + ' years' : p === 0 ? 'From the start' : 'Not within the life', p > 0 ? 'When its total discounted cost falls below that of the trucks' : p === 0 ? 'It also costs less to build' : 'Its running cost does not recover the capital in ' + c.life + ' years')); });
+        r.push(row('Lowest cost by haul distance', Array.isArray(dt) ? dt[0] : dt, (Array.isArray(dt) ? dt[1] + '. ' : '') + 'By road, with the same grades and tonnage'));
+        r.push(row('Lowest cost by tonnage each year', Array.isArray(qt) ? qt[0] : qt, (Array.isArray(qt) ? qt[1] + '. ' : '') + 'At the entered distance, up to the entered tonnage'));
+        r.push(row('Haul route', km1(len) + ' by road', 'With a lift of ' + q1('m', lift) + '. The conveyor is ' + km1(c.cl) + ' long with a lift of ' + q1('m', ch) + (rail ? ', and the railway is ' + km1(c.rl) + ' long' : '')));
+        $('resBody').innerHTML = r.join('');
+
+        $('cycBody').innerHTML = t.seg.map(function (s, k) {
+            var g2 = seg[k];
+            return rowN([[esc(s.n), q1('m', g2.l) + ' at ' + num(g2.g * 100, 1) + '%'], [q('kmh', s.v1), s.by1], [q('kmh', s.v0), s.by0], num(s.t, 1) + ' min', q('L', s.f, 1, 1)]);
+        }).concat([rowN(['Loading, dumping and queuing', '', '', num(c.load + c.dump, 1) + ' min', q('L', c.idle * (c.load + c.dump) / 60, 1, 1)]),
+            rowN(['Whole cycle', '', '', [num(t.T, 1) + ' min', num(60 * c.we / t.T, 2) + ' trips per hour'], [q('L', t.fuel, 1, 1), q1('lph', t.lph, 0, 1) + ', a load factor of ' + pct(t.lf)]], W)]).join('');
+        if (x) {
+            var grip = Math.max(x.F, x.Fe) / (x.n * c.lm * G), pw = Math.max(x.F, x.Fe) * VMIN / 3.6 / (x.n * c.lk * c.le);
+            $('trBody').innerHTML = [
+                row('Loaded train', q('t', x.M1), num(c.nw, 0) + ' wagons with ' + q1('t', x.load) + ' of material. The axle load is ' + q1('t', (c.wp + c.wm) / 4, 1, 1)),
+                row('Locomotives on each train', num(x.n, 0), (c.nl ? 'As entered. ' : 'The smallest number for the climb. ') + 'On the steepest climb at ' + q1('kmh', VMIN, 0, 0) + ' they use ' + pct(grip) + ' wheel grip, against the ' + pct(c.ad) + ' entered, and ' + pct(pw) + ' of their power' + (x.ok ? '' : '. Not enough for the climb'), x.ok ? '' : 'table-danger'),
+                row('Cycle time', num(x.T, 1) + ' h', num(x.trips / 365.25, 1) + ' loaded trains each day on average'),
+                row('Trains in service', num(x.N, 0), num(x.need, 2) + ' needed.' + (x.N > 1 ? ' A single track needs passing loops' : ' No passing loops are needed')),
+                row('Fuel for each trip', q('L', x.fuel), 'A steady run in theory needs ' + q1('L', x.least / x.trips) + ' without stops, curves, uneven grades or idling')
+            ].join('');
+        }
+
+        var V = [['As entered', function () { }], ['Diesel price up 50%', function (o) { o.fp *= 1.5; }], ['Electricity price up 50%', function (o) { o.ep *= 1.5; }], ['Conveyor capital up 30%', function (o) { o.cm *= 1.3; o.cf *= 1.3; }]].concat(rail ? [['Train and track capital up 30%', function (o) { o.rk *= 1.3; o.rf *= 1.3; o.lp *= 1.3; o.wz *= 1.3; }]] : [], [['Tonnage down 30%', function (o) { o.Q *= 0.7; }], ['Life of the operation halved', function (o) { o.life = Math.max(1, Math.round(c.life / 2)); }], ['Discount rate 5 points higher', function (o) { o.dr += 0.05; }]]), flips = [];
+        $('sensBody').innerHTML = V.map(function (s, k) {
+            var y = cost(edit(c, s[1]), 1), w2 = y.win[0];
+            if (k && w2 !== win) { flips.push(s[0].charAt(0).toLowerCase() + s[0].slice(1)); }
+            return rowN([s[0]].concat(['t', 'c', 'r'].map(function (u) { return y[u] ? y[u].no ? 'Not feasible' : cpt(y[u].c.sum) + per() : ''; }), [[NAME[w2], 'By ' + cpt(y[y.win[1]].c.sum - y[w2].c.sum) + per()]]), k ? w2 !== win ? 'table-warning' : '' : 'table-primary');
+        }).join('');
+
+        $('barValue').textContent = NAME[win] + ', ' + cpt(z[win].c.sum) + per() + '. ' + S.slice(1).map(function (s) { return NAME[s] + ' ' + cpt(z[s].c.sum); }).join('. ') + (x && z.r.no ? '. Train not feasible' : '');
+        var w = [];
+        if (flips.length) { w.push('The cheapest system changes with ' + list(flips) + '. Confirm ' + (flips.length > 1 ? 'these inputs' : 'this input') + ' before a decision.'); }
+        else if (save / z[next].np < 0.15) { w.push('The two cheapest systems are within 15% of each other. The accuracy of the costs is likely to be no better than that.'); }
+        if (t.lf < 0.15 || t.lf > 0.6) { w.push('The truck engine load factor of ' + pct(t.lf) + ' is outside the usual range. Check the fuel figures, grades and rolling resistance.'); }
+        if (c.pay / c.emp > 3 || c.pay / c.emp < 0.7) { w.push('The payload is ' + num(c.pay / c.emp, 1) + ' times the empty mass of the truck. Mine haul trucks are usually between 1 and 1.5, and road trains between 1.5 and 2.5. Check both.'); }
+        if (c.pay / c.emp < 1.6 && len > 10000) { w.push('Mine haul trucks can overheat their tyres on hauls this long. Check the tyre rating for the load and average speed.'); }
+        if (b.S < 0) { w.push('The load drives the conveyor. The drive has to brake ' + q1('kW', -b.S) + ' at the pulley. ' + (b.R > 0 ? 'About ' + q1('kW', b.R) + ' of it is returned to the supply, ' + (c.pr > 0 ? 'which takes ' + mil(b.Er * c.pr) + ' a year off the power cost.' : 'and none is counted as income.') : 'It is turned into heat.')); }
+        var an = Math.abs(Math.asin(ch / c.cl)) * 180 / Math.PI;
+        if (an > 15) { w.push('The conveyor slope is ' + num(an, 1) + ' deg on average. Many materials need a plain belt to stay below about 15 to 18 deg.'); }
+        if (Math.abs(ch - lift) > 0.05 * Math.max(10, Math.abs(lift))) { w.push('The conveyor lift differs from the lift of the haul road. Check that both routes start and end at the same places.'); }
+        if (x) {
+            var gr = Math.abs(lift) / c.rl, lim = lift > 0 ? c.rg : c.re;
+            if (gr > lim + 1e-9) { w.push('The railway needs an average grade of ' + num(gr * 100, 2) + '% for the lift of ' + q1('m', Math.abs(lift)) + '. That is steeper than the steepest climb entered. Use a longer railway. The train is left out of the comparison.'); }
+            if (!x.ok) { w.push((c.nl === 1 ? 'The locomotive' : 'The ' + num(c.nl, 0) + ' locomotives') + ' entered cannot pull this train up the steepest climb at ' + q1('kmh', VMIN, 0, 0) + '. The climb needs ' + pct(grip) + ' wheel grip against the ' + pct(c.ad) + ' entered, and ' + pct(pw) + ' of the engine power. The train is left out of the ranking, the paybacks, the changeover points and the charts. Clear the number of locomotives to have it calculated.'); }
+            if ((c.wp + c.wm) / 4 > 40) { w.push('The axle load of ' + q1('t', (c.wp + c.wm) / 4, 1, 1) + ' is above the 40 t of the heaviest lines. Most lines allow 20 to 30 t.'); }
+            if (x.fuel < x.least / x.trips) { w.push('The train fuel entered is less than a steady run needs in theory. Use a higher figure.'); }
+        }
+        warnings(w);
+        last = { c: c, z: z, len: len, lift: lift, win: win, bd: bd, bq: bq };
+        render();
+    }
+
+    /* ── Charts and drawing ── */
+    var COL = { t: '#d9822b', c: '#2a78d6', r: '#1a8f5f' };
+    function render() {
+        if (!last) { return; }
+        var z = last, c = z.c, y = z.z, S = ['t', 'c', 'r'].filter(function (s) { return y[s] && !y[s].no; }), key = S.map(function (s) { return [NAME[s], COL[s], 'line']; });
+        routes(z); split(z, S);
+        legend('cumKey', key);
+        var ym = Math.max.apply(null, S.map(function (s) { return Math.max.apply(null, y[s].cum); })) * 1.08 / 1e6 || 1, at = function (a, x) { var f = Math.floor(x), v = a[Math.min(f, c.life)]; return f >= c.life ? a[c.life] : v + (a[f + 1] - v) * (x - f); };
+        xyChart($('cum'), { x0: 0, x1: c.life, y0: 0, y1: ym, xLab: 'Year', yLab: 'Total discounted cost, $ M', h: 300, hN: 250, xs: niceStep(c.life, 8) < 1 ? 1 : undefined, aria: 'Total discounted cost of each system over the life of the operation',
+            lines: S.map(function (s) { return { pts: y[s].cum.map(function (v, j) { return [j, v / 1e6]; }), col: COL[s], w: 2.25 }; }),
+            marks: S.filter(function (s) { return y[s].pb > 0; }).map(function (s) { return { x: y[s].pb, y: at(y[s].cum, y[s].pb) / 1e6, r: 5, fill: INK, stroke: '#fff', tip: NAME[s] + ' payback at ' + num(y[s].pb, 1) + ' years' }; }),
+            tip: function (x) { return { y: at(y[y.win[0]].cum, x) / 1e6, text: 'Year ' + num(x, 1) + S.map(function (s) { return '\n' + NAME[s] + ' ' + mil(at(y[s].cum, x)); }).join('') }; } });
+        var edge = function (B) { return B.slice(1).map(function (o) { return o[1]; }); }, xd = edge(z.bd), xq = edge(z.bq);
+        curve('dist', S, function (k) { return cost(c, k); }, clamp((xd.length ? xd[xd.length - 1] : 0) * 1.3, 1.7, 8), function (k) { return z.len * k / UNIT.km[sys === 'met' ? 'm' : 'i']; }, 'Haul distance by road, ' + UNIT.km[sys], function (k) { return km1(z.len * k); }, xd, key);
+        $('distNote').textContent = 'The grades stay the same, so the lift changes with the distance. The coloured dots are the entered route.';
+        curve('ton', S, function (s) { return cost(edit(c, function (o) { o.Q = c.Q * s; }), 1); }, 1, function (s) { return c.Q * s / UNIT.mt[sys === 'met' ? 'm' : 'i']; }, 'Material moved each year, ' + UNIT.mt[sys], function (s) { return q1('mt', c.Q * s); }, xq, key);
+        $('tonNote').textContent = 'The conveyor is built for the entered tonnage and runs fewer hours. The steps are whole trucks' + (c.rail ? ' and trains.' : '.');
+    }
+    function curve(id, S, f, k1, xOf, lab, txt, x0, key) {
+        var L = {}, i, k, u = sys === 'met' ? 1 : 0.90718474, e = f(1), top = Math.max.apply(null, S.map(function (s) { return e[s].c.sum; })) * u * (k1 > 1 ? 1.5 : 2) || 1;
+        x0.forEach(function (v) { var y = f(v); if (v <= k1) { top = Math.max(top, y[y.win[0]].c.sum * u * 1.15); } });
+        S.forEach(function (s) { L[s] = []; });
+        for (i = 1; i <= 160; i++) { k = k1 * i / 160; var y = f(k); S.forEach(function (s) { L[s].push([xOf(k), Math.min(top * 4, y[s].c.sum * u)]); }); }
+        legend(id + 'Key', key.concat(x0.length ? [['Equal cost', RED, 'dot']] : []));
+        xyChart($(id), { x0: 0, x1: xOf(k1), y0: 0, y1: top, xLab: lab, yLab: 'Cost, ' + UNIT.pert[sys], h: 290, hN: 240, aria: 'Cost per tonne of each system. ' + lab, lines: S.map(function (s) { return { pts: L[s], col: COL[s], w: 2.25 }; }),
+            marks: S.map(function (s) { return { x: xOf(1), y: e[s].c.sum * u, r: 4.5, fill: COL[s], stroke: '#fff', tip: 'As entered\n' + NAME[s] + ' ' + cpt(e[s].c.sum) + per() }; }).concat(x0.map(function (v) { var y = f(v); return { x: xOf(v), y: y[y.win[0]].c.sum * u, r: 5, fill: RED, stroke: '#fff', tip: 'Equal cost at ' + txt(v) }; }).filter(function (m) { return m.x <= xOf(k1) && m.y <= top; })),
+            tip: function (x) { var s = x / xOf(1); if (s < k1 / 160) { return null; } var y = f(s); return { y: Math.min(top, y[y.win[0]].c.sum * u), text: txt(s) + S.map(function (n) { return '\n' + NAME[n] + ' ' + cpt(y[n].c.sum) + per(); }).join('') }; } });
+    }
+    function split(z, S) {
+        var box = $('split'), W = Math.max(280, box.clientWidth), narrow = W < 560, padL = narrow ? 0 : 78, padR = narrow ? 48 : 60, rowH = narrow ? 54 : 42, n = S.length, H = rowH * n + 34, svg = svgIn(box, H, 'Cost per tonne of each system by type of cost'), pw = W - padL - padR, u = sys === 'met' ? 1 : 0.90718474;
+        var pos = function (o) { return CAT.reduce(function (a, k) { return a + Math.max(0, o[k[0]]); }, 0); }, mx = Math.max.apply(null, S.map(function (s) { return pos(z.z[s].c); })) || 1;
+        legend('splitKey', CAT.map(function (k) { return [k[1], k[2], 'area']; }));
+        var st = niceStep(mx * u, narrow ? 4 : 8), v;
+        for (v = 0; v <= mx * u + 1e-9; v += st) { var x0 = padL + v / (mx * u) * pw; el('line', { x1: x0, x2: x0, y1: 0, y2: rowH * n + 2, stroke: GRID, 'stroke-width': 1 }, svg); el('text', { x: x0, y: rowH * n + 16, 'text-anchor': v || !narrow ? 'middle' : 'start' }, svg, '$' + num(v, Math.max(dpOf(st), st < 1 ? 2 : 0))); }
+        el('text', { x: padL + pw / 2, y: H - 2, 'text-anchor': 'middle' }, svg, 'Cost, ' + UNIT.pert[sys]);
+        S.forEach(function (s, i) {
+            var o = z.z[s].c, y = i * rowH + (narrow ? 20 : 7), x = padL;
+            el('text', narrow ? { x: 0, y: y - 6, 'class': 'calc-dark' } : { x: padL - 8, y: y + 18, 'text-anchor': 'end', 'class': 'calc-dark' }, svg, NAME[s]);
+            CAT.forEach(function (k) {
+                var w = Math.max(0, o[k[0]]) / mx * pw, g = el('g', {}, svg); if (w < 0.2) { return; }
+                el('rect', { x: x, y: y, width: Math.max(0.2, w - 1), height: 28, fill: k[2] }, g);
+                if (w > 36) { el('text', { x: x + w / 2, y: y + 18, 'text-anchor': 'middle', style: 'fill:' + (k[0] === 'lb' ? '#212529' : '#fff') }, g, cpt(o[k[0]])); }
+                hover(g, box, NAME[s] + '\n' + k[1] + ' ' + cpt(o[k[0]], 3) + per()); x += w;
+            });
+            el('text', { x: x + 6, y: y + 18, 'class': 'calc-dark', 'font-weight': 600 }, svg, cpt(o.sum));
+        });
+    }
+    /* The routes to one length scale: the haul road with its sections, then the conveyor, then the railway */
+    function routes(z) {
+        var box = $('route'), W = Math.max(280, box.clientWidth), narrow = W < 560, c = z.c, i, padL = 14, padR = narrow ? 14 : 70, kx = (W - padL - padR) / Math.max(z.len, c.cl, c.rail ? c.rl : 0), up = 0, dn = 0, h = 0;
+        c.seg.forEach(function (s) { h += s.l * s.g; up = Math.max(up, h); dn = Math.min(dn, h); });
+        up = Math.max(up, c.ch, 0); dn = Math.min(dn, c.ch, 0);
+        var ky = Math.min(kx * 20, 62 / Math.max(up - dn, 1e-6)), pu = function (v) { return Math.max(0, v) * ky; }, pd = function (v) { return Math.max(0, -v) * ky; };
+        var y1 = 46 + up * ky, y2 = y1 - dn * ky + 72 + pu(c.ch), y3 = y2 + pd(c.ch) + 88 + pu(z.lift), H = c.rail ? y3 + pd(z.lift) + 38 : y2 + pd(c.ch) + 40;
+        var svg = svgIn(box, H, 'Side views of the haul road, the conveyor' + (c.rail ? ' and the railway' : '') + ' at the same length scale'), pts = function (a) { return a.map(function (q2) { return q2[0].toFixed(1) + ',' + q2[1].toFixed(1); }).join(' '); }, line = function (a, b, col, w) { el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: col, 'stroke-width': w }, svg); };
+        el('text', { x: 0, y: 13, 'class': 'calc-dark', 'font-weight': 600 }, svg, 'Haul Road');
+        var x = padL, y = y1, p = [[x, y]];
+        c.seg.forEach(function (s) { x += s.l * kx; y -= s.l * s.g * ky; p.push([x, y]); });
+        var base = y1 - dn * ky + 9;
+        el('polygon', { points: pts(p.concat([[x, base], [padL, base]])), fill: '#e9e2d8' }, svg);
+        el('polyline', { points: pts(p), fill: 'none', stroke: '#7d6b56', 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
+        var best = 0; c.seg.forEach(function (s, k) { if (s.l > c.seg[best].l) { best = k; } });      /* the truck stands on the longest section */
+        var a = p[best], b = p[best + 1]; truck(svg, a[0] + (b[0] - a[0]) * 0.5, a[1] + (b[1] - a[1]) * 0.5, Math.atan2(b[1] - a[1], b[0] - a[0]), narrow ? 0.8 : 1);
+        p.slice(1, -1).forEach(function (q2) { line([q2[0], base + 5], [q2[0], base + 13], DARK, 1); });
+        dimH(svg, padL, x, base + 9, km1(z.len) + ' by road', true);
+        /* the conveyor */
+        el('text', { x: 0, y: y2 - pu(c.ch) - 24, 'class': 'calc-dark', 'font-weight': 600 }, svg, 'Conveyor');
+        var xe = padL + c.cl * kx, ye = y2 - c.ch * ky, an = Math.atan2(ye - y2, xe - padL), nx = Math.sin(an) * 5, ny = -Math.cos(an) * 5, n = Math.max(2, Math.min(26, Math.round((xe - padL) / 26)));
+        for (i = 1; i < n; i++) { var u = i / n, px = padL + (xe - padL) * u, py = y2 + (ye - y2) * u; line([px, py + 2], [px, py + 13], '#868e96', 1.25); el('circle', { cx: px, cy: py - 1, r: 1.8, fill: '#868e96' }, svg); }
+        [1, -1].forEach(function (s) { line([padL + nx * s, y2 + ny * s], [xe + nx * s, ye + ny * s], INK, 1.75); });
+        if (xe - padL > 24) { el('polygon', { points: pts([[padL + 12 + nx, y2 + ny - 0.8 + (ye - y2) * 12 / (xe - padL)], [xe - 4 + nx, ye + ny - 0.8], [xe - 4 + nx, ye + ny - 4.5], [padL + 12 + nx, y2 + ny - 4.5 + (ye - y2) * 12 / (xe - padL)]]), fill: '#b5835a' }, svg); }
+        [[padL, y2], [xe, ye]].forEach(function (q2) { el('circle', { cx: q2[0], cy: q2[1], r: 5, fill: '#f1f3f5', stroke: INK, 'stroke-width': 1.5 }, svg); });
+        dimH(svg, padL, xe, y2 + pd(c.ch) + 22, km1(c.cl), true);
+        if (!narrow && Math.abs(c.ch) * ky > 16) { dimV(svg, Math.min(W - 62, xe + 22), Math.min(y2, ye), Math.max(y2, ye), q1('m', Math.abs(c.ch))); }
+        if (c.rail) {
+            el('text', { x: 0, y: y3 - pu(z.lift) - 30, 'class': 'calc-dark', 'font-weight': 600 }, svg, 'Railway');
+            var xr = padL + c.rl * kx, yr = y3 - z.lift * ky, sl = (yr - y3) / (xr - padL), m = Math.max(2, Math.round((xr - padL) / 9));
+            el('polygon', { points: pts([[padL, y3 + 4], [xr, yr + 4], [xr, y3 + pd(z.lift) + 9], [padL, y3 + pd(z.lift) + 9]]), fill: '#e9e2d8' }, svg);
+            for (i = 0; i < m; i++) { px = padL + 3 + (xr - padL - 8) * i / m; el('rect', { x: px, y: y3 + sl * (px - padL) + 1, width: 5, height: 3, fill: '#8a7663' }, svg); }
+            line([padL, y3], [xr, yr], INK, 2);
+            train(svg, padL + (xr - padL) * 0.5, y3 + (yr - y3) * 0.5, Math.atan(sl), narrow ? 0.75 : 1, clamp((xr - padL - 20) / (narrow ? 25 : 33), 1, 6));
+            dimH(svg, padL, xr, y3 + pd(z.lift) + 20, km1(c.rl), true);
+        }
+        var same = Math.abs(z.lift - c.ch) < 0.5;
+        $('routeNote').textContent = 'Lengths are to one scale. Heights are drawn at ' + num(ky / kx, ky / kx < 10 ? 1 : 0) + ' times the length scale. The lift is ' + q1('m', z.lift) + (same ? ' on ' + (c.rail ? 'every route.' : 'both routes.') : ' by road' + (c.rail ? ' and rail' : '') + ', and ' + q1('m', c.ch) + ' by conveyor.');
+    }
+    function train(svg, x, y, a, s, n) {                           /* a locomotive and loaded wagons, facing right. n is the number of vehicles that fit */
+        n = Math.floor(n); var g = el('g', { transform: 'translate(' + x + ' ' + (y - 1) + ') rotate(' + a * 180 / Math.PI + ') scale(' + s + ')' }, svg), x0 = -n * 16.5, i;
+        function wheels(at) { at.forEach(function (w) { el('circle', { cx: w, cy: -3, r: 2.6, fill: '#343a40' }, g); }); }
+        for (i = 0; i < n - 1; i++) {
+            var u = x0 + i * 33;
+            el('path', { d: 'M' + (u + 3) + ' -16q12 -7 25 0z', fill: '#b5835a' }, g);
+            el('path', { d: 'M' + (u + 1) + ' -16h29l-3 10h-23z', fill: '#ced4da', stroke: INK, 'stroke-width': 1, 'stroke-linejoin': 'round' }, g);
+            el('line', { x1: u + 28, x2: u + 35, y1: -5, y2: -5, stroke: INK, 'stroke-width': 1.25 }, g);
+            wheels([u + 6, u + 11, u + 20, u + 25]);
+        }
+        u = x0 + (n - 1) * 33;
+        el('path', { d: 'M' + (u + 1) + ' -6v-12h19v-3h8v3l4 3v9z', fill: '#1a8f5f', stroke: INK, 'stroke-width': 1, 'stroke-linejoin': 'round' }, g);
+        el('rect', { x: u + 22, y: -18.5, width: 5, height: 4, fill: '#f1f3f5', stroke: INK, 'stroke-width': 0.75 }, g);
+        wheels([u + 5, u + 10, u + 15, u + 20, u + 25, u + 30]);
+    }
+    function truck(svg, x, y, a, s) {                              /* a loaded rigid haul truck, facing right */
+        var g = el('g', { transform: 'translate(' + x + ' ' + (y - 1.5) + ') rotate(' + a * 180 / Math.PI + ') scale(' + s + ')' }, svg);
+        el('path', { d: 'M-20 -21q12 -9 25 -1l3 1z', fill: '#b5835a' }, g);
+        el('path', { d: 'M-25 -21h40l5 -4h6v3h-5l-8 10h-26z', fill: '#e3b23c', stroke: INK, 'stroke-width': 1, 'stroke-linejoin': 'round' }, g);
+        el('path', { d: 'M10 -8v-9h10v9z', fill: '#f1f3f5', stroke: INK, 'stroke-width': 1 }, g);
+        el('path', { d: 'M-18 -9h41v4h-41z', fill: '#e3b23c', stroke: INK, 'stroke-width': 1 }, g);
+        [-11, 16].forEach(function (w) { el('circle', { cx: w, cy: -6, r: 6, fill: '#343a40' }, g); el('circle', { cx: w, cy: -6, r: 2.4, fill: '#ced4da' }, g); });
+    }
+    start(compute, render, pick);
+})();
+</script>
+
+</body>
+</html>

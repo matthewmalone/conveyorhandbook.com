@@ -337,7 +337,7 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="ow1">Option A, wear rate against the present belt<span class="calc-hint">100% for the same compound. For another compound use site results. The ratio of the ISO 4649 abrasion losses is only a first guess, as cutting and gouging wear do not follow it</span></label>
+                <label for="ow1">Option A, wear rate against the present belt<span class="calc-hint">100% for the same compound. For another compound use site results. The ratio of the ISO 4649 abrasion losses is only a first estimate, as cutting and gouging wear do not follow it</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="ow1" data-kind="n" min="0" step="any" value="100">
                     <span class="input-group-text">%</span>
@@ -378,11 +378,11 @@
     <section id="results">
         <h2 class="border-top pt-4 mt-5">3. Results</h2>
         <div class="alert alert-warning mt-3" role="note">
-            <p class="mb-0"><span class="fw-semibold">Steady wear only.</span> The projection carries the past wear rate forward. Wear can speed up as the cover thins, and a change of material, tonnage, loading or cleaner setting changes the rate. Rips, edge damage, splice condition and cover ageing can end the life of the belt sooner.</p>
+            <p class="mb-0"><span class="fw-semibold">Steady wear only.</span> The projection carries the past wear rate forward. Wear can speed up as the cover thins, and a change of material, tonnage, loading or cleaner setting changes the rate. Rips, edge damage, splice condition and cover ageing can end the life of the belt earlier.</p>
         </div>
+        <div class="alert alert-danger mt-3 fw-semibold" id="limAlert" role="alert" hidden></div>
         <div class="alert alert-danger" id="resultError" role="alert" hidden></div>
         <div id="resultBody">
-            <div class="alert alert-danger mt-3 fw-semibold" id="limAlert" role="alert" hidden></div>
             <div class="my-4 table-responsive">
                 <table class="table table-bordered table-sm table-hover caption-top">
                     <caption class="small fw-semibold">Belt Replacement</caption>
@@ -445,9 +445,9 @@
             <summary><h2>4. How It Works</h2></summary>
             <ul>
                 <li>A straight line is fitted to the readings by least squares, thickness against tonnes carried or against time. Its slope is the wear rate.</li>
-                <li>The last measured thickness is checked on its own first. Where it is at or below the change-out thickness the belt is due now, whatever the line gives.</li>
+                <li>The last measured thickness is checked on its own first, before any line is fitted. Where it is at or below the change-out thickness the belt is due now, regardless of the fitted line and even where no line can be fitted. A thickness of zero is a reading with no cover left.</li>
                 <li>The belt is due for replacement where the line reaches the change-out thickness. The remaining tonnes become a date at the entered tonnes per year, counted from the last reading.</li>
-                <li>The range comes from the scatter of the readings about the line. It is the 90% confidence range of the fitted line at the change-out thickness. It covers the scatter of the readings only, not a change in the wear rate. The page says so where the range already takes in the last reading, and where the late limit is too far past the readings to use.</li>
+                <li>The range comes from the scatter of the readings about the line. It is the 90% confidence range of the fitted line at the change-out thickness. It covers the scatter of the readings only, not a change in the wear rate. A date before the last reading is calculated from the readings on either side of it. Where the whole range lies before the last reading it is given as already passed. The page states where the range already takes in the last reading, and where the late limit is too far past the readings to use.</li>
                 <li>Repeat readings at the same tonnes or date all count in the fit. No wear rate is given between them.</li>
                 <li>The faster wear date shows the effect of wear running 20% above the fitted rate from the last reading on. It is a sensitivity check, not a prediction.</li>
                 <li>The order date is the early date less the time to supply and plan the change.</li>
@@ -497,6 +497,8 @@
                         <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>Number of readings, the new belt included</td><td>-</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>c</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math></th><td>Thickness at each reading</td><td>mm</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math></th><td>Tonnes carried at each reading</td><td>Mt</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>a</mi></mrow></math></th><td>Thickness of the fitted line at zero tonnes</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>w</mi></mrow></math></th><td>Wear rate, the slope of the fitted line</td><td>mm/Mt</td></tr>
                     </tbody></table>
                 </div>
             </div>
@@ -524,6 +526,9 @@
                         <tr><th scope="row"><math display="inline"><mrow><mi>s</mi></mrow></math></th><td>Standard error of the readings</td><td>mm</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>Number of readings</td><td>-</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>S</mi><mrow><mtext>x</mtext></mrow></msub></mrow></math></th><td>Spread of the readings in tonnes carried</td><td>Mt2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Mean tonnes carried of the readings</td><td>Mt</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>a</mi></mrow></math></th><td>Thickness of the fitted line at zero tonnes</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>w</mi></mrow></math></th><td>Wear rate, the slope of the fitted line</td><td>mm/Mt</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>c</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Change-out thickness</td><td>mm</td></tr>
                     </tbody></table>
                 </div>
@@ -535,6 +540,7 @@
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><mi>D</mi></mrow></math></th><td>Replacement date</td><td>days</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>D</mi><mrow><mtext>n</mtext></mrow></msub></mrow></math></th><td>Date of the last reading</td><td>days</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Tonnes carried when the belt is due</td><td>Mt</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mtext>n</mtext></mrow></msub></mrow></math></th><td>Tonnes carried at the last reading</td><td>Mt</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Tonnes per year from now</td><td>Mt</td></tr>
                     </tbody></table>
@@ -578,8 +584,8 @@
 
 </main>
 
-<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
-<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
+<script src="chapters.js?v=478df5db8fd6e2f81c5d3104b3ddc9bb"></script>
+<script src="handbook.js?v=e9cb66958cd1f9fe964350fa6ee5d7d2"></script>
 <script>
 /* Calculator 19 Belt Cover Wear and Life. Plain JavaScript. Thickness is held in mm, tonnes in Mt and dates in days.
    Least squares line of thickness against tonnes carried or years in service. The belt is due where the line meets the change-out thickness,
@@ -868,6 +874,20 @@
     function compute() {
         startChecks();
         var basis = $('basis').value, byQ = basis === 'q', d0 = day('d0'), r = [], i;
+        /* the last dated thickness against the change-out thickness, before anything else is checked or fitted. It needs only that date and thickness and the limit */
+        var hit0 = (function () {
+            var rd = [], j;
+            for (j = 1; j <= N; j++) { var dj = day('d' + j); if (isFinite(dj) && !(dj < d0) && has('c' + j) && si['c' + j] >= 0) { rd.push({ d: dj, c: si['c' + j] }); } }
+            var dl = Math.max.apply(null, rd.map(function (p) { return p.d; })), cl = Math.min.apply(null, rd.filter(function (p) { return p.d === dl; }).map(function (p) { return p.c; })), hit = rd.length > 0 && si.lim >= 0 && cl <= si.lim + 1e-9;
+            $('limAlert').hidden = !hit;
+            $('limAlert').textContent = hit ? 'The last measured cover, ' + q1('cov', cl, 2, 3) + ' on ' + dateT(dl) + ', is at or below the change-out thickness of ' + q1('cov', si.lim, 2, 3) + '. Inspect the belt now and arrange its replacement. Any later date below comes from the fitted line and does not remove this.' : '';
+            return hit;
+        })();
+        function fail() {                                          /* no forecast. The measured limit still stands on its own */
+            if (!bad()) { return false; }
+            if (hit0) { $('barValue').textContent = 'Due now. Measured cover at the limit'; $('resultError').textContent = 'No forecast is given. ' + $('resultError').textContent; }
+            last = null; return true;
+        }
         need('d0', isFinite(d0), 'date installed');
         need('c0', !has('c0') || si.c0 > 0, 'new cover thickness');
         need('lim', si.lim >= 0 && isFinite(si.lim), 'change-out thickness');
@@ -882,17 +902,17 @@
             if (!any) { continue; }
             var dd = day('d' + i);
             need('d' + i, isFinite(dd) && !(dd < d0), 'reading ' + i + ' date, on or after the date installed');
-            need('c' + i, si['c' + i] > 0, 'reading ' + i + ' thickness');
+            need('c' + i, si['c' + i] >= 0, 'reading ' + i + ' thickness, zero or more');
             if (byQ) { need('q' + i, si['q' + i] >= 0, 'reading ' + i + ' tonnes'); }
             r.push({ n: 'Reading ' + i, d: dd, q: si['q' + i], c: si['c' + i] });
         }
         if (!errs.length && r.length < 2) { need('c1', false, 'at least two readings are needed, the new belt included'); }
-        if (bad()) { last = null; return; }
+        if (fail()) { return; }
         r.forEach(function (p) { p.x = byQ ? p.q : (p.d - d0) / YEAR; });
         r.sort(function (a, b) { return a.x - b.x || a.d - b.d; });
         for (i = 1; i < r.length; i++) { if (r[i].d < r[i - 1].d) { errs.push('the tonnes carried must rise with the date'); break; } }
         if (r[r.length - 1].x - r[0].x < 1e-9) { errs.push('the readings must be at different ' + (byQ ? 'tonnes' : 'dates')); }
-        if (bad()) { last = null; return; }
+        if (fail()) { return; }
 
         /* the fit */
         var n = r.length, xm = 0, cm = 0, Sx = 0, Sxc = 0, Sc = 0, ss = 0;
@@ -900,7 +920,7 @@
         r.forEach(function (p) { Sx += Math.pow(p.x - xm, 2); Sxc += (p.x - xm) * (p.c - cm); Sc += Math.pow(p.c - cm, 2); });
         var w = -Sxc / Sx, a = cm + w * xm;
         r.forEach(function (p) { p.f = a - w * p.x; ss += Math.pow(p.c - p.f, 2); });
-        if (!(w > 1e-9)) { errs.push('the readings show no wear, so there is nothing to project'); bad(); last = null; return; }
+        if (!(w > 1e-9)) { errs.push('the readings show no wear, so there is no rate to project'); fail(); return; }
         var s = n > 2 ? Math.sqrt(ss / (n - 2)) : NaN, t95 = n > 2 ? T95[n - 3] : NaN, R2 = Sc > 0 ? 1 - ss / Sc : 1;
         function half(x) { return n > 2 ? t95 * s * Math.sqrt(1 / n + Math.pow(x - xm, 2) / Sx) : 0; }
         var L = r[n - 1], xe = (a - si.lim) / w;
@@ -914,22 +934,25 @@
             return z.length ? (sign < 0 ? Math.max : Math.min).apply(null, z) : sign < 0 ? -Infinity : Infinity;
         }
         var early = n > 2 ? cross(-1) : NaN, late = n > 2 ? cross(1) : NaN, rate = byQ ? si.rate : 1;
-        function dateAt(x) { return L.d + (x - L.x) / rate * YEAR; }
+        /* a date ahead comes from the tonnes per year from now. One in the past comes from the readings on either side, as that rate says nothing about it */
+        function dateAt(x) {
+            if (x >= L.x) { return L.d + (x - L.x) / rate * YEAR; }
+            for (var j = n - 1; j > 0; j--) { if (x >= r[j - 1].x && r[j].x > r[j - 1].x) { return r[j - 1].d + (r[j].d - r[j - 1].d) * (x - r[j - 1].x) / (r[j].x - r[j - 1].x); } }
+            return r[0].d;
+        }
         var De = dateAt(xe), Da = n > 2 ? dateAt(early) : De, Db = n > 2 ? dateAt(late) : De, order = Da - si.lead * 7, now = a - w * L.x, fitDue = xe <= L.x;
         /* the last measured thickness on its own: the least of any readings taken on that day */
         var cL = Math.min.apply(null, r.filter(function (p) { return p.d === L.d; }).map(function (p) { return p.c; })), hitLim = cL <= si.lim + 1e-9, due = fitDue || hitLim;
-        var nowIn = n > 2 && !(early > L.x), far = isFinite(late) && late - L.x > 3 * (L.x - r[0].x);       /* the range already takes in the last reading, and a late limit too far out to rely on */
+        var past = n > 2 && late <= L.x + 1e-9, nowIn = n > 2 && !past && !(early > L.x), far = isFinite(late) && late - L.x > 3 * (L.x - r[0].x);       /* the range already takes in the last reading, and a late limit too far out to rely on */
         function dateFar(d) { return d - L.d > 100 * YEAR ? 'more than 100 years on' : dateT(d); }
-        var xT = function (x) { return byQ ? q('mt', x, 1, 1) : num(x, 1) + ' years'; }, wT = function (v) { return byQ ? q('wq', v) : q('wy', v); };
+        var xT = function (x) { return byQ ? q('mt', x, 1, 1) : num(x, past ? 2 : 1) + ' years'; }, wT = function (v) { return byQ ? q('wq', v) : q('wy', v); };
 
         var b = [];
-        $('limAlert').hidden = !hitLim;
-        $('limAlert').textContent = hitLim ? 'The last measured cover, ' + q1('cov', cL, 2, 3) + ' on ' + dateT(L.d) + ', is at or below the change-out thickness of ' + q1('cov', si.lim, 2, 3) + '. Inspect the belt now and arrange its replacement. Any later date below comes from the fitted line and does not remove this.' : '';
         b.push(row('Last measured cover', q('cov', cL) + (hitLim ? NOT : ''), (cL > si.lim ? q1('cov', cL - si.lim, 2, 3) + ' above the change-out thickness' : cL < si.lim ? q1('cov', si.lim - cL, 2, 3) + ' below the change-out thickness' : 'At the change-out thickness') + ', on ' + dateT(L.d), hitLim ? 'table-danger fw-semibold' : ''));
-        b.push(row('Replacement date', due ? 'Due now' : dateT(De), hitLim ? 'The last reading has reached the change-out thickness.' + (fitDue ? ' So has the fitted line' : ' The fitted line reaches it on ' + dateT(De) + ', which holds only if the last reading is shown to be wrong') : fitDue ? 'The fitted thickness at the last reading is at or below the change-out thickness' : 'At ' + xT(xe) + (byQ ? ' carried' : ' in service'), (due ? 'table-danger' : 'table-primary') + ' fw-semibold'));
-        b.push(row('90% range', n > 2 ? (nowIn ? 'From now' : dateT(Da)) + ' to ' + (isFinite(Db) ? dateFar(Db) : 'no late limit') : 'Needs three readings', n > 2 ? (nowIn ? 'The range already takes in the change-out thickness at the last reading' : xT(early)) + ' to ' + (isFinite(late) ? xT(late) + (far ? '. The late limit is far past the readings, so do not rely on it' : '') : 'no limit') : 'Two readings give a line with no measure of its scatter'));
+        b.push(row('Replacement date', due ? 'Due now' : dateT(De), hitLim ? 'The last reading has reached the change-out thickness.' + (fitDue ? ' The fitted line has also reached it' : ' The fitted line reaches it on ' + dateT(De) + ', which holds only if the last reading is shown to be wrong') : fitDue ? 'The fitted thickness at the last reading is at or below the change-out thickness' : 'At ' + xT(xe) + (byQ ? ' carried' : ' in service'), (due ? 'table-danger' : 'table-primary') + ' fw-semibold'));
+        b.push(row('90% range', past ? 'Already passed' : n > 2 ? (nowIn ? 'From now' : dateT(Da)) + ' to ' + (isFinite(Db) ? dateFar(Db) : 'no late limit') : 'Needs three readings', past ? (early > r[0].x ? xT(early) : 'Before ' + xT(r[0].x)) + ' to ' + xT(late) + ', about ' + (early > r[0].x ? dateT(dateAt(early)) : 'before ' + dateT(r[0].d)) + ' to ' + dateT(dateAt(late)) + ' by the readings. All of it is before the last reading' : n > 2 ? (nowIn ? 'The range already takes in the change-out thickness at the last reading' : xT(early)) + ' to ' + (isFinite(late) ? xT(late) + (far ? '. The late limit is far past the readings, so do not rely on it' : '') : 'no limit') : 'Two readings give a line with no measure of its scatter'));
         if (!due) { b.push(row('With 20% faster wear from now', dateT(L.d + (xe - L.x) / 1.2 / rate * YEAR), 'A check on wear that speeds up as the cover thins')); }
-        b.push(row('Order by', due || nowIn || order <= L.d ? 'Now' : dateT(order), due || nowIn ? 'The belt can be due already' : num(si.lead, 0) + ' weeks before the ' + (n > 2 ? 'early' : 'replacement') + ' date' + (order <= L.d ? ', which falls on or before the last reading' : '')));
+        b.push(row('Order by', due || past || nowIn || order <= L.d ? 'Now' : dateT(order), due || nowIn ? 'The belt can be due already' : num(si.lead, 0) + ' weeks before the ' + (n > 2 ? 'early' : 'replacement') + ' date' + (order <= L.d ? ', which falls on or before the last reading' : '')));
         b.push(row('Wear rate', wT(w), byQ ? q('wy', w * si.rate) + ' at ' + q1('mt', si.rate, 1, 1) + ' per year' : ''));
         b.push(row('Cover left to wear', q('cov', Math.max(0, Math.min(now, cL) - si.lim)), 'At the last reading, by the lesser of the measured and fitted thickness. ' + pct(clamp((Math.min(now, cL) - si.lim) / (a - si.lim), 0, 1)) + ' of the wearing cover. The fitted line is at ' + q1('cov', now)));
         b.push(row(byQ ? 'Tonnes left' : 'Time left', due ? 'None' : xT(xe - L.x), 'From the last reading, on the fitted line'));
@@ -955,7 +978,7 @@
             }
         });
         need('c0', opts[0].c > si.lim, 'new cover thickness, above the change-out thickness');
-        if (bad()) { last = null; return; }
+        if (fail()) { return; }
         var chg = has('chg') ? si.chg : 0;
         opts.forEach(function (o) { o.X = (o.c - si.lim) / (w * o.k / 100); o.yr = o.X / rate; o.tot = o.K + chg; o.cu = o.tot / o.X; });
         var priced = opts.filter(function (o) { return isFinite(o.cu); }), best = priced.length > 1 ? priced.reduce(function (x, y) { return y.cu < x.cu ? y : x; }) : null;
@@ -969,17 +992,17 @@
         var wr = [];
         if (n === 2) { wr.push('Two readings give no range. Take a third before setting the change-out date.'); }
         if (n > 2 && !isFinite(late)) { wr.push('The readings scatter too much to give a late limit. Check the reading positions and the gauge.'); }
-        else if (far) { wr.push('The late limit lies more than three times as far ahead as the readings cover. It is where the equation puts it and is not a usable date.'); }
+        else if (far) { wr.push('The late limit lies more than three times as far ahead as the readings cover. It is the result of the equation and is not a usable date.'); }
         if (nowIn && !due) { wr.push('The scatter of the readings is wide enough for the belt to be at the change-out thickness already. Measure it again before relying on the fitted date.'); }
         if (!hitLim && r.some(function (p) { return p.c <= si.lim + 1e-9; })) { wr.push('An earlier reading is at or below the change-out thickness. Check it, or treat the belt as due.'); }
         if (grp.length >= 4) {
             var z1 = rateTo(grp.length - 1);
-            if (z1 > 1.35 * w) { wr.push('Wear since the last reading but one is ' + num((z1 / w - 1) * 100, 0) + '% faster than the fitted line. If it is confirmed, the belt is due sooner. Check the loading, material and cleaners.'); }
+            if (z1 > 1.35 * w) { wr.push('Wear since the last reading but one is ' + num((z1 / w - 1) * 100, 0) + '% faster than the fitted line. If it is confirmed, the belt is due earlier. Check the loading, material and cleaners.'); }
         }
         if (n > 2 && R2 < 0.8) { wr.push('The readings do not follow a straight line closely. Check that each one is at the same position across the belt.'); }
         if (!due && (Math.min(now, cL) - si.lim) / (a - si.lim) < 0.35) { wr.push('Less than about a third of the wearing cover is left. Wear can speed up as the cover thins, so shorten the time between readings.'); }
         if (!due && xe - L.x > 1.5 * (L.x - r[0].x)) { wr.push('The projection runs well past the readings. Take more readings before relying on it.'); }
-        if (r[0].n === 'New belt' && n > 3 && Math.abs(r[0].c - r[0].f) > 0.12 * r[0].c) { wr.push('The new cover thickness lies well off the line. A nominal thickness can differ from the measured one. Leave it blank to fit the measured readings only.'); }
+        if (r[0].n === 'New belt' && n > 3 && Math.abs(r[0].c - r[0].f) > 0.12 * r[0].c) { wr.push('The new cover thickness lies far from the line. A nominal thickness can differ from the measured one. Leave it blank to fit the measured readings only.'); }
         warnings(wr);
         last = { r: r, a: a, w: w, half: half, n: n, xe: xe, early: early, late: late, byQ: byQ, dateAt: dateAt, lim: si.lim };
         render();

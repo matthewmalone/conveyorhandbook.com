@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator 22 Idler Failures and Spares – Modern Conveyor Handbook</title>
+    <meta name="description" content="Idler failures and spares calculator: expected idler roll failures each year from bearing life or site records, replacement budget, spare rolls to hold for the supply time, and whether planned group replacement pays.">
+    <meta name="author" content="Matthew Malone">
+    <link rel="canonical" href="https://www.conveyorhandbook.com/22-calculator-idler-failures-and-spares.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Calculator 22 Idler Failures and Spares – Modern Conveyor Handbook">
+    <meta property="og:description" content="Idler failures and spares calculator: expected idler roll failures each year from bearing life or site records, replacement budget, spare rolls to hold for the supply time, and whether planned group replacement pays.">
+    <meta property="og:url" content="https://www.conveyorhandbook.com/22-calculator-idler-failures-and-spares.html">
+    <meta property="og:site_name" content="Modern Conveyor Handbook">
+    <meta property="og:locale" content="en_AU">
+    <meta property="article:published_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:author" content="Matthew Malone">
+    <meta property="article:section" content="Engineering">
+    <meta property="article:tag" content="conveyors">
+    <meta property="article:tag" content="idlers">
+    <meta property="article:tag" content="idler roll life">
+    <meta property="article:tag" content="Weibull">
+    <meta property="article:tag" content="spare parts">
+    <meta property="article:tag" content="maintenance planning">
+    <meta property="article:tag" content="engineering calculator">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Calculator 22 Idler Failures and Spares – Modern Conveyor Handbook">
+    <meta name="twitter:description" content="Idler failures and spares calculator: expected idler roll failures each year from bearing life or site records, replacement budget, spare rolls to hold for the supply time, and whether planned group replacement pays.">
+
+    <link rel="icon" type="image/svg+xml" href="ico/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="ico/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="ico/apple-touch-icon.png">
+    <link rel="home" href="https://www.conveyorhandbook.com/">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "TechArticle",
+                "headline": "Calculator 22 Idler Failures and Spares",
+                "description": "Idler failures and spares calculator: expected idler roll failures each year from bearing life or site records, replacement budget, spare rolls to hold for the supply time, and whether planned group replacement pays.",
+                "author": {
+                    "@type": "Person",
+                    "name": "Matthew Malone"
+                },
+                "copyrightYear": "2026",
+                "copyrightHolder": {
+                    "@type": "Person",
+                    "name": "Matthew Malone"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "@id": "https://www.conveyorhandbook.com/#organization",
+                    "name": "Modern Conveyor Handbook",
+                    "url": "https://www.conveyorhandbook.com/"
+                },
+                "datePublished": "2026-12-31",
+                "dateModified": "2026-12-31",
+                "mainEntityOfPage": "https://www.conveyorhandbook.com/22-calculator-idler-failures-and-spares.html",
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "@id": "https://www.conveyorhandbook.com/#website",
+                    "name": "Modern Conveyor Handbook",
+                    "url": "https://www.conveyorhandbook.com/"
+                },
+                "inLanguage": "en-AU",
+                "about": {
+                    "@type": "Thing",
+                    "name": "Calculator 22 Idler Failures and Spares"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Modern Conveyor Handbook",
+                        "item": "https://www.conveyorhandbook.com/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Calculator 22 Idler Failures and Spares",
+                        "item": "https://www.conveyorhandbook.com/22-calculator-idler-failures-and-spares.html"
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="bootstrap.min.css?v=626ab8d5b6bfb510b38af5d3cfed9559">
+    <link rel="stylesheet" href="handbook.css?v=4f04238096293dc50ffc1b8b1a65bfbb">
+    <style>
+        /* Calculator page: only what Bootstrap's classes and handbook.css do not cover */
+        .calc-page { padding-bottom: 6rem; }
+        .calc-group { margin: 2rem 0 0.25rem; }
+
+        /* One input or result per row: label and hint on the left, field or value on the right */
+        .calc-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            column-gap: 1.5rem;
+            row-gap: 0.35rem;
+            align-items: center;
+            padding: 0.6rem 0.5rem;
+            border-bottom: 1px solid var(--bs-border-color);
+        }
+        .calc-row > label { margin: 0; }
+        .calc-hint { display: block; margin-top: 0.1rem; font-size: 0.8125rem; font-weight: 400; color: var(--bs-secondary-color); }
+        .calc-num { font-variant-numeric: tabular-nums; }
+        #resultBody th[scope="row"] { min-width: 8.5rem; }
+        #resultBody td { min-width: 6.25rem; }
+        #barValue { white-space: normal; }
+        @media (max-width: 575.98px) {
+            .calc-row { grid-template-columns: minmax(0, 1fr); padding-left: 0; padding-right: 0; }
+        }
+        #results { scroll-margin-top: 1rem; }
+
+        /* Charts and drawings */
+        .calc-drawing { position: relative; }
+        .calc-drawing svg { display: block; width: 100%; overflow: visible; }
+        .calc-drawing text { font-size: 12px; fill: var(--bs-secondary-color); font-variant-numeric: tabular-nums; }
+        .calc-drawing text.calc-dark { fill: #212529; }
+        .calc-drawing text.calc-halo { paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 4px; stroke-linejoin: round; }
+        .calc-legend { display: flex; flex-wrap: wrap; column-gap: 1.1rem; row-gap: 0.2rem; margin-bottom: 0.4rem; font-size: 0.8125rem; color: var(--bs-secondary-color); }
+        .calc-legend svg { width: 22px; height: 10px; margin-right: 0.35rem; }
+        .calc-tip {
+            position: absolute;
+            z-index: 5;
+            padding: 0.3rem 0.55rem;
+            border: 1px solid var(--bs-border-color);
+            border-radius: var(--bs-border-radius-sm);
+            background: var(--bs-body-bg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            max-width: min(320px, 90vw);
+            width: max-content;
+            font-size: 0.8rem;
+            white-space: pre-line;
+            pointer-events: none;
+        }
+
+        /* Result bar fixed to the bottom of the window while the inputs are on screen */
+        .calc-bar {
+            position: fixed;
+            left: 260px;
+            right: 0;
+            bottom: 0;
+            z-index: 1010;
+            padding: 0.6rem 3rem;
+            border-top: 1px solid var(--bs-border-color);
+            background: var(--bs-body-bg);
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+        }
+        @media (max-width: 991.98px) {
+            .calc-bar { left: 0; padding: 0.55rem 1rem; }
+        }
+        @media print {
+            .calc-page { padding-bottom: 0; }
+            .calc-bar, .calc-tip { display: none !important; }
+            .calc-drawing svg, .calc-legend svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+        /* One line for each group of rolls, and one line for the prices */
+        .calc-roll { display: grid; grid-template-columns: 1.7fr repeat(3, minmax(0, 1fr)); column-gap: 0.75rem; row-gap: 0.35rem; align-items: end; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--bs-border-color); }
+        .calc-roll label, .calc-parts label { font-size: 0.8125rem; line-height: 1.25; color: var(--bs-secondary-color); margin-bottom: 0.2rem; }
+        .calc-roll .calc-name label { font-weight: 600; color: var(--bs-body-color); }
+        .calc-parts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 0.75rem; row-gap: 0.35rem; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--bs-border-color); }
+        @media (max-width: 575.98px) {
+            .calc-roll { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-left: 0; padding-right: 0; }
+            .calc-roll .calc-name { grid-column: 1 / -1; }
+            .calc-parts { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-left: 0; padding-right: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center bg-white border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title">Modern Conveyor Handbook</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="chapterMenuBtn" aria-expanded="false" aria-controls="chapterMenu">Chapters</button>
+    </p>
+    <div class="chapter-menu" id="chapterMenu"></div>
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="false" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-3">Table of Contents</p>
+    <div class="toc">
+        <a href="#calculator-22-idler-failures-and-spares">1. Calculator 22. Idler Failures and Spares</a>
+        <a href="#inputs">2. Inputs</a>
+        <a href="#results">3. Results</a>
+        <a href="#how-it-works">4. How It Works</a>
+        <a href="#data-sources">5. Data Sources</a>
+        <a href="#equations-used">6. Equations Used</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="calculator-22-idler-failures-and-spares">
+        <h1 class="mb-3">1. Calculator 22. Idler Failures and Spares</h1>
+        <p>Forecasts how many idler rolls fail each year from their bearing life or from failures counted on site. It gives the yearly budget, the spare rolls to hold for the supply time, and whether replacing a whole group of rolls on a plan costs less than replacing them as they fail.</p>
+        <noscript><div class="alert alert-warning">This calculator needs JavaScript.</div></noscript>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate>
+    <section id="inputs">
+        <h2 class="border-top pt-4 mt-5">2. Inputs</h2>
+
+        <div>
+            <div class="calc-row mt-3">
+                <label for="units">Units</label>
+                <select class="form-select" id="units">
+                    <option value="met" selected>Metric</option>
+                    <option value="imp">Imperial</option>
+                </select>
+            </div>
+
+            <h3 class="h5 calc-group">Roll Life</h3>
+            <div class="calc-row">
+                <label for="basis">Life entered for each group<span class="calc-hint">Counted failures from the same conveyor are the best basis once there are more than about ten</span></label>
+                <select class="form-select" id="basis">
+                    <option value="brg" selected>L10 life of one bearing, two bearings in a roll</option>
+                    <option value="roll">L10 life of the whole roll</option>
+                    <option value="mean">Mean life of the roll</option>
+                    <option value="count">Failures counted since the rolls were new</option>
+                </select>
+            </div>
+            <div class="calc-row">
+                <label for="beta">Failure shape (Weibull beta)<span class="calc-hint">About 1.4 in site records and in bearing tests. 1.1 for bearing fatigue in theory. Higher where every roll wears out at about the same age</span></label>
+                <input type="number" class="form-control" id="beta" data-kind="n" min="0" step="any" value="1.4">
+            </div>
+            <div class="calc-row" data-show="calc">
+                <label for="fac">Site life against calculated life<span class="calc-hint">Below 100% for wet, dusty or poorly sealed duty. Above 100% where site records support it</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="fac" data-kind="n" min="0" step="any" value="100">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Rolls</h3>
+            <p class="calc-hint mb-1">Keep rolls that carry different loads in different groups. Groups that use the same roll can share a spare part letter, and then share the spares. Leave the rows that are not used blank.</p>
+            <div class="calc-roll" role="group" aria-label="Group 1">
+                <div class="calc-name"><label for="nm1">Group 1</label><input type="text" class="form-control" id="nm1" maxlength="40" value="Carry, wing rolls"></div>
+                <div><label for="nr1" id="nr1-lab">Rolls in service</label><input type="number" class="form-control" id="nr1" data-kind="n" min="0" step="any" value="3200"></div>
+                <div><label for="lf1" id="lf1-lab">Bearing L10 life, h</label><input type="number" class="form-control" id="lf1" data-kind="n" min="0" step="any" value="90000"></div>
+                <div><label for="pt1">Spare part</label><select class="form-select" id="pt1"><option value="A" selected>A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
+            </div>
+            <div class="calc-roll" role="group" aria-label="Group 2">
+                <div class="calc-name"><label for="nm2">Group 2</label><input type="text" class="form-control" id="nm2" maxlength="40" value="Carry, centre rolls"></div>
+                <div><label for="nr2" id="nr2-lab">Rolls in service</label><input type="number" class="form-control" id="nr2" data-kind="n" min="0" step="any" value="1600"></div>
+                <div><label for="lf2" id="lf2-lab">Bearing L10 life, h</label><input type="number" class="form-control" id="lf2" data-kind="n" min="0" step="any" value="50000"></div>
+                <div><label for="pt2">Spare part</label><select class="form-select" id="pt2"><option value="A" selected>A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
+            </div>
+            <div class="calc-roll" role="group" aria-label="Group 3">
+                <div class="calc-name"><label for="nm3">Group 3</label><input type="text" class="form-control" id="nm3" maxlength="40" value="Impact rolls"></div>
+                <div><label for="nr3" id="nr3-lab">Rolls in service</label><input type="number" class="form-control" id="nr3" data-kind="n" min="0" step="any" value="60"></div>
+                <div><label for="lf3" id="lf3-lab">Bearing L10 life, h</label><input type="number" class="form-control" id="lf3" data-kind="n" min="0" step="any" value="25000"></div>
+                <div><label for="pt3">Spare part</label><select class="form-select" id="pt3"><option value="A">A</option><option value="B" selected>B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
+            </div>
+            <div class="calc-roll" role="group" aria-label="Group 4">
+                <div class="calc-name"><label for="nm4">Group 4</label><input type="text" class="form-control" id="nm4" maxlength="40" value="Return rolls"></div>
+                <div><label for="nr4" id="nr4-lab">Rolls in service</label><input type="number" class="form-control" id="nr4" data-kind="n" min="0" step="any" value="1280"></div>
+                <div><label for="lf4" id="lf4-lab">Bearing L10 life, h</label><input type="number" class="form-control" id="lf4" data-kind="n" min="0" step="any" value="110000"></div>
+                <div><label for="pt4">Spare part</label><select class="form-select" id="pt4"><option value="A">A</option><option value="B">B</option><option value="C" selected>C</option><option value="D">D</option><option value="E">E</option></select></div>
+            </div>
+            <div class="calc-roll" role="group" aria-label="Group 5">
+                <div class="calc-name"><label for="nm5">Group 5</label><input type="text" class="form-control" id="nm5" maxlength="40" value=""></div>
+                <div><label for="nr5" id="nr5-lab">Rolls in service</label><input type="number" class="form-control" id="nr5" data-kind="n" min="0" step="any" value=""></div>
+                <div><label for="lf5" id="lf5-lab">Bearing L10 life, h</label><input type="number" class="form-control" id="lf5" data-kind="n" min="0" step="any" value=""></div>
+                <div><label for="pt5">Spare part</label><select class="form-select" id="pt5"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D" selected>D</option><option value="E">E</option></select></div>
+            </div>
+
+            <h3 class="h5 calc-group">Operation</h3>
+            <div class="calc-row">
+                <label for="hy">Running hours per year</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="hy" data-kind="n" min="0" step="any" value="6500">
+                    <span class="input-group-text">h</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="h0">Hours run since the rolls were new<span class="calc-hint">0 for a new conveyor. Rolls that failed since then are taken as replaced</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="h0" data-kind="n" min="0" step="any" value="20000">
+                    <span class="input-group-text">h</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="yrs">Years to forecast</label>
+                <select class="form-select" id="yrs">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="15">15</option>
+                    <option value="20">20</option>
+                </select>
+            </div>
+
+            <h3 class="h5 calc-group">Spares</h3>
+            <div class="calc-row">
+                <label for="lead">Time to supply rolls<span class="calc-hint">From the order to rolls in the store</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="lead" data-kind="n" min="0" step="any" value="16">
+                    <span class="input-group-text">weeks</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="svc">Probability that the spares last until the next delivery</label>
+                <select class="form-select" id="svc">
+                    <option value="90">90%</option>
+                    <option value="95" selected>95%</option>
+                    <option value="98">98%</option>
+                    <option value="99">99%</option>
+                </select>
+            </div>
+
+            <h3 class="h5 calc-group">Cost</h3>
+            <p class="calc-hint mb-1">Price of one roll for each spare part</p>
+            <div class="calc-parts"><div><label for="prA">Part A, $</label><input type="number" class="form-control" id="prA" data-kind="n" min="0" step="any" value="140"></div><div><label for="prB">Part B, $</label><input type="number" class="form-control" id="prB" data-kind="n" min="0" step="any" value="260"></div><div><label for="prC">Part C, $</label><input type="number" class="form-control" id="prC" data-kind="n" min="0" step="any" value="150"></div><div><label for="prD">Part D, $</label><input type="number" class="form-control" id="prD" data-kind="n" min="0" step="any" value=""></div><div><label for="prE">Part E, $</label><input type="number" class="form-control" id="prE" data-kind="n" min="0" step="any" value=""></div></div>
+            <div class="calc-row">
+                <label for="cl">Cost to change one roll at a planned stop<span class="calc-hint">Labour and access, without the roll</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="cl" data-kind="n" min="0" step="any" value="60">
+                    <span class="input-group-text">$</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="cu">Cost of one roll that fails in service<span class="calc-hint">Labour, belt damage and lost production, without the roll</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="cu" data-kind="n" min="0" step="any" value="900">
+                    <span class="input-group-text">$</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="found">Share of failing rolls found by inspection<span class="calc-hint">Found by sound, heat or vibration in time to change them at a planned stop</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="found" data-kind="n" min="0" step="any" value="85">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">3. Results</h2>
+        <div class="alert alert-warning mt-3" role="note">
+            <p class="mb-0"><span class="fw-semibold">An average, not a list.</span> The forecast gives how many rolls to expect, not which ones. It assumes that every roll in a group carries the same load in the same conditions. Misaligned frames, spillage, water and a defective batch of rolls can raise the failures well above it. Check it against site records each year.</p>
+        </div>
+        <div class="alert alert-danger" id="resultError" role="alert" hidden></div>
+        <div id="resultBody">
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Failures and Spares</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mainBody"></tbody>
+                </table>
+            </div>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Roll Failures Each Year</figcaption>
+                <div class="calc-legend" id="barsKey"></div>
+                <div class="calc-drawing" id="bars"></div>
+                <p class="calc-hint mt-2 mb-0" id="barsNote"></p>
+            </figure>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Groups</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Group</th>
+                            <th scope="col">Mean Life of a Roll</th>
+                            <th scope="col">Failed So Far</th>
+                            <th scope="col">Failures Next Year</th>
+                            <th scope="col">Highest Year</th>
+                        </tr>
+                    </thead>
+                    <tbody id="grpBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Spare Rolls to Hold</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Spare Part</th>
+                            <th scope="col">Used in the Supply Time</th>
+                            <th scope="col">Stock Needed Today</th>
+                            <th scope="col">Reorder Level for the Next Two Years</th>
+                            <th scope="col">Used Next Year</th>
+                            <th scope="col">Value of the Spares Held</th>
+                        </tr>
+                    </thead>
+                    <tbody id="spBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Effect of the Failure Shape</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Failure Shape</th>
+                            <th scope="col">Failures Next Year</th>
+                            <th scope="col">Highest Year</th>
+                            <th scope="col">Total in the Forecast</th>
+                            <th scope="col">Spares to Hold</th>
+                        </tr>
+                    </thead>
+                    <tbody id="shBody"></tbody>
+                </table>
+            </div>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Rolls Still Running From New</figcaption>
+                <div class="calc-legend" id="survKey"></div>
+                <div class="calc-drawing" id="surv"></div>
+            </figure>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Forecast by Year</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Year</th>
+                            <th scope="col">Running Hours</th>
+                            <th scope="col">Failures</th>
+                            <th scope="col">90% Range</th>
+                            <th scope="col">Replacement Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody id="yrBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Planned Group Replacement</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Group</th>
+                            <th scope="col">Best Interval</th>
+                            <th scope="col">Cost per Year on the Plan</th>
+                            <th scope="col">Cost per Year as They Fail</th>
+                            <th scope="col">Result</th>
+                        </tr>
+                    </thead>
+                    <tbody id="planBody"></tbody>
+                </table>
+            </div>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Cost of Replacing a Whole Group on a Plan</figcaption>
+                <div class="calc-legend" id="planKey"></div>
+                <div class="calc-drawing" id="plan"></div>
+            </figure>
+            <div class="alert alert-warning mt-4" id="warnBox" hidden>
+                <p class="fw-semibold mb-2">Check</p>
+                <ul class="mb-0 ps-3" id="warnList"></ul>
+            </div>
+            <div class="calc-tip" id="tip" hidden></div>
+        </div>
+    </section>
+
+    <!-- calc-notes:start -->
+    <div class="calc-notes">
+    <section id="how-it-works" class="calc-acc">
+        <details>
+            <summary><h2>4. How It Works</h2></summary>
+            <ul>
+                <li>Roll life follows a Weibull distribution. A roll has failed when the first of its two bearings fails, so a roll does not last as long as one bearing.</li>
+                <li>Every roll that fails is replaced with a new one, which can fail in its turn. The expected number of failures comes from the renewal equation, solved in small steps for the entered failure shape.</li>
+                <li>With failures counted on site, the page finds the life that gives that number of failures over the hours run. The count is a whole number. Where none have failed, half a failure is assumed so that a life can be given. Counts and hours are kept as separate entries.</li>
+                <li>The failures climb while the first set of rolls ages, then settle to a steady number each year as the ages of the rolls mix.</li>
+                <li>The number that fails in a year or in a supply time varies at random. Its spread is calculated from the probability of none, one, two and more failures at each roll position over that time, at the age the rolls have reached. The positions are then added up.</li>
+                <li>The stock needed today is the smallest that covers the failures in the supply time from now with the chosen probability. The reorder level does the same for the supply time with the most failures that starts in the next two years. Rolls that wear out at a similar age fail close together, so a yearly average is too low for both. Order more rolls when the stock falls to the reorder level, and work it out again each year.</li>
+                <li>The plan replaces every roll in a group at a fixed interval, and any roll that fails in between. The page searches for the interval with the lowest cost per year. It is compared with replacing rolls only as they fail or are found by inspection.</li>
+                <li>Planned group replacement is justified only where rolls wear out at a similar age and a failure in service costs far more than a planned change.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="data-sources" class="calc-acc">
+        <details>
+            <summary><h2>5. Data Sources</h2></summary>
+            <ul>
+                <li>Two-parameter Weibull life with two bearings in series. The renewal equation and the cost rate of block replacement are standard results of reliability theory.</li>
+                <li>A published survey of an overland conveyor after 70,417 running hours, Impumelelo Overland Conveyor Revisited, uses a failure shape of 1.38. It counted 24 of 202 wing rolls, 40 of 101 centre rolls and 6 of 153 return rolls failed.</li>
+                <li>Records from a coal terminal, January 2021 to September 2023, give a growth shape of 1.61 for idler failures on one machine, from 11 events (Frontiers in Mechanical Engineering, 2026). While few rolls have failed, this has the same meaning as the failure shape.</li>
+                <li>Weibull Beta Slopes for Ball Bearings, Barringer and Associates, 2001, reviews 213 endurance tests of ball bearings by four manufacturers. The single slopes run from 0.54 to 4.44 and the best value for all of the tests is 1.43. The same author gives 1.3 as typical for bearings in service, with a range of 0.7 to 3.5.</li>
+                <li>These sources centre on 1.4, which is the example value. A single conveyor can differ, so the page also gives the results for shapes of 1.1 to 3.</li>
+                <li>Bearing fatigue alone has a shape of about 1.1, or 10/9, as used in Prediction of Belt Conveyor Idler Performance, Delft University of Technology, 2016. It reports that bearing failure and shell wear are the two most frequent roll failures.</li>
+                <li>The same work reports CEMA guidance that the final failure of a roll comes at about 3 times the L10 life of its bearings. The page does not apply this. It can be entered as the site life against the calculated life.</li>
+                <li>All roll numbers, lives, hours and costs are entered.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="equations-used" class="calc-acc">
+        <details>
+            <summary><h2>6. Equations Used</h2></summary>
+            <p>Each result on this page, the equation that gives it and every symbol in it with its unit. Life and running time are in h.</p>
+            <h3 class="eq-group">Roll Life</h3>
+            <div class="eq-row">
+                <div class="eq-name">Life distribution</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>R</mi><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mi>exp</mi><mspace width="0.167em" /><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mo>−</mo><msup><mrow><mo stretchy="false">(</mo><mfrac><mrow><mi>t</mi></mrow><mrow><mi>η</mi></mrow></mfrac><mo stretchy="false">)</mo></mrow><mrow><mi>β</mi></mrow></msup><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>η</mi><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>L</mi><mrow><mn>10</mn></mrow></msub></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>2</mn><mspace width="0.167em" /><mi>ln</mi><mspace width="0.167em" /><mn>0.9</mn><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>β</mi></mrow></msup></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">The 2 stands for the two bearings. It is left out where the L10 life is that of the whole roll</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Share of rolls still running at time <math display="inline"><mrow><mi>t</mi></mrow></math></td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>t</mi></mrow></math></th><td>Running time since the roll was new</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>η</mi></mrow></math></th><td>Scale of the roll life</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>β</mi></mrow></math></th><td>Failure shape</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mn>10</mn></mrow></msub></mrow></math></th><td>L10 life of one bearing</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>k</mi></mrow></math></th><td>Site life against calculated life</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Mean life</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>μ</mi><mo>=</mo><mi>η</mi><mi>Γ</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>/</mo><mi>β</mi><mo stretchy="false">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>μ</mi></mrow></math></th><td>Mean life of a roll</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>η</mi></mrow></math></th><td>Scale of the roll life</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Γ</mi></mrow></math></th><td>Gamma function</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>β</mi></mrow></math></th><td>Failure shape</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Failures</h3>
+            <div class="eq-row">
+                <div class="eq-name">Expected failures of one position</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>M</mi><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mi>F</mi><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo>+</mo><msubsup><mo>∫</mo><mrow><mn>0</mn></mrow><mrow><mi>t</mi></mrow></msubsup><mi>M</mi><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mi>f</mi><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mi>d</mi><mi>x</mi></mrow></math></span></div>
+                    <p class="eq-note">Solved in steps with the midpoint method</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Expected failures at one roll position up to time <math display="inline"><mrow><mi>t</mi></mrow></math></td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>F</mi></mrow></math></th><td>Share of rolls failed at time <math display="inline"><mrow><mi>t</mi></mrow></math>, equal to <math display="inline"><mrow><mn>1</mn><mo>−</mo><mi>R</mi><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></math></td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>f</mi></mrow></math></th><td>Rate of change of <math display="inline"><mrow><mi>F</mi></mrow></math></td><td>1/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>x</mi></mrow></math></th><td>Age at which the first roll fails</td><td>h</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Failures in a year</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>N</mi><mrow><mtext>j</mtext></mrow></msub><mo>=</mo><mi>N</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mi>M</mi><mrow><mo stretchy="false">(</mo><msub><mi>H</mi><mrow><mn>0</mn></mrow></msub><mo>+</mo><mi>j</mi><mi>Y</mi><mo stretchy="false">)</mo></mrow><mo>−</mo><mi>M</mi><mrow><mo stretchy="false">(</mo><msub><mi>H</mi><mrow><mn>0</mn></mrow></msub><mo>+</mo><mrow><mo stretchy="false">(</mo><mi>j</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mi>Y</mi><mo stretchy="false">)</mo></mrow><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>N</mi><mrow><mtext>j</mtext></mrow></msub></mrow></math></th><td>Failures expected in year <math display="inline"><mrow><mi>j</mi></mrow></math> of the forecast</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>N</mi></mrow></math></th><td>Rolls in the group</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Expected failures at one roll position up to a given time</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>H</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Hours run since the rolls were new</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Y</mi></mrow></math></th><td>Running hours per year</td><td>h</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Spares and Cost</h3>
+            <div class="eq-row">
+                <div class="eq-name">Rolls used in the supply time</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>D</mi><mo>=</mo><mi>N</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mi>M</mi><mrow><mo stretchy="false">(</mo><mi>H</mi><mo>+</mo><msub><mi>T</mi><mrow><mtext>w</mtext></mrow></msub><mo stretchy="false">)</mo></mrow><mo>−</mo><mi>M</mi><mrow><mo stretchy="false">(</mo><mi>H</mi><mo stretchy="false">)</mo></mrow><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>T</mi><mrow><mtext>w</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>W</mi><mi>Y</mi></mrow><mrow><mn>52.18</mn></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">Added over all groups that use the part</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>D</mi></mrow></math></th><td>Rolls expected to fail in the supply time</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>N</mi></mrow></math></th><td>Rolls in the group</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Expected failures at one roll position up to a given time</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>H</mi></mrow></math></th><td>Hours run at the start of the supply time</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>w</mtext></mrow></msub></mrow></math></th><td>Running hours in the supply time</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>W</mi></mrow></math></th><td>Time to supply rolls</td><td>weeks</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Y</mi></mrow></math></th><td>Running hours per year</td><td>h</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Failures at one position in the supply time</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>g</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>A</mi><mrow><mo stretchy="false">(</mo><msub><mi>T</mi><mrow><mtext>w</mtext></mrow></msub><mo stretchy="false">)</mo></mrow></mrow><mrow><mi>A</mi><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>g</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msubsup><mo>∫</mo><mrow><mn>0</mn></mrow><mrow><msub><mi>T</mi><mrow><mtext>w</mtext></mrow></msub></mrow></msubsup><mi>F</mi><mrow><mo stretchy="false">(</mo><msub><mi>T</mi><mrow><mtext>w</mtext></mrow></msub><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mi>d</mi><msub><mi>g</mi><mrow><mtext>k</mtext></mrow></msub><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>g</mi><mrow><mtext>k</mtext></mrow></msub></mrow></math></th><td>Probability of <math display="inline"><mrow><mi>k</mi></mrow></math> or more failures</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>A</mi><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></math></th><td>Share of positions whose roll at the start still runs <math display="inline"><mrow><mi>x</mi></mrow></math> hours later, from the ages of the rolls</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>F</mi></mrow></math></th><td>Share of rolls failed at a given age</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>x</mi></mrow></math></th><td>Time from the start of the supply time</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>w</mtext></mrow></msub></mrow></math></th><td>Running hours in the supply time</td><td>h</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Stock and reorder level</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>S</mi></mrow></msubsup><msub><mi>p</mi><mrow><mtext>i</mtext></mrow></msub><mo>≥</mo><mi>P</mi></mrow></math></span></div>
+                    <p class="eq-note">The probabilities for the <math display="inline"><mrow><mi>N</mi></mrow></math> positions of a group are combined exactly, by raising the Fourier transform of the probabilities at one position to the power <math display="inline"><mrow><mi>N</mi></mrow></math> and inverting the result</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>S</mi></mrow></math></th><td>Stock, the smallest whole number that meets the condition</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>p</mi><mrow><mtext>i</mtext></mrow></msub></mrow></math></th><td>Probability that <math display="inline"><mrow><mi>i</mi></mrow></math> rolls fail in the supply time over all positions that use the part</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>P</mi></mrow></math></th><td>Probability that the spares last</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Cost of one failure</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>C</mi><mrow><mtext>f</mtext></mrow></msub><mo>=</mo><msub><mi>K</mi><mrow><mtext>r</mtext></mrow></msub><mo>+</mo><mi>p</mi><msub><mi>K</mi><mrow><mtext>p</mtext></mrow></msub><mo>+</mo><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><msub><mi>K</mi><mrow><mtext>u</mtext></mrow></msub></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>C</mi><mrow><mtext>f</mtext></mrow></msub></mrow></math></th><td>Average cost of one failure</td><td>$</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>K</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Price of a roll</td><td>$</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>p</mi></mrow></math></th><td>Share of failing rolls found by inspection</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>K</mi><mrow><mtext>p</mtext></mrow></msub></mrow></math></th><td>Cost to change a roll at a planned stop</td><td>$</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>K</mi><mrow><mtext>u</mtext></mrow></msub></mrow></math></th><td>Cost of a roll that fails in service</td><td>$</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Cost on a plan and as they fail</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>C</mi><mrow><mtext>p</mtext></mrow></msub><mrow><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>N</mi><mi>Y</mi></mrow><mrow><mi>T</mi></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msub><mi>K</mi><mrow><mtext>r</mtext></mrow></msub><mo>+</mo><msub><mi>K</mi><mrow><mtext>p</mtext></mrow></msub><mo>+</mo><msub><mi>C</mi><mrow><mtext>f</mtext></mrow></msub><mi>M</mi><mrow><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>C</mi><mrow><mtext>r</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>N</mi><mi>Y</mi><msub><mi>C</mi><mrow><mtext>f</mtext></mrow></msub></mrow><mrow><mi>μ</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>C</mi><mrow><mtext>p</mtext></mrow></msub></mrow></math></th><td>Cost per year with the group replaced every <math display="inline"><mrow><mi>T</mi></mrow></math> hours</td><td>$</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Interval between group replacements</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>C</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Long-run cost per year with rolls replaced as they fail</td><td>$</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi><mrow><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></mrow></math></th><td>Expected failures at one position in the interval</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>N</mi></mrow></math></th><td>Rolls in the group</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Y</mi></mrow></math></th><td>Running hours per year</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>K</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Price of a roll</td><td>$</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>K</mi><mrow><mtext>p</mtext></mrow></msub></mrow></math></th><td>Cost to change a roll at a planned stop</td><td>$</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>C</mi><mrow><mtext>f</mtext></mrow></msub></mrow></math></th><td>Average cost of one failure</td><td>$</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>μ</mi></mrow></math></th><td>Mean life of a roll</td><td>h</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </details>
+    </section>
+    </div>
+    <!-- calc-notes:end -->
+
+    <div class="calc-bar d-print-none" id="calcBar">
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold">Roll failures</span>
+            <span class="fs-5 fw-semibold calc-num" id="barValue" role="status"></span>
+            <a href="#results" class="small">Results</a>
+        </div>
+    </div>
+
+    <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        Published <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
+    </footer>
+
+</main>
+
+<script src="chapters.js?v=478df5db8fd6e2f81c5d3104b3ddc9bb"></script>
+<script src="handbook.js?v=e9cb66958cd1f9fe964350fa6ee5d7d2"></script>
+<script>
+/* Calculator 22 Idler Failures and Spares. Plain JavaScript. Life and running time are held in h.
+   Weibull roll life with replacement on failure. The expected failures at one position follow the renewal equation, solved once for the failure
+   shape in units of the life scale and then read off for every group. Spares come from the spread of the number of renewals at each position over the
+   supply time itself, at the age the rolls have reached, added over the positions. */
+(function () {
+    'use strict';
+    var UNIT = {};
+
+    /* ── Units and formatting ── */
+    var sys = 'met';
+    function toSI(kind, v) { var u = UNIT[kind]; return u ? v * (sys === 'met' ? u.m : u.i) : v; }
+    function fromSI(kind, v) { var u = UNIT[kind]; return u ? v / (sys === 'met' ? u.m : u.i) : v; }
+    function capS(t) { return String(t).replace(/^((?:\s|<[^>]+>)*)([a-z])/, function (m, a, b) { return a + b.toUpperCase(); }); }   /* a sentence after a full stop */
+    function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+    function num(v, dp) {
+        if (Math.abs(v) < 0.5 * Math.pow(10, -dp)) { v = 0; }
+        return v.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+    }
+    /* A value in SI as "metric [imperial]", or the other way round with imperial units chosen. dp: decimals for each */
+    function q(kind, v, dm, di) {
+        var u = UNIT[kind];
+        dm = dm === undefined ? u.dp[0] : dm;
+        di = di === undefined ? u.dp[1] : di;
+        var a = num(v / u.m, dm) + ' ' + u.met, b = num(v / u.i, di) + ' ' + u.imp;
+        return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']';
+    }
+    function q1(kind, v, dm, di) { return q(kind, v, dm, di).split(' [')[0]; }      /* the chosen units only */
+    /* A limit rounded so that it still holds when it is typed back in: a least value up, a greatest value down */
+    function qLim(kind, v, up, dm, di) {
+        var u = UNIT[kind];
+        dm = dm === undefined ? u.dp[0] : dm;
+        di = di === undefined ? u.dp[1] : di;
+        function r(x, dp) { var p = Math.pow(10, dp), y = x * p, e = 1e-9 * Math.max(1, Math.abs(y)); return num((up ? Math.ceil(y - e) : Math.floor(y + e)) / p, dp); }
+        var a = r(v / u.m, dm) + ' ' + u.met, b = r(v / u.i, di) + ' ' + u.imp;
+        return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']';
+    }
+    function qUp(kind, v, dm, di) { return qLim(kind, v, true, dm, di); }
+    function qDn(kind, v, dm, di) { return qLim(kind, v, false, dm, di); }
+    function qUp1(kind, v, dm, di) { return qUp(kind, v, dm, di).split(' [')[0]; }
+    function qDn1(kind, v, dm, di) { return qDn(kind, v, dm, di).split(' [')[0]; }
+    /* A number with as many decimals as it takes to show which side of a limit it is on */
+    function numBy(x, lim, dp) {
+        for (var n = dp; n < dp + 5; n++) { var r = Number(x.toFixed(n)); if (Math.abs(x - lim) < 1e-7 * Math.max(1, Math.abs(lim)) || (r - lim) * (x - lim) > 0) { return num(x, n); } }
+        return num(x, dp + 5);
+    }
+    function pct(x, dp) { return num(x * 100, dp || 0) + '%'; }
+    function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+
+    /* ── Elements and stored values ── */
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $('calcForm');
+    var numInputs = Array.prototype.slice.call(form.querySelectorAll('input[data-kind]'));
+    var si = {};
+    function kindOf(el) { return el.getAttribute('data-kind'); }
+    function display(el) {
+        var v = si[el.id], k = kindOf(el);
+        if (!isFinite(v)) { el.value = ''; return; }
+        var dp = UNIT[k] ? UNIT[k].dp[sys === 'met' ? 0 : 1] : 3;
+        el.value = String(Number(fromSI(k, v).toFixed(dp)));
+    }
+    function readInput(el) {
+        var t = el.value.trim();
+        si[el.id] = t === '' ? NaN : toSI(kindOf(el), parseFloat(t));
+    }
+    function has(id) { return isFinite(si[id]); }
+    function setSI(id, v) { si[id] = v; display($(id)); }
+    function show(key, on) { form.querySelectorAll('[data-show="' + key + '"]').forEach(function (e) { e.hidden = !on; }); }
+
+    /* ── Input checks: need() marks an input and names it, and bad() shows the message in place of the results ── */
+    var errs = [];
+    function startChecks() { errs = []; form.querySelectorAll('.is-invalid').forEach(function (e) { e.classList.remove('is-invalid'); }); }
+    function need(id, ok, label) { if (!ok) { $(id).classList.add('is-invalid'); errs.push(label); } }
+    function bad() {
+        $('resultError').hidden = !errs.length;
+        $('resultBody').hidden = !!errs.length;
+        if (errs.length) {
+            $('resultError').textContent = 'Check these inputs: ' + errs.map(function (t, i) { return i ? capS(t) : t; }).join('. ') + '.';
+            $('barValue').textContent = 'Check the inputs';
+        }
+        return errs.length > 0;
+    }
+    function warnings(w) {
+        $('warnList').innerHTML = w.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+        $('warnBox').hidden = !w.length;
+    }
+
+    /* ── Result rows ── */
+    var OKT = ' <span class="text-success fw-semibold">OK</span>', NOT = ' <span class="text-danger fw-semibold">Not OK</span>';
+    function hintS(t) { return t ? '<span class="calc-hint">' + t + '</span>' : ''; }
+    function row(label, value, hint, cls, lhint) {
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + label + hintS(lhint) + '</th><td><span class="calc-num">' + value + '</span>' + hintS(hint) + '</td></tr>';
+    }
+    function rowN(cells, cls) {                                    /* each cell is text or [text, hint] */
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' + cells.map(function (c, i) {
+            var a = Array.isArray(c) ? c : [c, ''];
+            return i ? '<td><span class="calc-num">' + a[0] + '</span>' + hintS(a[1]) + '</td>' : '<th scope="row">' + a[0] + hintS(a[1]) + '</th>';
+        }).join('') + '</tr>';
+    }
+
+    /* ── Drawing ── */
+    var COL = '#2a78d6', GREEN = '#1baf7a', RED = '#d6453d', GRID = '#dee2e6', DARK = '#495057', BAND = '#f1f3f5', INK = '#212529';
+    var SVGNS = 'http://www.w3.org/2000/svg';
+    function el(name, attrs, parent, text) {
+        var e = document.createElementNS(SVGNS, name);
+        Object.keys(attrs).forEach(function (key) { e.setAttribute(key, attrs[key]); });
+        if (text !== undefined) { e.textContent = text; }
+        if (parent) { parent.appendChild(e); }
+        return e;
+    }
+    function svgIn(box, H, aria) {
+        box.innerHTML = '';
+        var W = Math.max(280, box.clientWidth);
+        return el('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': aria }, box);
+    }
+    function niceStep(span, n) {
+        var raw = span / n, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10 + 1e-9)), m = raw / p;
+        return (m <= 1.0001 ? 1 : m <= 2.0001 ? 2 : m <= 2.5001 ? 2.5 : m <= 5.0001 ? 5 : 10) * p;
+    }
+    function dpOf(step) { for (var d = 0; d < 4; d++) { if (Math.abs(step * Math.pow(10, d) - Math.round(step * Math.pow(10, d))) < 1e-6) { return d; } } return 4; }
+    function legend(id, items) {                                   /* [text, colour, 'line' | 'dash' | 'area' | 'dot'] */
+        $(id).innerHTML = items.map(function (t) {
+            var g = t[2] === 'area' ? '<rect width="22" height="10" fill="' + t[1] + '"/>' : t[2] === 'dot' ? '<circle cx="11" cy="5" r="4" fill="' + t[1] + '"/>' :
+                '<path d="M0 5h22" stroke="' + t[1] + '" stroke-width="2.5"' + (t[2] === 'dash' ? ' stroke-dasharray="5 3"' : '') + '/>';
+            return '<span><svg viewBox="0 0 22 10" aria-hidden="true">' + g + '</svg>' + t[0] + '</span>';
+        }).join('');
+    }
+    var tip = $('tip');
+    function showTip(text, anchor, x, y) {
+        anchor.appendChild(tip);
+        tip.textContent = text;
+        tip.hidden = false;
+        var w = tip.offsetWidth, wrap = anchor.clientWidth;
+        tip.style.left = Math.max(0, Math.min(wrap - w, x - w / 2)) + 'px';
+        tip.style.top = (y - tip.offsetHeight - 10) + 'px';
+    }
+    function hideTip() { tip.hidden = true; }
+    function hover(node, box, text) {
+        function at(e) { var r = box.getBoundingClientRect(); showTip(text, box, e.clientX - r.left, e.clientY - r.top); }
+        node.addEventListener('mouseenter', at);
+        node.addEventListener('mousemove', at);
+        node.addEventListener('mouseleave', hideTip);
+    }
+    /* An x-y chart. o: x0, x1, y0, y1, xLab, yLab, h, hN, areas [{ pts, fill }], lines [{ pts, col, w, dash }], marks [{ x, y, r, fill, stroke, tip }],
+       xText and yText for the axis numbers, tip (x) => { text, y } for the pointer */
+    function xyChart(box, o) {
+        var W = Math.max(280, box.clientWidth), narrow = W < 560, H = narrow ? o.hN || 250 : o.h || 300;
+        var padL = o.padL || (narrow ? 48 : 56), padR = 14, padT = o.yLab ? 26 : 10, padB = 42, pw = W - padL - padR, ph = H - padT - padB;
+        var svg = svgIn(box, H, o.aria || '');
+        function X(x) { return padL + (x - o.x0) / (o.x1 - o.x0) * pw; }
+        function Y(y) { return padT + (1 - (y - o.y0) / (o.y1 - o.y0)) * ph; }
+        function P(list) { return list.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' '); }
+        var cid = box.id + 'Clip', c = el('clipPath', { id: cid }, el('defs', {}, svg));
+        el('rect', { x: padL, y: padT, width: pw, height: ph }, c);
+        var g0 = el('g', { 'clip-path': 'url(#' + cid + ')' }, svg);
+        (o.areas || []).forEach(function (a) { el('polygon', { points: P(a.pts), fill: a.fill }, g0); });
+        var ys = o.ys || niceStep(o.y1 - o.y0, narrow ? 4 : 5), xs = o.xs || niceStep(o.x1 - o.x0, narrow ? 4 : 8), v;
+        for (v = Math.ceil(o.y0 / ys - 1e-9) * ys; v <= o.y1 + 1e-9 * ys; v += ys) {
+            el('line', { x1: padL, x2: padL + pw, y1: Y(v), y2: Y(v), stroke: GRID, 'stroke-width': 1, 'stroke-dasharray': Math.abs(v - o.y0) < 1e-9 ? '' : '3 3' }, svg);
+            el('text', { x: padL - 6, y: Y(v) + 4, 'text-anchor': 'end' }, svg, o.yText ? o.yText(v) : num(v, dpOf(ys)));
+        }
+        for (v = Math.ceil(o.x0 / xs - 1e-9) * xs; v <= o.x1 + 1e-9 * xs; v += xs) {
+            var lab = o.xText ? o.xText(v) : num(v, dpOf(xs));
+            el('line', { x1: X(v), x2: X(v), y1: padT, y2: padT + ph, stroke: GRID, 'stroke-width': 1, 'stroke-dasharray': Math.abs(v - o.x0) < 1e-9 ? '' : '3 3' }, svg);
+            el('text', { x: X(v), y: padT + ph + 16, 'text-anchor': X(v) + lab.length * 3.4 > W - 1 ? 'end' : 'middle' }, svg, lab);
+        }
+        if (o.yLab) { el('text', { x: Math.min(padL - 6, 8), y: 12, 'text-anchor': 'start' }, svg, o.yLab); }
+        el('text', { x: padL + pw / 2, y: H - 5, 'text-anchor': 'middle' }, svg, o.xLab);
+        var g1 = el('g', { 'clip-path': 'url(#' + cid + ')' }, svg);
+        (o.lines || []).forEach(function (l) {
+            if (l.pts.length) { el('polyline', { points: P(l.pts), fill: 'none', stroke: l.col, 'stroke-width': l.w || 2, 'stroke-dasharray': l.dash || '', 'stroke-linejoin': 'round' }, g1); }
+        });
+        var guide, dot;
+        if (o.tip) {
+            guide = el('line', { x1: 0, x2: 0, y1: padT, y2: padT + ph, stroke: DARK, 'stroke-width': 1, visibility: 'hidden' }, svg);
+            dot = el('circle', { cx: 0, cy: 0, r: 4.5, fill: o.tipCol || COL, stroke: '#fff', 'stroke-width': 1.5, visibility: 'hidden' }, svg);
+            var hit = el('rect', { x: padL, y: padT, width: pw, height: ph, fill: 'transparent' }, svg);
+            var at = function (e) {
+                var pt = e.touches ? e.touches[0] : e, b = svg.getBoundingClientRect(), x = clamp((pt.clientX - b.left - padL) / pw, 0, 1) * (o.x1 - o.x0) + o.x0, t = o.tip(x);
+                if (!t) { off(); return; }
+                var xx = t.x === undefined ? x : t.x;
+                guide.setAttribute('x1', X(xx)); guide.setAttribute('x2', X(xx)); guide.setAttribute('visibility', 'visible');
+                dot.setAttribute('cx', X(xx)); dot.setAttribute('cy', Y(clamp(t.y, o.y0, o.y1))); dot.setAttribute('visibility', 'visible');
+                showTip(t.text, box, X(xx), Y(clamp(t.y, o.y0, o.y1)));
+            }, off = function () { hideTip(); guide.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); };
+            hit.addEventListener('mousemove', at);
+            hit.addEventListener('mouseleave', off);
+            hit.addEventListener('touchstart', at, { passive: true });
+            hit.addEventListener('touchmove', at, { passive: true });
+        }
+        (o.marks || []).forEach(function (m) {
+            var n = el('circle', { cx: X(m.x), cy: Y(m.y), r: m.r || 4, fill: m.fill || '#fff', stroke: m.stroke || COL, 'stroke-width': 1.75 }, svg);
+            if (m.tip) { hover(n, box, m.tip); }
+        });
+        return { svg: svg, X: X, Y: Y, padL: padL, padT: padT, pw: pw, ph: ph, narrow: narrow, W: W, H: H };
+    }
+    /* A dimension line between two points on the screen, with end ticks and its text beside it */
+    function dimH(svg, xa, xb, y, text, below) {
+        el('line', { x1: xa, x2: xb, y1: y, y2: y, stroke: DARK, 'stroke-width': 1 }, svg);
+        [xa, xb].forEach(function (x) { el('line', { x1: x, x2: x, y1: y - 4, y2: y + 4, stroke: DARK, 'stroke-width': 1 }, svg); });
+        var hw = text.length * 3.3, w = svg.viewBox ? svg.viewBox.baseVal.width : 1e6;                     /* the text stays inside the drawing */
+        el('text', { x: Math.max(hw, Math.min(w - hw, (xa + xb) / 2)), y: below ? y + 15 : y - 6, 'text-anchor': 'middle' }, svg, text);
+    }
+    function dimV(svg, x, ya, yb, text, left) {
+        el('line', { x1: x, x2: x, y1: ya, y2: yb, stroke: DARK, 'stroke-width': 1 }, svg);
+        [ya, yb].forEach(function (y) { el('line', { x1: x - 4, x2: x + 4, y1: y, y2: y, stroke: DARK, 'stroke-width': 1 }, svg); });
+        el('text', { x: left ? x - 7 : x + 7, y: (ya + yb) / 2 + 4, 'text-anchor': left ? 'end' : 'start' }, svg, text);
+    }
+
+    /* ── Events, the share link and the first run. compute works the page out, render draws it, after (id) runs before compute on a change of a select ── */
+    function start(compute, render, onSelect, auto) {
+        numInputs.forEach(function (e) {
+            e.addEventListener('input', function () {
+                readInput(e);
+                if (auto && auto.hasOwnProperty(e.id)) { auto[e.id] = e.value.trim() === ''; }   /* a cleared box goes back to the suggestion */
+                compute();
+            });
+            if (auto && auto.hasOwnProperty(e.id)) { e.addEventListener('change', function () { if (auto[e.id]) { display(e); } }); }
+        });
+        form.querySelectorAll('input:not([data-kind])').forEach(function (e) { e.addEventListener('input', compute); });
+        form.querySelectorAll('select').forEach(function (s) {
+            s.addEventListener('change', function () {
+                if (s.id === 'units') {
+                    sys = s.value;
+                    numInputs.forEach(display);
+                    document.querySelectorAll('[data-unit]').forEach(function (t) { t.textContent = UNIT[t.getAttribute('data-unit')][sys]; });
+                } else if (onSelect) { onSelect(s.id); }
+                compute();
+            });
+        });
+        form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+        /* The values at full precision and the inputs the page sets itself, for the share link and the kept settings (handbook.js) */
+        form.calcModel = { si: si, toSI: toSI, compute: compute };
+        if (auto) {
+            form.calcModel.auto = function (a) {
+                if (a) { Object.keys(auto).forEach(function (id) { auto[id] = !!a[id]; }); }
+                var o = {};
+                Object.keys(auto).forEach(function (id) { o[id] = auto[id]; });
+                return o;
+            };
+        }
+
+        /* The bottom result bar hides while the results are on screen */
+        var bar = $('calcBar');
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { bar.hidden = e.isIntersecting; });
+            }, { rootMargin: '0px 0px -15% 0px' }).observe($('results'));
+        }
+        var timer = null, lastW = 0;
+        window.addEventListener('resize', function () {
+            clearTimeout(timer);
+            timer = setTimeout(function () { var w = $('resultBody').clientWidth; if (w !== lastW) { lastW = w; hideTip(); render(); } }, 120);
+        });
+
+        /* Start from the example values (metric), whatever the browser restored */
+        form.querySelectorAll('input').forEach(function (e) {
+            var v = e.getAttribute('value');
+            e.value = v === null ? '' : v;
+            if (e.hasAttribute('data-kind')) { readInput(e); }
+        });
+        form.querySelectorAll('select').forEach(function (s) {
+            var o = s.querySelector('option[selected]');
+            if (o) { s.value = o.value; }
+        });
+        if (onSelect) { onSelect(''); }
+        compute();
+        lastW = $('resultBody').clientWidth;
+    }
+
+    var NG = 5, WEEKS = 365.25 / 7, PAL = [COL, '#7a5bd0', '#d9822b', GREEN, '#868e96'], PARTS = ['A', 'B', 'C', 'D', 'E'];
+    function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+    function money(v) { return '$' + num(v, 0); }
+    function cnt(v) { return num(v, v < 10 ? 1 : 0); }
+    function hrs(v) { return num(Math.abs(v) >= 1000 ? Math.round(v / 100) * 100 : v, 0) + ' h'; }
+
+    /* gamma function, Lanczos */
+    function gamma(z) {
+        if (z < 0.5) { return Math.PI / (Math.sin(Math.PI * z) * gamma(1 - z)); }
+        var c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7], x = c[0], i;
+        z -= 1;
+        for (i = 1; i < 9; i++) { x += c[i] / (z + i); }
+        var t = z + 7.5;
+        return Math.sqrt(2 * Math.PI) * Math.pow(t, z + 0.5) * Math.exp(-t) * x;
+    }
+    /* the renewal function for a scale of 1, by the midpoint method: M(x) = F(x) + sum of M(x - u) dF(u). The table runs to XM and the steady line carries on from there */
+    var ren = null, XM = 6, NN = 1500;
+    function renewal(b) {
+        if (ren && ren.b === b) { return ren; }
+        var h = XM / NN, F = new Float64Array(NN + 1), Fh = new Float64Array(NN + 1), M = new Float64Array(NN + 1), i, j;
+        for (i = 1; i <= NN; i++) { F[i] = 1 - Math.exp(-Math.pow(i * h, b)); Fh[i] = 1 - Math.exp(-Math.pow((i - 0.5) * h, b)); }
+        for (i = 1; i <= NN; i++) {
+            var s = F[i];
+            for (j = 1; j < i; j++) { s += (M[j] - M[j - 1]) * Fh[i - j + 1]; }
+            M[i] = (s - M[i - 1] * Fh[1]) / (1 - Fh[1]);
+        }
+        var mu = gamma(1 + 1 / b), SU = [], sh = 0.001; for (i = 0; i <= 15000; i++) { SU.push(Math.exp(-Math.pow(i * sh, b))); }      /* the share of rolls still running, in fine steps */
+        ren = { b: b, mu: mu, S: function (x) { if (x <= 0) { return 1; } var k = x / sh, a = Math.floor(k); return a >= 15000 ? Math.exp(-Math.pow(x, b)) : SU[a] + (SU[a + 1] - SU[a]) * (k - a); }, M: function (x) { if (x <= 0) { return 0; } if (x >= XM) { return M[NN] + (x - XM) / mu; } var k = x / h, a = Math.floor(k); return a < 1 ? F[1] * Math.pow(k, b) : M[a] + (M[a + 1] - M[a]) * (k - a); } };
+        return ren;
+    }
+    /* the number of renewals at one position in the window from t0 to t0 + T, all in units of the life scale. P[k] is the chance of k or more. The first failure in
+       the window is that of the roll in place, whose age follows from the renewals before it. Later ones are new rolls, one life after another */
+    function window1(b, R, t0, T) {
+        var NW = 160, NA = 500, h = T / NW, S = R.S, i, j, k;
+        var a0 = Math.max(0, t0 - 14), da = (t0 - a0) / NA, dM = [], um = [];
+        for (i = 0; i < NA && t0 > 0; i++) { dM.push(R.M(a0 + (i + 1) * da) - R.M(a0 + i * da)); um.push(t0 - a0 - (i + 0.5) * da); }
+        function alive(x) { var s = a0 > 0 ? 0 : S(t0 + x); for (var q = 0; q < dM.length; q++) { s += dM[q] * S(um[q] + x); } return s; }
+        var A0 = alive(0), Gk = [0], P = [1], F = [];
+        for (i = 1; i <= NW; i++) { Gk.push(1 - alive(i * h) / A0); }
+        for (i = 0; i < NW; i++) { F.push(1 - S((i + 0.5) * h)); }
+        for (k = 1; k < 60; k++) {
+            P.push(Math.max(0, Gk[NW])); if (!(Gk[NW] > 1e-13)) { break; }
+            var nx = new Array(NW + 1); nx[0] = 0;
+            for (i = 1; i <= NW; i++) { var s2 = 0; for (j = 1; j <= i; j++) { s2 += (Gk[j] - Gk[j - 1]) * F[i - j]; } nx[i] = s2; }
+            Gk = nx;
+        }
+        return P;
+    }
+    /* the chance of each total over N like positions, exact for any number of failures. The transform of the count at one position is raised to the power N and turned back.
+       The transform covers nine standard deviations each side of the mean, so what falls outside it is far below the rounding of the arithmetic */
+    function totals(P, N) {
+        var K = P.length - 1, p = [], m = 0, m2 = 0, i, j, k;
+        for (i = 0; i <= K; i++) { p.push(P[i] - (i < K ? P[i + 1] : 0)); m += i * p[i]; m2 += i * i * p[i]; }
+        var mean = N * m, sd = Math.sqrt(Math.max(0, N * (m2 - m * m))), top = Math.ceil(mean + 9 * sd + 12), bot = Math.max(0, Math.floor(mean - 9 * sd - 12)), L = 64;
+        while (L < top - bot + 1) { L *= 2; }
+        var re = new Float64Array(L), im = new Float64Array(L), w = 2 * Math.PI / L;
+        for (j = 0; j <= L / 2; j++) {
+            var a = 0, b = 0; for (k = 0; k <= K; k++) { a += p[k] * Math.cos(w * ((j * k) % L)); b -= p[k] * Math.sin(w * ((j * k) % L)); }
+            var r = Math.exp(N * Math.log(Math.max(1e-300, Math.sqrt(a * a + b * b)))), g = N * Math.atan2(b, a) + w * ((j * bot) % L);
+            re[j] = r * Math.cos(g); im[j] = r * Math.sin(g); if (j && j < L / 2) { re[L - j] = re[j]; im[L - j] = -im[j]; }
+        }
+        for (i = 1, j = 0; i < L; i++) { k = L >> 1; for (; j & k; k >>= 1) { j ^= k; } j ^= k; if (i < j) { var t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+        for (var n = 2; n <= L; n *= 2) {
+            for (k = 0; k < n / 2; k++) {
+                var c = Math.cos(2 * Math.PI * k / n), s = Math.sin(2 * Math.PI * k / n);
+                for (i = k; i < L; i += n) { j = i + n / 2; var x = re[j] * c - im[j] * s, y = re[j] * s + im[j] * c; re[j] = re[i] - x; im[j] = im[i] - y; re[i] += x; im[i] += y; }
+            }
+        }
+        var out = new Array(top + 1).fill(0), sum = 0;
+        for (i = bot; i <= top; i++) { out[i] = Math.max(0, re[i - bot] / L); sum += out[i]; }
+        return out.map(function (v) { return v / sum; });
+    }
+    function join(a, b) { var o = new Array(a.length + b.length - 1).fill(0), i, j, p = 0, q = b.length - 1; while (p < q && b[p] < 1e-15) { p++; } while (q > p && b[q] < 1e-15) { q--; } for (i = 0; i < a.length; i++) { if (a[i] > 1e-15) { for (j = p; j <= q; j++) { o[i + j] += a[i] * b[j]; } } } return o; }
+    function level(p, P) { var c = 0, k; for (k = 0; k < p.length; k++) { c += p[k]; if (c >= P - 1e-9) { return k; } } return p.length - 1; }
+    /* the spread of the failures of a set of groups from hour h0 over T hours. Each z holds N rolls and its life scale */
+    function spread(set, b, R, h0, T) { return set.map(function (z) { return totals(window1(b, R, h0 / z.eta, T / z.eta), z.N); }).reduce(join); }
+
+    var last = null;
+    function onSelect(id) {
+        if (!id || id === 'basis') {
+            var b = $('basis').value, t = { brg: 'Bearing L10 life, h', roll: 'Roll L10 life, h', mean: 'Mean roll life, h', count: 'Failures counted' }[b];
+            for (var i = 1; i <= NG; i++) { $('lf' + i + '-lab').textContent = t; }
+            show('calc', b === 'brg' || b === 'roll');
+        }
+    }
+    function compute() {
+        startChecks();
+        var basis = $('basis').value, g = [], i, used = {}, Y = si.hy, H0 = si.h0, yrs = parseInt($('yrs').value, 10);
+        need('beta', si.beta >= 1 && si.beta <= 6, 'failure shape, from 1 to 6');
+        if (basis === 'brg' || basis === 'roll') { need('fac', si.fac >= 5 && si.fac <= 1000, 'site life against calculated life, from 5% to 1000%'); }
+        need('hy', Y > 0 && Y <= 8784, 'running hours per year, up to 8784');
+        need('h0', H0 >= 0, 'hours run since the rolls were new');
+        if (basis === 'count') { need('h0', H0 > 0, 'hours run, above zero with counted failures'); }
+        need('lead', si.lead > 0, 'time to supply rolls');
+        need('cl', si.cl >= 0, 'cost to change one roll'); need('cu', si.cu >= 0, 'cost of one roll that fails in service'); need('found', si.found >= 0 && si.found <= 100, 'share found by inspection, from 0% to 100%');
+        for (i = 1; i <= NG; i++) {
+            if (!has('nr' + i) && !has('lf' + i)) { continue; }
+            var pt = $('pt' + i).value;
+            need('nr' + i, si['nr' + i] >= 1 && Math.abs(si['nr' + i] - Math.round(si['nr' + i])) < 1e-9, 'group ' + i + ' rolls in service, a whole number');
+            need('lf' + i, basis === 'count' ? si['lf' + i] >= 0 && Math.abs(si['lf' + i] - Math.round(si['lf' + i])) < 1e-9 : si['lf' + i] > 0, 'group ' + i + (basis === 'count' ? ' failures counted since the rolls were new, a whole number, 0 where none have failed' : ' life'));
+            g.push({ n: $('nm' + i).value.trim() || 'Group ' + i, N: si['nr' + i], L: si['lf' + i], pt: pt, col: PAL[i - 1], id: 'lf' + i }); used[pt] = true;
+        }
+        PARTS.forEach(function (x) { if (used[x]) { need('pr' + x, si['pr' + x] >= 0, 'price of part ' + x); } });
+        if (!errs.length && !g.length) { need('nr1', false, 'at least one group of rolls is needed'); }
+        if (bad()) { last = null; return; }
+
+        var b = si.beta, R = renewal(b), ln = -Math.log(0.9), k = si.fac / 100;
+        function scaleOf(z, b2, R2) {
+            if (basis === 'brg') { return k * z.L / Math.pow(2 * ln, 1 / b2); }
+            if (basis === 'roll') { return k * z.L / Math.pow(ln, 1 / b2); }
+            if (basis === 'mean') { return z.L / R2.mu; }
+            /* the scale that gives the counted failures over the hours run. No failures yet: taken as half of one, so a life can still be given */
+            var m = Math.max(z.L, 0.5) / z.N, lo = 1e-6, hi = 1;
+            while (R2.M(hi) < m && hi < 1e5) { hi *= 2; }
+            for (var q = 0; q < 80; q++) { var x = (lo + hi) / 2; if (R2.M(x) < m) { lo = x; } else { hi = x; } }
+            return H0 / hi;
+        }
+        g.forEach(function (z) {
+            z.eta = scaleOf(z, b, R); z.none = basis === 'count' && z.L === 0;
+            z.mu = z.eta * R.mu; z.M = function (t) { return R.M(t / z.eta); };
+            z.done = z.N * z.M(H0); z.y = [];
+            for (var j = 1; j <= yrs; j++) { z.y.push(z.N * (z.M(H0 + j * Y) - z.M(H0 + (j - 1) * Y))); }
+            z.pr = si['pr' + z.pt]; z.cf = z.pr + si.found / 100 * si.cl + (1 - si.found / 100) * si.cu; z.cp = z.pr + si.cl; z.steady = z.N * Y / z.mu;
+        });
+        var N = 0, tot = [], cost = [];
+        g.forEach(function (z) { N += z.N; });
+        for (i = 0; i < yrs; i++) { tot.push(0); cost.push(0); g.forEach(function (z) { tot[i] += z.y[i]; cost[i] += z.y[i] * z.cf; }); }
+        var peak = Math.max.apply(null, tot), pk = tot.indexOf(peak), sum = tot.reduce(function (a, v) { return a + v; }, 0), csum = cost.reduce(function (a, v) { return a + v; }, 0), steady = g.reduce(function (a, z) { return a + z.steady; }, 0);
+        var rg = tot.map(function (v, j) { var p = spread(g, b, R, H0 + j * Y, Y); return num(level(p, 0.05), 0) + ' to ' + num(level(p, 0.95), 0); });
+
+        /* spares by part */
+        var P = parseInt($('svc').value, 10) / 100, Tw = si.lead / WEEKS * Y;      /* Tw: running hours in the supply time */
+        function used0(a, R2, h) { return a.reduce(function (s, z) { return s + z.N * (R2.M((h + Tw) / z.eta) - R2.M(h / z.eta)); }, 0); }
+        /* the supply time with the most failures that starts in the next two years, and the stock for it */
+        function worst(a, b2, R2) {
+            var m = 0, t = H0, q, NS = 104;
+            for (q = 0; q <= NS; q++) { var h = H0 + 2 * Y * q / NS, D = used0(a, R2, h); if (D > m * (1 + 1e-3)) { m = D; t = h; } }
+            return { D: m, t: t, S: level(spread(a, b2, R2, t, Tw), P) };
+        }
+        var parts = PARTS.filter(function (x) { return used[x]; }).map(function (x) {
+            var a = g.filter(function (z) { return z.pt === x; }), w1 = worst(a, b, R), w0 = spread(a, b, R, H0, Tw), Sn = level(w0, P), S = Math.max(Sn, w1.S);
+            return { x: x, a: a, D: used0(a, R, H0), Dp: w1.D, at: w1.t, Sn: Sn, S: S, nx: a.reduce(function (s, z) { return s + z.y[0]; }, 0), v: S * si['pr' + x], apart: a.length > 1 ? a.reduce(function (s, z) { return s + worst([z], b, R).S; }, 0) : S };
+        });
+        var stock = parts.reduce(function (s, p) { return s + p.v; }, 0);
+
+        var r = [];
+        r.push(row('Failures expected next year', cnt(tot[0]) + ' rolls', pct(tot[0] / N, 1) + ' of the ' + num(N, 0) + ' in service. 90% range ' + rg[0], 'table-primary fw-semibold'));
+        r.push(row('Highest year in the forecast', cnt(peak) + ' rolls', 'Year ' + (pk + 1) + ', ' + pct(peak / N, 1) + ' of the rolls'));
+        r.push(row('Total over ' + yrs + ' years', cnt(sum) + ' rolls', num(sum / yrs, 0) + ' a year on average'));
+        r.push(row('Long-run failures', cnt(steady) + ' rolls a year', 'Once the ages of the rolls are fully mixed'));
+        r.push(row('Replacement cost next year', money(cost[0]), money(csum) + ' over ' + yrs + ' years, at present prices'));
+        r.push(row('Spare rolls to hold', num(parts.reduce(function (s, p) { return s + p.S; }, 0), 0) + ' rolls', list(parts.map(function (p) { return num(p.S, 0) + ' of part ' + p.x; })) + '. Worth ' + money(stock)));
+        $('mainBody').innerHTML = r.join('');
+
+        $('grpBody').innerHTML = g.map(function (z) {
+            var mx = Math.max.apply(null, z.y);
+            return rowN([[esc(z.n), num(z.N, 0) + ' rolls, part ' + z.pt], [hrs(z.mu), num(z.mu / Y, 1) + ' years. 10% have failed at ' + hrs(z.eta * Math.pow(ln, 1 / b))], [cnt(z.done), pct(z.done / z.N, 1) + ' of the group' + (basis === 'count' ? z.none ? '. None counted, so half a failure is assumed' : ', as counted' : ', expected')], [cnt(z.y[0]), pct(z.y[0] / z.N, 1) + ' of the group'], [cnt(mx), 'Year ' + (z.y.indexOf(mx) + 1)]]);
+        }).join('');
+        $('spBody').innerHTML = parts.map(function (p) {
+            return rowN([['Part ' + p.x, esc(list(p.a.map(function (z) { return z.n; })))], [cnt(p.D), 'In the next ' + num(si.lead, 0) + ' weeks'], [num(p.Sn, 0) + ' rolls', 'For an order placed today'], [num(p.S, 0) + ' rolls', (p.at > H0 ? 'For the ' + cnt(p.Dp) + ' expected in the worst ' + num(si.lead, 0) + ' weeks, from ' + num((p.at - H0) / Y, 1) + ' years on' : 'The next ' + num(si.lead, 0) + ' weeks are the worst') + (p.a.length > 1 && p.apart > p.S ? '. Held apart, the groups would need ' + num(p.apart, 0) : '')], cnt(p.nx), money(p.v)]);
+        }).join('');
+        $('yrBody').innerHTML = tot.map(function (v, j) { return rowN(['Year ' + (j + 1), num(H0 + j * Y, 0) + ' to ' + num(H0 + (j + 1) * Y, 0) + ' h', cnt(v), rg[j], money(cost[j])], j === pk ? 'table-primary' : ''); }).join('');
+
+        /* the same rolls with other failure shapes from the range found in service */
+        $('shBody').innerHTML = [1.1, 1.4, 2, 3].filter(function (v) { return Math.abs(v - b) > 0.049; }).concat([b]).sort(function (a, v) { return a - v; }).map(function (b2) {
+            var R2 = b2 === b ? R : renewal(b2), t2 = [], u = 0, j;
+            for (j = 0; j < yrs; j++) { t2.push(0); }
+            var g2 = g.map(function (z) { return { N: z.N, pt: z.pt, eta: scaleOf(z, b2, R2) }; });
+            g2.forEach(function (z) { for (j = 0; j < yrs; j++) { t2[j] += z.N * (R2.M((H0 + (j + 1) * Y) / z.eta) - R2.M((H0 + j * Y) / z.eta)); } });
+            parts.forEach(function (p) { var a = g2.filter(function (z) { return z.pt === p.x; }); u += b2 === b ? p.S : Math.max(level(spread(a, b2, R2, H0, Tw), P), worst(a, b2, R2).S); });
+            var mx2 = Math.max.apply(null, t2);
+            return rowN([num(b2, 2).replace(/0$/, '') + (b2 === b ? ', as entered' : ''), cnt(t2[0]), [cnt(mx2), 'Year ' + (t2.indexOf(mx2) + 1)], cnt(t2.reduce(function (a, v) { return a + v; }, 0)), num(u, 0)], b2 === b ? 'table-primary' : '');
+        }).join('');
+
+        /* planned replacement: the cost rate over a range of intervals from new */
+        var pay = [];
+        $('planBody').innerHTML = g.map(function (z) {
+            var best = null, T, s;
+            z.cr = z.steady * z.cf; z.cv = [];
+            for (s = 1; s <= 400; s++) { T = z.eta * 3 * s / 400; var c = z.N * Y / T * (z.cp + z.cf * z.M(T)); z.cv.push([T, c]); if (!best || c < best.c) { best = { T: T, c: c, s: s }; } }
+            z.best = best; z.pay = best.c < z.cr * 0.98 && best.s < 398;
+            if (z.pay) { pay.push(z); }
+            return rowN([[esc(z.n), num(z.N, 0) + ' rolls'], z.pay ? [hrs(best.T), num(best.T / Y, 1) + ' years'] : 'None', z.pay ? money(best.c) : ['', 'No interval costs less'], [money(z.cr), 'Long-run average'], z.pay ? ['Plan it', 'Saves ' + money(z.cr - best.c) + ' a year'] : 'Replace as they fail'], z.pay ? 'table-success' : '');
+        }).join('');
+
+        $('barValue').textContent = cnt(tot[0]) + ' next year, hold ' + num(parts.reduce(function (s, p) { return s + p.S; }, 0), 0) + ' spares';
+        var w = [];
+        if (g.some(function (z) { return z.none; })) { w.push('No failures have been counted in ' + esc(list(g.filter(function (z) { return z.none; }).map(function (z) { return z.n; }))) + '. Half a failure is assumed there so that a life can be given. It is a small sample allowance and not a measurement.'); }
+        if (basis === 'count' && g.some(function (z) { return z.L < 10; })) { w.push('Fewer than about ten failures have been counted in ' + esc(list(g.filter(function (z) { return z.L < 10; }).map(function (z) { return z.n; }))) + ', so the life found is uncertain. Compare it with the bearing life.'); }
+        if (basis === 'count' && g.some(function (z) { return z.done / z.N > 1.2; })) { w.push('More failures have been counted than there are rolls in a group. Investigate causes such as misalignment, sealing or overload before planning spares.'); }
+        if (peak > 1.3 * tot[0]) { w.push('Failures rise from ' + cnt(tot[0]) + ' to ' + cnt(peak) + ' a year by year ' + (pk + 1) + ' as the rolls age. Budget for the rise.'); }
+        if (tot[0] / N > 0.08) { w.push('More than 8% of the rolls are expected to fail next year. Check the loads, sealing and alignment before accepting this as normal.'); }
+        if (b < 1.05) { w.push('With a failure shape near 1 the failures are random and the age of a roll makes no difference, so planned replacement has no benefit.'); }
+        if (basis === 'brg' && si.fac > 100) { w.push('The site life is taken as longer than the calculated life. Support this with site records.'); }
+        warnings(w);
+        last = { g: g, life: g, tot: tot, cost: cost, yrs: yrs, Y: Y, H0: H0, N: N, b: b, rg: rg };
+        render();
+    }
+
+    /* ── Charts ── */
+    function render() {
+        if (!last) { return; }
+        var z = last, i;
+        legend('barsKey', z.g.map(function (o) { return [esc(o.n), o.col, 'area']; }));
+        stacked($('bars'), z);
+        $('barsNote').textContent = 'Expected numbers. Year 1 starts at ' + num(z.H0, 0) + ' running hours.';
+        /* share still running, from new */
+        var tm = Math.max.apply(null, z.g.map(function (o) { return o.eta * Math.pow(-Math.log(0.05), 1 / z.b); })), x1 = Math.min(tm, 60 * z.Y) / z.Y;
+        var x0h = z.H0 / z.Y, ln = z.g.map(function (o) { var p = []; for (i = 0; i <= 90; i++) { var t = x1 * i / 90; p.push([t, 100 * Math.exp(-Math.pow(t * z.Y / o.eta, z.b))]); } return { pts: p, col: o.col, w: 2 }; });
+        if (x0h > 0 && x0h < x1) { ln.unshift({ pts: [[x0h, 0], [x0h, 100]], col: DARK, w: 1.25, dash: '5 4' }); }
+        legend('survKey', z.g.map(function (o) { return [esc(o.n), o.col, 'line']; }).concat(x0h > 0 && x0h < x1 ? [['Now', DARK, 'dash']] : []));
+        xyChart($('surv'), { x0: 0, x1: x1, y0: 0, y1: 100, xLab: 'Years since new', yLab: 'Rolls still running, %', h: 280, hN: 240, lines: ln, aria: 'Share of rolls still running against years since new',
+            tip: function (x) { return { y: 100 * Math.exp(-Math.pow(x * z.Y / z.g[0].eta, z.b)), text: num(x, 1) + ' years\n' + z.g.map(function (o) { return o.n + ' ' + num(100 * Math.exp(-Math.pow(x * z.Y / o.eta, z.b)), 0) + '%'; }).join('\n') }; } });
+        /* cost on a plan over the cost as they fail */
+        var px = Math.min(60, Math.max.apply(null, z.g.map(function (o) { return o.eta * 2.2; })) / z.Y);
+        legend('planKey', z.g.map(function (o) { return [esc(o.n), o.col, 'line']; }).concat([['Replaced as they fail', DARK, 'dash']]));
+        function ratio(o, y) { var T = y * z.Y; return z.N && T > 0 ? o.N * z.Y / T * (o.cp + o.cf * o.M(T)) / o.cr * 100 : NaN; }
+        xyChart($('plan'), { x0: 0, x1: px, y0: 0, y1: 300, xLab: 'Years between group replacements', yLab: 'Cost, % of replacing as they fail', h: 280, hN: 240, aria: 'Cost of planned group replacement against the interval, as a share of the cost of replacing rolls as they fail',
+            lines: [{ pts: [[0, 100], [px, 100]], col: DARK, w: 1.5, dash: '5 4' }].concat(z.g.map(function (o) { var p = []; for (i = 1; i <= 160; i++) { p.push([px * i / 160, Math.min(900, ratio(o, px * i / 160))]); } return { pts: p, col: o.col, w: 2 }; })),
+            marks: z.g.filter(function (o) { return o.pay && o.best.T / z.Y <= px; }).map(function (o) { return { x: o.best.T / z.Y, y: ratio(o, o.best.T / z.Y), r: 5, fill: o.col, stroke: '#fff', tip: o.n + '\nBest interval ' + num(o.best.T / z.Y, 1) + ' years' }; }),
+            tip: function (x) { if (x < px / 160) { return null; } return { y: ratio(z.g[0], x), text: num(x, 1) + ' years\n' + z.g.map(function (o) { return o.n + ' ' + num(ratio(o, x), 0) + '%'; }).join('\n') }; } });
+    }
+    function stacked(box, z) {
+        var W = Math.max(280, box.clientWidth), narrow = W < 560, H = narrow ? 250 : 300, padL = narrow ? 40 : 48, padT = 26, padB = 40, pw = W - padL - 6, ph = H - padT - padB, i, v;
+        var svg = svgIn(box, H, 'Expected roll failures in each year of the forecast, by group'), top = Math.max.apply(null, z.tot) * 1.12 || 1, st = niceStep(top, 5);
+        function Yp(x) { return padT + ph * (1 - x / top); }
+        for (v = 0; v <= top + 1e-9; v += st) { el('line', { x1: padL, x2: padL + pw, y1: Yp(v), y2: Yp(v), stroke: GRID, 'stroke-width': 1, 'stroke-dasharray': v ? '3 3' : '' }, svg); el('text', { x: padL - 6, y: Yp(v) + 4, 'text-anchor': 'end' }, svg, num(v, dpOf(st))); }
+        el('text', { x: 0, y: 12 }, svg, 'Rolls'); el('text', { x: padL + pw / 2, y: H - 4, 'text-anchor': 'middle' }, svg, 'Year of the forecast');
+        var sw = pw / z.yrs, bw = Math.min(46, sw * 0.72), every = sw < 17 ? 2 : 1;
+        for (i = 0; i < z.yrs; i++) {
+            var x = padL + sw * (i + 0.5), y = padT + ph, g = el('g', {}, svg);
+            z.g.forEach(function (o) { var h = ph * o.y[i] / top; y -= h; el('rect', { x: x - bw / 2, y: y, width: bw, height: Math.max(0, h), fill: o.col }, g); });
+            if (sw > 26) { el('text', { x: x, y: y - 5, 'text-anchor': 'middle', 'class': 'calc-dark' }, svg, num(z.tot[i], z.tot[i] < 10 ? 1 : 0)); }
+            if (i % every === 0) { el('text', { x: x, y: padT + ph + 16, 'text-anchor': 'middle' }, svg, String(i + 1)); }
+            hover(g, box, 'Year ' + (i + 1) + '\n' + z.g.map(function (o) { return o.n + ' ' + cnt(o.y[i]); }).join('\n') + '\nTotal ' + cnt(z.tot[i]) + ', range ' + z.rg[i]);
+        }
+    }
+    /* a change between the three kinds of life carries the same roll life over in the new terms. Hours and counts are different things, so each keeps its own entries: the
+       first change to counted failures clears the rows for the counts, and a change back brings the lives back */
+    var was = 'brg', kept = { life: null, count: null }, conv = null;
+    function rowsNow() { var o = {}; for (var i = 1; i <= NG; i++) { o['lf' + i] = si['lf' + i]; } return o; }
+    function putRows(o) { for (var i = 1; i <= NG; i++) { var id = 'lf' + i, v = o ? o[id] : NaN; if (isFinite(v)) { setSI(id, v); } else { si[id] = NaN; $(id).value = ''; } } }
+    function inTerms(to, z) { var b = si.beta, ln = -Math.log(0.9), k = si.fac / 100; return +(to === 'brg' ? z.eta * Math.pow(2 * ln, 1 / b) / k : to === 'roll' ? z.eta * Math.pow(ln, 1 / b) / k : z.mu).toPrecision(4); }
+    $('basis').addEventListener('change', function () {
+        var to = $('basis').value, o = {};
+        if (to === was) { return; }
+        if (to === 'count') { kept.life = { basis: was, v: rowsNow(), g: last && last.life }; putRows(kept.count); }
+        else if (was === 'count') {
+            kept.count = rowsNow();
+            if (kept.life && kept.life.basis === to) { putRows(kept.life.v); }
+            else { ((kept.life && kept.life.g) || last && last.life || []).forEach(function (z) { o[z.id] = inTerms(to, z); }); putRows(o); }
+        } else if (last && last.life) {
+            var now = rowsNow();
+            if (conv && conv.from === to && Object.keys(now).every(function (id) { return now[id] === conv.out[id] || isNaN(now[id]) && isNaN(conv.out[id]); })) { putRows(conv.v); conv = null; }      /* straight back, with nothing changed in between */
+            else { last.life.forEach(function (z) { o[z.id] = inTerms(to, z); }); putRows(o); conv = { from: was, v: now, out: rowsNow() }; }
+        }
+        was = to;
+    });
+    start(compute, render, onSelect);
+})();
+</script>
+
+</body>
+</html>

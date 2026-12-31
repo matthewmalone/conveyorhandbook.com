@@ -368,7 +368,7 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="Tmin">Minimum centre tension<span class="calc-hint">Keeps the belt centre from going slack and folding. Typically 4.4 to 5 kN/m [25 to 29 PIW]</span></label>
+                <label for="Tmin">Minimum centre tension<span class="calc-hint">Keeps the belt centre from becoming slack and folding. Typically 4.4 to 5 kN/m [25 to 29 PIW]</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="Tmin" data-kind="kNm" min="0" step="any" value="4.4">
                     <span class="input-group-text" data-unit="kNm">kN/m</span>
@@ -498,7 +498,7 @@
                 <li>Through the turnover each strip of belt follows a helix about the belt centreline. A quarter turn at the same twist rate is half the length of a half turn and has the same edge and centre tension. The edges travel furthest, so they stretch. The centre travels least, so it loses tension.</li>
                 <li>The belt tension is shared across the width. Each strip carries the mean tension plus the belt modulus times the difference between its strain and the mean strain.</li>
                 <li>The edge check keeps the belt edge within the allowable tension plus the edge allowance. High belt tension governs it. The centre check keeps the belt centre at or above the minimum tension. Low belt tension governs it.</li>
-                <li>The required length is the shortest that passes both checks in every load case. A longer turnover eases both, but the belt sags more. Least lengths are rounded up and the longest gap is rounded down, so the values shown pass when they are entered.</li>
+                <li>The required length is the shortest that passes both checks in every load case. A longer turnover eases both, but the belt sags more. Where no length is entered it is rounded up to one that can be set out, and the tension, sag and support checks are all made at that length. A finer step is used where the coarse one would sag too far. The longest gap is rounded down.</li>
                 <li>Sag is that of a freely hanging belt at the lowest tension over the longest gap between supports. A belt on its edge is stiffer than this, so the real sag of a half turn is about 60% to 70% of it.</li>
                 <li>A guided turnover has two gaps, one each side of the pair of rolls. The rolls stand upright in a half turn and at 45 deg in a quarter turn. A supported turnover has the entered number of equal gaps.</li>
             </ul>
@@ -510,7 +510,7 @@
             <ul>
                 <li>Strain method from the length of each helical strip, with the tension shared across the width by the belt modulus.</li>
                 <li>Guide lengths and largest belt widths are the DIN 22101 values for textile and steel cord belts. DIN 22101 limits them to a turnover in a part of the return strand with low belt tension. It gives no guide length for a quarter turn.</li>
-                <li>The edge limit of 115%, the minimum centre tension near 5 kN/m and a real sag of 1% are the values recommended in Local Stresses in Belt Turnovers in Conveyor Belts, SME, 2002. The real sags worked out there are 59% and 68% of the freely hanging sag, so a freely hanging limit of 1.5% matches the 1% limit. All of these were worked out for half turns.</li>
+                <li>The edge limit of 115%, the minimum centre tension near 5 kN/m and a real sag of 1% are the values recommended in Local Stresses in Belt Turnovers in Conveyor Belts, SME, 2002. The real sags calculated there are 59% and 68% of the freely hanging sag, so a freely hanging limit of 1.5% matches the 1% limit. All of these were calculated for half turns.</li>
             </ul>
         </details>
     </section>
@@ -583,6 +583,7 @@
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>L</mi><mrow><mtext>centre</mtext></mrow></msub></mrow></math></th><td>Length for the centre tension</td><td>m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>φ</mi></mrow></math></th><td>Angle of the turn</td><td>rad</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Edge limit, the allowable tension with its allowance</td><td>kN/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>min</mtext></mrow></msub></mrow></math></th><td>Least tension allowed at the centre</td><td>kN/m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>E</mi></mrow></math></th><td>Belt modulus per unit width</td><td>kN/m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension</td><td>kN</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>B</mi></mrow></math></th><td>Belt width</td><td>m</td></tr>
@@ -626,8 +627,8 @@
 
 </main>
 
-<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
-<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
+<script src="chapters.js?v=478df5db8fd6e2f81c5d3104b3ddc9bb"></script>
+<script src="handbook.js?v=e9cb66958cd1f9fe964350fa6ee5d7d2"></script>
 <script>
 /* Calculator 17 Belt Turnover. Plain JavaScript. Lengths are held in m, tensions in kN, tension per unit width and modulus in kN/m.
    A strip at r from the belt centre follows a helix through the turn phi, pi for a half turn and pi / 2 for a quarter turn, so its length is sqrt(L^2 + (phi r)^2). The tension per unit width is the mean
@@ -956,21 +957,33 @@
         if (cs.some(function (c) { return isNaN(c.Le) || isNaN(c.Lc); })) { need('E', false, 'a belt tension so close to a limit that no practical length is enough'); bad(); last = null; return; }
         var ce = cs.reduce(function (a, b) { return b.Le > a.Le ? b : a; }), cc = cs.reduce(function (a, b) { return b.Lc > a.Lc ? b : a; });
         /* the least length, the same in any units. It is shown rounded up, so the length shown passes when it is entered */
-        var Lr = Math.max(ce.Le, cc.Lc), Lreq = Lr, byEdge = ce.Le > cc.Lc, L = has('L') ? si.L : Lreq, own = has('L');
+        var Lr = Math.max(ce.Le, cc.Lc), Lreq = Lr, byEdge = ce.Le > cc.Lc, own = has('L');
         var spans = type === 'free' ? 1 : type === 'guided' ? 2 : Math.round(si.n), Tlo = Math.min.apply(null, cs.map(function (c) { return c.T; }));
-        var sag = function (x) { return 100 * d.m * G * x / (8000 * Tlo); }, gap = L / spans, gapMax = 8000 * Tlo * si.sag / 100 / (d.m * G), sg = sag(gap), okS = sg <= si.sag + 1e-9, nNeed = Math.ceil(L / gapMax - 1e-9);
+        var gapMax = 8000 * Tlo * si.sag / 100 / (d.m * G), uL = sys === 'met' ? 1 : 0.3048;
+        /* the length to build: the least length rounded up to a length that can be set out, and every check below is made at it. A finer step is taken where the coarse one
+           would pass the sag limit on the entered supports and the finer one does not */
+        var build = (function () {
+            var c0 = null, st = [0.1, 0.05, 0.01], i2, x;
+            for (i2 = 0; i2 < 3; i2++) { x = Math.ceil(Lr / uL / st[i2] - 1e-7) * st[i2]; x = { L: x * uL, dp: i2 ? 2 : 1 }; c0 = c0 || x; if (x.L / spans <= gapMax * (1 + 1e-9)) { return x; } }
+            return c0;
+        })();
+        var L = own ? si.L : build.L, dpL = own ? 1 : build.dp;
+        if (own) { while (dpL < 3 && Math.abs(L / uL - Number((L / uL).toFixed(dpL))) > 1e-6) { dpL++; } }
+        var sag = function (x) { return 100 * d.m * G * x / (8000 * Tlo); }, gap = L / spans, sg = sag(gap), okS = gap <= gapMax * (1 + 1e-9), nNeed = Math.ceil(L / gapMax - 1e-9);
+        function qL(x) { return q('len', x, dpL, dpL); }
+        function qL1(x) { return q1('len', x, dpL, dpL); }
         var g = DIN[type], gd = qt ? 0 : g[carc] * d.B, mult = function (x) { return num(x / d.B, 1) + ' times the belt width'; };
 
         var b = [];
         b.push(row('Length for edge tension', qUp('len', ce.Le), ce.n + '. The belt edge reaches ' + q1('kNm', ce.edge)));
         b.push(row('Length for centre tension', qUp('len', cc.Lc), cc.n + '. The belt centre falls to ' + q1('kNm', d.Tmin)));
-        b.push(row('Required turnover length', qUp('len', Lreq), 'Set by the ' + (byEdge ? 'edge' : 'centre') + ' tension. ' + mult(Lreq), 'table-primary fw-semibold'));
-        if (own) { b.push(row('Turnover length as designed', q('len', L) + (L >= Lr - 1e-6 ? OKT : NOT), mult(L), L >= Lr - 1e-6 ? '' : 'table-danger')); }
+        b.push(row('Required turnover length', q('len', build.L, build.dp, build.dp), 'Set by the ' + (byEdge ? 'edge' : 'centre') + ' tension. ' + mult(Lreq) + '. The least is ' + qUp1('len', Lreq, 3, 3) + ', and the checks below are at ' + qL1(L), 'table-primary fw-semibold'));
+        if (own) { b.push(row('Turnover length as designed', qL(L) + (L >= Lr - 1e-6 ? OKT : NOT), mult(L), L >= Lr - 1e-6 ? '' : 'table-danger')); }
         b.push(row('DIN 22101 guide length', gd ? q('len', gd) : 'None given', gd ? num(g[carc], 1) + ' times the belt width for a ' + g.name.toLowerCase() + ' turnover and a ' + (carc === 'tex' ? 'textile' : 'steel cord') + ' belt' :
             !g[carc] ? 'DIN 22101 gives no free turnover length for steel cord belts' : 'DIN 22101 covers a half turn only. The twist rate of its ' + g.name.toLowerCase() + ' turnover gives ' + q1('len', g[carc] * d.B / 2) + ' for a quarter turn, ' + num(g[carc] / 2, 2).replace(/\.?0+$/, '') + ' times the belt width'));
-        b.push(row('Belt sag', numBy(sg, si.sag, 2) + '%' + (okS ? OKT : NOT), q1('mm', sg / 100 * gap) + ' over ' + (own ? q1 : qUp1)('len', gap) + ' at ' + q1('kN', Tlo) + ' for a freely hanging belt. The limit is ' + num(si.sag, si.sag * 10 % 1 > 1e-9 ? 2 : 1) + '%' + (qt ? '' : '. The real sag is likely to be ' + num(0.6 * sg, 1) + '% to ' + num(0.7 * sg, 1) + '%'), okS ? '' : 'table-danger'));
-        b.push(row('Support spans for the sag limit', nNeed < 2 ? '1, no support' : String(nNeed), 'Longest gap ' + qDn1('len', gapMax)));
-        b.push(row('Twist rate', sys === 'met' ? num(deg / L, 1) + ' deg/m' : num(deg / L * 0.3048, 1) + ' deg/ft', 'A ' + (qt ? 'quarter' : 'half') + ' turn over ' + (own ? q1 : qUp1)('len', L)));
+        b.push(row('Belt sag', numBy(sg, si.sag, 2) + '%' + (okS ? OKT : NOT), q1('mm', sg / 100 * gap) + ' over ' + (spans < 2 ? qL1(L) : q1('len', gap, 2, 2)) + ' at ' + q1('kN', Tlo) + ' for a freely hanging belt. The limit is ' + num(si.sag, si.sag * 10 % 1 > 1e-9 ? 2 : 1) + '%' + (qt ? '' : '. The real sag is likely to be ' + (num(0.6 * sg, 1) === num(0.7 * sg, 1) ? 'about ' + num(0.65 * sg, 1) : num(0.6 * sg, 1) + '% to ' + num(0.7 * sg, 1)) + '%'), okS ? '' : 'table-danger'));
+        b.push(row('Support spans for the sag limit', nNeed < 2 ? '1, no support' : String(nNeed), 'Longest gap ' + qDn1('len', gapMax, 2, 2) + (nNeed > spans && type === 'free' ? '. A free turnover has none, so use a guided or supported one' : '')));
+        b.push(row('Twist rate', sys === 'met' ? num(deg / L, 1) + ' deg/m' : num(deg / L * 0.3048, 1) + ' deg/ft', 'A ' + (qt ? 'quarter' : 'half') + ' turn over ' + qL1(L)));
         $('mainBody').innerHTML = b.join('');
 
         function tTxt(t, lim) {                                    /* more decimals where the rounded value would sit on its limit or the wrong side of it */
@@ -988,7 +1001,7 @@
             return rowN([z.name, x ? [q('len', x * d.B), num(x, 1) + ' times the belt width'] : 'None given', q('mm', z.B, 0, 0)], k === type ? 'table-primary' : '');
         }).join('');
 
-        $('barValue').textContent = qUp1('len', Lreq) + ', ' + mult(Lreq);
+        $('barValue').textContent = q1('len', build.L, build.dp, build.dp) + ', ' + mult(Lreq) + (okS ? '' : ', sags too far on ' + (spans < 2 ? '1 span' : spans + ' spans'));
         var w = [];
         if (own && L < Lr - 1e-6) { w.push('The turnover as designed is shorter than required.'); }
         if (!okS) { w.push('The belt sags more than the limit. Use ' + nNeed + ' support spans, or raise the belt tension at the turnover.'); }
@@ -997,7 +1010,7 @@
         if (!byEdge && cc.Lc > 1.3 * ce.Le) { w.push('Centre slack governs. A higher belt tension at the turnover shortens it. The turnover is often placed where the return tension is higher, or the take-up mass is increased.'); }
         if (Lreq < 7 * d.B) { w.push('The required length is under 7 belt widths. Bending of the belt at the end pulleys then matters, and the twist alone does not cover it.'); }
         warnings(w);
-        last = { d: d, cs: cs, L: L, Lreq: Lreq, LT: (own ? q1 : qUp1)('len', L), Ls: own ? L : Math.ceil(L / (sys === 'met' ? 0.1 : 0.03048) - 1e-9) * (sys === 'met' ? 0.1 : 0.03048), spans: spans, f: f, TaT: TaT, gd: gd, own: own };
+        last = { d: d, cs: cs, L: L, Lreq: Lreq, LT: qL1(L), Ls: L, spans: spans, f: f, TaT: TaT, gd: gd, own: own };
         render();
     }
 

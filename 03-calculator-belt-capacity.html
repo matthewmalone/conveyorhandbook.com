@@ -271,6 +271,21 @@
                 </div>
             </div>
 
+            <div class="calc-row">
+                <label for="lump">Largest lump (optional)</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="lump" data-kind="mm" min="0" step="any" value="150">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="mix">Lumps in the material<span class="calc-hint">Fines bed the lumps, so a narrower belt can take them</span></label>
+                <select class="form-select" id="mix">
+                    <option value="mix" selected>About 10% lumps, the rest fines</option>
+                    <option value="all">Nearly all lumps</option>
+                </select>
+            </div>
+
             <h3 class="h5 calc-group">Conveyor</h3>
             <div class="calc-row">
                 <label for="delta">Incline<span class="calc-hint" id="delta-hint"></span></label>
@@ -284,6 +299,29 @@
                 <div class="input-group">
                     <input type="number" class="form-control" id="qreq" data-kind="cap" min="0" step="any" value="4000">
                     <span class="input-group-text" data-unit="cap">t/h</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="off">Load off the belt centre by (optional)<span class="calc-hint">Measured along the belt at the loading point</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="off" data-kind="mm" min="0" step="any" value="">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Belt Width and Speed</h3>
+            <div class="calc-row">
+                <label for="ld">Load the belt to no more than<span class="calc-hint">Of the nominal capacity, for the table of belt widths</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="ld" data-kind="n" min="0" step="any" value="85">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="vmax">Fastest belt speed allowed</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="vmax" data-kind="speed" min="0" step="any" value="5.5">
+                    <span class="input-group-text" data-unit="speed">m/s</span>
                 </div>
             </div>
         </div>
@@ -304,6 +342,34 @@
                     <caption class="small fw-semibold">Capacity</caption>
                     <thead class="table-light" id="capHead"></thead>
                     <tbody id="capBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Lump Size and Load Position</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lumpBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive" id="widBox">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold" id="widCap">Belt Widths for the Required Throughput</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Belt Width</th>
+                            <th scope="col">Roll Length</th>
+                            <th scope="col">Cross-Section</th>
+                            <th scope="col">Belt Speed Needed</th>
+                            <th scope="col">Largest Lump</th>
+                            <th scope="col">Result</th>
+                        </tr>
+                    </thead>
+                    <tbody id="widBody"></tbody>
                 </table>
             </div>
             <div class="my-4 table-responsive">
@@ -367,6 +433,9 @@
                 <li>Volumetric capacity is the cross-section times the belt speed. Mass capacity is the volumetric capacity times the bulk density.</li>
                 <li>The flooded load spreads to the belt edges with no edge clearance. The required throughput is drawn as the narrower load that carries it at the same surcharge angle.</li>
                 <li>Standard roll lengths follow the belt width. A roll gap above zero is an inline set and a gap below zero is an offset set with overlapping rolls.</li>
+                <li>The largest lump is a share of the belt width. With fines around the lumps it is one third at a surcharge angle of 20 deg and one sixth at 30 deg. With nearly all lumps it is one fifth and one tenth. Angles between are taken in proportion.</li>
+                <li>An off-centre load has one edge closer to the belt edge than the other. Its base is the line between the two load edges, and the surcharge stands on its level width. Tilting the base lowers the area for a given width, so the load width that carries the required throughput is solved again at the entered offset, and both edge clearances come from that width. The load spills where a load that reaches the near belt edge is still too small. The capacity with an off-centre load keeps the entered or standard clearance on the near side.</li>
+                <li>Each belt width in the table uses the entered idler arrangement with the standard roll length and edge clearance for that width. The speed is the lowest that carries the required throughput at the entered loading.</li>
             </ul>
         </details>
     </section>
@@ -377,6 +446,7 @@
                 <li>Cross-section method, parabolic surcharge and incline reduction as in ISO 5048 and DIN 22101, with the section taken on the real roll lengths, roll gap and belt thickness.</li>
                 <li>Standard edge clearance 0.05 x belt width + 25 mm [1 in], and 125 mm [5 in] for belts wider than 2,000 mm [79 in].</li>
                 <li>Bulk density, surcharge angle and maximum incline by material are typical published values. Standard roll lengths by belt width are typical for each idler arrangement.</li>
+                <li>Largest lump for a belt width from Belt Conveyors for Bulk Materials, Conveyor Equipment Manufacturers Association.</li>
             </ul>
         </details>
     </section>
@@ -536,6 +606,53 @@
                     </tbody></table>
                 </div>
             </div>
+            <h3 class="eq-group">Lumps and Load Position</h3>
+            <div class="eq-row">
+                <div class="eq-name">Largest lump</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>d</mi><mo>=</mo><mfrac><mrow><mi>B</mi></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>d</mi></mrow></math></th><td>Largest lump</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>B</mi></mrow></math></th><td>Belt width</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>3 with fines and 5 with nearly all lumps at a surcharge angle up to 20 deg, 6 and 10 at 30 deg or more, and in proportion between</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Off-centre load</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>c</mi><mrow><mtext>n</mtext></mrow></msub><mo>=</mo><msub><mi>c</mi><mrow><mtext>r</mtext></mrow></msub><mo>−</mo><mi>e</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>b</mi><mrow><mtext>e</mtext></mrow></msub><mo>=</mo><mi>B</mi><mo>−</mo><mn>2</mn><mi>c</mi><mo>−</mo><mn>2</mn><mi>e</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>A</mi><mrow><mtext>e</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>w</mi><mrow><mtext>e</mtext></mrow></msub><mrow><mo stretchy="false">(</mo><msub><mi>y</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>y</mi><mrow><mn>2</mn></mrow></msub><mo stretchy="false">)</mo></mrow></mrow><mrow><mn>2</mn></mrow></mfrac><mo>−</mo><mo>∫</mo><mi>y</mi><mi>d</mi><mi>x</mi><mo>+</mo><mfrac><mrow><msubsup><mi>w</mi><mrow><mtext>e</mtext></mrow><mrow><mn>2</mn></mrow></msubsup><mspace width="0.167em" /><mi>tan</mi><mspace width="0.167em" /><mi>β</mi></mrow><mrow><mn>6</mn></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>c</mi><mrow><mtext>n</mtext></mrow></msub></mrow></math></th><td>Edge clearance on the near side at the required throughput</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>c</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Edge clearance of the required load on the belt centre</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>e</mi></mrow></math></th><td>Distance of the load off the belt centre, along the belt</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>b</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Loaded width that keeps the clearance on the near side</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>B</mi></mrow></math></th><td>Belt width</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>c</mi></mrow></math></th><td>Edge clearance</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>A</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Load cross-section, on the horizontal</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>w</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Level width between the load edges</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>y</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Height of the belt surface at the near load edge</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>y</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Height of the belt surface at the far load edge</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>y</mi></mrow></math></th><td>Height of the belt surface across the load</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>x</mi></mrow></math></th><td>Distance across the belt</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>β</mi></mrow></math></th><td>Surcharge angle</td><td>deg</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Belt speed for a belt width</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mi>Q</mi></mrow><mrow><mn>3.6</mn><mi>A</mi><mi>k</mi><mi>ρ</mi><mi>p</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Lowest belt speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Q</mi></mrow></math></th><td>Required throughput</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>A</mi></mrow></math></th><td>Load cross-section at that belt width</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>k</mi></mrow></math></th><td>Incline reduction factor</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>ρ</mi></mrow></math></th><td>Bulk density</td><td>kg/m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>p</mi></mrow></math></th><td>Loading limit</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
         </details>
     </section>
     </div>
@@ -557,8 +674,8 @@
 
 </main>
 
-<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
-<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
+<script src="chapters.js?v=478df5db8fd6e2f81c5d3104b3ddc9bb"></script>
+<script src="handbook.js?v=e9cb66958cd1f9fe964350fa6ee5d7d2"></script>
 <script>
 /* Calculator 3 Belt Capacity. Plain JavaScript; every value is held in SI units (m, m/s, kg/m3, t/h, deg).
    The load cross-section is a polygon on the idler profile within the loaded width, topped by a
@@ -740,6 +857,8 @@
     function pair(a, b) { return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']'; }
     function first(text) { return text.split(' [')[0]; }
     function mm(m) { return pair(num(m * 1000, 0) + ' mm', num(m / 0.0254, 1) + ' in'); }
+    function mmDown(m) { return pair(num(Math.floor(m * 1000 + 1e-6), 0) + ' mm', num(Math.floor(m / 0.0254 * 10 + 1e-6) / 10, 1) + ' in'); }      /* a limit, rounded so the shown value works */
+    function mmUp(m) { return pair(num(Math.ceil(m * 1000 - 1e-6), 0) + ' mm', num(Math.ceil(m / 0.0254 * 10 - 1e-6) / 10, 1) + ' in'); }
     function area(m2) { return pair(num(m2, 3) + ' m2', num(m2 * 10.763910, 2) + ' ft2'); }
     function qv(m3h) { return pair(num(m3h, 0) + ' m3/h', num(m3h * 35.314667, 0) + ' ft3/h'); }
     function qm(th) { return pair(num(th, 0) + ' t/h', num(th * 1.1023113, 0) + ' stph'); }
@@ -911,6 +1030,14 @@
         var r = Math.sin(delta * Math.PI / 180) / Math.sin(beta * Math.PI / 180);      /* the same as (cos2 d - cos2 b) / (1 - cos2 b), and sound at very small angles */
         return Math.sqrt(Math.max(0, 1 - r * r));
     }
+    /* A load centred a distance e off the belt centre, with its edges at e - b / 2 and e + b / 2 along the belt. Each edge comes from the
+       centred section with the same developed half-width. The base is the chord between the edges, and the surcharge stands on its level width */
+    function offSection(B, arr, lam, lamIn, l, g, t, b, e, beta) {
+        function half(s) { var a = Math.max(1e-6, Math.abs(s)), q = section(B, arr, lam, lamIn, l, g, t, B / 2 - a, beta), sg = s < 0 ? -1 : 1; return { x: sg * q.xe, y: q.ye, I: sg * (q.xe * q.ye - q.A2 / 2) }; }
+        var p = half(e + b / 2), q = half(e - b / 2), w = p.x - q.x, tb = Math.tan(beta * Math.PI / 180), A1 = w * w * tb / 6, A2 = Math.max(0, w * (p.y + q.y) / 2 - (p.I - q.I));
+        return { x1: q.x, y1: q.y, x2: p.x, y2: p.y, w: w, h: w * tb / 4, A1: A1, A2: A2, A: A1 + A2 };
+    }
+    function lumpShare(beta, all) { var u = Math.max(0, Math.min(1, (beta - 20) / 10)); return all ? 5 + 5 * u : 3 + 3 * u; }      /* belt width over the largest lump */
     function inclineK(s, delta, beta) { return s.A > 0 ? 1 - s.A1 / s.A * (1 - surchargeFactor(delta, beta)) : 1; }
 
     /* ── Tooltip ── */
@@ -997,6 +1124,10 @@
         need('rho', fin('rho') && si.rho > 0, 'bulk density');
         need('beta', fin('beta') && si.beta >= 0 && si.beta < 45, 'surcharge angle (0 to 45 deg)');
         need('delta', fin('delta') && si.delta >= 0 && si.delta < 45, 'incline (0 to 45 deg)');
+        need('lump', blank('lump') || fin('lump') && si.lump > 0, 'largest lump');
+        need('off', blank('off') || fin('off') && si.off >= 0 && (!fin('B') || si.off < si.B / 4), 'distance off the belt centre (less than a quarter of the belt width)');
+        need('ld', fin('ld') && si.ld >= 10 && si.ld <= 100, 'loading limit (10% to 100%)');
+        need('vmax', fin('vmax') && si.vmax > 0, 'fastest belt speed allowed');
         need('qreq', blank('qreq') || fin('qreq') && si.qreq > 0, 'required throughput');
         function fail(text) {
             $('resultError').hidden = false;
@@ -1092,6 +1223,68 @@
         t.push(cap('Load depth at the belt centre', depth(sf, f), depth(sf, 1)));
         $('capBody').innerHTML = t.join('');
 
+        /* the same throughput with the load centred e off the belt centre: the loaded width is solved again on the off-centre section, so the chord between
+           its edges and the surcharge follow the offset. Null where even a load that reaches the near belt edge is too small. A flooded offset load is the widest */
+        function offA(b, e) { var o = offSection(B, arr, lam, lamIn, l, g, tk, b, e, beta); o.b = b; o.k = o.A > 0 ? 1 - o.A1 / o.A * (1 - f) : 1; o.Ak = o.A * o.k; return o; }
+        function offFor(target, e) {
+            var hi = B - 2 * e, lo = 1e-6;
+            if (!(target > 0) || !(hi > lo) || offA(hi, e).Ak < target) { return null; }
+            for (var it = 0; it < 50; it++) { var m = (lo + hi) / 2; if (offA(m, e).Ak > target) { hi = m; } else { lo = m; } }
+            return offA(hi, e);
+        }
+        function offMax(keep) {                                   /* the largest offset that still carries the required throughput with the clearance keep on the near side */
+            function good(e) { var b = B - 2 * keep - 2 * e; return b > 1e-6 && offA(b, e).Ak >= Aneed * (1 - 1e-12); }
+            if (!good(0)) { return 0; }
+            var lo = 0, hi = B / 2 - keep;
+            for (var it = 0; it < 50; it++) { var m = (lo + hi) / 2; if (good(m)) { lo = m; } else { hi = m; } }
+            return lo;
+        }
+        /* lumps and a load off the belt centre */
+        var lp = [], allL = $('mix').value === 'all', nl = lumpShare(beta, allL), dMax = B / nl, lump = fin('lump') ? si.lump : NaN, off = fin('off') ? si.off : 0, oc = null, os = null, offSpill = NaN;
+        lp.push(row('Largest lump for this belt', mmDown(dMax), '', 'The belt width over ' + num(nl, nl % 1 ? 1 : 0) + ', ' + (allL ? 'for nearly all lumps' : 'for about 10% lumps in fines') + ' at a ' + deg(beta) + ' surcharge angle'));
+        if (isFinite(lump)) {
+            lp.push(row('Entered lump', mm(lump), 'fw-semibold', lump <= dMax * (1 + 1e-9) ? '<span class="text-success fw-semibold">Fits</span> this belt width' : '<span class="text-danger fw-semibold">Too large</span> for this belt width'));
+            lp.push(row('Narrowest belt for the lump', mmUp(lump * nl)));
+        }
+        if (rq) {
+            var eC = offMax(c), eS = offMax(0);
+            lp.push(row('Load can move off centre by', mmDown(eC), '', eC > 0 ? 'At the required throughput, before the clearance on one side is less than the ' + first(mm(c)) + ' entered or standard. It reaches the belt edge at ' + first(mmDown(eS)) : 'The required throughput already takes all of the edge clearance. The load reaches the belt edge at ' + first(mmDown(eS))));
+        }
+        if (off > 0) {
+            var be = s.b - 2 * off;
+            if (be > 0.02 * B) {
+                oc = offSection(B, arr, lam, lamIn, l, g, tk, be, off, beta);
+                var ko = 1 - oc.A1 / oc.A * (1 - f), Qo = 3.6 * oc.A * ko * v * rho;
+                lp.push(row('Mass capacity ' + first(mm(off)) + ' off centre', qm(Qo), 'fw-semibold', pct((1 - Qo / Qm) * 100) + ' less than on the belt centre, with the same clearance kept on the near side' + (isFinite(q) ? '. The required throughput loads it to ' + loadCell(q / Qo * 100) : '')));
+            } else { lp.push(row('Mass capacity ' + first(mm(off)) + ' off centre', '<span class="text-danger fw-semibold">None</span>', 'fw-semibold', 'The offset leaves no loaded width with the clearance kept')); }
+            if (rq) {
+                os = offFor(Aneed, off);
+                var cn = os ? B / 2 - off - os.b / 2 : -1, Qs = 3.6 * offA(B - 2 * off, off).Ak * v * rho;
+                lp.push(row('Edge clearance at the required throughput', os ? mm(cn) : '<span class="text-danger fw-semibold">Spills</span>', '', os ? 'On the near side, and ' + first(mm(cn + 2 * off)) + ' on the far side' + (cn < c - 1e-9 ? '. <span class="text-danger fw-semibold">Less than the ' + first(mm(c)) + '</span> entered or standard' : '') : 'With the load at the near belt edge the belt carries only ' + first(qm(Qs)) + ' at this offset'));
+                if (os) { os.near = cn; } else { offSpill = Qs; }
+            }
+        }
+        $('lumpBody').innerHTML = lp.join('');
+
+        /* belt widths that carry the required throughput */
+        $('widBox').hidden = !isFinite(q);
+        if (isFinite(q)) {
+            var list = (sys === 'met' ? [500, 650, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400] : [18, 24, 30, 36, 42, 48, 54, 60, 72, 84, 96]).map(function (x) { return toSI('mm', x); }), best = false, wr = [];
+            if (!list.some(function (x) { return Math.abs(x - B) < 1e-4; })) { list.push(B); list.sort(function (a2, b2) { return a2 - b2; }); }
+            $('widCap').textContent = 'Belt Widths for the Required Throughput, ' + arrLabel(arr, lam, lamIn) + (inc ? ', on the ' + deg(delta) + ' Incline' : '');
+            list.forEach(function (Bw) {
+                var lw = stdRoll(arr, Bw), gw = arr === 'flat' ? 0 : g, me = Math.abs(Bw - B) < 1e-4;
+                if (arr !== 'flat' && !((arr === 'two' ? gw < Bw : gw > -lw / 2) && gw < lw)) { return; }
+                var sw = section(Bw, arr, lam, lamIn, lw, gw, tk, stdClear(Bw), beta);
+                if (!sw.ok || !(sw.A > 0)) { return; }
+                var kw = inclineK(sw, delta, beta), vw = q / (3.6 * sw.A * kw * rho) / (si.ld / 100), dw = Bw / nl, big = isFinite(lump) && lump > dw * (1 + 1e-9), fast = vw > si.vmax * (1 + 1e-9), un = past(sw) > 1e-9, okw = !big && !fast && !un, res;
+                res = un ? 'Rolls too short' : big && fast ? 'Too fast, and the lumps are too large' : big ? 'Lumps too large' : fast ? 'Too fast' : best ? 'Suits' : 'Suits, the narrowest';
+                if (okw) { best = true; }
+                wr.push(cells([first(mm(Bw)) + (me ? '<span class="calc-hint">As entered</span>' : ''), first(mm(lw)), first(area(sw.A * kw)), speedUp(vw), first(mmDown(dw)), okw ? '<span class="text-success fw-semibold">' + res + '</span>' : '<span class="text-danger">' + res + '</span>'], me ? 'table-primary' : '', true));
+            });
+            $('widBody').innerHTML = wr.join('');
+        }
+
         /* load and idler geometry */
         var gm = [];
         gm.push(row('Edge clearance', mm(c), '', fin('clear') ? 'Entered' : (B > 2.0 ? 'Standard for belts wider than ' + first(mm(2.0)) : 'Standard, ' + cForm)));
@@ -1153,6 +1346,9 @@
         } else if (isFinite(q) && load > 100 + 1e-7) {
             warn.push('The belt does not carry the required throughput. It needs a belt speed of at least ' + speedUp(vReq) + ', a deeper trough or a wider belt.');
         }
+        if (isFinite(lump) && lump > dMax * (1 + 1e-9)) { warn.push('Lumps of ' + first(mm(lump)) + ' are larger than the ' + first(mmDown(dMax)) + ' this belt width takes. Use a belt at least ' + first(mmUp(lump * nl)) + ' wide or crush finer.'); }
+        if (off > 0 && rq && !os) { warn.push('With the load ' + first(mm(off)) + ' off centre, the required throughput spills over the near belt edge. The belt carries at most ' + first(qm(offSpill)) + ' there. Centre the feed or widen the belt.'); }
+        else if (os && os.near < c - 1e-9) { warn.push('With the load ' + first(mm(off)) + ' off centre, the required throughput leaves ' + first(mm(os.near)) + ' of edge clearance on the near side, less than the ' + first(mm(c)) + ' entered or standard. Centre the feed or widen the belt.'); }
         if (delta >= beta && beta > 0) {
             warn.push('The incline is at or above the surcharge angle, so the surcharge is lost and the load can slide back.');
         }
@@ -1173,7 +1369,7 @@
         $('warnList').innerHTML = warn.map(function (w) { return '<li>' + w + '</li>'; }).join('');
         $('warnBox').hidden = !warn.length;
 
-        last = { s: s, sf: sf, f: f, k: k, kf: kf, delta: delta, beta: beta, q: q, rq: rq };
+        last = { s: s, sf: sf, f: f, k: k, kf: kf, delta: delta, beta: beta, q: q, rq: rq, os: os, off: off };
         renderDrawing();
     }
 
@@ -1275,7 +1471,10 @@
         }
         /* the load that carries the required throughput, as it sits on the conveyor (on the incline where there is one) */
         var rq = last.rq, req = [], yr = 0, hr = 0;
-        if (rq) {
+        var os = last.os;
+        if (os) {                                                 /* the required load moved off the belt centre */
+            for (var jo = 0; jo <= 40; jo++) { var zo = jo / 40, xo = os.x2 + (os.x1 - os.x2) * zo; req.push([xo, yAt(topR, os.x2) * (1 - zo) + yAt(topR, os.x1) * zo + os.h * f * 4 * zo * (1 - zo)]); }
+        } else if (rq) {
             yr = yAt(topR, rq.xe); hr = rq.h * f;
             for (var jr = 0; jr <= 40; jr++) {
                 var xr = rq.xe - 2 * rq.xe * jr / 40;
@@ -1322,9 +1521,9 @@
         if (rq) {
             hover(el('polyline', { points: pts(req), fill: 'none', stroke: '#212529', 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg),
                 'Required throughput ' + first(qm(last.q)) + (last.delta > 0 ? ' on the ' + deg(last.delta) + ' incline' : '') + ': load width ' +
-                first(mm(rq.w)) + ', edge clearance ' + first(mm(rq.c)) + ', cross-section ' + first(area(rq.A * rq.k)));
-            var rl = el('text', { x: X(-rq.xe * 0.5), y: Y(yr + hr * 0.75) + 15, 'text-anchor': 'middle', 'class': 'calc-on-fill' }, svg);
-            rl.textContent = 'Required';
+                first(mm(os ? os.w : rq.w)) + (os ? ', ' + first(mm(last.off)) + ' off centre, near edge clearance ' + first(mm(os.near)) : ', edge clearance ' + first(mm(rq.c))) + ', cross-section ' + first(area(rq.A * rq.k)));
+            var mid = req[30], rl = el('text', { x: X(mid[0]), y: Y(mid[1]) + (os ? 26 : 15), 'text-anchor': 'middle', 'class': 'calc-on-fill' }, svg);
+            rl.textContent = os ? 'Required, off centre' : 'Required';
         }
 
         /* load surface on the horizontal, for reference */

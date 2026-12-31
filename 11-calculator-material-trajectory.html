@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculator 11 Material Trajectory – Modern Conveyor Handbook</title>
-    <meta name="description" content="Material trajectory calculator: discharge point at the head pulley, load cross-section on the last idler set and leaving the pulley, full or half trough pulley, upper, centre of mass and belt-side trajectories drawn to scale, throw, stream width, impact speed and impact angle at the receiving belt, with a belt speed slider, edge distance and spillage check, and DXF export.">
+    <meta name="description" content="Material trajectory calculator: discharge point at the head pulley, upper, centre of mass and belt-side trajectories to scale, throw, stream width, impact speed and angle at the receiving belt, hood or flat plate, spillage check and DXF export.">
     <meta name="author" content="Matthew Malone">
     <link rel="canonical" href="https://www.conveyorhandbook.com/11-calculator-material-trajectory.html">
 
     <meta property="og:type" content="article">
     <meta property="og:title" content="Calculator 11 Material Trajectory – Modern Conveyor Handbook">
-    <meta property="og:description" content="Material trajectory calculator: discharge point at the head pulley, load cross-section on the last idler set and leaving the pulley, full or half trough pulley, upper, centre of mass and belt-side trajectories drawn to scale, throw, stream width, impact speed and impact angle at the receiving belt, with a belt speed slider, edge distance and spillage check, and DXF export.">
+    <meta property="og:description" content="Material trajectory calculator: discharge point at the head pulley, upper, centre of mass and belt-side trajectories to scale, throw, stream width, impact speed and angle at the receiving belt, hood or flat plate, spillage check and DXF export.">
     <meta property="og:url" content="https://www.conveyorhandbook.com/11-calculator-material-trajectory.html">
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
@@ -25,7 +25,7 @@
 
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Calculator 11 Material Trajectory – Modern Conveyor Handbook">
-    <meta name="twitter:description" content="Material trajectory calculator: discharge point at the head pulley, load cross-section on the last idler set and leaving the pulley, full or half trough pulley, upper, centre of mass and belt-side trajectories drawn to scale, throw, stream width, impact speed and impact angle at the receiving belt, with a belt speed slider, edge distance and spillage check, and DXF export.">
+    <meta name="twitter:description" content="Material trajectory calculator: discharge point at the head pulley, upper, centre of mass and belt-side trajectories to scale, throw, stream width, impact speed and angle at the receiving belt, hood or flat plate, spillage check and DXF export.">
 
     <link rel="icon" type="image/svg+xml" href="ico/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="ico/favicon-32x32.png">
@@ -39,7 +39,7 @@
             {
                 "@type": "TechArticle",
                 "headline": "Calculator 11 Material Trajectory",
-                "description": "Material trajectory calculator: discharge point at the head pulley, load cross-section on the last idler set and leaving the pulley, full or half trough pulley, upper, centre of mass and belt-side trajectories drawn to scale, throw, stream width, impact speed and impact angle at the receiving belt, with a belt speed slider, edge distance and spillage check, and DXF export.",
+                "description": "Material trajectory calculator: discharge point at the head pulley, upper, centre of mass and belt-side trajectories to scale, throw, stream width, impact speed and angle at the receiving belt, hood or flat plate, spillage check and DXF export.",
                 "author": { "@type": "Person", "name": "Matthew Malone" },
                 "copyrightYear": "2026",
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
@@ -315,12 +315,120 @@
                 </div>
             </div>
 
+            <h3 class="h5 calc-group">Lumps and Fines</h3>
+            <div class="calc-row">
+                <label for="lump">Largest lump (optional)<span class="calc-hint">Drawn riding on top of the load, half buried</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="lump" data-kind="mm" min="0" step="any" value="150">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="fine">Size of the fines (optional)<span class="calc-hint">One loose grain falling in still air</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="fine" data-kind="mmf" min="0" step="any" value="1">
+                    <span class="input-group-text" data-unit="mmf">mm</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="rhoS">Solid density of the particles (optional)<span class="calc-hint" id="rhoS-hint"></span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="rhoS" data-kind="dens" min="0" step="any" value="">
+                    <span class="input-group-text" data-unit="dens">kg/m3</span>
+                </div>
+            </div>
+
             <h3 class="h5 calc-group">Receiving Point</h3>
             <div class="calc-row">
                 <label for="H">Drop to the receiving level<span class="calc-hint">Vertical distance from the head pulley centre down to the receiving belt surface or impact point</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="H" data-kind="mm" min="0" step="any" value="2000">
                     <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <h3 class="h5 calc-group">Hood or Deflector Plate</h3>
+            <div class="calc-row">
+                <label for="plate">Plate in the stream<span class="calc-hint">Choosing one places it in the path of the stream at a shallow angle. Move it with the values below</span></label>
+                <select class="form-select" id="plate">
+                    <option value="none" selected>None</option>
+                    <option value="flat">Flat deflector plate</option>
+                    <option value="hood">Curved hood</option>
+                </select>
+            </div>
+            <div class="calc-row" data-show="plate">
+                <label for="px">Top edge, ahead of the pulley centre</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="px" data-kind="mm" step="any" value="1300">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="plate">
+                <label for="py">Top edge, above the pulley centre<span class="calc-hint">Negative for below</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="py" data-kind="mm" step="any" value="500">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="flat">
+                <label for="ps">Slope of the plate<span class="calc-hint">Down from horizontal. 90 deg is vertical, and more than 90 deg leans back towards the pulley</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="ps" data-kind="deg" min="0" step="any" value="60">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="flat">
+                <label for="plen">Length of the plate</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="plen" data-kind="mm" min="0" step="any" value="1500">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="hood">
+                <label for="pr">Radius of the hood</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="pr" data-kind="mm" min="0" step="any" value="1500">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="hood">
+                <label for="s1">Slope at the top edge</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="s1" data-kind="deg" min="0" step="any" value="30">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="hood">
+                <label for="s2">Slope at the lower edge</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="s2" data-kind="deg" min="0" step="any" value="85">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="plate">
+                <label for="pmu">Friction coefficient on the plate<span class="calc-hint">Material on the liner. 0.5 is about 27 deg. Tests on a model hood matched 0.55, above the friction of the material and liner measured on their own</span></label>
+                <input type="number" class="form-control" id="pmu" data-kind="n" min="0" step="any" value="0.5">
+            </div>
+
+            <h3 class="h5 calc-group">Moving Head</h3>
+            <div class="calc-row">
+                <label for="trav">Head travel (optional)<span class="calc-hint">Distance between the two head positions. The drawing shows the head pulled back, with the other position in grey</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="trav" data-kind="mm" min="0" step="any" value="">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="move">
+                <label for="htype">What moves</label>
+                <select class="form-select" id="htype">
+                    <option value="all" selected>The whole conveyor, as on a shuttle</option>
+                    <option value="head">The head only, with the belt loop taken up behind it</option>
+                </select>
+            </div>
+            <div class="calc-row" data-show="move">
+                <label for="hv">Travel speed of the head</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="hv" data-kind="speed" min="0" step="any" value="0.15">
+                    <span class="input-group-text" data-unit="speed">m/s</span>
                 </div>
             </div>
         </div>
@@ -386,6 +494,47 @@
                     <tbody id="streamBody"></tbody>
                 </table>
             </div>
+            <div class="my-4 table-responsive" id="lfBox">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Lumps and Fines</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Largest Lump</th>
+                            <th scope="col">Fines</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lfBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive" id="plBox">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Stream on the Plate</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Upper Surface</th>
+                            <th scope="col">Centre of Mass</th>
+                            <th scope="col">Belt Side</th>
+                        </tr>
+                    </thead>
+                    <tbody id="plBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive" id="mhBox">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Moving Head</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Moving Forward</th>
+                            <th scope="col">Standing</th>
+                            <th scope="col">Moving Back</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mhBody"></tbody>
+                </table>
+            </div>
             <div class="alert alert-warning mt-4" id="warnBox" hidden>
                 <p class="fw-semibold mb-2">Check</p>
                 <ul class="mb-0 ps-3" id="warnList"></ul>
@@ -403,9 +552,13 @@
                 <li>As the trough flattens between the last idler set and the head pulley, each column of the load stays on the strip of belt beneath it. That gives the load shape on the flat belt, its depth at the belt centre and the height of its centre of mass.</li>
                 <li>A raised pulley lifts the belt over the distance from the last idler set, so the belt meets the pulley at the conveyor incline plus that rise.</li>
                 <li>A layer of the load leaves the belt at the tangent point when its speed is enough to carry it clear of the pulley. Otherwise it turns with the pulley and leaves where its weight no longer holds it on, at the top or past it. The upper surface leaves first and the belt side last.</li>
-                <li>On a rising approach a layer thrown off at the tangent point comes down again, so it needs more speed to clear the pulley than to lift off. The speed for the whole burden is found with all three layers, and the load depth is worked out again at each speed. Every path is checked against the belt on the pulley, and no throw or drawing is given for a belt that meets the pulley at more than 45 degrees.</li>
-                <li>Each layer then falls freely along a parabola. The throw, impact speed and impact angle are taken at the receiving level for the upper surface, the centre of mass and the belt side. The page looks for crossings between these paths. Where they cross the load does not stay in layers, so no stream width is given.</li>
-                <li>Air drag, adhesion and cohesion are not included, so fine, sticky or very light materials fall shorter than shown.</li>
+                <li>On a rising approach a layer thrown off at the tangent point comes down again, so it needs more speed to clear the pulley than to lift off. The speed for the whole burden is found with all three layers, and the load depth is calculated again at each speed. Every path is checked against the belt on the pulley, and no throw or drawing is given for a belt that meets the pulley at more than 45 degrees.</li>
+                <li>Each layer then falls freely along a parabola. The throw, impact speed and impact angle are taken at the receiving level for the upper surface, the centre of mass and the belt side. The page checks for crossings between these paths. Where they cross the load does not stay in layers, so no stream width is given.</li>
+                <li>Air drag, adhesion and cohesion are not included in the stream, so fine, sticky or very light materials fall shorter than shown.</li>
+                <li>The largest lump leaves the belt as a layer at its own centre, half buried in the top of the load, or resting on the belt where it is deeper than the load. It gives the furthest reach for the chute wall.</li>
+                <li>The fines path is one round grain leaving with the belt side of the load and slowed by still air. A dense stream carries air with it, so most fines fall between this path and the stream. The path is the shortest throw for loose fines, without sticking to the belt.</li>
+                <li>A plate stops each path where the two meet. The material keeps the part of its speed along the plate, less friction from the impact, and then follows the plate while it is pressed against it. On a hood that is the turning of the stream. On a flat plate that leans forward it falls away immediately. The path of the centre of mass is then carried on to the receiving level.</li>
+                <li>With a moving head, a shuttle throws material at the belt speed as seen from the conveyor, so the travel speed adds to the throw. Where only the head moves, the belt over the pulley slows while the head moves forward and speeds up while it moves back, and less or more material leaves it.</li>
             </ul>
         </details>
     </section>
@@ -416,6 +569,9 @@
                 <li>Discharge past the top of the pulley and free-fall trajectory as in the CEMA method, applied to the upper surface, the centre of mass and the belt side of the load. On a rising approach the speed for discharge at the tangent point is the speed at which the path clears the pulley.</li>
                 <li>Load cross-section with the parabolic surcharge of ISO 5048, on the real roll lengths of the idler set.</li>
                 <li>Bulk density and surcharge angle by material are typical published values. Standard roll lengths and edge distance by belt width are typical values.</li>
+                <li>Drag on a round grain from the Clift and Gauvin equation, in air at 1.2 kg/m3 and 1.81 x 10<sup>-5</sup> Pa s.</li>
+                <li>Material in a falling stream moves faster than a single grain of the same size, as the stream carries air down with it. Experimental Investigation of a Free Falling Powder Jet and the Air Entrainment, 2001, and Numerical Analysis of Particulate Jet Generated by Free Falling Particles, 2004, both in Powder Technology, show this. The fines path here is therefore the shortest likely throw.</li>
+                <li>The speed kept on a plate and the flow along a curved hood follow Chute Design Considerations for Feeding and Transfer, A. W. Roberts, Beltcon 11, 2001. In tests on a model hood at 2 m/s, the speed leaving the hood was predicted 8.8% high with a friction coefficient of 0.30 and matched with 0.55 (Validated Computer Simulation Modelling for Complete Conveyor Transfer Design, D. B. Hastie and P. W. Wypych). The 20 deg limit on the angle between the stream and the plate is from 10 Commandments for Reliable Transfer Chute Design, TUNRA Bulk Solids.</li>
             </ul>
         </details>
     </section>
@@ -646,6 +802,65 @@
                     </tbody></table>
                 </div>
             </div>
+            <h3 class="eq-group">Fines, Plate and Moving Head</h3>
+            <div class="eq-row">
+                <div class="eq-name">Drag on a grain</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mn>3</mn><mi>C</mi><msub><mi>ρ</mi><mrow><mtext>a</mtext></mrow></msub><msup><mi>u</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>4</mn><msub><mi>ρ</mi><mrow><mtext>s</mtext></mrow></msub><mi>d</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>C</mi><mo>=</mo><mfrac><mrow><mn>24</mn></mrow><mrow><msub><mi>R</mi><mrow><mtext>e</mtext></mrow></msub></mrow></mfrac><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>0.15</mn><msubsup><mi>R</mi><mrow><mtext>e</mtext></mrow><mrow><mn>0.687</mn></mrow></msubsup><mo stretchy="false">)</mo></mrow><mo>+</mo><mfrac><mrow><mn>0.42</mn></mrow><mrow><mn>1</mn><mo>+</mo><mn>42500</mn><msubsup><mi>R</mi><mrow><mtext>e</mtext></mrow><mrow><mo>−</mo><mn>1.16</mn></mrow></msubsup></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mrow><mtext>e</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>ρ</mi><mrow><mtext>a</mtext></mrow></msub><mi>u</mi><mi>d</mi></mrow><mrow><msub><mi>μ</mi><mrow><mtext>a</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>a</mi></mrow></math></th><td>Slowing of the grain, against its path</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>C</mi></mrow></math></th><td>Drag coefficient</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>ρ</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Density of air, 1.2</td><td>kg/m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>u</mi></mrow></math></th><td>Speed of the grain</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>ρ</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Solid density of the grain</td><td>kg/m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>d</mi></mrow></math></th><td>Size of the grain</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Reynolds number</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>μ</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Viscosity of air, 0.0000181</td><td>Pa s</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Speed kept at the plate</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub><mrow><mo stretchy="false">(</mo><mi>cos</mi><mspace width="0.167em" /><mi>θ</mi><mo>−</mo><mi>μ</mi><mspace width="0.167em" /><mi>sin</mi><mspace width="0.167em" /><mi>θ</mi><mo stretchy="false">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Speed along the plate after the impact</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Speed before the plate</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>θ</mi></mrow></math></th><td>Angle between the stream and the plate</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>μ</mi></mrow></math></th><td>Friction coefficient on the plate</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Along the plate</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>v</mi><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>s</mi></mrow></mfrac><mo>=</mo><mi>g</mi><mspace width="0.167em" /><mi>sin</mi><mspace width="0.167em" /><mi>ψ</mi><mo>−</mo><mi>μ</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>R</mi></mrow></mfrac><mo>−</mo><mi>g</mi><mspace width="0.167em" /><mi>cos</mi><mspace width="0.167em" /><mi>ψ</mi><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <p class="eq-note">The material leaves the plate where the term in brackets falls below zero</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Speed along the plate</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>s</mi></mrow></math></th><td>Distance along the plate</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>ψ</mi></mrow></math></th><td>Slope of the plate below horizontal</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>μ</mi></mrow></math></th><td>Friction coefficient on the plate</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Radius of the hood. The term is zero on a flat plate</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Moving head</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>x</mi><mrow><mtext>h</mtext></mrow></msub><mo>=</mo><msub><mi>x</mi><mrow><mn>0</mn></mrow></msub><mo>+</mo><mrow><mo stretchy="false">(</mo><msub><mi>v</mi><mrow><mtext>x</mtext></mrow></msub><mo>+</mo><msub><mi>v</mi><mrow><mtext>h</mtext></mrow></msub><mo stretchy="false">)</mo></mrow><mi>t</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>m</mi><mrow><mtext>h</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>Q</mi><mrow><mtext>h</mtext></mrow></msub></mrow><mrow><mn>3.6</mn><msub><mi>v</mi><mrow><mtext>h</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mtext>h</mtext></mrow></msub></mrow></math></th><td>Throw from the point of release while the head moves</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Discharge position ahead of the pulley centre</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>x</mtext></mrow></msub></mrow></math></th><td>Forward speed of the material as seen from the head</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>h</mtext></mrow></msub></mrow></math></th><td>Travel speed of the head, negative moving back</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>t</mi></mrow></math></th><td>Time to the receiving level</td><td>s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>h</mtext></mrow></msub></mrow></math></th><td>Material laid on a level surface</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>Q</mi><mrow><mtext>h</mtext></mrow></msub></mrow></math></th><td>Rate leaving the head</td><td>t/h</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
         </details>
     </section>
     </div>
@@ -667,8 +882,8 @@
 
 </main>
 
-<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
-<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
+<script src="chapters.js?v=478df5db8fd6e2f81c5d3104b3ddc9bb"></script>
+<script src="handbook.js?v=e9cb66958cd1f9fe964350fa6ee5d7d2"></script>
 <script>
 /* Calculator 11 Material Trajectory. Plain JavaScript; every value is held in SI units (m, m/s, kg/m3, t/h, deg).
    The load cross-section A = Q / (3.6 v rho) sets the edge distance on the troughed belt (spillage once it reaches zero).
@@ -800,6 +1015,7 @@
         dens:  { met: 'kg/m3', imp: 'lb/ft3', toM: 1, toI: 1 / 0.06242796, dp: { met: 0, imp: 1 } },
         cap:   { met: 't/h', imp: 'stph', toM: 1, toI: 1 / 1.1023113, dp: { met: 0, imp: 0 } }
     };
+    UNIT.mmf = { met: 'mm', imp: 'in', toM: 0.001, toI: 0.0254, dp: { met: 3, imp: 4 } };
     function toSI(kind, v) { var u = UNIT[kind]; return u ? v * (sys === 'met' ? u.toM : u.toI) : v; }
     function fromSI(kind, v) { var u = UNIT[kind]; return u ? v / (sys === 'met' ? u.toM : u.toI) : v; }
 
@@ -810,6 +1026,7 @@
     }
     function pair(a, b) { return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']'; }
     function first(text) { return text.split(' [')[0]; }
+    function span(a, b) { return pair(num(a * 1000, 0) + ' to ' + num(b * 1000, 0) + ' mm', num(a / 0.0254, 1) + ' to ' + num(b / 0.0254, 1) + ' in'); }
     function mm(m) { return pair(num(m * 1000, 0) + ' mm', num(m / 0.0254, 1) + ' in'); }
     /* A distance with its direction: minus behind, plus ahead */
     function signed(m) {
@@ -1193,7 +1410,7 @@
             });
         });
         var ends = [L.up.xEnd, L.cg.xEnd, L.lo.xEnd];
-        return { v: v, Rp: Rp, Rb: Rb, Aq: Aq, A: A, spill: spill, c: c, b: b, h: h, sh: sh, Rc: Rc, Ru: Ru, w: w, vc: L.cg.sp,
+        return { layer: layer, v: v, Rp: Rp, Rb: Rb, Aq: Aq, A: A, spill: spill, c: c, b: b, h: h, sh: sh, Rc: Rc, Ru: Ru, w: w, vc: L.cg.sp,
                  ratio: L.cg.ratio, a: a, ca: ca, tangent: L.cg.tangent, hop: L.cg.hop, phi: L.cg.phi, phiC: -a, yr: yr, L: L, cross: cross, xMin: Math.min.apply(null, ends), xMax: Math.max.apply(null, ends) };
     }
     /* lowest belt speed at which a condition holds, by bisection (the condition must hold at the top of the range) */
@@ -1214,6 +1431,77 @@
             pts.push([l.x0 + l.vx * t, Math.max(yr, l.y0 + l.vy * t - G * t * t / 2)]);
         }
         return pts;
+    }
+    /* ── One round grain in still air from a layer's release: drag from Clift and Gauvin, stepped by the midpoint rule ── */
+    function grain(l, yr, d, rs) {
+        var RA = 1.2, MU = 1.81e-5, x = l.x0, y = l.y0, u = l.vx, v = l.vy, t = 0, pts = [[x, y]], n = 0, keep = 0;
+        function acc(u1, v1) { var w = Math.sqrt(u1 * u1 + v1 * v1), Re = Math.max(1e-6, RA * w * d / MU), C = 24 / Re * (1 + 0.15 * Math.pow(Re, 0.687)) + 0.42 / (1 + 42500 * Math.pow(Re, -1.16)), k = 0.75 * C * RA * w / (rs * d); return [-k * u1, -G - k * v1, k]; }
+        var end = false;
+        while (y > yr && n < 60000) {
+            var a = acc(u, v), dt = Math.min(0.004, 0.08 / Math.max(1e-6, a[2])), um = u + a[0] * dt / 2, vm = v + a[1] * dt / 2, b = acc(um, vm), y1 = y + vm * dt;
+            if (y1 < yr) { dt *= (y - yr) / (y - y1); }
+            x += um * dt; y += vm * dt; u += b[0] * dt; v += b[1] * dt; t += dt; n++;
+            if (t - keep > 0.01) { pts.push([x, y]); keep = t; }
+            if (y > yr && v < 0 && Math.abs(b[1]) < 1e-5 * G && Math.abs(b[0]) < 1e-5 * G) {      /* at its terminal velocity: the rest of the fall is at a steady speed, and the last of the drift dies away */
+                pts.push([x, y]);
+                x += u / b[2] * (1 - Math.exp(-b[2] * (yr - y) / v)); t += (yr - y) / v; u *= Math.exp(-b[2] * (yr - y) / v); y = yr;
+            }
+        }
+        end = y <= yr + 1e-9;                                     /* the path crosses the receiving level. If the step limit stops it first, no landing point is given */
+        pts.push([x, end ? yr : y]);
+        return { end: end, pts: pts, xEnd: x, tEnd: t, vEnd: Math.sqrt(u * u + v * v), angEnd: Math.atan2(-v, u) * 180 / Math.PI, x0: l.x0, y0: l.y0 };
+    }
+    /* ── A flat plate or a curved hood: points on its face from the top edge down, each with its slope s below horizontal. The face looks back and down at the stream ── */
+    function plateFace(o) {
+        var out = [], n = 80, i, D = Math.PI / 180, s;
+        for (i = 0; i <= n; i++) {
+            if (o.kind === 'flat') { s = o.s * D; out.push({ x: o.x + o.len * i / n * Math.cos(s), y: o.y - o.len * i / n * Math.sin(s), s: s }); }
+            else { s = (o.s1 + (o.s2 - o.s1) * i / n) * D; out.push({ x: o.x + o.R * (Math.sin(s) - Math.sin(o.s1 * D)), y: o.y + o.R * (Math.cos(s) - Math.cos(o.s1 * D)), s: s }); }
+        }
+        return out;
+    }
+    function meetPlate(l, F) {                                    /* where a layer's path first meets the plate */
+        var n = 400, i, j, a = [l.x0, l.y0], b, t0, t1;
+        for (i = 1; i <= n; i++) {
+            t0 = l.tEnd * (i - 1) / n; t1 = l.tEnd * i / n; b = [l.x0 + l.vx * t1, l.y0 + l.vy * t1 - G * t1 * t1 / 2];
+            for (j = 1; j < F.length; j++) {
+                var p = F[j - 1], q = F[j], rx = b[0] - a[0], ry = b[1] - a[1], sx = q.x - p.x, sy = q.y - p.y, den = rx * sy - ry * sx;
+                if (Math.abs(den) < 1e-15) { continue; }
+                var f = ((p.x - a[0]) * sy - (p.y - a[1]) * sx) / den, g2 = ((p.x - a[0]) * ry - (p.y - a[1]) * rx) / den;
+                if (f >= 0 && f <= 1 && g2 >= 0 && g2 <= 1) {
+                    var t = t0 + (t1 - t0) * f, vy = l.vy - G * t, s = p.s + (q.s - p.s) * g2, ph = Math.atan2(-vy, l.vx);
+                    return { x: a[0] + rx * f, y: a[1] + ry * f, t: t, j: j, g: g2, s: s, v: Math.sqrt(l.vx * l.vx + vy * vy), ph: ph, th: (s - ph) * 180 / Math.PI };
+                }
+            }
+            a = b;
+        }
+        return null;
+    }
+    function afterPlate(m, F, R, mu, yr) {                        /* the centre of mass along the plate and on to the receiving level. R: radius of the hood, or 0 for a flat plate */
+        var th = m.th * Math.PI / 180, v = m.v * Math.max(0, Math.cos(th) - mu * Math.sin(th)), o = { v1: v, t: m.t, pts: [[m.x, m.y]], stop: false }, x = m.x, y = m.y, s = m.s, j, k;
+        for (j = m.j; j < F.length && !o.off; j++) {
+            for (k = 0; k < 20; k++) {
+                var q = F[j], p0 = F[j - 1], L0 = Math.hypot(q.x - p0.x, q.y - p0.y), from = j === m.j ? m.g : 0, fr = from + (1 - from) * k / 20, to = from + (1 - from) * (k + 1) / 20, ds = L0 * (to - fr);
+                s = p0.s + (q.s - p0.s) * (fr + to) / 2;
+                var N = (R > 0 ? v * v / R : 0) - G * Math.cos(s);
+                if (N < 0) { o.off = true; break; }
+                var e = v * v + 2 * (G * Math.sin(s) - mu * N) * ds;
+                if (e <= 1e-6) { o.stop = true; o.off = true; break; }
+                if (p0.y + (q.y - p0.y) * to <= yr && y > yr) {   /* the plate runs down through the receiving level: the stream lands there, part way along this step */
+                    var y1 = p0.y + (q.y - p0.y) * to, cut = (y - yr) / (y - y1); ds *= cut; to = fr + (to - fr) * cut;
+                    e = Math.max(0, v * v + 2 * (G * Math.sin(s) - mu * N) * ds); o.level = true;
+                }
+                var v0 = v; v = Math.sqrt(e); o.t += 2 * ds / Math.max(1e-6, v0 + v); x = p0.x + (q.x - p0.x) * to; y = o.level ? yr : p0.y + (q.y - p0.y) * to; o.pts.push([x, y]);
+                if (o.level) { s = p0.s + (q.s - p0.s) * to; o.off = true; break; }
+            }
+        }
+        o.v2 = v; o.s = s; o.x = x; o.y = y; o.along = o.pts.length > 1;
+        if (!o.stop) {
+            var vx = v * Math.cos(s), vy = -v * Math.sin(s);
+            if (y > yr) { var T = (vy + Math.sqrt(vy * vy + 2 * G * (y - yr))) / G, i; o.t += T; o.vx = vx; for (i = 1; i <= 40; i++) { var t = T * i / 40; o.pts.push([x + vx * t, Math.max(yr, y + vy * t - G * t * t / 2)]); } o.xEnd = x + vx * T; o.vEnd = Math.hypot(vx, vy - G * T); o.angEnd = Math.atan2(G * T - vy, vx) * 180 / Math.PI; }
+            else { o.vx = vx; o.xEnd = x; o.vEnd = v; o.angEnd = s * 180 / Math.PI; }
+        }
+        return o;
     }
     function niceStep(x) {
         var p = Math.pow(10, Math.floor(Math.log(x) / Math.LN10)), m = x / p;
@@ -1284,6 +1572,9 @@
         $('beta-hint').textContent = m ? 'Typically ' + range([m[3], m[4]], function (x) { return num(x, 0) + ' deg'; }) :
             'From a test of the material, typically 5 to 15 deg less than the angle of repose';
         if (!fromSlider) { syncSlide(); }
+        var kind = $('plate').value, moving = isFinite(si.trav) && si.trav > 0, rsV = isFinite(si.rhoS) ? si.rhoS : si.rho / 0.6;
+        [['plate', kind !== 'none'], ['flat', kind === 'flat'], ['hood', kind === 'hood'], ['move', moving]].forEach(function (x) { form.querySelectorAll('[data-show="' + x[0] + '"]').forEach(function (e) { e.hidden = !x[1]; }); });
+        $('rhoS-hint').textContent = 'Of the rock or grain itself, for the fines.' + (isFinite(si.rho) ? ' Leave blank for the bulk density over 0.6, ' + first(dens(si.rho / 0.6)) : '');
         slideOut.textContent = isFinite(si.v) && si.v > 0 ? first(speed(si.v)) : '';
 
         /* validation */
@@ -1308,6 +1599,17 @@
         need('beta', fin('beta') && si.beta >= 0 && si.beta < 45, 'surcharge angle (0 to 45 deg)');
         need('Q', fin('Q') && si.Q > 0, 'throughput');
         need('H', within('H', 0, 50), 'drop to the receiving level (0 to ' + first(mm(50)) + ')');
+        function opt(id, ok, label) { need(id, $(id).value.trim() === '' || ok, label); }
+        opt('lump', si.lump > 0 && si.lump <= 2, 'largest lump (up to ' + first(mm(2)) + ')');
+        opt('fine', si.fine >= 1e-5 && si.fine <= 0.1, 'size of the fines (0.01 to 100 mm)');
+        opt('rhoS', si.rhoS > 0, 'solid density');
+        if (kind !== 'none') {
+            need('px', within('px', -5, 60), 'position of the plate'); need('py', within('py', -60, 10), 'height of the plate'); need('pmu', fin('pmu') && si.pmu >= 0 && si.pmu <= 2, 'friction coefficient (0 to 2)');
+            if (kind === 'flat') { need('ps', within('ps', 5, 150), 'slope of the plate (5 to 150 deg)'); need('plen', within('plen', 0.05, 20), 'length of the plate'); }
+            else { need('pr', within('pr', 0.1, 30), 'radius of the hood'); need('s1', within('s1', -30, 120), 'slope at the top edge (-30 to 120 deg)'); need('s2', fin('s2') && si.s2 <= 150 && si.s2 > si.s1, 'slope at the lower edge (more than at the top edge)'); }
+        }
+        opt('trav', si.trav >= 0 && si.trav <= 200, 'head travel');
+        if (moving) { need('hv', fin('hv') && si.hv > 0 && !(si.hv >= 0.9 * si.v), 'travel speed of the head (above 0 and below 0.9 of the belt speed)'); }
         if (bad.length) {
             $('resultError').hidden = false;
             $('resultError').textContent = 'Check these inputs: ' + bad.join(', ') + '.';
@@ -1330,7 +1632,7 @@
                 'The belt cannot carry any load. On flat idlers all of the load sits in the heap above the belt, and with a surcharge angle of 0 deg ' +
                 'there is no heap. Enter the surcharge angle of the material, or use troughing idlers.' :
                 'The belt cannot carry any load. On flat idlers all of the load sits in the heap above the belt. The standard reduction for an ' +
-                (p.alpha < 0 ? 'decline' : 'incline') + ' takes that heap to nothing once the slope reaches the surcharge angle, here ' + deg(p.beta) +
+                (p.alpha < 0 ? 'decline' : 'incline') + ' reduces that heap to zero once the slope reaches the surcharge angle, here ' + deg(p.beta) +
                 ', so at ' + deg(Math.abs(p.alpha)) + ' none of the load stays on the belt. Reduce the slope below the surcharge angle, or use troughing idlers.';
             $(p.beta <= 0 ? 'beta' : 'alpha').classList.add('is-invalid');
             $('resultBody').hidden = true;
@@ -1382,7 +1684,7 @@
             r.tangent ? 'The load leaves the belt as soon as it reaches the pulley' : r.hop ? 'From the tangent point the load would fall back onto the belt, so it stays with the pulley until here' : 'The load turns with the pulley until its weight can no longer hold it to the belt'));
         d.push(row('Burden depth just before discharge', mm(r.h), 'fw-semibold', 'At the belt centre, with the load spread across ' + mm(r.b) +
             ' of the flat belt at the pulley.' + (arr === 'flat' ? '' : ' On the last idler set it is ' + mm(r.sh.hTrough) + ' deep at the centre' +
-            (Math.abs(r.sh.hTrough - r.h) > 5e-4 ? ', and the load spreads a little as the trough flattens.' : '.'))));
+            (Math.abs(r.sh.hTrough - r.h) > 5e-4 ? ', and the load spreads slightly as the trough flattens.' : '.'))));
         d.push(row('Centre of mass above the belt', mm(r.sh.ycg), 'fw-semibold', 'From the load cross-section on the flat belt at the pulley'));
         var blNote = arr === 'flat' ? '' : ' The belt line, the neutral axis of the troughed belt, runs ' + mm(p.zNA) + ' above the bottom of the trough, and the pulley top is ' +
             mm(p.lift) + ' above them.';
@@ -1441,8 +1743,85 @@
 
         $('barValue').textContent = first(mm(L.cg.xEnd)) + ', ' + (r.spill ? 'the load spills' : r.tangent ? 'leaves at the tangent point' : 'leaves ' + offTop(phiDeg));
 
+        /* lumps and fines */
+        var ex = { over: [] }, lb = [], cgE = L.cg.xEnd;
+        if (isFinite(si.lump)) { ex.lump = r.layer(r.Rb + Math.max(r.h, si.lump / 2)); ex.lumpD = si.lump; }
+        if (isFinite(si.fine)) { ex.fine = grain(L.lo, r.yr, si.fine, rsV); if (!ex.fine.end) { ex.fineCut = true; ex.fine = null; ex.over.push('The path of the fines was not followed to the receiving level within the step limit, so it is left out. Use a larger grain or a shorter drop.'); } }
+        $('lfBox').hidden = !ex.lump && !ex.fine;
+        if (ex.lump || ex.fine) {
+            var A1 = ex.lump, F1 = ex.fine, two = function (f, g2) { return [A1 ? f(A1) : '–', F1 ? (g2 || f)(F1) : '–']; };
+            lb.push(cells(['Throw at the receiving level'].concat(two(function (l) { return mm(l.xEnd); })), 'table-primary fw-semibold', true));
+            lb.push(cells(['From the centre of mass throw'].concat(two(function (l) { return signed(l.xEnd - cgE); })), '', true));
+            lb.push(cells(['Front of the lump at the receiving level'].concat(two(function (l) { return mm(l.xEnd + si.lump / 2); }, function () { return '–'; })), 'fw-semibold', true));
+            lb.push(cells(['Speed at the receiving level'].concat(two(function (l) { return speed(l.vEnd); })), '', true));
+            lb.push(cells(['Angle below horizontal'].concat(two(function (l) { return deg(l.angEnd); })), '', true));
+            lb.push(cells(['Leaves the belt'].concat(two(function (l) { return l.tangent ? 'At the tangent point' : cap1(offTop(l.phi * 180 / Math.PI)); }, function () { return 'With the belt side'; })), '', true));
+            $('lfBody').innerHTML = lb.join('');
+        }
+
+        /* the plate */
+        $('plBox').hidden = kind === 'none';
+        if (kind !== 'none') {
+            var o = kind === 'flat' ? { kind: kind, x: si.px, y: si.py, s: si.ps, len: si.plen } : { kind: kind, x: si.px, y: si.py, R: si.pr, s1: si.s1, s2: si.s2 }, F = plateFace(o), hits = {};
+            ks.forEach(function (k) { hits[k] = meetPlate(L[k], F); });
+            ex.plate = { o: o, F: F, hits: hits, lump: ex.lump ? meetPlate(ex.lump, F) : null };
+            var hc = hits.cg, pb = [], hk = function (f) { return ks.map(function (k) { return hits[k] ? f(hits[k]) : 'Misses'; }); }, back = ks.filter(function (k) { return hits[k] && hits[k].th < 0; });
+            pb.push(cells(['Meets the plate, ahead of the pulley centre'].concat(hk(function (h) { return mm(h.x); })), '', true));
+            pb.push(cells(['Meets the plate, above the pulley centre'].concat(hk(function (h) { return mm(h.y); })), '', true));
+            pb.push(cells(['Angle between the stream and the plate'].concat(hk(function (h) { return h.th > 20 + 1e-9 || h.th < 0 ? '<span class="text-danger fw-semibold">' + (h.th < 0 ? 'Meets the back' : deg(h.th)) + '</span>' : deg(h.th); })), 'table-primary fw-semibold', true));
+            pb.push(cells(['Speed before the plate'].concat(hk(function (h) { return speed(h.v); })), '', true));
+            if (hc && hc.th >= 0) {
+                var dn = ex.plate.dn = afterPlate(hc, F, kind === 'hood' ? si.pr : 0, si.pmu, r.yr), one = function (label, v, cls) { pb.push(cells([label, '', v, ''], cls || '', true)); };
+                one('Speed after the plate turns it', speed(dn.v1) + '<span class="calc-hint">' + num(dn.v1 / hc.v * 100, 0) + '% of the speed before</span>');
+                if (dn.stop) { one('Leaves the plate', '<span class="text-danger fw-semibold">Stops on the plate</span>'); }
+                else {
+                    one(dn.level ? 'On the plate at the receiving level' : 'Leaves the plate at', speed(dn.v2) + '<span class="calc-hint">' + deg(dn.s * 180 / Math.PI) + ' below horizontal' + (dn.along ? '' : '. It falls away immediately, as the plate leans over it') + '</span>');
+                    var dpt = dn.v2 > 1e-3 ? r.A * r.v / (dn.v2 * r.b) : NaN;      /* the flow over the width and the speed there. No steady depth where the stream stands still */
+                    one('Average depth of the stream there', isFinite(dpt) ? mm(dpt) + '<span class="calc-hint">Off the face of the plate, if the stream stays ' + first(mm(r.b)) + ' wide' + (dpt > r.b ? '. <span class="text-danger fw-semibold">Deeper than it is wide</span>, so the material builds up' : '') + '</span>' :
+                        'None<span class="calc-hint">The stream has no speed along the plate, so there is no steady depth</span>');
+                    one('Throw at the receiving level', mm(dn.xEnd) + '<span class="calc-hint">' + first(mm(Math.abs(dn.xEnd - cgE))) + (dn.xEnd < cgE ? ' closer than' : ' further than') + ' without the plate</span>', 'fw-semibold');
+                    one('Speed and angle at the receiving level', speed(dn.vEnd) + '<span class="calc-hint">' + deg(dn.angEnd) + ' below horizontal</span>');
+                }
+            }
+            $('plBody').innerHTML = pb.join('');
+            var LN2 = { up: 'upper surface', cg: 'centre of mass', lo: 'belt side' }, miss = ks.filter(function (k) { return !hits[k]; }).map(function (k) { return LN2[k]; }), wmax = ks.reduce(function (a2, k) { return hits[k] ? Math.max(a2, hits[k].th) : a2; }, 0);
+            if (miss.length === 3) { ex.over.push('The stream does not meet the ' + (kind === 'flat' ? 'plate' : 'hood') + '. Move it into the path.'); }
+            else if (miss.length) { ex.over.push('The ' + miss.join(' and the ') + ' of the stream ' + (miss.length > 1 ? 'miss' : 'misses') + ' the ' + (kind === 'flat' ? 'plate' : 'hood') + '. Make it longer or move it.'); }
+            if (back.length) { ex.over.push('Part of the stream meets the back of the ' + (kind === 'flat' ? 'plate' : 'hood') + '. Raise the top edge or move it ahead.'); }
+            if (wmax > 20 + 1e-9) { ex.over.push('The stream meets the plate at up to ' + deg(wmax) + '. Above about 20 deg the stream loses speed, wears the liner faster and can build up. Match the slope more closely to the stream.'); }
+            if (ex.plate.dn && !ex.plate.dn.stop && ex.plate.dn.v2 <= 1e-3) { ex.over.push('The plate takes all of the speed the stream has along it. Material can build up where it lands. Match the slope more closely to the stream or use a liner with less friction.'); }
+            else if (ex.plate.dn && !ex.plate.dn.stop && r.A * r.v / (ex.plate.dn.v2 * r.b) > r.b) { ex.over.push('The stream is so slow on the plate that it is deeper than it is wide. Material can build up there.'); }
+            if (ex.plate.dn && ex.plate.dn.level) { ex.over.push('The ' + (kind === 'flat' ? 'plate' : 'hood') + ' reaches down through the receiving level. The stream is taken where it first crosses that level, and the rest of the ' + (kind === 'flat' ? 'plate' : 'hood') + ' is not used.'); }
+            if (ex.plate.dn && ex.plate.dn.stop) { ex.over.push('The material stops on the plate and will build up. Use a steeper plate or a liner with less friction.'); }
+        }
+
+        /* the moving head */
+        $('mhBox').hidden = !moving;
+        if (moving) {
+            var u = si.hv, all = $('htype').value === 'all', runs = [u, 0, -u].map(function (w) {
+                var vb = all ? r.v : r.v - w, q = {}, k2; for (k2 in p) { q[k2] = p[k2]; } q.Q = p.Q * vb / r.v;
+                var m2 = w === 0 || all ? r : model(q, vb), l = m2.L.cg, h2 = ex.plate ? meetPlate(l, ex.plate.F) : null, d2 = h2 && h2.th >= 0 ? afterPlate(h2, ex.plate.F, kind === 'hood' ? si.pr : 0, si.pmu, r.yr) : null, z;
+                if (h2 && (!d2 || d2.stop)) { return null; }
+                z = d2 ? { x: d2.xEnd, t: d2.t, vx: d2.vx, vy: d2.vEnd * Math.sin(d2.angEnd * Math.PI / 180) } : { x: l.xEnd, t: l.tEnd, vx: l.vx, vy: G * l.tEnd - l.vy };
+                return { vb: vb, x: z.x + w * z.t, q: q.Q, lay: w ? q.Q / (3.6 * Math.abs(w)) : NaN, vEnd: Math.hypot(z.vx + w, z.vy) };
+            });
+            var ok3 = runs.every(Boolean), x0m = ok3 ? runs[1].x : cgE, plated = !!(ex.plate && ex.plate.dn);
+            ex.move = { T: si.trav, x: x0m, ok: ok3 };
+            $('mhBox').hidden = !ok3;
+            if (ok3) {
+            runs.forEach(function (z) { z.dx = z.x - x0m; });
+            var mrow = function (label, f, cls) { return cells([label].concat(runs.map(f)), cls || '', true); }, lay = function (x) { return isFinite(x) ? pair(num(x, 0) + ' kg/m', num(x * 0.671969, 0) + ' lb/ft') : '–'; };
+            $('mhBody').innerHTML = '<tr class="table-primary fw-semibold"><th scope="row">Landing range of the centre of mass</th><td colspan="3"><span class="calc-num">' + span(x0m, x0m + si.trav) + '</span><span class="calc-hint">Ahead of the pulley centre when the head is pulled back.' + (plated ? ' The plate travels with the head' : ' The whole stream lands from ' + first(mm(r.xMin)) + ' to ' + first(mm(r.xMax + si.trav))) + '</span></td></tr>' +
+                [mrow('Throw from the point of release', function (z) { return mm(z.x); }, 'fw-semibold'), mrow('Change from standing', function (z) { return Math.abs(z.dx) < 5e-5 ? 'None' : signed(z.dx); }), mrow('Belt speed over the head pulley', function (z) { return speed(z.vb); }),
+                    mrow('Rate leaving the head', function (z) { return qm(z.q); }), mrow('Speed at the receiving level', function (z) { return speed(z.vEnd); }), mrow('Material laid on a level surface', function (z) { return lay(z.lay); })].join('') +
+                '<tr><th scope="row">Time for one travel</th><td colspan="3"><span class="calc-num">' + num(si.trav / u, 0) + ' s</span></td></tr>';
+            }
+        }
+        r.ex = ex;
+        if (ex.plate && ex.plate.dn) { $('barValue').textContent = ex.plate.dn.stop ? 'Stops on the plate' : first(mm(ex.plate.dn.xEnd)) + ' after the plate'; }
+
         /* warnings */
-        var warn = [];
+        var warn = ex.over.slice();
         if (r.spill) {
             warn.push('The load reaches the belt edges at this belt speed. The belt cannot carry ' + qm(p.Q) + ' below ' + speedUp(vFlood) +
                 ' and spills. The drawing shows the load the belt can carry. A belt speed of at least ' + speedUp(vStd) + ' gives the standard edge distance of ' + mm(cStd) + '.');
@@ -1456,7 +1835,7 @@
                 ', so the load keeps no heap above the belt edges' + (arr === 'flat' ? '' : ' and lies level in the trough') +
                 '. Check that the material can be carried at this slope without sliding back.');
         } else if (arr === 'flat' && Math.abs(p.alpha) > 0.5 * p.beta) {
-            warn.push('On flat idlers the slope of ' + deg(Math.abs(p.alpha)) + ' takes away much of the heap the load sits in (surcharge angle ' + deg(p.beta) +
+            warn.push('On flat idlers the slope of ' + deg(Math.abs(p.alpha)) + ' removes much of the heap the load sits in (surcharge angle ' + deg(p.beta) +
                 '), so the belt carries little. Troughing idlers carry far more at this slope.');
         }
         if (!r.tangent && phiDeg > 20) {
@@ -1478,6 +1857,9 @@
             mm(p.depth) + ' trough depth), belt line ' + mm(p.zNA) + ' above the bottom of the trough') +
             '. Belt angle at the pulley ' + deg(p.alphaEff) + '.',
             'Discharge of the centre of mass: ' + where(phiDeg, r.tangent, p.alphaEff) + '. Burden depth ' + mm(r.h) + ', centre of mass ' + mm(r.sh.ycg) + ' above the belt.'];
+        if (ex.lump) { notes.push('Largest lump ' + mm(ex.lumpD) + ': throw ' + mm(ex.lump.xEnd) + '.'); }
+        if (ex.plate) { notes.push((kind === 'flat' ? 'Flat plate: top edge ' + mm(si.px) + ' ahead and ' + mm(si.py) + ' above, slope ' + deg(si.ps) + ', length ' + mm(si.plen) : 'Hood: top edge ' + mm(si.px) + ' ahead and ' + mm(si.py) + ' above, radius ' + mm(si.pr) + ', slope ' + deg(si.s1) + ' to ' + deg(si.s2)) + '.'); }
+        if (moving) { notes.push('Head travel ' + mm(si.trav) + '.'); }
         if (r.cross) { notes.push(crossText + '. No stream width is given beyond there.'); }
         last = { p: p, r: r, phiDeg: phiDeg, notes: notes, scene: buildScene(p, r, phiDeg), sec: buildSections(p, r) };
         renderDrawing();
@@ -1511,7 +1893,8 @@
             return out;
         }
         var fc = r.phiC, fr = Math.PI - a0, yr = r.yr, sh = r.sh;
-        var up = trajectory(L.up, yr, 80), cg = trajectory(L.cg, yr, 80), lo = trajectory(L.lo, yr, 80);
+        var ex = r.ex || {}, PLT = ex.plate, H1 = PLT ? PLT.hits : {}, end = function (l, h) { if (!h) { return trajectory(l, yr, 80); } var q = {}, k; for (k in l) { q[k] = l[k]; } q.tEnd = h.t; var o = trajectory(q, -1e9, 80); return o; };      /* a path stops where it meets the plate */
+        var up = end(L.up, H1.up), cg = end(L.cg, H1.cg), lo = end(L.lo, H1.lo);
         var d = p.d, stub = Math.max(0.3, 0.3 * d), yI = r.Rp - p.lift, rr = rollDia(p.B) / 2;
         /* the carry strand (belt underside at the centre): along the idlers, off the last idler set and onto the pulley. Each strip
            of the belt runs from its height on the last idler set to the pulley, leaving and arriving along the belt line, so the belt
@@ -1565,7 +1948,9 @@
         });
         /* where paths cross, the burden is filled only as far as the first crossing */
         function upTo(pts) { var o = pts.filter(function (q, i) { return !r.cross || i === 0 || q[0] <= r.cross.x; }); return r.cross ? o.concat([[r.cross.x, r.cross.y]]) : o; }
-        var body = beltTop.concat(arc(r.Rb, fc, fLo, 32).slice(1), upTo(lo).slice(1), upTo(up).reverse(), arc(r.Ru, fUp, fc, 32).slice(1),
+        var edge = [];                                            /* where only one side of the stream meets the plate, the body runs along to its edge */
+        if (PLT && H1.up && !H1.lo) { var fl = PLT.F[PLT.F.length - 1]; edge = [[fl.x, fl.y]]; } else if (PLT && H1.lo && !H1.up) { edge = [[PLT.F[0].x, PLT.F[0].y]]; }
+        var body = beltTop.concat(arc(r.Rb, fc, fLo, 32).slice(1), upTo(lo).slice(1), edge, upTo(up).reverse(), arc(r.Ru, fUp, fc, 32).slice(1),
                                   loadTop.slice().reverse().slice(1));
         S.push({ k: 'poly', pts: body, closed: true, layer: 'MATERIAL', fill: '#c3c8ce', stroke: '#495057', width: 1,
                  tip: 'Burden ' + first(mm(r.h)) + ' deep, cross-section ' + first(area(r.A)) + '. ' + (r.cross ? 'The paths cross in flight, so no stream width is given. At the receiving level they spread ' : 'At the receiving level the stream is ' +
@@ -1586,6 +1971,44 @@
                  tip: 'Belt side: throw ' + first(mm(L.lo.xEnd)) });
         S.push({ k: 'poly', pts: cg, layer: 'TRAJECTORY-CENTRE', stroke: '#212529', width: 1.5, dash: [6, 4],
                  tip: 'Centre of mass: throw ' + first(mm(L.cg.xEnd)) + ', impact ' + first(speed(L.cg.vEnd)) + ' at ' + deg(L.cg.angEnd) + ' below horizontal' });
+
+        /* lumps, fines, the plate and the second head position */
+        var LC = '#b5541c', FC = '#2a78d6';
+        if (ex.lump) {
+            var lp = end(ex.lump, PLT && PLT.lump), le = ex.lump;
+            S.push({ k: 'poly', pts: lp, layer: 'LUMPS', stroke: LC, width: 1.25, tip: 'Largest lump, ' + first(mm(ex.lumpD)) + ': throw ' + first(mm(le.xEnd)) + ', and its front reaches ' + first(mm(le.xEnd + ex.lumpD / 2)) });
+            [0, 0.55, 1].forEach(function (f) { var q = lp[Math.round((lp.length - 1) * f)]; S.push({ k: 'circle', c: q, r: ex.lumpD / 2, layer: 'LUMPS', fill: f === 0 ? 'none' : '#f3d9c8', stroke: LC, width: 1, tip: 'Largest lump, ' + first(mm(ex.lumpD)) }); });
+        }
+        if (ex.fine) {
+            var fp = ex.fine.pts;
+            if (PLT) {                                            /* the fines stop at the plate too */
+                for (var fi = 1, cutAt = null; fi < fp.length && !cutAt; fi++) {
+                    for (var fj = 1; fj < PLT.F.length && !cutAt; fj++) {
+                        var q0 = fp[fi - 1], q1 = fp[fi], w0 = PLT.F[fj - 1], w1 = PLT.F[fj], de = (q1[0] - q0[0]) * (w1.y - w0.y) - (q1[1] - q0[1]) * (w1.x - w0.x);
+                        if (Math.abs(de) < 1e-15) { continue; }
+                        var fa = ((w0.x - q0[0]) * (w1.y - w0.y) - (w0.y - q0[1]) * (w1.x - w0.x)) / de, fb = ((w0.x - q0[0]) * (q1[1] - q0[1]) - (w0.y - q0[1]) * (q1[0] - q0[0])) / de;
+                        if (fa >= 0 && fa <= 1 && fb >= 0 && fb <= 1) { cutAt = fp.slice(0, fi).concat([lerp(q0, q1, fa)]); }
+                    }
+                }
+                fp = cutAt || fp;
+            }
+            S.fineX = fp[fp.length - 1][0];
+            S.push({ k: 'poly', pts: fp, layer: 'FINES', stroke: FC, width: 1.5, dash: [2, 3], tip: 'Fines in still air: throw ' + first(mm(ex.fine.xEnd)) + (PLT ? ' without the plate' : '') });
+        }
+        if (PLT) {
+            var tp = 0.02, fr2 = PLT.F.map(function (q) { return [q.x, q.y]; }), bk = PLT.F.map(function (q) { return [q.x + tp * Math.sin(q.s), q.y + tp * Math.cos(q.s)]; });
+            S.push({ k: 'poly', pts: fr2.concat(bk.reverse()), closed: true, layer: 'PLATE', fill: '#495057', stroke: '#212529', width: 1, tip: PLT.o.kind === 'flat' ? 'Flat deflector plate, ' + first(mm(PLT.o.len)) + ' long at ' + deg(PLT.o.s) : 'Curved hood, ' + first(mm(PLT.o.R)) + ' radius' });
+            if (PLT.dn) { S.push({ k: 'poly', pts: PLT.dn.pts, layer: 'TRAJECTORY-CENTRE', stroke: '#212529', width: 1.5, dash: [6, 4], tip: PLT.dn.stop ? 'The material stops on the plate' : 'Centre of mass after the plate: throw ' + first(mm(PLT.dn.xEnd)) }); }
+        }
+        if (ex.move) {
+            var Tm = ex.move.T;
+            S.push({ k: 'circle', c: [Tm, 0], r: r.Rb, layer: 'MOVING-HEAD', fill: 'none', stroke: '#868e96', width: 1, tip: 'Head forward, ' + first(mm(Tm)) + ' from the position drawn' });
+            S.push({ k: 'poly', pts: [[Tm - r.Rp * 0.3, 0], [Tm + r.Rp * 0.3, 0]], layer: 'MOVING-HEAD', stroke: '#868e96', width: 0.75 });
+            S.push({ k: 'poly', pts: [[Tm, -r.Rp * 0.3], [Tm, r.Rp * 0.3]], layer: 'MOVING-HEAD', stroke: '#868e96', width: 0.75 });
+            S.push({ k: 'poly', pts: cg.concat(PLT && PLT.dn ? PLT.dn.pts : []).map(function (q) { return [q[0] + Tm, q[1]]; }), layer: 'MOVING-HEAD', stroke: '#868e96', width: 1.25, dash: [6, 4], tip: 'Centre of mass with the head forward' });
+            if (PLT) { S.push({ k: 'poly', pts: PLT.F.map(function (q) { return [q.x + Tm, q.y]; }), layer: 'MOVING-HEAD', stroke: '#868e96', width: 1.5 }); }
+            if (ex.move.ok) { S.push({ k: 'poly', pts: [[ex.move.x, yr], [ex.move.x + Tm, yr]], layer: 'MOVING-HEAD', stroke: '#2a78d6', width: 3.5, tip: 'Landing range of the centre of mass, ' + first(mm(ex.move.x)) + ' to ' + first(mm(ex.move.x + Tm)) }); }
+        }
 
         /* discharge point of the centre of mass, measured from the top of the pulley */
         S.push({ k: 'poly', pts: [[0, 0], [0, r.Ru + 0.25 * r.Rp]], layer: 'CENTRE', stroke: '#868e96', width: 0.75, dash: [2, 3] });
@@ -1641,7 +2064,10 @@
                  short: first(mm(p.t)) + ' thick', detail: true });
 
         /* receiving level, throw and drop */
-        var xR = Math.max(r.Rb + 0.05, L.up.xEnd, L.lo.xEnd) + 0.12 * Math.max(1, L.up.xEnd);
+        var dnE = PLT && PLT.dn && !PLT.dn.stop ? PLT.dn.xEnd : NaN, xT = isFinite(dnE) ? dnE : L.cg.xEnd, stopped = !!(PLT && H1.cg && !isFinite(dnE)), clear = PLT && H1.cg;
+        var fx = ex.fine ? S.fineX : 0, xR = Math.max(r.Rb + 0.05, H1.up ? H1.up.x : L.up.xEnd, H1.lo ? H1.lo.x : L.lo.xEnd, H1.cg ? 0 : L.cg.xEnd, ex.lump ? (PLT && PLT.lump ? PLT.lump.x : ex.lump.xEnd) + ex.lumpD / 2 : 0, isFinite(dnE) ? dnE : 0, fx);
+        if (PLT) { PLT.F.forEach(function (q) { xR = Math.max(xR, q.x + 0.02); }); }
+        xR += (ex.move ? ex.move.T : 0) + 0.12 * Math.max(1, xR);
         var xDim = -(r.Rb + 0.1);
         var xL = Math.min(xDim, -r.Rb - 0.2);
         S.push({ k: 'poly', pts: [[xL, yr], [xR, yr]], layer: 'RECEIVING', stroke: '#495057', width: 1, dash: [8, 4],
@@ -1649,28 +2075,31 @@
         S.push({ k: 'text', p: [xDim, yr], o: [0.6, 0.45], anchor: 'start', layer: 'TEXT', text: 'Receiving level' });
         S.push({ k: 'poly', pts: [[0, -cl], [0, yr]], layer: 'CENTRE', stroke: '#868e96', width: 0.75, dash: [2, 3] });
         S.push({ k: 'text', p: [0, yr], o: [-0.4, -1.25], anchor: 'end', layer: 'TEXT', text: 'CL' });
-        S.push({ k: 'mark', p: [L.cg.xEnd, yr], layer: 'TRAJECTORY-CENTRE', fill: '#212529',
-                 tip: 'Centre of mass reaches the receiving level ' + first(mm(L.cg.xEnd)) + ' ahead of the pulley centre' });
+        if (!stopped) { S.push({ k: 'mark', p: [xT, yr], layer: 'TRAJECTORY-CENTRE', fill: '#212529',
+                 tip: 'Centre of mass reaches the receiving level ' + first(mm(xT)) + ' ahead of the pulley centre' }); }
         /* width of the stream at the receiving level, behind (negative) and ahead (positive) of the centre of mass throw.
            A figure too wide for its dimension sits against the centre of mass side instead. */
         var dN = r.xMin - L.cg.xEnd, dP = r.xMax - L.cg.xEnd;
-        if (dN < -5e-4) {
+        if (dN < -5e-4 && !clear) {
             S.push({ k: 'dim', a: [r.xMin, yr], b: [L.cg.xEnd, yr], o: [0, -1.5], to: [0, -1.25], fit: 'b', layer: 'DIMENSIONS', text: first(signed(dN)) });
         }
-        if (dP > 5e-4) {
+        if (dP > 5e-4 && !clear) {
             S.push({ k: 'dim', a: [L.cg.xEnd, yr], b: [r.xMax, yr], o: [0, -1.5], to: [0, -1.25], fit: 'a', layer: 'DIMENSIONS', text: first(signed(dP)) });
         }
-        S.push({ k: 'dim', a: [0, yr], b: [L.cg.xEnd, yr], o: [0, -3.6], to: [0, -1.25], anchor: 'middle', layer: 'DIMENSIONS',
-                 text: 'Throw ' + first(mm(L.cg.xEnd)) });
+        if (ex.move) {
+            S.push({ k: 'text', cands: [{ p: [Tm, r.Rb], o: [0, 0.6], anchor: 'middle' }, { p: [Tm, -r.Rb], o: [0, -1.3], anchor: 'middle' }, { p: [Tm, r.Rb], o: [0, 1.7], anchor: 'middle' }, { p: [Tm, r.Rb], o: [0, 2.9], anchor: 'middle' }, { p: [Tm - r.Rb, 0], o: [-0.5, -0.4], anchor: 'end' }, { p: [Tm + r.Rb, 0], o: [0.5, -0.4], anchor: 'start' }, { p: [Tm + r.Rb * 0.7, -r.Rb * 0.7], o: [0.4, -1.2], anchor: 'start' }, { p: [Tm, r.Rb], o: [2, 1.7], anchor: 'start' }, { p: [Tm, r.Rb], o: [3, 2.9], anchor: 'start' }], layer: 'TEXT', cls: 'calc-on-fill', text: 'Head forward' });
+        }
+        if (!stopped) { S.push({ k: 'dim', a: [0, yr], b: [xT, yr], o: [0, -3.6], to: [0, -1.25], anchor: 'middle', layer: 'DIMENSIONS',
+                 text: (clear ? 'Throw after the plate ' : 'Throw ') + first(mm(xT)) }); }
         if (p.H > 0) {
             S.push({ k: 'poly', pts: [[-cl, 0], [xDim, 0]], layer: 'CENTRE', stroke: '#868e96', width: 0.75, dash: [2, 3] });
             /* the figure goes in the first clear place along the dimension, away from the return strand on an incline */
             S.push({ k: 'dim', a: [xDim, 0], b: [xDim, yr], o: [-0.8, 0], aligned: true, at: [0.5, 0.62, 0.38, 0.72, 0.28, 0.8, 0.2], layer: 'DIMENSIONS',
-                     cls: 'calc-on-fill', text: 'Drop ' + first(mm(p.H)) });
+                     cls: 'calc-on-fill', text: 'Drop ' + first(mm(p.H)), short: first(mm(p.H)) });
         }
         /* room to keep on the left: the drop figure, and the burden depth figure beside its dimension */
         S.left = [{ x: xDim, em: 2.4 }];
-        S.right = dP > 5e-4 ? [{ x: L.cg.xEnd, em: 0.6, text: first(signed(dP)) }] : [];
+        S.right = dP > 5e-4 && !clear ? [{ x: L.cg.xEnd, em: 0.6, text: first(signed(dP)) }] : [];
         /* room on the right for the discharge label beside the release point */
         S.right.push({ x: S.leaves.x, em: 0.8, text: S.leaves.text, short: S.leaves.short });
         S.left.push({ x: topD[0], em: 0.6, text: depthText, short: 'Depth ' + first(mm(hI)), detail: true });
@@ -2008,7 +2437,8 @@
         var W = Math.max(280, box.clientWidth), narrow = W < 560, em = 12;
         var b = bounds(S);
         var measure = textMeasure(box, em);
-        var padR = 10 + extra.r, padT = S.topEm * em + extra.t, padB = 10.8 * em + (narrow ? em * 1.4 : 0) + extra.b;
+        var ex = r.ex || {}, key2 = [ex.lump ? 'Brown: largest lump' : '', ex.fine ? 'Dotted blue: fines in still air' : ''].filter(Boolean).join(' · ');
+        var padR = 10 + extra.r, padT = S.topEm * em + extra.t, padB = 10.8 * em + (narrow ? em * 1.4 : 0) + (key2 ? em * 1.5 : 0) + extra.b;
         /* room on the left for the drop and burden depth figures where the drawing is narrow there: settle the scale and the margin together */
         var padL = 10 + extra.l, k = 1;
         var compact = false;
@@ -2040,8 +2470,10 @@
         if (narrow) {
             el('text', { x: 4, y: yb }, svg).textContent = 'Solid lines: upper surface and belt side';
             el('text', { x: 4, y: yb + 1.4 * em }, svg).textContent = 'Dashed: centre of mass';
+            if (key2) { el('text', { x: 4, y: yb + 2.8 * em }, svg).textContent = key2; }
         } else {
             el('text', { x: W - 4, y: yb, 'text-anchor': 'end' }, svg).textContent = 'Solid lines: upper surface and belt side · Dashed: centre of mass';
+            if (key2) { el('text', { x: W - 4, y: yb + 1.4 * em, 'text-anchor': 'end' }, svg).textContent = key2; }
         }
 
         /* how far any text runs off each edge */
@@ -2123,7 +2555,7 @@
         function g(code, val) { out.push(String(code), String(val)); }
         function f(x) { var v = Math.round(x * 10000) / 10000; return String(v === 0 ? 0 : v); }
         var LAYERS = [['PULLEY', 8], ['IDLERS', 8], ['CENTRE', 8], ['BELT', 7], ['MATERIAL', 9], ['TRAJECTORY-UPPER', 3],
-                      ['TRAJECTORY-CENTRE', 1], ['TRAJECTORY-BELT-SIDE', 5], ['RECEIVING', 6], ['DIMENSIONS', 4], ['TEXT', 7]];
+                      ['TRAJECTORY-CENTRE', 1], ['TRAJECTORY-BELT-SIDE', 5], ['LUMPS', 30], ['FINES', 150], ['PLATE', 7], ['MOVING-HEAD', 8], ['RECEIVING', 6], ['DIMENSIONS', 4], ['TEXT', 7]];
 
         /* the two load cross-sections go below the side view, side by side, each under its title */
         var secs = [d.sec.trough, d.sec.flat], sb = secs.map(bounds), tm = th / u;
@@ -2213,6 +2645,28 @@
     }
 
     /* ── Events ── */
+    /* a new plate goes in the path of the centre of mass, 65% of the way down to the pulley centre level. The smallest plate that catches the
+       whole stream at 3 to 18 deg is taken, or failing that the one that meets it most closely */
+    $('plate').addEventListener('change', function () {
+        var kind = this.value;
+        if (last && kind !== 'none') {
+            var L = last.r.L, l = L.cg, D = Math.PI / 180, h = Math.max(0.05, last.r.h), t = Math.min(0.85 * l.tEnd, 0.65 * (l.vy + Math.sqrt(l.vy * l.vy + 2 * G * l.y0)) / G), x = l.x0 + l.vx * t, y = l.y0 + l.vy * t - G * t * t / 2, ph = Math.atan2(G * t - l.vy, l.vx) / D, best = null, r5 = function (v) { return Math.round(v * 100) / 100; };
+            (kind === 'flat' ? [4, 5, 6, 7, 8, 10, 12, 15] : [8, 10, 12, 16, 20, 28]).forEach(function (m) {
+                for (var off = 6; off <= 16; off++) {
+                    var s = Math.round(ph + off), size = r5(Math.max(kind === 'flat' ? 0.5 : 0.8, m * h)), o;
+                    if (kind === 'flat') { o = { kind: kind, s: s, len: size, x: r5(x - 0.45 * size * Math.cos(s * D)), y: r5(y + 0.45 * size * Math.sin(s * D)) }; }
+                    else { var a1 = Math.max(0, s - 25), a2 = Math.min(150, Math.max(85, s + 20)); o = { kind: kind, R: size, s1: a1, s2: a2, x: r5(x - size * (Math.sin(s * D) - Math.sin(a1 * D))), y: r5(y - size * (Math.cos(s * D) - Math.cos(a1 * D))) }; }
+                    var F = plateFace(o), hs = ['up', 'cg', 'lo'].map(function (k) { return meetPlate(L[k], F); }), all = hs.every(Boolean), th = hs.map(function (q) { return q ? q.th : 60; }), hiT = Math.max.apply(null, th), loT = Math.min.apply(null, th), score = (all ? 0 : 1000) + Math.max(0, hiT - 18) * 10 + Math.max(0, 3 - loT) * 10 + m + Math.abs(off - 12) / 100;
+                    if (!best || score < best.score) { best = { score: score, o: o }; }
+                }
+            });
+            var b = best.o;
+            setSI('px', b.x); setSI('py', b.y);
+            if (kind === 'flat') { setSI('ps', b.s); setSI('plen', b.len); } else { setSI('pr', b.R); setSI('s1', b.s1); setSI('s2', b.s2); }
+        }
+        compute();
+    });
+    $('htype').addEventListener('change', function () { compute(); });
     numInputs.forEach(function (el) {
         el.addEventListener('input', function () {
             readInput(el);

@@ -298,7 +298,7 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="mL">Material on the belt (optional)<span class="calc-hint">Leave blank for the return strand. Flap is mostly a fault of the empty belt</span></label>
+                <label for="mL">Material on the belt (optional)<span class="calc-hint">Leave blank for the return strand. Flap occurs mainly on the empty belt</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="mL" data-kind="kgm" min="0" step="any" value="">
                     <span class="input-group-text" data-unit="kgm">kg/m</span>
@@ -349,7 +349,7 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="chk">Resonances to avoid<span class="calc-hint">Runout and unbalance shake the belt once per turn. They also pump the belt tension, which drives a belt at half the roll frequency. An oval roll acts twice per turn</span></label>
+                <label for="chk">Resonances to avoid<span class="calc-hint">Runout and unbalance excite the belt once per turn. They also pump the belt tension, which drives a belt at half the roll frequency. An oval roll acts twice per turn</span></label>
                 <select class="form-select" id="chk">
                     <option value="a">Belt at the roll frequency</option>
                     <option value="b" selected>Belt at the roll frequency and at half of it</option>
@@ -572,6 +572,8 @@
                         <tr><th scope="row"><math display="inline"><mrow><mi>S</mi></mrow></math></th><td>Idler spacing</td><td>m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>m</mi></mrow></math></th><td>Mass of the belt and any material on it</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>Belt mode, the number of half waves in the span</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>E</mi><mi>I</mi></mrow></math></th><td>Bending stiffness of the belt. Zero where it is left blank</td><td>N.m2</td></tr>
                     </tbody></table>
                 </div>
             </div>
@@ -596,8 +598,8 @@
 
 </main>
 
-<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
-<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
+<script src="chapters.js?v=478df5db8fd6e2f81c5d3104b3ddc9bb"></script>
+<script src="handbook.js?v=e9cb66958cd1f9fe964350fa6ee5d7d2"></script>
 <script>
 /* Calculator 15 Belt Flap. Plain JavaScript. Values are held in SI units, with tension in kN.
    A span between idlers is an axially moving string: f_n = n (c^2 - v^2) / (2 S c), with c^2 = (T + n^2 pi^2 EI / S^2) / m.
@@ -946,10 +948,23 @@
         /* the nearest clear spacings each way, in steps of 50 mm or 2 in, and the smallest uneven pair about the entered spacing */
         var st = sys === 'met' ? 0.05 : 0.0508, short = NaN, long = NaN, pair = NaN, i, s;
         function good(x) { return x > 0 && moves(d, d.Tlo, x) && sagP(d, d.Tlo, x) <= d.sag + 1e-9 && clear(d, x, fr, d.Tlo, d.Thi); }
-        var s0 = Math.round(d.S / st) * st;
-        for (i = 1; i < 400 && isNaN(short); i++) { s = s0 - i * st; if (s < 0.4 * d.S) { break; } if (good(s)) { short = s; } }
-        for (i = 1; i < 400 && isNaN(long); i++) { s = s0 + i * st; if (s > 2 * d.S) { break; } if (good(s)) { long = s; } }
-        for (i = 1; i < 400 && isNaN(pair); i++) { s = i * st; if (s > 0.4 * d.S) { break; } if (good(d.S - s) && good(d.S + s)) { pair = s; } }
+        /* spacings are given with enough decimals, in each unit, for the printed values to pass the same checks when they are entered. An uneven pair also
+           has to add up to twice the entered spacing as printed */
+        function printed(xs, pairOf) {
+            return ['m', 'i'].map(function (un) {
+                var u = UNIT.len[un], two = 2 * (pairOf || 0) / u, dp, r;
+                for (dp = 2; dp < 6; dp++) {
+                    r = xs.map(function (x) { return Number((x / u).toFixed(dp)); });
+                    if (r.every(function (x) { return good(x * u); }) && (!pairOf || Math.abs(r[0] + r[1] - two) < (Math.abs(two - Number(two.toFixed(3))) < 1e-7 ? 1e-6 : Math.pow(10, -dp)))) { return dp; }
+                }
+                return 0;
+            });
+        }
+        function fits(xs, pairOf) { return xs.every(good) && printed(xs, pairOf).every(Boolean); }
+        var kS = Math.ceil(d.S / st - 1e-9) - 1, kL = Math.floor(d.S / st + 1e-9) + 1;      /* the grid steps next below and next above the entered spacing */
+        for (i = 0; i < 400 && isNaN(short); i++) { s = (kS - i) * st; if (s < 0.4 * d.S) { break; } if (fits([s])) { short = s; } }
+        for (i = 0; i < 400 && isNaN(long); i++) { s = (kL + i) * st; if (s > 2 * d.S) { break; } if (fits([s])) { long = s; } }
+        for (i = 1; i < 400 && isNaN(pair); i++) { s = i * st; if (s > 0.4 * d.S) { break; } if (fits([d.S - s, d.S + s], d.S)) { pair = s; } }
         /* the same change of tension along the whole strand, in steps that show in full. Both the sag and the frequencies have to pass. A rise can fail on the sag at
            first and pass further on, so failed trials are passed over. A fall only makes the sag and the wave speed worse, so it stops there */
         var g0 = 0.005 * d.Thi / UNIT.kN[sys === 'met' ? 'm' : 'i'], dg = Math.max(sys === 'met' ? 0.1 : 1, niceStep(g0, 1)) * UNIT.kN[sys === 'met' ? 'm' : 'i'], goodNow = isClear && sagOK;
@@ -963,13 +978,13 @@
         }
         var up = tens(1), dn = tens(-1), fx = [];
         function spRow(label, x, hint) {
-            fx.push(rowN([label, isNaN(x) ? ['None found', hint] : [q('len', x), 'Sag ' + num(sagP(d, d.Tlo, x), 2) + '% at the lowest tension'], isNaN(x) ? '' : ratioT(d, x, fr, d.Tlo, d.Thi)]));
+            fx.push(rowN([label, isNaN(x) ? ['None found', hint] : [q('len', x, printed([x])[0], printed([x])[1]), 'Sag ' + num(sagP(d, d.Tlo, x), 2) + '% at the lowest tension'], isNaN(x) ? '' : ratioT(d, x, fr, d.Tlo, d.Thi)]));
         }
         if (goodNow) { fx.push(rowN(['Entered arrangement', ['No change needed', q('len', d.S) + ' spacing'], ratioT(d, d.S, fr, d.Tlo, d.Thi)], 'table-primary')); }
         else if (isClear) { fx.push(rowN(['Entered arrangement', ['<span class="text-danger fw-semibold">Sag above the limit</span>', 'Clear of resonance at ' + q('len', d.S) + ' spacing'], ratioT(d, d.S, fr, d.Tlo, d.Thi)])); }
         spRow('Shorter even spacing', short, 'Down to 40% of the entered spacing');
         spRow('Longer even spacing', long, 'Within the sag limit, up to twice the entered spacing');
-        fx.push(rowN(['Uneven pair', isNaN(pair) ? ['None found', 'Up to 40% either side of the entered spacing'] : [q1('len', d.S - pair) + ' and ' + q1('len', d.S + pair), 'Alternate gaps with the same number of idlers'],
+        fx.push(rowN(['Uneven pair', isNaN(pair) ? ['None found', 'Up to 40% either side of the entered spacing'] : [(function () { var p2 = printed([d.S - pair, d.S + pair], d.S); return q1('len', d.S - pair, p2[0], p2[1]) + ' and ' + q1('len', d.S + pair, p2[0], p2[1]); })(), 'Alternate gaps with the same number of idlers'],
             isNaN(pair) ? '' : [ratioT(d, d.S - pair, fr, d.Tlo, d.Thi), 'Then ' + ratioT(d, d.S + pair, fr, d.Tlo, d.Thi)]]));
         if (!goodNow) {
             fx.push(rowN(['Raise the strand tension by', isNaN(up) ? ['None found', 'Up to twice the highest tension'] : [q('kN', up), 'Check the belt rating, pulleys and drive'], isNaN(up) ? '' : ratioT(d, d.S, fr, d.Tlo + up, d.Thi + up)]));

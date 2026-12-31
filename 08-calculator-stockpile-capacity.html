@@ -246,7 +246,7 @@
 
             <h3 class="h5 calc-group">Material</h3>
             <div class="calc-row">
-                <label for="mat">Material<span class="calc-hint">From Chapter 3 Table 1, at the low end of each range</span></label>
+                <label for="mat">Material<span class="calc-hint">Typical published values, at the low end of each range</span></label>
                 <select class="form-select" id="mat"></select>
             </div>
             <div class="calc-row">
@@ -261,6 +261,18 @@
                 <div class="input-group">
                     <input type="number" class="form-control" id="alpha" data-kind="deg" min="0" step="any" value="35">
                     <span class="input-group-text">deg</span>
+                </div>
+            </div>
+
+            <div class="calc-row">
+                <label for="beta">Compressibility exponent (optional)<span class="calc-hint">From a compressibility test. Usually 0.01 to 0.05 for free-flowing material and 0.05 to 0.1 for cohesive material. Leave blank for one density throughout</span></label>
+                <input type="number" class="form-control" id="beta" data-kind="n" min="0" step="any" value="">
+            </div>
+            <div class="calc-row" data-show="comp">
+                <label for="s0">Pressure of the density measurement<span class="calc-hint">The entered bulk density applies at this pressure, about 1 kPa for loose material in a box</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="s0" data-kind="kPa" min="0" step="any" value="1">
+                    <span class="input-group-text" data-unit="kPa">kPa</span>
                 </div>
             </div>
 
@@ -313,6 +325,54 @@
                     <span class="input-group-text" data-unit="tph">t/h</span>
                 </div>
             </div>
+            <h3 class="h5 calc-group">Range</h3>
+            <p class="calc-hint mb-1">How far each value could be from the one entered. The low and high results take every combination.</p>
+            <div class="calc-row">
+                <label for="da">Angle of repose<span class="calc-hint">Plus or minus</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="da" data-kind="n" min="0" step="any" value="3">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="feed">
+                <label for="dd">Draw-down angle<span class="calc-hint">Plus or minus</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="dd" data-kind="n" min="0" step="any" value="5">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="dr">Bulk density<span class="calc-hint">Plus or minus</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="dr" data-kind="n" min="0" step="any" value="5">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Target</h3>
+            <div class="calc-row">
+                <label for="tgt">Size the pile for</label>
+                <select class="form-select" id="tgt">
+                    <option value="none">No target</option>
+                    <option value="hrs" selected>Live capacity in hours of plant feed</option>
+                    <option value="live">Live capacity in tonnes</option>
+                    <option value="all">Total capacity in tonnes</option>
+                </select>
+            </div>
+            <div class="calc-row" data-show="thrs">
+                <label for="th">Live capacity required</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="th" data-kind="n" min="0" step="any" value="8">
+                    <span class="input-group-text">h</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="tton">
+                <label for="tt">Capacity required</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="tt" data-kind="t" min="0" step="any" value="10000">
+                    <span class="input-group-text" data-unit="t">t</span>
+                </div>
+            </div>
         </div>
     </section>
     </form>
@@ -340,6 +400,36 @@
                         </tr>
                     </thead>
                     <tbody id="capBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive" id="rngBox">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Range of Capacity</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Low</th>
+                            <th scope="col">Expected</th>
+                            <th scope="col">High</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rngBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive" id="tgtBox">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Pile for the Target</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Option</th>
+                            <th scope="col">Pile Height</th>
+                            <th scope="col">Size</th>
+                            <th scope="col">Feeders</th>
+                            <th scope="col">Capacity</th>
+                            <th scope="col">Live Capacity</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tgtBody"></tbody>
                 </table>
             </div>
             <figure class="mt-5 mb-4">
@@ -404,9 +494,12 @@
             <ul>
                 <li>Every level section of the pile lies a fixed distance inside the toe, so the plan area changes smoothly with height. The volume is taken from the areas at the base, mid height and top, which is exact for these shapes.</li>
                 <li>A conical, elongated, kidney, ring or wall pile is all the points within a set distance of its ridge, which is a point, a line, an arc, a circle or a line against a wall. A dozed pile is a rectangle that narrows with height on each side.</li>
-                <li>Each feeder opening draws down a crater whose surface rises from the edge of the opening at the draw-down angle. Material above the lowest crater surface drains to the feeders and is live. The rest is dead. An opening counts where any of it lies under the pile, and one wholly outside draws nothing. Every pair of openings is checked for overlap, with each opening turned to the line of the tunnel.</li>
+                <li>Each feeder opening draws down a crater whose surface rises from the edge of the opening at the draw-down angle. Material above the lowest crater surface drains to the feeders and is live. The rest is dead. An opening counts where any of it lies under the pile, and one wholly outside has no draw. Every pair of openings is checked for overlap, with each opening turned to the line of the tunnel.</li>
                 <li>The live volume is summed on a fine grid over the plan as the pile height less the crater height, wherever that is above zero. The grid covers the part of each crater within the pile and is made finer until the volume settles.</li>
                 <li>Mass is volume times the bulk density in the pile. The times are the capacity over the stacking rate and the live and total capacity over the plant feed rate. Times with the plant running are given only where a feeder reclaims from the pile.</li>
+                <li>With a compressibility exponent, the density at any depth follows from the weight of the material above it, and never falls below the entered density. The mass is the sum of the columns of material over the plan. The live mass counts the depth of each column above the crater. Sideways load transfer within the pile is left out, so the density near the middle of the base can be slightly high.</li>
+                <li>The range moves the angle of repose, the draw-down angle and the density by the entered amounts and takes the lowest and highest results. Each pile is calculated again at its own density, so with a compressibility exponent the packing changes with it. The height and the ridge stay the same, so the toe moves with the angle of repose. A dozed pile keeps its base.</li>
+                <li>The target options each change one thing: the height with the same base length and feeders, or the feeders at the entered spacing with a longer pile where the tunnel needs it, or the length for a target on total capacity. The height is limited by the base length or the ridge radius.</li>
             </ul>
         </details>
     </section>
@@ -415,6 +508,11 @@
             <summary><h2>5. Data Sources</h2></summary>
             <ul>
                 <li>Pile volume from the prismoidal rule on the plan areas, and live capacity from draw-down craters at the entered draw-down angle. Both are geometry.</li>
+                <li>Density under load is the power law used in compressibility tests of bulk solids. The column method for a pile follows The Influence of Bulk Density Measurements on Stockpile Capacity Estimation, Australian Bulk Handling Review.</li>
+                <li>Ranges of the compressibility exponent are from Assessment of Mechanical Properties of Cohesive Particulate Solids, Part 2, J. Tomas, Particulate Science and Technology, 2001: up to 0.01 for gravel, 0.01 to 0.05 for fine sand, 0.05 to 0.1 for dry powder and above 0.1 for moist powder. Tests were at 1 kPa to 100 kPa.</li>
+                <li>Tests on iron ore fall in the same range. Grabs and Cohesive Bulk Solids, M. J. Mohajeri, Delft University of Technology, 2021, gives a fitted density for pellet feed that corresponds to an exponent of 0.01 from 10 kPa to 100 kPa and 0.03 from there to 533 kPa. Its sinter feed was about 7% denser at 65 kPa than at 8 kPa, an exponent of 0.03.</li>
+                <li>On the Bulk Compressibility of Natural Iron Ore Fines and Its Impact on Stockpile Density, Powder Technology, 2025, found that the pressure in a large pile does not simply follow the depth, with the highest density to each side of the middle. The column method does not show this.</li>
+                <li>Pressures measured under test piles of sand and iron ore pellets also dip in the middle, to about half of the peak, where the pile is built from one point (Effects of Construction History on the Stress Distribution Under a Sand Pile, Vanel and others, 1999, and Numerical and Experimental Studies of the Base Pressures Beneath Stockpiles). The base must still carry the whole weight, so with that profile the tonnes of a conical pile change by less than 0.2% at any exponent up to 0.1. The live tonnes over a central feeder can be up to about 4% high at an exponent of 0.03. Use the density at one point as a guide only.</li>
                 <li>Bulk density and angle of repose by material are typical published values. Piles compact with height and time, so confirm the density in the pile and the draw-down angle from site data.</li>
             </ul>
         </details>
@@ -544,6 +642,36 @@
                     </tbody></table>
                 </div>
             </div>
+            <div class="eq-row">
+                <div class="eq-name">Density with depth (optional)</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>ρ</mi><mrow><mtext>d</mtext></mrow></msub><mo>=</mo><mi>ρ</mi><msup><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><mi>σ</mi></mrow><mrow><msub><mi>σ</mi><mrow><mn>0</mn></mrow></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mrow><mi>β</mi></mrow></msup></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msup><mi>σ</mi><mrow><mn>1</mn><mo>−</mo><mi>β</mi></mrow></msup><mo>=</mo><msubsup><mi>σ</mi><mrow><mn>0</mn></mrow><mrow><mn>1</mn><mo>−</mo><mi>β</mi></mrow></msubsup><mo>+</mo><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="false">)</mo></mrow><mfrac><mrow><mi>ρ</mi><mi>g</mi></mrow><mrow><mn>1000</mn><msubsup><mi>σ</mi><mrow><mn>0</mn></mrow><mrow><mi>β</mi></mrow></msubsup></mrow></mfrac><mrow><mo stretchy="false">(</mo><mi>d</mi><mo>−</mo><msub><mi>d</mi><mrow><mn>0</mn></mrow></msub><mo stretchy="false">)</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>d</mi><mrow><mn>0</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>1000</mn><msub><mi>σ</mi><mrow><mn>0</mn></mrow></msub></mrow><mrow><mi>ρ</mi><mi>g</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>ρ</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Density at depth <math display="inline"><mrow><mi>d</mi></mrow></math>, not below <math display="inline"><mrow><mi>ρ</mi></mrow></math></td><td>kg/m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>ρ</mi></mrow></math></th><td>Entered bulk density</td><td>kg/m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>σ</mi></mrow></math></th><td>Pressure at depth <math display="inline"><mrow><mi>d</mi></mrow></math> from the material above</td><td>kPa</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>σ</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Pressure of the density measurement</td><td>kPa</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>β</mi></mrow></math></th><td>Compressibility exponent</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>d</mi></mrow></math></th><td>Depth below the surface</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>d</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Depth at which the pressure reaches <math display="inline"><mrow><msub><mi>σ</mi><mrow><mn>0</mn></mrow></msub></mrow></math></td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Mass with depth (optional)</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>M</mi><mo>=</mo><mo>∫</mo><mfrac><mrow><mi>σ</mi></mrow><mrow><mi>g</mi></mrow></mfrac><mi>d</mi><mi>A</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>M</mi><mrow><mtext>l</mtext></mrow></msub><mo>=</mo><mo>∫</mo><mfrac><mrow><msub><mi>σ</mi><mrow><mtext>l</mtext></mrow></msub></mrow><mrow><mi>g</mi></mrow></mfrac><mi>d</mi><mi>A</mi></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>M</mi></mrow></math></th><td>Mass of the pile</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>σ</mi></mrow></math></th><td>Pressure at the base of the pile at the point</td><td>kPa</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>A</mi></mrow></math></th><td>Plan area</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>M</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Live mass</td><td>t</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>σ</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Pressure at the crater surface at the point</td><td>kPa</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
             <h3 class="eq-group">Times</h3>
             <div class="eq-row">
                 <div class="eq-name">Build the pile</div>
@@ -596,7 +724,7 @@
 
 </main>
 
-<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
+<script src="chapters.js?v=478df5db8fd6e2f81c5d3104b3ddc9bb"></script>
 <script>
 /* Calculator 8 Stockpile Capacity. Plain JavaScript; every value is held in SI units (m, kg/m3, t, t/h, deg).
    Pile volume: every horizontal section of these piles lies a fixed horizontal distance inside the toe, so its area is quadratic in
@@ -613,7 +741,7 @@
     function capRest(a) { return a.map(function (t, i) { return i ? capS(t) : t; }); }
 
     var RAD = Math.PI / 180;
-    /* Materials from Chapter 3 Table 1: name, bulk density kg/m3 [low, high], angle of repose deg [low, high] */
+    /* Typical published values: name, bulk density kg/m3 [low, high], angle of repose deg [low, high] */
     var MATERIALS = [
         ["Acid Phosphate", 1540, 1540, 26, 26],
         ["Alum (Lump)", 800, 960, 27, 27],
@@ -722,7 +850,9 @@
     var UNIT = {
         m:    { met: 'm', imp: 'ft', f: 1 / 0.3048, dp: { met: 2, imp: 2 } },
         dens: { met: 'kg/m3', imp: 'lb/ft3', f: 0.06242796, dp: { met: 0, imp: 1 } },
-        tph:  { met: 't/h', imp: 'stph', f: 1.1023113, dp: { met: 0, imp: 0 } }
+        tph:  { met: 't/h', imp: 'stph', f: 1.1023113, dp: { met: 0, imp: 0 } },
+        t:    { met: 't', imp: 'st', f: 1.1023113, dp: { met: 0, imp: 0 } },
+        kPa:  { met: 'kPa', imp: 'psf', f: 20.885434, dp: { met: 2, imp: 1 } }
     };
     function toSI(kind, v) { var u = UNIT[kind]; return !u || sys === 'met' ? v : v / u.f; }
     function fromSI(kind, v) { var u = UNIT[kind]; return !u || sys === 'met' ? v : v * u.f; }
@@ -946,12 +1076,27 @@
         }
         return Math.sqrt(best) * td;
     }
-    /* Live volume feeder by feeder: each crater reaches at most the pile height over the draw-down slope from its opening, so a fine
+    /* Density that rises with depth: g.mf(d) is the mass of a column d deep, t/m2, and g.rf(d) the density at that depth, t/m3. Both follow from
+       density = entered density x (pressure / test pressure)^beta, with the pressure from the material above */
+    function packing(g, rho, beta, s0) {
+        if (!(beta > 0)) { g.mf = null; return g; }
+        var w = rho * 0.00981, d0 = s0 / w, e = 1 - beta, s = function (d) { return Math.pow(Math.pow(s0, e) + e * w * Math.pow(s0, -beta) * (d - d0), 1 / e); };
+        g.mf = function (d) { return d <= d0 ? rho * d / 1000 : s(d) / 9.81; };
+        g.rf = function (d) { return d <= d0 ? rho / 1000 : rho / 1000 * Math.pow(s(d) / s0, beta); };
+        return g;
+    }
+    function massOf(g, rhoT) {                                    /* the plan area with at least a depth z of pile is the section at height z */
+        if (!g.mf) { return g.V * rhoT; }
+        var n = 400, m = 0, i;
+        for (i = 0; i < n; i++) { m += g.areaZ(g.H * (i + 0.5) / n) * (g.mf(g.H * (i + 1) / n) - g.mf(g.H * i / n)); }
+        return m;
+    }
+    /* Live volume and mass feeder by feeder: each crater reaches at most the pile height over the draw-down slope from its opening, so a fine
        K by K grid over the part of that patch within the pile resolves small openings on large piles; each point counts once, for the feeder with the lowest crater */
     function liveVolume(g, fs, td, H, K) {
-        var R = H / td, live = 0;
+        var R = H / td, live = 0, mass = 0;
         for (var i = 0; i < fs.length; i++) {
-            var f = fs[i], ea = f.a / 2 + R, ec = f.w / 2 + R, sum = 0, near = [], lu = Infinity, hu = -Infinity, lc = Infinity, hc = -Infinity;
+            var f = fs[i], ea = f.a / 2 + R, ec = f.w / 2 + R, sum = 0, sumM = 0, near = [], lu = Infinity, hu = -Infinity, lc = Infinity, hc = -Infinity;
             [[0, 2], [0, 3], [1, 2], [1, 3]].forEach(function (q) {  /* the pile's extents along and across this feeder */
                 var X = g.bbox[q[0]] - f.x, Y = g.bbox[q[1]] - f.y, pu = X * f.tx + Y * f.ty, pv = -X * f.ty + Y * f.tx;
                 lu = Math.min(lu, pu); hu = Math.max(hu, pu); lc = Math.min(lc, pv); hc = Math.max(hc, pv);
@@ -975,23 +1120,25 @@
                         var ex = bl > 0 ? bl : 0, ey = bc > 0 ? bc : 0, dO = Math.sqrt(ex * ex + ey * ey) * td;
                         if (dO < di - 1e-12 || Math.abs(dO - di) <= 1e-12 && o < i) { mine = false; }
                     }
-                    if (mine) { sum += hh - di; }
+                    if (mine) { sum += hh - di; if (g.mf) { sumM += g.mf(hh - di); } }
                 }
             }
             live += sum * ca * cc;
+            mass += sumM * ca * cc;
         }
-        return live;
+        return { v: live, m: mass };
     }
 
     function liveOf(g, fs, td, H, K) {                            /* on a finer grid until two in a row agree within 0.2%, or a limit on the work */
         var a = liveVolume(g, fs, td, H, K / 2), b = liveVolume(g, fs, td, H, K);
-        while (Math.abs(b - a) > 0.002 * b && K < 960 && fs.length * K * K < 6e6) { K *= 2; a = b; b = liveVolume(g, fs, td, H, K); }
+        while (Math.abs(b.v - a.v) > 0.002 * b.v && K < 960 && fs.length * K * K < 6e6) { K *= 2; a = b; b = liveVolume(g, fs, td, H, K); }
         return b;
     }
 
     /* ── Main calculation ── */
-    var last = null;
+    var last = null, extra = 0;
     function compute() {
+        clearTimeout(extra);
         var shape = $('shape').value, isDozed = shape === 'dozed';
         function fin(id) { return isFinite(si[id]); }
         function blank(id) { return $(id).value.trim() === ''; }
@@ -1001,6 +1148,10 @@
         show('slew', shape === 'kidney');
         show('top', !isDozed);
         show('feed', fin('nf') && si.nf > 0);
+        show('comp', fin('beta') && si.beta > 0);
+        var tgt = $('tgt').value, tLiveT = tgt === 'hrs' || tgt === 'live';
+        show('thrs', tgt === 'hrs');
+        show('tton', tgt === 'live' || tgt === 'all');
         $('btop-label').textContent = shape === 'cone' ? 'Flat top diameter (optional)' : 'Flat top width (optional)';
         $('btop-hint').textContent = shape === 'cone' ? 'Leave blank for a peaked pile' : shape === 'wall' ? 'Out from the wall. Leave blank for a peak at the wall' : 'Leave blank for a peaked ridge';
         $('Lb-hint').textContent = shape === 'long' ? 'Overall, including the conical ends' : shape === 'wall' ? 'Along the wall, including the ends' : 'At the toe';
@@ -1030,6 +1181,13 @@
             need('fw', fin('fw') && si.fw > 0, 'feeder opening width');
             need('delta', fin('delta') && si.delta > 0 && si.delta < 90, 'draw-down angle (above 0 and below 90 deg)');
         }
+        need('beta', blank('beta') || fin('beta') && si.beta >= 0 && si.beta <= 0.3, 'compressibility exponent (0 to 0.3)');
+        if (fin('beta') && si.beta > 0) { need('s0', fin('s0') && si.s0 > 0, 'pressure of the density measurement'); }
+        need('da', fin('da') && si.da >= 0 && si.da <= 20, 'range of the angle of repose (0 to 20 deg)');
+        if (nf > 0) { need('dd', fin('dd') && si.dd >= 0 && si.dd <= 30, 'range of the draw-down angle (0 to 30 deg)'); }
+        need('dr', fin('dr') && si.dr >= 0 && si.dr <= 50, 'range of the bulk density (0% to 50%)');
+        if (tgt === 'hrs') { need('th', fin('th') && si.th > 0, 'live capacity required'); }
+        if (tgt === 'live' || tgt === 'all') { need('tt', fin('tt') && si.tt > 0, 'capacity wanted'); }
         need('Qs', fin('Qs') && si.Qs > 0, 'stacking rate');
         need('Qp', fin('Qp') && si.Qp > 0, 'plant feed rate');
 
@@ -1060,21 +1218,40 @@
         $('resultBody').hidden = false;
 
         var rhoT = si.rho / 1000, Qs = si.Qs, Qp = si.Qp;
-        var g = mkGeo(shape, H, alpha, r0, si.Lb, si.Bb, si.Rc, si.slew);
+        var g = packing(mkGeo(shape, H, alpha, r0, si.Lb, si.Bb, si.Rc, si.slew), si.rho, si.beta, si.s0);
         var sp = nf > 1 ? si.fsp : 0, fa = si.fa, fw = si.fw, delta = si.delta, td = nf > 0 ? Math.tan(delta * RAD) : 0;
         var fs = nf > 0 ? mkFeeders(g, nf, sp, fa, fw) : [];
         fs.forEach(function (f) { f.cov = cover(g, f); });
         var hit = clashes(fs), wraps = (shape === 'kidney' || shape === 'ring') && nf > 1 && (nf - 1) * sp >= 2 * Math.PI * si.Rc - 1e-9, noFit = hit.length > 0 || wraps;
         var act = fs.filter(function (f) { return f.cov > 0; }), part = act.filter(function (f) { return f.cov < 1; }).length;     /* the openings with pile above them, and those partly past the toe */
-        var Vt = g.V, Mt = Vt * rhoT;
-        var Vl = nf > 0 ? Math.min(liveOf(g, act, td, H, 240), Vt) : NaN;
-        var Ml = Vl * rhoT, Vd = Vt - (nf > 0 ? Vl : 0), Md = Vd * rhoT, share = Vl / Vt;
+        var Vt = g.V, Mt = massOf(g, rhoT), lvo = nf > 0 ? liveOf(g, act, td, H, 240) : null;
+        var Vl = lvo ? Math.min(lvo.v, Vt) : NaN;
+        var Ml = lvo && g.mf ? Math.min(lvo.m, Mt) : Vl * rhoT, Vd = Vt - (nf > 0 ? Vl : 0), Md = Mt - (nf > 0 ? Ml : 0), share = Ml / Mt;
+
+        /* ── A pile with some of its values changed: its geometry, mass and live mass. Null where it cannot be built ── */
+        function trial(o, K) {
+            var Hx = o.H || H, ax = o.alpha || alpha, dx = o.delta || delta, nx = o.n === undefined ? nf : o.n, rx = o.rho || si.rho, runx = Hx / Math.tan(ax * RAD), Rx = r0 + runx, Lx = o.Lb || si.Lb, sl = o.slew || si.slew, spx = nf > 1 ? sp : Math.max(fa * 2, si.fsp > 0 ? si.fsp : 0);
+            if ((shape === 'long' || shape === 'wall') && Lx < 2 * Rx - 1e-6) { return null; }
+            if (isDozed && si.Bb < 2 * runx - 1e-6) { return null; }
+            if ((shape === 'kidney' || shape === 'ring') && si.Rc < Rx - 1e-6) { return null; }
+            if (shape === 'kidney' && sl > 360 - 2 * Math.asin(Math.min(1, Rx / si.Rc)) / RAD + 1e-6) { return null; }
+            var G = packing(mkGeo(shape, Hx, ax, r0, Lx, si.Bb, si.Rc, sl), rx, si.beta, si.s0), z = { g: G, H: Hx, Lb: Lx, slew: sl, n: nx, R: Rx, run: runx, M: massOf(G, rx / 1000), L: 0, out: 0 };
+            if (nx > 0) {
+                var F = mkFeeders(G, nx, nx > 1 ? spx : 0, fa, fw);
+                F.forEach(function (f) { f.cov = cover(G, f); });
+                z.out = F.filter(function (f) { return !(f.cov > 0); }).length;
+                if (clashes(F).length || (shape === 'kidney' || shape === 'ring') && nx > 1 && (nx - 1) * spx >= 2 * Math.PI * si.Rc - 1e-9) { return null; }
+                var l = liveVolume(G, F.filter(function (f) { return f.cov > 0; }), Math.tan(dx * RAD), Hx, K || 90);
+                z.L = Math.min(z.M, G.mf ? l.m : l.v * rx / 1000);
+            }
+            return z;
+        }
 
         /* ── Capacity ── */
         var hText = first(pair(num(H, 1) + ' m', num(H / 0.3048, 1) + ' ft'));
         $('capCap').textContent = 'Capacity of the ' + titleCase(SHAPE_NAME[shape]);
         var cb = [];
-        cb.push(rowN('Capacity', [[tonnes(Mt), 'At ' + first(dens(si.rho))], [vol(Vt), '']], 'table-primary fw-semibold'));
+        cb.push(rowN('Capacity', [[tonnes(Mt), g.mf ? 'At an average of ' + first(dens(Mt / Vt * 1000)) + ', and ' + first(dens(g.rf(H) * 1000)) + ' at the deepest point. ' + first(tonnes(Vt * rhoT)) + ' at the entered density' : 'At ' + first(dens(si.rho))], [vol(Vt), '']], 'table-primary fw-semibold'));
         if (nf > 0) {
             var nIn = act.length;                                 /* feeders with their opening under the pile, or partly: the others draw nothing */
             cb.push(rowN('Live capacity', [[tonnes(Ml) + (noFit ? ' ' + bad('Feeders do not fit') : ''), pct(share * 100) + ' of the capacity. ' + (nIn === 0 ? 'No feeder opening lies under the pile' : 'Drains to the ' + (nIn === 1 ? 'feeder' : nIn + ' feeders') + (nIn < nf ? ' under the pile' : '') + (part ? '. ' + (part === nIn ? (part === 1 ? 'Its opening is' : 'Their openings are') : part + (part === 1 ? ' opening is' : ' openings are')) + ' partly past the toe' : ''))], [vol(Vl), '']], 'fw-semibold'));
@@ -1084,6 +1261,91 @@
             cb.push(rowN('Live capacity', [['–', 'No reclaim feeders entered'], ['–', '']]));
         }
         $('capBody').innerHTML = cb.join('');
+
+        /* the range and the target need many piles, so they follow a moment after the last keystroke */
+        extra = setTimeout(function () {
+            /* ── Range: the angles and the density out by the entered amounts, in every combination ── */
+            var rg = si.da > 0 || nf > 0 && si.dd > 0 || si.dr > 0, lo = { M: Mt, L: Ml }, hi = { M: Mt, L: Ml };
+            $('rngBox').hidden = !rg;
+            if (rg) {
+                /* the density is changed in the trial itself, as a compressible material then packs from a different depth and weight. The live mass is set to
+                   the finer grid of the entered pile */
+                var z0 = nf > 0 ? trial({}, 100) : null, kG = z0 && z0.L > 0 ? Ml / z0.L : 1;
+                [-1, 1].forEach(function (p) {
+                    [-1, 1].forEach(function (q) { (si.dr > 0 ? [-1, 1] : [0]).forEach(function (d) {
+                        var ax = Math.max(2, Math.min(69, alpha + p * si.da)), o = { alpha: ax, delta: nf > 0 ? Math.max(2, Math.min(88, delta + q * si.dd)) : undefined, rho: si.rho * (1 + d * si.dr / 100) };
+                        if (shape === 'long' || shape === 'wall') { o.Lb = si.Lb + 2 * (r0 + H / Math.tan(ax * RAD) - R); }
+                        if (isDozed && si.Bb < 2 * H / Math.tan(ax * RAD)) { o.H = si.Bb / 2 * Math.tan(ax * RAD); }
+                        if ((shape === 'kidney' || shape === 'ring') && si.Rc < r0 + H / Math.tan(ax * RAD)) { o.H = (si.Rc - r0) * Math.tan(ax * RAD); }
+                        if (shape === 'kidney') { o.slew = Math.min(si.slew, 360 - 2 * Math.asin(Math.min(1, (r0 + (o.H || H) / Math.tan(ax * RAD)) / si.Rc)) / RAD); }
+                        var z = trial(o, 100);
+                        if (z) { lo.M = Math.min(lo.M, z.M); hi.M = Math.max(hi.M, z.M); if (nf > 0) { lo.L = Math.min(lo.L, z.L * kG, z.M); hi.L = Math.max(hi.L, Math.min(z.M, z.L * kG)); } }
+                    }); });
+                });
+                var rb = [rowN('Capacity', [[first(tonnes(lo.M)), ''], [first(tonnes(Mt)), ''], [first(tonnes(hi.M)), '']])];
+                if (nf > 0) {
+                    rb.push(rowN('Live capacity', [[first(tonnes(lo.L)), ''], [first(tonnes(Ml)), ''], [first(tonnes(hi.L)), '']], 'table-primary fw-semibold'));
+                    rb.push(rowN('Live capacity in plant feed', [[hrs(lo.L / Qp), ''], [hrs(Ml / Qp), ''], [hrs(hi.L / Qp), '']], '', 'At ' + first(rate(Qp))));
+                }
+                $('rngBody').innerHTML = rb.join('');
+            }
+
+            /* ── Pile for the target ── */
+            var want = tgt === 'hrs' ? si.th * Qp : tgt === 'none' ? NaN : si.tt, tr = [];
+            $('tgtBox').hidden = !(want > 0);
+            if (want > 0) {
+                var val = function (z) { return tLiveT ? z.L : z.M; }, stH = sys === 'met' ? 0.1 : 0.3048, stL = sys === 'met' ? 0.5 : 0.3048;
+                var size = function (z) { return shape === 'cone' ? first(dist(2 * z.R)) + ' base diameter' : shape === 'long' ? first(dist(z.Lb)) + ' by ' + first(dist(2 * z.R)) : shape === 'wall' ? first(dist(z.Lb)) + ' by ' + first(dist(z.R)) : isDozed ? first(dist(z.Lb)) + ' by ' + first(dist(si.Bb)) : (shape === 'kidney' ? deg(z.slew) + ' slew, ' : '') + first(dist(2 * z.R)) + ' base width'; };
+                var tgtRow = function (name, z, hint, cls) {
+                    if (!z) { tr.push('<tr><th scope="row">' + name + '</th><td colspan="5">' + hint + '</td></tr>'); return; }
+                    var gap = want - val(z), ok = gap <= want * 1e-9, near = tLiveT && Math.abs(gap) < want * 0.003;      /* the total is exact. The live capacity is summed on a grid that settles within about 0.3% */
+                    var verdict = (ok ? 'Meets the target' : bad('Below the target') + ' by ' + first(tonnes(gap))) + (near ? '. Marginal, as the live capacity is accurate to about 0.3%' : '');
+                    tr.push(rowN(name, [[first(dist(z.H)), ''], [size(z), first(area(z.g.foot))], [nf > 0 || z.n ? String(z.n) : 'None', ''], [first(tonnes(z.M)), !tLiveT ? verdict : ''], [z.n ? first(tonnes(z.L)) : 'None', z.n ? hrs(z.L / Qp) + ' of plant feed' + (tLiveT ? '. ' + verdict : '') : '']], cls, hint));
+                };
+                var now = { g: g, H: H, Lb: si.Lb, slew: si.slew, n: nf, R: R, run: run, M: Mt, L: nf > 0 ? Ml : 0 };
+                tgtRow('As entered', now, '', 'table-primary');
+                if (tLiveT && !nf) { tgtRow('Any change', null, 'Enter at least one reclaim feeder. A pile without feeders has no live capacity.'); }
+                else {
+                    /* the height alone, by halving. The base or the ridge radius sets the highest pile */
+                    var tA = Math.tan(alpha * RAD), top = shape === 'cone' ? 200 : isDozed ? si.Bb / 2 * tA : ((shape === 'kidney' || shape === 'ring' ? si.Rc : si.Lb / 2) - r0) * tA, zt = trial({ H: top });
+                    while (shape === 'cone' && zt && val(zt) < want && top < 3000) { top *= 2; zt = trial({ H: top }); }
+                    while (shape === 'kidney' && !zt && top > 1) { top *= 0.97; zt = trial({ H: top }); }
+                    if (!zt || val(zt) < want) { tgtRow('Height only', null, 'Not enough at any height. ' + (shape === 'cone' ? 'Searched to ' + first(dist(top)) + '.' : 'The ' + (shape === 'kidney' || shape === 'ring' ? 'ridge radius' : 'base') + ' limits the pile to ' + first(dist(top)) + ' high' + (zt ? ', which gives ' + first(tonnes(val(zt))) : '') + '.')); }
+                    else {
+                        /* whole steps of the height shown, from no pile at all up to the highest. The step below is checked again on the finer grid */
+                        var kA = 0, kB = Math.ceil(top / stH - 1e-6), atK = function (k, K) { return trial({ H: Math.min(top, k * stH) }, K); }, zz;
+                        while (kB - kA > 1) { var kM = Math.floor((kA + kB) / 2); zz = atK(kM, 90); if (zz && val(zz) >= want) { kB = kM; } else { kA = kM; } }
+                        var zf = atK(kB, 160), zp;
+                        while (zf && val(zf) < want && kB * stH < top) { kB++; zf = atK(kB, 160); }
+                        while (kB > 1 && (zp = atK(kB - 1, 160)) && val(zp) >= want) { kB--; zf = zp; }
+                        tgtRow('Height only', zf, nf > 0 ? 'Same feeders' + (shape === 'long' || shape === 'wall' || isDozed ? ' and base length' : '') : '');
+                    }
+                    if (tLiveT) {
+                        var spF = nf > 1 ? sp : Math.max(fa * 2, si.fsp > 0 ? si.fsp : 0), more = function (n) {
+                            var span = (n - 1) * spF + fa, o = { n: n };
+                            if (shape === 'long' || shape === 'wall') { o.Lb = Math.max(si.Lb, Math.ceil((span + 2 * R) / stL - 1e-6) * stL); }
+                            if (isDozed) { o.Lb = Math.max(si.Lb, Math.ceil((span + 2 * run) / stL - 1e-6) * stL); }
+                            if (shape === 'kidney') { o.slew = Math.max(si.slew, Math.ceil(span / si.Rc / RAD - 1e-6)); }
+                            return o;
+                        }, nb = 0, zb = null, n1, full = false;
+                        for (n1 = Math.max(1, Math.floor(nf * want / Math.max(Ml, 1e-9) * 0.5)); n1 <= 60 && !nb; n1++) { zb = trial(more(n1), n1 > 20 ? 60 : 90); if (!zb && n1 > nf || zb && zb.out) { full = true; break; } if (zb && zb.L >= want) { nb = n1; } }
+                        while (nb && nb < 60) { zb = trial(more(nb), 160); if (!zb || zb.out || zb.L >= want) { break; } nb++; }      /* the same check on the finer grid */
+                        if (nb && (!zb || zb.out)) { nb = 0; full = true; }
+                        if (nb) { tgtRow('Feeders at the same spacing', zb, more(nb).Lb > si.Lb + 1e-6 || more(nb).slew > si.slew + 1e-6 ? 'The pile is longer so that the tunnel stays under the ridge' : 'Same pile'); }
+                        else { tgtRow('Feeders at the same spacing', null, full ? 'Not enough with any number of feeders that fits under the ridge.' : 'Not enough with 60 feeders, the most this page takes.'); }
+                    } else if (shape === 'long' || shape === 'wall' || isDozed || shape === 'kidney') {
+                        var it, kid = shape === 'kidney', la1 = kid ? 1 : isDozed ? si.Bb : 2 * R, lb1 = kid ? Math.floor(slewMax * 10) / 10 : 20000, mk = function (x) { return kid ? { slew: x } : { Lb: x }; }, sa = function (x) { var o = mk(x); return packing(mkGeo(shape, H, alpha, r0, o.Lb || si.Lb, si.Bb, si.Rc, o.slew || si.slew), si.rho, si.beta, si.s0); }, ms = function (x) { return massOf(sa(x), rhoT); };
+                        if (ms(lb1) < want) { tgtRow(kid ? 'Slew angle only' : 'Length only', null, 'Not enough at any ' + (kid ? 'slew angle. Use a ring or a higher pile.' : 'length.')); }
+                        else {
+                            for (it = 0; it < 40; it++) { var mL = (la1 + lb1) / 2; if (ms(mL) >= want) { lb1 = mL; } else { la1 = mL; } }
+                            var stp = kid ? 1 : stL, x1 = Math.ceil(lb1 / stp - 1e-6) * stp; if (kid) { x1 = Math.min(x1, slewMax); }
+                            tgtRow(kid ? 'Slew angle only' : 'Length only', trial(mk(x1), 160), nf > 0 ? 'Same height and feeders' : 'Same height');
+                        }
+                    }
+                }
+                $('tgtBody').innerHTML = tr.join('');
+            }
+        }, last ? 200 : 0);
 
         /* ── Dimensions ── */
         var dm = [];
@@ -1143,16 +1405,16 @@
             for (var k = minN; k <= maxN; k++) {
                 var lv, fk = k === nf ? fs : mkFeeders(g, k, spC, fa, fw);
                 if (k !== nf) { fk.forEach(function (f) { f.cov = cover(g, f); }); }
-                if (k === nf) { lv = Vl; }
-                else { lv = Math.min(liveOf(g, fk.filter(function (f) { return f.cov > 0; }), td, H, 160), Vt); }
+                if (k === nf) { lv = Ml; }
+                else { var lk = liveOf(g, fk.filter(function (f) { return f.cov > 0; }), td, H, 160); lv = Math.min(g.mf ? lk.m : lk.v * rhoT, Mt); }
                 var tight = clashes(fk).length > 0 || (shape === 'kidney' || shape === 'ring') && k > 1 && (k - 1) * spC >= 2 * Math.PI * si.Rc - 1e-9;
                 if (tight) {
                     cmpRows.push(rowN(String(k), [[bad('Does not fit'), (k === nf ? 'Entered. ' : '') + 'The openings overlap'], ['–', ''], ['–', '']], k === nf ? 'table-primary fw-semibold' : '', first(dist(spC)) + ' apart, centred on the ridge'));
                     continue;
                 }
                 var on = k === nf, outK = fk.filter(function (f) { return !(f.cov > 0); }).length;   /* centred, so the outer ones can run off the pile */
-                cmpRows.push(rowN(String(k), [[tonnes(lv * rhoT), (on ? 'Entered' : '') + (outK ? (on ? '. ' : '') + (outK === k ? 'All' : outK) + ' outside the pile' : '')],
-                    [pct(lv / Vt * 100), ''], [lv > 1e-9 * Vt ? hrs(lv * rhoT / Qp) : 'None', '']], on ? 'table-primary fw-semibold' : '',
+                cmpRows.push(rowN(String(k), [[tonnes(lv), (on ? 'Entered' : '') + (outK ? (on ? '. ' : '') + (outK === k ? 'All' : outK) + ' outside the pile' : '')],
+                    [pct(lv / Mt * 100), ''], [lv > 1e-9 * Mt ? hrs(lv / Qp) : 'None', '']], on ? 'table-primary fw-semibold' : '',
                     k > 1 ? first(dist(spC)) + ' apart, centred on the ridge' : 'At the middle of the ridge'));
             }
         } else {
@@ -1581,7 +1843,7 @@
 })();
 </script>
 
-<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
+<script src="handbook.js?v=e9cb66958cd1f9fe964350fa6ee5d7d2"></script>
 
 </body>
 </html>

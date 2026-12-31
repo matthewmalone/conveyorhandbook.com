@@ -556,9 +556,9 @@
                 <li>In a horizontal curve the belt tension pulls the belt towards the inside of the curve. The idlers are banked with the inside raised, so the weight of the belt and load pulls it back down the rolls. At the equilibrium radius the two balance with the belt centred.</li>
                 <li>The belt and load moving round the curve at belt speed take part of the inward pull. A vertical curve through the horizontal curve lifts the belt in a concave curve or presses it down in a convex curve, which changes the weight on the idlers. The moving belt and load take part of that pull as well.</li>
                 <li>Bending in plan stretches the strips of belt on the outside of the curve and relaxes those on the inside. The edge and centre tensions are checked against the allowable tension and the minimum tension, using the roll profile of the idler set. An edge allowance applies to a band of the entered width at each belt edge, and the ordinary limit to the rest. The tensions are checked with the belt centred and again with it at its drift. Where a vertical curve alone takes an edge past a limit, the horizontal curve can bring it back, and the check then has a largest radius as well as a smallest one.</li>
-                <li>Away from the equilibrium radius the belt slides across the banked rolls, carrying its load, until the inward pull and the pull of the weight down the rolls balance along the roll profile. That shift is the belt drift. It is held to the space on the rolls, with any overhang permitted. Optional friction between the belt and the rolls resists the sliding. It is used in the drift checks only, and the governing radius is given with and without it.</li>
+                <li>Away from the equilibrium radius the belt slides across the banked rolls, carrying its load, until the inward pull and the pull of the weight down the rolls balance along the roll profile. That shift is the belt drift. It is held to the space on the rolls, with any overhang permitted. Where the belt and load move fast enough for their mass to outweigh the belt tension, the net pull is outwards and the outward drift sets the smallest radius. Optional friction between the belt and the rolls resists the sliding. It is used in the drift checks only, and the governing radius is given with and without it.</li>
                 <li>The load cases are running full, running empty, the part loaded belt at both running tensions, and starting or stopping at the highest and lowest tensions. Where the speed at those tensions is not known, each is checked at rest and at full speed with the same mass on the belt. The required radius meets every check in every case and keeps the drift within its limit.</li>
-                <li>Banking transitions inside the curve need two transition lengths within the curve, tilting the idlers by up to 2 degrees a frame. Put on the straights, they need that length before and after the curve.</li>
+                <li>Banking transitions inside the curve need two transition lengths within the curve, tilting the idlers by up to 2 degrees a frame. Placed on the straights, they need that length before and after the curve.</li>
                 <li>The carry and return strands are run separately. The return strand carries no material.</li>
             </ul>
         </details>
@@ -756,7 +756,7 @@
                 <div class="eq-name">Radius for the drift limit</div>
                 <div class="eq-body">
                     <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mrow><mtext>d</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>t</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msub><mi>A</mi><mrow><mtext>c</mtext></mrow></msub><mo>−</mo><mi>k</mi><mi>μ</mi><msub><mi>A</mi><mrow><mtext>s</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>Q</mi><mrow><mtext>s</mtext></mrow></msub><mo>+</mo><mi>k</mi><mi>μ</mi><msub><mi>Q</mi><mrow><mtext>c</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
-                    <p class="eq-note">With the belt at the drift limit</p>
+                    <p class="eq-note">With the belt at the drift limit. At belt speed the weight term lowers the tension on each strip. Where it exceeds the tension the net pull is outwards, and the drift to the outside then sets the smallest radius</p>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Radius at which the belt drifts to the limit</td><td>m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>t</mi></mrow></math></th><td>Belt tension per unit width</td><td>kN/m</td></tr>
@@ -841,7 +841,7 @@
 
 </main>
 
-<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
+<script src="chapters.js?v=478df5db8fd6e2f81c5d3104b3ddc9bb"></script>
 <script>
 /* Calculator 6 Horizontal Curve Radius. Plain JavaScript; every value is held in SI units (m, kg/m, kN, kN/m, deg).
    Equilibrium radius (Chapter 14 Formula 5): R = (T - m v^2) / (m g tan(banking)), where the inward pull of the belt tension, T / R per
@@ -1271,7 +1271,7 @@
             c.qb = c.mbelt * G / 1000 / W * c.kv - sW * c.t / Rv; /* the belt's own share per unit width, kN/m2 */
             c.qbm = c.mbelt * G / 1000 / W;                       /* its weight alone, for the inertia round the curve */
             c.Tn = Math.max(0, T - c.m * G / 1000 * c.iv);          /* the tension less m v^2, kN: the inward pull on the idlers times the radius */
-            c.lift = !(c.wEff > 0) || c.mmat > 0 && !(c.kv > 0) || vert && !conc && T <= c.mbelt * G / 1000 * c.iv;     /* over a crest: the load leaves the belt, or the tension cannot turn the moving belt */
+            c.lift = !(c.wEff > 0) || c.mmat > 0 && !(c.kv > 0) || vert && !conc && !(c.qb > 0);     /* over a crest: the load leaves the belt, or the weight and tension together no longer press the belt on */
             c.edgeLift = !(c.qb > 0);
             c.mat = c.mmat > 0 ? mat : null;
             c.Ta = transient ? TaT : Ta;
@@ -1343,6 +1343,7 @@
             }
             return { A: A, Q: Qw, Qc: Qc, As: As, Mc: Mc, Ms: Ms };
         }
+        var muTxt = String(Number(mu.toPrecision(4)));
         function pullT(c, r, R) { return (c.t * r.A - c.iv * r.Mc) / R; }     /* the tension's inward pull along the profile, less the load's inertia */
         function pullN(c, r, R) { return (c.t * r.As - c.iv * r.Ms) / R; }     /* and its share pressing on the rolls */
         function force0(c, R, b) { var r = lateral(c, b, 0); return pullT(c, r, R) - r.Q; }   /* out-of-balance force with the belt centred, kN/m */
@@ -1357,14 +1358,20 @@
             for (var i = 0; i < 52; i++) { var m = (lo + hi) / 2; if (Gd(m) > 0) { lo = m; } else { hi = m; } }
             return (lo + hi) / 2;
         }
-        /* the radius at which the belt drifts exactly delta, inwards (sg 1) or outwards (sg -1), with friction resisting the movement:
-           (t (A - sg mu As) - (v^2 / g)(Qc - sg mu Qw)) / R = Qw + sg mu Qc. Infinity where no radius gives it (inwards) or none limits it (outwards) */
-        function limR(c, b, delta, sg) {
-            var r = lateral(c, b, delta), numr = c.t * (r.A - sg * mu * r.As) - c.iv * (r.Mc - sg * mu * r.Ms), den = r.Q + sg * mu * r.Qc;
-            if (!(den > 0)) { return Infinity; }
-            if (!(numr > 0)) { return 0; }
-            return numr / den;
+        /* the radii that hold the belt within a drift of delta, inwards (sg 1) or outwards (sg -1), with friction resisting the movement. With u = 1 / R the belt
+           stays while n u <= d inwards, or n u >= d outwards, where n = t (A - sg mu As) - (v^2 / g)(Mc - sg mu Ms) and d = Qw + sg mu Qc. The sign of n decides
+           the kind of bound: where the moving mass outweighs the tension the net pull is outwards, and the outward drift then sets a smallest radius */
+        function bound(n, d, sg) {
+            var stays0 = sg > 0 ? d >= 0 : d <= 0, better = sg > 0 ? n < 0 : n > 0;      /* a straight belt stays put. A tighter curve helps */
+            if (better) { return { lo: 0, hi: stays0 ? Infinity : n / d }; }
+            if (n === 0) { return { lo: stays0 ? 0 : Infinity, hi: Infinity }; }
+            return { lo: stays0 ? d === 0 ? Infinity : n / d : Infinity, hi: Infinity };
         }
+        function limR(c, b, delta, sg) {
+            var r = lateral(c, b, delta);
+            return bound(c.t * (r.A - sg * mu * r.As) - c.iv * (r.Mc - sg * mu * r.Ms), r.Q + sg * mu * r.Qc, sg);
+        }
+        function both(i, o) { return { lo: Math.max(i.lo, o.lo), hi: Math.min(i.hi, o.hi), out: o.lo > i.lo }; }      /* out: the outward drift sets the smallest radius */
 
         /* Friction with the roll junction loads, shown beside the main (cautious) results. Working across the belt from the outside edge,
            the transverse membrane force in the belt grows by q sin(theta) - f cos(theta) plus the friction on the rolls; where the belt
@@ -1412,17 +1419,13 @@
         }
         function limRJ(c, b, delta, sg) {                         /* as limR, with the junction loads: bisection on the tension's inward pull */
             function Gf(f) { return membrane(c, b, delta, f, sg, c.iv * f / c.t).G; }
-            var fHi = c.t / 1, g0 = Gf(0), gHi = Gf(fHi);              /* from a straight belt to a 1 m radius */
-            if (sg > 0) {                                         /* inward: the drift stays within delta while G <= 0 */
-                if (g0 > 0) { return Infinity; }
-                if (gHi <= 0) { return 0; }
-            } else {                                              /* outward: within delta while G >= 0 */
-                if (g0 >= 0) { return Infinity; }
-                if (gHi < 0) { return 0; }
-            }
+            function held(f) { return sg > 0 ? Gf(f) <= 0 : Gf(f) >= 0; }      /* the drift stays within delta */
+            var fHi = c.t / 1, h0 = held(0), hHi = held(fHi);          /* from a straight belt to a 1 m radius */
+            if (h0 === hHi) { return { lo: h0 ? 0 : Infinity, hi: Infinity }; }
             var lo = 0, hi = fHi;
-            for (var i = 0; i < 60; i++) { var m = (lo + hi) / 2; if (Gf(m) > 0) { hi = m; } else { lo = m; } }   /* G rises with the pull */
-            return c.t / ((lo + hi) / 2);
+            for (var i = 0; i < 60; i++) { var m = (lo + hi) / 2; if (held(m) === h0) { lo = m; } else { hi = m; } }
+            var Rf = c.t / ((lo + hi) / 2);
+            return h0 ? { lo: Rf, hi: Infinity } : { lo: 0, hi: Rf };
         }
 
         /* edge and centre tension: the smallest radius keeping the tension at the given points within the limits */
@@ -1485,10 +1488,10 @@
                 mkCheck({ key: 'inner', name: 'Inner edge tension', list: cases, pts: grp.inner, hi: function (c) { return c.TaE; } })
             ];
             if (showCent) { list.push(mkCheck({ key: 'cent', name: band > 0 ? 'Tension inside the edge band' : 'Centre tension', list: cases, pts: grp.cent, hi: function (c) { return c.Ta; } })); }
-            var rin = cases.map(function (c) { return c.edgeLift ? NaN : limR(c, b, dlim, 1); });
-            var rout = cases.map(function (c) { return c.edgeLift ? NaN : limR(c, b, -dlim, -1); });
+            var rb = cases.map(function (c) { return c.edgeLift ? { lo: NaN, hi: NaN } : both(limR(c, b, dlim, 1), limR(c, b, -dlim, -1)); });
+            var rin = rb.map(function (r) { return r.lo; }), rout = rb.map(function (r) { return r.hi; });
             var anyNaN = rin.some(function (x) { return isNaN(x); });
-            return { b: b, bp: bp, grp: grp, checks: list, gov: governing(list), rin: rin, rout: rout,
+            return { b: b, bp: bp, grp: grp, checks: list, gov: governing(list), rin: rin, rout: rout, outs: rb.map(function (r) { return !!r.out; }),
                      Rin: anyNaN ? NaN : Math.max.apply(null, rin), Rout: anyNaN ? NaN : Math.min.apply(null, rout) };
         }
         var main = solve(beta), checks = main.checks, gov = main.gov, bp = main.bp;
@@ -1619,7 +1622,8 @@
             return [first(tpw(w.v)) + ' ' + (allOK ? ok('OK') : bad('Fails')),
                 w.c.name + ': ' + where(k, w.p) + ' tension. The ' + (w.kind === 'hi' ? 'limit' : 'lowest allowed') + ' is ' + first(tpw(w.lim))];
         }
-        var nomOK = hasNom ? checks.every(function (k) { return k.list.every(function (c) { return passes(k, c, Rn); }); }) && driftIn(Rn) && Rn >= transK.r * (1 - 1e-9) && !driftBad(Rn, beta) : null;
+        var nomOK = hasNom ? checks.every(function (k) { return k.list.every(function (c) { return passes(k, c, Rn); }); }) && driftIn(Rn) &&
+            (!hasDrift || cases.every(function (c) { return isFinite(drift(c, Rn, beta)); })) && Rn >= transK.r * (1 - 1e-9) && !driftBad(Rn, beta) : null;
         function nomGov(r) {
             if (nomOK) { return [first(rad(Rn)) + ' ' + ok('OK'), pct((Rn / r - 1) * 100) + ' above the required radius']; }
             if (!isFinite(r)) { return [first(rad(Rn)) + ' ' + bad('Fails'), 'No radius is enough']; }
@@ -1640,7 +1644,7 @@
                 : 'No radius keeps the belt drift within ' + first(len(dlim)) + ' in every load case')
             : 'The ' + lc1(gov.name) + ' check cannot be met';
         if (hasDrift) {                                           /* the drift limit, after the radius checks */
-            var dcells = [rangeCell(main.Rin, main.Rout)];
+            var dcells = [rangeCell(main.Rin, main.Rout, main.outs[main.rin.indexOf(main.Rin)])];
             if (hasNom) { dcells.push([driftIn(Rn) ? ok('OK') : bad('Too far'), 'Every load case at the nominal radius. See Belt Drift']); }
             ckRows.push(rowN('Belt drift', dcells, gov === driftK ? 'fw-semibold' : '', 'Within ' + first(len(dlim))));
         }
@@ -1665,7 +1669,7 @@
         }
         var gcells = [[govText(), govHint]];
         if (hasNom) { gcells.push(nomGov(gov.r)); }
-        ckRows.push(rowN('Governing radius' + (free ? ', with friction' : ''), gcells, 'table-primary fw-semibold', free ? 'Friction coefficient ' + num(mu, 2) + ', used in the drift checks' : ''));
+        ckRows.push(rowN('Governing radius' + (free ? ', with friction' : ''), gcells, 'table-primary fw-semibold', free ? 'Friction coefficient ' + muTxt + ', used in the drift checks' : ''));
         if (free) {
             var fg = free.gov, fcells = [[radText(fg.r), isFinite(fg.r) ? relies ? 'Set by ' + setBy(fg) + (isFinite(free.w.top) ? '. At most ' + first(radDown(free.w.top)) : '') : 'The same. Friction does not change it' : 'Not met by banking alone: ' + setBy(fg)]];
             if (hasNom) {
@@ -1696,18 +1700,19 @@
         var rinJ = [], routJ = [];
         if (mu > 0) {
             cases.forEach(function (c) {
-                rinJ.push(c.edgeLift ? NaN : limRJ(c, beta, dlim, 1));
-                routJ.push(c.edgeLift ? NaN : limRJ(c, beta, -dlim, -1));
+                var rj = c.edgeLift ? { lo: NaN, hi: NaN } : both(limRJ(c, beta, dlim, 1), limRJ(c, beta, -dlim, -1));
+                rinJ.push(rj.lo);
+                routJ.push(rj.hi);
             });
         }
         var RinJ = rinJ.some(function (x) { return isNaN(x); }) ? NaN : Math.max.apply(null, rinJ);
         var RoutJ = routJ.some(function (x) { return isNaN(x); }) ? NaN : Math.min.apply(null, routJ);
-        function rangeCellJ(a, b, aj, bj) {                        /* the main range, with the junction-load range noted */
-            var cl = rangeCell(a, b);
+        function rangeCellJ(a, b, aj, bj, out) {                        /* the main range, with the junction-load range noted */
+            var cl = rangeCell(a, b, out);
             if (mu > 0) { cl[1] += '. With the roll junction loads: ' + rangeWords(aj, bj); }
             return cl;
         }
-        function rangeCell(a, b) {
+        function rangeCell(a, b, out) {                             /* out: the smallest radius is set by the drift to the outside */
             if (isNaN(a)) { return ['–', 'The concave curve lifts the belt edges off the idlers']; }
             if (!isFinite(a) || a > b * (1 + 1e-12)) { return [bad('None'), 'No radius keeps the drift within ' + first(len(dlim))]; }
             if (a === 0 && isFinite(b)) {
@@ -1718,7 +1723,7 @@
                 return ['About ' + pair(num(a, 0) + ' m', num(a / 0.3048, 0) + ' ft'), 'Drift within ' + first(len(dlim)) + ' only at this radius' + (mu > 0 ? ', with friction' : '')];
             }
             if (a === 0 && !isFinite(b)) { return ['Any', 'Drift within ' + first(len(dlim)) + ' at any radius' + (mu > 0 ? ', with friction' : '')]; }
-            return [rangeTxt(a, b), 'Drift within ' + first(len(dlim)) + (isFinite(b) ? ' to the inside and outside' : ' to the inside') + (mu > 0 ? ', with friction' : '')];
+            return [rangeTxt(a, b), 'Drift within ' + first(len(dlim)) + (isFinite(b) ? ' to the inside and outside' : out ? ' to the outside' : ' to the inside') + (mu > 0 ? ', with friction' : '') + (out ? '. The moving mass outweighs the belt tension' : '')];
         }
         var tchecks = tenChecks(checks);
         $('caseHead').innerHTML = head(['Load Case', 'Belt Tension', 'Equilibrium Radius', 'Edge Tension Radius', 'Radius for the Drift Limit',
@@ -1731,11 +1736,11 @@
             var cells = [[force(c.T), first(tpw(c.t)) + '. ' + capS(lc1(massDesc(c))) + ', ' + first(kgm(c.m)) + ', ' + atSpeed(c)],
                 [radText(eqK.per[i]), 'At ' + bankWords(eqK.b), eqK.c === c ? 'fw-semibold' : ''],
                 [et.r > etx * (1 + 1e-12) ? radText(Infinity) : radRange(et.r, etx), et.r > 0 ? et.k.name : '', et.k.c === c && et.r > 0 ? 'fw-semibold' : ''],
-                rangeCellJ(main.rin[ci], main.rout[ci], rinJ[ci], routJ[ci]),
+                rangeCellJ(main.rin[ci], main.rout[ci], rinJ[ci], routJ[ci], main.outs[ci]),
                 needCell(c, Rref, beta)];
             return rowN(c.name, cells, c === gov.c && isFinite(gov.r) ? 'table-primary' : '', c.desc);
         }).join('') + (cases.length > 1 ? rowN('Every load case', [['', ''], [radText(checks[0].r), 'Largest'], ['', ''],
-            rangeCellJ(main.Rin, main.Rout, RinJ, RoutJ), ['', '']], 'fw-semibold') : '');
+            rangeCellJ(main.Rin, main.Rout, RinJ, RoutJ, main.outs[main.rin.indexOf(main.Rin)]), ['', '']], 'fw-semibold') : '');
 
         /* ── Belt drift at the required and nominal radii ── */
         var cols = [{ R: gov.r, role: 'required' }];
@@ -1861,7 +1866,7 @@
             'In-plane bending changes the edge tension in proportion to these distances'));
         info.push(row('Space from the belt edge to the end of the ' + END_NAME[arr], len(space), '', space < 0 ? 'The belt overhangs the rolls, within the permitted overhang' : ''));
         if (mu > 0) {
-            info.push(row('Lateral friction coefficient', num(mu, 2), '', 'Used in the belt drift and in the tension with the belt drifted. The banking equilibrium and the tension with the belt centred leave it out. The governing radius is given with and without it'));
+            info.push(row('Lateral friction coefficient', muTxt, '', 'Used in the belt drift and in the tension with the belt drifted. The banking equilibrium and the tension with the belt centred leave it out. The governing radius is given with and without it'));
             var Rf = isFinite(gov.r) ? gov.r : hasNom ? Rn : NaN, inc = [];
             if (isFinite(Rf)) {
                 cases.forEach(function (c) {
@@ -1953,7 +1958,7 @@
             cols.forEach(function (cl) {
                 if (inCurve && isFinite(cl.R) && 2 * nTr > cl.R * theta * RAD * (1 + 1e-9)) {
                     warn.push('At the ' + cl.role + ' radius the curve, ' + first(dist(cl.R * theta * RAD)) + ' long, is shorter than the banking transitions at both ends, ' +
-                        first(dist(2 * nTr)) + ' at 2° a frame, so the idlers do not reach the full banking. Put the transitions on the straights or use a larger radius.');
+                        first(dist(2 * nTr)) + ' at 2° a frame, so the idlers do not reach the full banking. Place the transitions on the straights or use a larger radius.');
                 }
             });
         }
@@ -1966,7 +1971,7 @@
             warn.push('No radius keeps the belt drift within ' + first(len(dlim)) + ' in every load case at ' + bankWords(beta) + '.');
         }
         if (thin) { warn.push(thinText + '.'); }
-        if (relies) { warn.push('The governing radius relies on friction of ' + num(mu, 2) + ' to hold the belt. Without friction ' + (isFinite(free.gov.r) ? 'it is ' + first(radUp(free.gov.r)) : 'no radius is enough') + '.'); }
+        if (relies) { warn.push('The governing radius relies on friction of ' + muTxt + ' to hold the belt. Without friction ' + (isFinite(free.gov.r) ? 'it is ' + first(radUp(free.gov.r)) : 'no radius is enough') + '.'); }
         if (hasNom && !nomOK) {
             warn.push('The nominal radius of ' + first(rad(Rn)) + ' fails' + (isFinite(gov.r) && Rn < gov.r ? ': the required radius is ' + first(radUp(gov.r)) + ', set by ' + setBy(gov)
                 : wd.byTen && Rn > Rtop ? ': above ' + first(radDown(Rtop)) + ' the horizontal curve does not offset enough of the ' + vword + ' curve, and the edge or centre tension passes its limit'
@@ -2712,7 +2717,7 @@
     compute();
 })();
 </script>
-<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
+<script src="handbook.js?v=e9cb66958cd1f9fe964350fa6ee5d7d2"></script>
 
 </body>
 </html>

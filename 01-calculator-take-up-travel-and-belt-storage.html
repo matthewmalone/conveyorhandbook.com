@@ -478,7 +478,7 @@
             <summary><h2>4. How It Works</h2></summary>
             <ul>
                 <li>The belt circuit is twice the centre distance unless its length is entered. With a belt storage unit and the centre distance taken with the storage full, the stored belt is added and stretches with the rest. Elastic elongation is the circuit length times the elastic elongation at rated working tension times the tension ratio. Permanent elongation is the circuit length times the permanent elongation.</li>
-                <li>Each splice consumes its splice length. A stepped fabric splice is one step per ply less one, plus the bias. A steel cord splice is the tabled splice length plus the bias. A replacement splice counts as two.</li>
+                <li>Each splice consumes its splice length. A stepped fabric splice is one step per ply less one, plus the bias. A steel cord splice is the tabulated splice length plus the bias. A replacement splice counts as two.</li>
                 <li>A belt storage unit also stores the belt for the face advance, twice the advance per maintenance window times the number of windows. The conveyor is at its longest with the storage empty and at its shortest with it full, so the stored belt must be less than twice the longest centre distance.</li>
                 <li>The carriage moves one metre for every <math display="inline"><mrow><mi>N</mi></mrow></math> metres of belt, with two strands on a single-pulley loop and the entered number on a multilayer loop. Each belt length is divided by <math display="inline"><mrow><mi>N</mi></mrow></math> to give carriage travel.</li>
                 <li>The minimum travel is the sum of the elastic, permanent, splice, storage and dynamic travel and the two end buffers. The design travel adds the contingency and any additional carriage travel.</li>
@@ -679,8 +679,8 @@
 
 </main>
 
-<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
-<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
+<script src="chapters.js?v=478df5db8fd6e2f81c5d3104b3ddc9bb"></script>
+<script src="handbook.js?v=e9cb66958cd1f9fe964350fa6ee5d7d2"></script>
 <script>
 /* Calculator 1 Take-Up Travel and Belt Storage. Plain JavaScript; every value is held in SI units. */
 (function () {
@@ -1063,9 +1063,9 @@
         }
         if (type === 'gravity') {
             var cw = si.cwratio * TUdes;
-            o.push(row('Counterweight travel', len(cw)));
+            o.push(row('Counterweight travel', lenUp(cw)));
             if (arr === 'loop-v' && cw > 20) {
-                warn.push('The counterweight travel of ' + len(cw) + ' exceeds the typical vertical tower height of 10 to 20 m [33 to 66 ft].');
+                warn.push('The counterweight travel of ' + lenUp(cw) + ' exceeds the typical vertical tower height of 10 to 20 m [33 to 66 ft].');
             }
         }
         if (winch) {

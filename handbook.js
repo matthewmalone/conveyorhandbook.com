@@ -625,8 +625,9 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
             var o = null, s = {}, x = {};
             try { o = JSON.parse(reader.result); } catch (e) { /* not this kind of file */ }
             if (!o || typeof o.page !== 'string' || !o.inputs || typeof o.inputs !== 'object') { say(WRONG, true); return; }
-            if (o.page !== PAGE) {
-                var other = window.Handbook ? window.Handbook.pages.filter(function (p) { return window.Handbook.pageName(p.file) === o.page; })[0] : null;
+            var plain = function (n) { return n.replace(/\.html$/, '').replace(/^\d+-/, ''); };     /* without the number, which can change */
+            if (plain(o.page) !== plain(PAGE)) {
+                var other = window.Handbook ? window.Handbook.pages.filter(function (p) { return plain(p.file) === plain(o.page); })[0] : null;
                 say(f.name + ' is for ' + (other ? 'the ' + other.title + ' calculator' : 'another calculator') + '. Load it on that page.', true);
                 return;
             }

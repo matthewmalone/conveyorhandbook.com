@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator 24 Belt Speed Control Savings – Modern Conveyor Handbook</title>
+    <meta name="description" content="Belt speed control savings calculator: energy, cost and carbon dioxide saved by slowing a belt conveyor when it is part full, from the hours at each load, with set speeds or continuous control, load width and edge distance on the belt, belt travel and payback.">
+    <meta name="author" content="Matthew Malone">
+    <link rel="canonical" href="https://www.conveyorhandbook.com/24-calculator-belt-speed-control-savings.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Calculator 24 Belt Speed Control Savings – Modern Conveyor Handbook">
+    <meta property="og:description" content="Belt speed control savings calculator: energy, cost and carbon dioxide saved by slowing a belt conveyor when it is part full, from the hours at each load, with set speeds or continuous control, load width and edge distance on the belt, belt travel and payback.">
+    <meta property="og:url" content="https://www.conveyorhandbook.com/24-calculator-belt-speed-control-savings.html">
+    <meta property="og:site_name" content="Modern Conveyor Handbook">
+    <meta property="og:locale" content="en_AU">
+    <meta property="article:published_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:author" content="Matthew Malone">
+    <meta property="article:section" content="Engineering">
+    <meta property="article:tag" content="conveyors">
+    <meta property="article:tag" content="belt speed control">
+    <meta property="article:tag" content="energy saving">
+    <meta property="article:tag" content="variable speed drive">
+    <meta property="article:tag" content="conveyor power">
+    <meta property="article:tag" content="engineering calculator">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Calculator 24 Belt Speed Control Savings – Modern Conveyor Handbook">
+    <meta name="twitter:description" content="Belt speed control savings calculator: energy, cost and carbon dioxide saved by slowing a belt conveyor when it is part full, from the hours at each load, with set speeds or continuous control, load width and edge distance on the belt, belt travel and payback.">
+
+    <link rel="icon" type="image/svg+xml" href="ico/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="ico/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="ico/apple-touch-icon.png">
+    <link rel="home" href="https://www.conveyorhandbook.com/">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "TechArticle",
+                "headline": "Calculator 24 Belt Speed Control Savings",
+                "description": "Belt speed control savings calculator: energy, cost and carbon dioxide saved by slowing a belt conveyor when it is part full, from the hours at each load, with set speeds or continuous control, load width and edge distance on the belt, belt travel and payback.",
+                "author": {
+                    "@type": "Person",
+                    "name": "Matthew Malone"
+                },
+                "copyrightYear": "2026",
+                "copyrightHolder": {
+                    "@type": "Person",
+                    "name": "Matthew Malone"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "@id": "https://www.conveyorhandbook.com/#organization",
+                    "name": "Modern Conveyor Handbook",
+                    "url": "https://www.conveyorhandbook.com/"
+                },
+                "datePublished": "2026-12-31",
+                "dateModified": "2026-12-31",
+                "mainEntityOfPage": "https://www.conveyorhandbook.com/24-calculator-belt-speed-control-savings.html",
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "@id": "https://www.conveyorhandbook.com/#website",
+                    "name": "Modern Conveyor Handbook",
+                    "url": "https://www.conveyorhandbook.com/"
+                },
+                "inLanguage": "en-AU",
+                "about": {
+                    "@type": "Thing",
+                    "name": "Calculator 24 Belt Speed Control Savings"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Modern Conveyor Handbook",
+                        "item": "https://www.conveyorhandbook.com/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Calculator 24 Belt Speed Control Savings",
+                        "item": "https://www.conveyorhandbook.com/24-calculator-belt-speed-control-savings.html"
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="bootstrap.min.css?v=626ab8d5b6bfb510b38af5d3cfed9559">
+    <link rel="stylesheet" href="handbook.css?v=4f04238096293dc50ffc1b8b1a65bfbb">
+    <style>
+        /* Calculator page: only what Bootstrap's classes and handbook.css do not cover */
+        .calc-page { padding-bottom: 6rem; }
+        .calc-group { margin: 2rem 0 0.25rem; }
+
+        /* One input or result per row: label and hint on the left, field or value on the right */
+        .calc-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            column-gap: 1.5rem;
+            row-gap: 0.35rem;
+            align-items: center;
+            padding: 0.6rem 0.5rem;
+            border-bottom: 1px solid var(--bs-border-color);
+        }
+        .calc-row > label { margin: 0; }
+        .calc-hint { display: block; margin-top: 0.1rem; font-size: 0.8125rem; font-weight: 400; color: var(--bs-secondary-color); }
+        .calc-num { font-variant-numeric: tabular-nums; }
+        #resultBody th[scope="row"] { min-width: 8.5rem; }
+        #resultBody td { min-width: 6.25rem; }
+        #barValue { white-space: normal; }
+        @media (max-width: 575.98px) {
+            .calc-row { grid-template-columns: minmax(0, 1fr); padding-left: 0; padding-right: 0; }
+        }
+        #results { scroll-margin-top: 1rem; }
+
+        /* Charts and drawings */
+        .calc-drawing { position: relative; }
+        .calc-drawing svg { display: block; width: 100%; overflow: visible; }
+        .calc-drawing text { font-size: 12px; fill: var(--bs-secondary-color); font-variant-numeric: tabular-nums; }
+        .calc-drawing text.calc-dark { fill: #212529; }
+        .calc-drawing text.calc-halo { paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 4px; stroke-linejoin: round; }
+        .calc-legend { display: flex; flex-wrap: wrap; column-gap: 1.1rem; row-gap: 0.2rem; margin-bottom: 0.4rem; font-size: 0.8125rem; color: var(--bs-secondary-color); }
+        .calc-legend svg { width: 22px; height: 10px; margin-right: 0.35rem; }
+        .calc-tip {
+            position: absolute;
+            z-index: 5;
+            padding: 0.3rem 0.55rem;
+            border: 1px solid var(--bs-border-color);
+            border-radius: var(--bs-border-radius-sm);
+            background: var(--bs-body-bg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            max-width: min(320px, 90vw);
+            width: max-content;
+            font-size: 0.8rem;
+            white-space: pre-line;
+            pointer-events: none;
+        }
+
+        /* Result bar fixed to the bottom of the window while the inputs are on screen */
+        .calc-bar {
+            position: fixed;
+            left: 260px;
+            right: 0;
+            bottom: 0;
+            z-index: 1010;
+            padding: 0.6rem 3rem;
+            border-top: 1px solid var(--bs-border-color);
+            background: var(--bs-body-bg);
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+        }
+        @media (max-width: 991.98px) {
+            .calc-bar { left: 0; padding: 0.55rem 1rem; }
+        }
+        @media print {
+            .calc-page { padding-bottom: 0; }
+            .calc-bar, .calc-tip { display: none !important; }
+            .calc-drawing svg, .calc-legend svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+        /* One line for each load */
+        .calc-seg { display: grid; grid-template-columns: 1fr repeat(2, minmax(0, 2fr)); column-gap: 0.75rem; align-items: end; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--bs-border-color); }
+        .calc-seg label { font-size: 0.8125rem; line-height: 1.25; color: var(--bs-secondary-color); margin-bottom: 0.2rem; }
+        .calc-seg .calc-name { font-size: 0.875rem; font-weight: 600; padding-bottom: 0.45rem; }
+        @media (max-width: 575.98px) { .calc-seg { padding-left: 0; padding-right: 0; } }
+    </style>
+</head>
+<body>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center bg-white border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title">Modern Conveyor Handbook</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="chapterMenuBtn" aria-expanded="false" aria-controls="chapterMenu">Chapters</button>
+    </p>
+    <div class="chapter-menu" id="chapterMenu"></div>
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="false" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-3">Table of Contents</p>
+    <div class="toc">
+        <a href="#calculator-24-belt-speed-control-savings">1. Calculator 24. Belt Speed Control Savings</a>
+        <a href="#inputs">2. Inputs</a>
+        <a href="#results">3. Results</a>
+        <a href="#how-it-works">4. How It Works</a>
+        <a href="#data-sources">5. Data Sources</a>
+        <a href="#equations-used">6. Equations Used</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="calculator-24-belt-speed-control-savings">
+        <h1 class="mb-3">1. Calculator 24. Belt Speed Control Savings</h1>
+        <p>Finds the energy saved by running the belt slower when it is part full. A fixed speed belt moves its own mass and the idlers at full speed at every load. With speed control, the belt runs only as fast as the load needs, so the belt, idlers and friction take less power.</p>
+        <noscript><div class="alert alert-warning">This calculator needs JavaScript.</div></noscript>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate>
+    <section id="inputs">
+        <h2 class="border-top pt-4 mt-5">2. Inputs</h2>
+
+        <div>
+            <div class="calc-row mt-3">
+                <label for="units">Units</label>
+                <select class="form-select" id="units">
+                    <option value="met" selected>Metric</option>
+                    <option value="imp">Imperial</option>
+                </select>
+            </div>
+
+            <h3 class="h5 calc-group">Conveyor</h3>
+            <div class="calc-row">
+                <label for="L">Conveyor length</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="L" data-kind="m" min="0" step="any" value="1200">
+                    <span class="input-group-text" data-unit="m">m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="H">Lift<span class="calc-hint">Negative for a decline</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="H" data-kind="m" step="any" value="20">
+                    <span class="input-group-text" data-unit="m">m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="Qd">Design capacity<span class="calc-hint">The rate that fills the belt at full speed</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Qd" data-kind="th" min="0" step="any" value="2000">
+                    <span class="input-group-text" data-unit="th">t/h</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="vd">Full belt speed</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="vd" data-kind="bs" min="0" step="any" value="4">
+                    <span class="input-group-text" data-unit="bs">m/s</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="mb">Belt mass<span class="calc-hint">One strand</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="mb" data-kind="kgm" min="0" step="any" value="28">
+                    <span class="input-group-text" data-unit="kgm">kg/m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="mr">Rotating mass of the idlers<span class="calc-hint">Carry and return rolls for each unit of conveyor length</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="mr" data-kind="kgm" min="0" step="any" value="30">
+                    <span class="input-group-text" data-unit="kgm">kg/m</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="ff">Friction factor f<span class="calc-hint">0.020 is typical. 0.012 to 0.017 for long, well-aligned conveyors. 0.023 to 0.030 for poor conditions</span></label>
+                <input type="number" class="form-control" id="ff" data-kind="n" min="0" step="any" value="0.022">
+            </div>
+            <div class="calc-row">
+                <label for="Fx">Extra resistance<span class="calc-hint">Skirts, cleaners and ploughs. Taken as the same at every load and speed</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="Fx" data-kind="kN" min="0" step="any" value="3">
+                    <span class="input-group-text" data-unit="kN">kN</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Belt Section</h3>
+            <p class="calc-hint mb-1">For the drawing and the belt section table. They do not change the power or the saving.</p>
+            <div class="calc-row">
+                <label for="B">Belt width</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="B" data-kind="mm" min="0" step="any" value="1200">
+                    <span class="input-group-text" data-unit="mm">mm</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="arr">Carry idler arrangement<span class="calc-hint">Rolls of equal length. A change loads the usual angles for the arrangement</span></label>
+                <select class="form-select" id="arr">
+                    <option value="two">2-roll</option>
+                    <option value="three" selected>3-roll</option>
+                    <option value="four">4-roll</option>
+                    <option value="five">5-roll</option>
+                </select>
+            </div>
+            <div class="calc-row" data-show="inner">
+                <label for="lamIn">Inner roll angle<span class="calc-hint" id="lamIn-hint"></span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="lamIn" data-kind="n" min="0" step="any" value="20">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="lam">Trough angle<span class="calc-hint" id="lam-hint"></span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="lam" data-kind="n" min="0" step="any" value="35">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="beta">Surcharge angle<span class="calc-hint">Of the material on the moving belt</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="beta" data-kind="n" min="0" step="any" value="20">
+                    <span class="input-group-text">deg</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="rho">Bulk density<span class="calc-hint">Loose</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="rho" data-kind="dens" min="0" step="any" value="850">
+                    <span class="input-group-text" data-unit="dens">kg/m3</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Hours at Each Load</h3>
+            <p class="calc-hint mb-1">Take these from the belt scale trend over a typical year. Count the hours when the belt runs empty as a rate of zero. Leave the rows that are not used blank.</p>
+            <div class="calc-seg" role="group" aria-label="Load 1">
+                <div class="calc-name">Load 1</div>
+                <div><label for="q1">Material rate, <span data-unit="th">t/h</span></label><input type="number" class="form-control" id="q1" data-kind="th" min="0" step="any" value="2000"></div>
+                <div><label for="h1">Hours each year</label><input type="number" class="form-control" id="h1" data-kind="n" min="0" step="any" value="500"></div>
+            </div>
+            <div class="calc-seg" role="group" aria-label="Load 2">
+                <div class="calc-name">Load 2</div>
+                <div><label for="q2">Material rate, <span data-unit="th">t/h</span></label><input type="number" class="form-control" id="q2" data-kind="th" min="0" step="any" value="1600"></div>
+                <div><label for="h2">Hours each year</label><input type="number" class="form-control" id="h2" data-kind="n" min="0" step="any" value="1500"></div>
+            </div>
+            <div class="calc-seg" role="group" aria-label="Load 3">
+                <div class="calc-name">Load 3</div>
+                <div><label for="q3">Material rate, <span data-unit="th">t/h</span></label><input type="number" class="form-control" id="q3" data-kind="th" min="0" step="any" value="1200"></div>
+                <div><label for="h3">Hours each year</label><input type="number" class="form-control" id="h3" data-kind="n" min="0" step="any" value="2200"></div>
+            </div>
+            <div class="calc-seg" role="group" aria-label="Load 4">
+                <div class="calc-name">Load 4</div>
+                <div><label for="q4">Material rate, <span data-unit="th">t/h</span></label><input type="number" class="form-control" id="q4" data-kind="th" min="0" step="any" value="800"></div>
+                <div><label for="h4">Hours each year</label><input type="number" class="form-control" id="h4" data-kind="n" min="0" step="any" value="1400"></div>
+            </div>
+            <div class="calc-seg" role="group" aria-label="Load 5">
+                <div class="calc-name">Load 5</div>
+                <div><label for="q5">Material rate, <span data-unit="th">t/h</span></label><input type="number" class="form-control" id="q5" data-kind="th" min="0" step="any" value="400"></div>
+                <div><label for="h5">Hours each year</label><input type="number" class="form-control" id="h5" data-kind="n" min="0" step="any" value="600"></div>
+            </div>
+            <div class="calc-seg" role="group" aria-label="Load 6">
+                <div class="calc-name">Load 6</div>
+                <div><label for="q6">Material rate, <span data-unit="th">t/h</span></label><input type="number" class="form-control" id="q6" data-kind="th" min="0" step="any" value="0"></div>
+                <div><label for="h6">Hours each year</label><input type="number" class="form-control" id="h6" data-kind="n" min="0" step="any" value="400"></div>
+            </div>
+
+            <h3 class="h5 calc-group">Speed Control</h3>
+            <div class="calc-row">
+                <label for="mode">Belt speeds<span class="calc-hint">Set speeds are spaced evenly from the lowest to the full speed</span></label>
+                <select class="form-select" id="mode">
+                    <option value="cont" selected>Any speed down to the lowest</option>
+                    <option value="4">Four set speeds</option>
+                    <option value="3">Three set speeds</option>
+                    <option value="2">Two set speeds</option>
+                </select>
+            </div>
+            <div class="calc-row">
+                <label for="vm">Lowest belt speed<span class="calc-hint">As a share of full speed. A motor cooled by its own fan often needs about half speed or more</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="vm" data-kind="n" min="0" step="any" value="50">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="fill">Fullest the belt may run at reduced speed<span class="calc-hint">As a share of the design load on the belt. The rest is margin for surges in the feed</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="fill" data-kind="n" min="0" step="any" value="90">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="e0">Drive efficiency now<span class="calc-hint">Motor and gearbox at fixed speed</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="e0" data-kind="n" min="0" step="any" value="94">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="e1">Drive efficiency with speed control, at full speed<span class="calc-hint">Includes the losses of the variable speed drive</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="e1" data-kind="n" min="0" step="any" value="92">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="e2">Drive efficiency with speed control, at half speed<span class="calc-hint">With a full belt</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="e2" data-kind="n" min="0" step="any" value="88">
+                    <span class="input-group-text">%</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Cost</h3>
+            <div class="calc-row">
+                <label for="ep">Electricity price</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="ep" data-kind="n" min="0" step="any" value="0.15">
+                    <span class="input-group-text">$/kWh</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="cap">Cost of the speed control<span class="calc-hint">Variable speed drive, belt scale, controls and changes to the chutes</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="cap" data-kind="n" min="0" step="any" value="180000">
+                    <span class="input-group-text">$</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="ann">Extra running cost each year<span class="calc-hint">Calibration and maintenance</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="ann" data-kind="n" min="0" step="any" value="5000">
+                    <span class="input-group-text">$/year</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="eg">Carbon dioxide from electricity<span class="calc-hint">Use the figure for the local grid</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="eg" data-kind="n" min="0" step="any" value="0.65">
+                    <span class="input-group-text">kg/kWh</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">3. Results</h2>
+        <div class="alert alert-warning mt-3" role="note">
+            <p class="mb-0"><span class="fw-semibold">Steady running only.</span> The saving is for a belt that already runs at the right speed for each load. Energy lost in changing speed and the time a loaded belt takes to speed up are left out. Check each slower speed for chute flow, the discharge path, belt flap and drive cooling before it is used.</p>
+        </div>
+        <div class="alert alert-danger" id="resultError" role="alert" hidden></div>
+        <div id="resultBody">
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Saving Each Year</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mainBody"></tbody>
+                </table>
+            </div>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Belt Load at the Most Common Rate</figcaption>
+                <div class="calc-drawing" id="sec"></div>
+                <p class="calc-hint mt-2 mb-0" id="secNote"></p>
+            </figure>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Belt Section</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Design Capacity</th>
+                            <th scope="col">Fixed Speed</th>
+                            <th scope="col">Speed Control</th>
+                        </tr>
+                    </thead>
+                    <tbody id="secBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Each Load</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Load</th>
+                            <th scope="col">Belt Speed</th>
+                            <th scope="col">Load on the Belt</th>
+                            <th scope="col">Power at Fixed Speed</th>
+                            <th scope="col">Power With Speed Control</th>
+                            <th scope="col">Saved Each Year</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rowBody"></tbody>
+                </table>
+            </div>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Power Against Material Rate</figcaption>
+                <div class="calc-legend" id="powKey"></div>
+                <div class="calc-drawing" id="pow"></div>
+            </figure>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Energy Each Year by Load</figcaption>
+                <div class="calc-legend" id="enKey"></div>
+                <div class="calc-drawing" id="en"></div>
+            </figure>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">What Would Change the Saving</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Change</th>
+                            <th scope="col">Energy Saved</th>
+                            <th scope="col">Share</th>
+                            <th scope="col">Payback</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sensBody"></tbody>
+                </table>
+            </div>
+            <div class="alert alert-warning mt-4" id="warnBox" hidden>
+                <p class="fw-semibold mb-2">Check</p>
+                <ul class="mb-0 ps-3" id="warnList"></ul>
+            </div>
+            <div class="calc-tip" id="tip" hidden></div>
+        </div>
+    </section>
+
+    <!-- calc-notes:start -->
+    <div class="calc-notes">
+    <section id="how-it-works" class="calc-acc">
+        <details>
+            <summary><h2>4. How It Works</h2></summary>
+            <ul>
+                <li>The power at each load is the friction of the belt, idlers and material, any extra resistance, and the lift of the material.</li>
+                <li>At a fixed speed, the friction of the belt and idlers takes the same power at every load. At a reduced speed that power falls in step with the speed. The power to lift the material does not change, so a steep conveyor saves a smaller share.</li>
+                <li>The reduced speed is the one that fills the belt to the entered limit, or the lowest speed where that is higher. With set speeds, it is the next set speed up. At or near the design capacity the belt runs at full speed.</li>
+                <li>The friction factor is kept the same at every load and speed. In tests on a 660 m conveyor it varied more with the material and conditions than with the load. The last table shows the effect of a higher factor on a fuller belt, and on an empty belt at a lower speed. That second effect falls to zero at 20% load.</li>
+                <li>The losses of the motor and drive change in a straight line with speed between the two entered points. A motor that turns a full belt slowly still carries its full current, so the losses fall little below half speed and are taken as 70% of the half speed loss at standstill. The efficiency therefore falls at low speed. The last table shows the effect of a higher loss. The present drive is given one efficiency for all loads. In practice it falls at light load, which would slightly increase the saving.</li>
+                <li>On a decline, a load that drives the conveyor is counted as zero power, not as income.</li>
+                <li>The belt tension rises as the belt is filled at a lower speed. It does not pass the tension at the design load. The belt and idlers make fewer turns, but each turn carries more material.</li>
+                <li>The belt section is drawn to scale at the rate with the most hours. The material on the belt and the bulk density give the area of the load, and the load width is the one that holds this area at the entered angles. The edge distance is the free belt from the edge of the load to the edge of the belt, measured along the belt. The belt thickness and the slope of the conveyor are left out.</li>
+                <li>The payback is the cost of the speed control over the net saving each year, without interest.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="data-sources" class="calc-acc">
+        <details>
+            <summary><h2>5. Data Sources</h2></summary>
+            <ul>
+                <li>The method follows Energy Saving at Belt Conveyors by Speed Control, Beltcon 16, 2011, which uses the main resistance of ISO 5048 and DIN 22101. Its 660 m conveyor with a 16.1 m lift needs 449 kW for 3,250 t/h at 4.5 m/s and 400 kW at 2.75 m/s.</li>
+                <li>The same work gives savings of 7% to 15% for three conveyors carrying just over half of their capacity.</li>
+                <li>Power curves for a 940 m level conveyor in a coal mine, drawn from tests at 1 m/s to 5 m/s, are given in Balancing Load and Speed: A New Approach to Reducing Energy Use in Coal Conveyor Systems, Energies, 2025. From 5 m/s to 2.5 m/s at the same 833 t/h the power falls by 44%, where a constant friction factor gives 42%. With the belt empty it falls by 41%, where a constant factor gives 50%, so the saving on an empty belt is slightly high here. The last table gives the difference.</li>
+                <li>Field tests on mine conveyors found a friction factor above 0.026 with the belt empty on one conveyor, and a lowest value of 0.018 at about 40% load on another (Experimental Determination of Belt Conveyors Artificial Friction Coefficient, Acta Montanistica Slovaca, 2017). A lightly loaded belt that is kept fuller by a lower speed therefore gains slightly more than a constant factor shows.</li>
+                <li>The loss at low speed follows two sets of figures. The reference drive systems of 45 kW to 1,000 kW in IEC 61800-9-2:2017 lose 70% to 81% as much at zero speed as at half speed, at full torque. A 75 kW motor and converter measured from 5 Hz to 50 Hz gives 70% (Experimental Investigation of the Losses and Efficiency of 75 kW Induction Motor Drive System, IECON, 2019). Its efficiency at full torque was 94% at full speed, 90% at half speed, 84% at a quarter and 71% at a tenth. A gearbox lowers the share slightly.</li>
+                <li>Length coefficient C of ISO 5048.</li>
+                <li>The load on the belt has the parabolic surcharge of ISO 5048 and DIN 22101. Roll lengths are typical for the belt width and the idler arrangement, with a gap of 10 mm between rolls. The standard edge distance is 0.05 x belt width + 25 mm, and 125 mm for belts wider than 2,000 mm.</li>
+                <li>All loads, hours, belt data, efficiencies and costs are entered.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="equations-used" class="calc-acc">
+        <details>
+            <summary><h2>6. Equations Used</h2></summary>
+            <p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first.</p>
+            <h3 class="eq-group">Power</h3>
+            <div class="eq-row">
+                <div class="eq-name">Load on the belt</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>m</mi><mo>=</mo><mfrac><mrow><mi>Q</mi></mrow><mrow><mn>3.6</mn><mi>v</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>m</mi></mrow></math></th><td>Material on the belt</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Q</mi></mrow></math></th><td>Material rate</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Electrical power</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><mi>v</mi></mrow><mrow><mn>1000</mn><mi>e</mi></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mi>C</mi><mi>f</mi><mi>L</mi><mi>g</mi><mrow><mo stretchy="false">(</mo><msub><mi>m</mi><mrow><mtext>r</mtext></mrow></msub><mo>+</mo><mn>2</mn><msub><mi>m</mi><mrow><mtext>b</mtext></mrow></msub><mo>+</mo><mi>m</mi><mspace width="0.167em" /><mi>cos</mi><mspace width="0.167em" /><mi>θ</mi><mo stretchy="false">)</mo></mrow><mo>+</mo><mn>1000</mn><msub><mi>F</mi><mrow><mtext>x</mtext></mrow></msub><mo>+</mo><mi>m</mi><mi>g</mi><mi>H</mi><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>P</mi></mrow></math></th><td>Electrical power, not less than zero</td><td>kW</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>e</mi></mrow></math></th><td>Drive efficiency at that speed</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>C</mi></mrow></math></th><td>Length coefficient of ISO 5048</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>f</mi></mrow></math></th><td>Friction factor</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>L</mi></mrow></math></th><td>Conveyor length</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>r</mtext></mrow></msub></mrow></math></th><td>Rotating mass of the idlers</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Belt mass, one strand</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>m</mi></mrow></math></th><td>Material on the belt</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>θ</mi></mrow></math></th><td>Slope of the conveyor</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>x</mtext></mrow></msub></mrow></math></th><td>Extra resistance</td><td>kN</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>H</mi></mrow></math></th><td>Lift</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Speed</h3>
+            <div class="eq-row">
+                <div class="eq-name">Reduced belt speed</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>v</mi><mo>=</mo><mi>max</mi><mspace width="0.167em" /><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><mi>Q</mi></mrow><mrow><msub><mi>Q</mi><mrow><mtext>d</mtext></mrow></msub><mi>k</mi></mrow></mfrac><msub><mi>v</mi><mrow><mtext>d</mtext></mrow></msub><mo>,</mo><msub><mi>v</mi><mrow><mtext>min</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed at each load, not above full speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>Q</mi></mrow></math></th><td>Material rate</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>Q</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Design capacity</td><td>t/h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>k</mi></mrow></math></th><td>Fullest the belt may run, against the design load</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>d</mtext></mrow></msub></mrow></math></th><td>Full belt speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>v</mi><mrow><mtext>min</mtext></mrow></msub></mrow></math></th><td>Lowest belt speed</td><td>m/s</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Drive efficiency with speed control</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>e</mi><mo>=</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mi>x</mi><mo>+</mo><mi>l</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>l</mi><mo>=</mo><msub><mi>l</mi><mrow><mtext>h</mtext></mrow></msub><mo>+</mo><mrow><mo stretchy="false">(</mo><msub><mi>l</mi><mrow><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>l</mi><mrow><mtext>h</mtext></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>l</mi><mo>=</mo><msub><mi>l</mi><mrow><mtext>h</mtext></mrow></msub><mrow><mo stretchy="false">(</mo><mn>0.7</mn><mo>+</mo><mn>0.6</mn><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>l</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>e</mi><mrow><mn>1</mn></mrow></msub></mrow></mfrac><mo>−</mo><mn>1</mn></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>l</mi><mrow><mtext>h</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>e</mi><mrow><mn>2</mn></mrow></msub></mrow></mfrac><mo>−</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <p class="eq-note">The second equation is for half speed and above, the third for lower speeds</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>e</mi></mrow></math></th><td>Drive efficiency at speed <math display="inline"><mrow><mi>v</mi></mrow></math></td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>e</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Drive efficiency at full speed</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>e</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Drive efficiency at half speed</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>x</mi></mrow></math></th><td>Belt speed over full belt speed</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>l</mi></mrow></math></th><td>Loss of the motor and drive as a share of their full speed output</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>l</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>The same at full speed</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>l</mi><mrow><mtext>h</mtext></mrow></msub></mrow></math></th><td>The same at half speed</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Belt Section</h3>
+            <div class="eq-row">
+                <div class="eq-name">Load width</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>A</mi><mo>=</mo><mfrac><mrow><mi>m</mi></mrow><mrow><mi>ρ</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>A</mi><mo>=</mo><mo>∑</mo><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><msub><mi>y</mi><mrow><mn>2</mn></mrow></msub><mo>−</mo><msub><mi>y</mi><mrow><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow><mo>+</mo><mfrac><mrow><msup><mi>w</mi><mrow><mn>2</mn></mrow></msup><mspace width="0.167em" /><mi>tan</mi><mspace width="0.167em" /><mi>β</mi></mrow><mrow><mn>6</mn></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">The sum is over the straight parts of the belt on one side, from the centre to the edge of the load. Solved for the position of that edge</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>A</mi></mrow></math></th><td>Area of the load</td><td>m2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>m</mi></mrow></math></th><td>Material on the belt</td><td>kg/m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>ρ</mi></mrow></math></th><td>Bulk density</td><td>kg/m3</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Distance of the lower end of a straight part of the belt from the centre</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Distance of its upper end from the centre</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>y</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Height of its lower end above the lowest point of the belt</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>y</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Height of its upper end above the lowest point of the belt</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>w</mi></mrow></math></th><td>Load width</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>β</mi></mrow></math></th><td>Surcharge angle</td><td>deg</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Depth and edge distance</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>d</mi><mo>=</mo><msub><mi>y</mi><mrow><mtext>e</mtext></mrow></msub><mo>+</mo><mfrac><mrow><mi>w</mi><mspace width="0.167em" /><mi>tan</mi><mspace width="0.167em" /><mi>β</mi></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>c</mi><mo>=</mo><mfrac><mrow><mi>B</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>−</mo><mi>s</mi></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>c</mi><mrow><mtext>s</mtext></mrow></msub><mo>=</mo><mn>0.05</mn><mi>B</mi><mo>+</mo><mn>0.025</mn></mrow></math></span></div>
+                    <p class="eq-note">For belts wider than 2 m, <math display="inline"><mrow><msub><mi>c</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math> is 0.125 m</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>d</mi></mrow></math></th><td>Depth of the load at the centre</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>y</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Height of the edge of the load above the lowest point of the belt</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>w</mi></mrow></math></th><td>Load width</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>β</mi></mrow></math></th><td>Surcharge angle</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>c</mi></mrow></math></th><td>Edge distance on each side, along the belt</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>B</mi></mrow></math></th><td>Belt width</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>s</mi></mrow></math></th><td>Distance along the belt from its centre to the edge of the load</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>c</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Standard edge distance</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Saving</h3>
+            <div class="eq-row">
+                <div class="eq-name">Energy saved each year</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>E</mi><mo>=</mo><mo>∑</mo><mi>h</mi><mrow><mo stretchy="false">(</mo><msub><mi>P</mi><mrow><mn>0</mn></mrow></msub><mo>−</mo><msub><mi>P</mi><mrow><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>E</mi></mrow></math></th><td>Energy saved each year</td><td>kWh</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>h</mi></mrow></math></th><td>Hours each year at each load</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>P</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Power at fixed speed</td><td>kW</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>P</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Power with speed control</td><td>kW</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Belt travel</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>S</mi><mo>=</mo><mn>3.6</mn><mo>∑</mo><mi>h</mi><mi>v</mi></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>S</mi></mrow></math></th><td>Belt travel each year</td><td>km</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>h</mi></mrow></math></th><td>Hours each year at each load</td><td>h</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed at each load</td><td>m/s</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Payback</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mi>K</mi></mrow><mrow><mi>E</mi><mi>c</mi><mo>−</mo><mi>A</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Payback</td><td>years</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>K</mi></mrow></math></th><td>Cost of the speed control</td><td>$</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>E</mi></mrow></math></th><td>Energy saved each year</td><td>kWh</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>c</mi></mrow></math></th><td>Electricity price</td><td>$/kWh</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>A</mi></mrow></math></th><td>Extra running cost each year</td><td>$</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </details>
+    </section>
+    </div>
+    <!-- calc-notes:end -->
+
+    <div class="calc-bar d-print-none" id="calcBar">
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold">Energy saved</span>
+            <span class="fs-5 fw-semibold calc-num" id="barValue" role="status"></span>
+            <a href="#results" class="small">Results</a>
+        </div>
+    </div>
+
+    <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        Published <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
+    </footer>
+
+</main>
+
+<script src="chapters.js?v=478df5db8fd6e2f81c5d3104b3ddc9bb"></script>
+<script src="handbook.js?v=e9cb66958cd1f9fe964350fa6ee5d7d2"></script>
+<script>
+/* Calculator 24 Belt Speed Control Savings. Plain JavaScript. Lengths are held in m, speeds in m/s, rates in t/h, power in kW and energy in kWh.
+   The power at each load is found at full speed and at the speed that fills the belt to the entered limit, and the difference is summed over the hours. */
+(function () {
+    'use strict';
+    var UNIT = {
+        m:   { met: 'm', imp: 'ft', m: 1, i: 0.3048, dp: [0, 0] },
+        mm:  { met: 'mm', imp: 'in', m: 0.001, i: 0.0254, dp: [0, 1] },
+        m2:  { met: 'm2', imp: 'ft2', m: 1, i: 0.09290304, dp: [3, 2] },
+        dens: { met: 'kg/m3', imp: 'lb/ft3', m: 1, i: 16.018463, dp: [0, 1] },
+        th:  { met: 't/h', imp: 'st/h', m: 1, i: 0.90718474, dp: [0, 0] },
+        bs:  { met: 'm/s', imp: 'fpm', m: 1, i: 0.00508, dp: [2, 0] },
+        kgm: { met: 'kg/m', imp: 'lb/ft', m: 1, i: 1.4881639, dp: [1, 1] },
+        kN:  { met: 'kN', imp: 'lbf', m: 1, i: 0.0044482216, dp: [1, 0] },
+        kW:  { met: 'kW', imp: 'hp', m: 1, i: 0.74569987, dp: [0, 0] },
+        km:  { met: 'km', imp: 'mi', m: 1, i: 1.609344, dp: [0, 0] }
+    };
+
+    /* ── Units and formatting ── */
+    var sys = 'met';
+    function toSI(kind, v) { var u = UNIT[kind]; return u ? v * (sys === 'met' ? u.m : u.i) : v; }
+    function fromSI(kind, v) { var u = UNIT[kind]; return u ? v / (sys === 'met' ? u.m : u.i) : v; }
+    function capS(t) { return String(t).replace(/^((?:\s|<[^>]+>)*)([a-z])/, function (m, a, b) { return a + b.toUpperCase(); }); }   /* a sentence after a full stop */
+    function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+    function num(v, dp) {
+        if (Math.abs(v) < 0.5 * Math.pow(10, -dp)) { v = 0; }
+        return v.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+    }
+    /* A value in SI as "metric [imperial]", or the other way round with imperial units chosen. dp: decimals for each */
+    function q(kind, v, dm, di) {
+        var u = UNIT[kind];
+        dm = dm === undefined ? u.dp[0] : dm;
+        di = di === undefined ? u.dp[1] : di;
+        var a = num(v / u.m, dm) + ' ' + u.met, b = num(v / u.i, di) + ' ' + u.imp;
+        return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']';
+    }
+    function q1(kind, v, dm, di) { return q(kind, v, dm, di).split(' [')[0]; }      /* the chosen units only */
+    /* A limit rounded so that it still holds when it is typed back in: a least value up, a greatest value down */
+    function qLim(kind, v, up, dm, di) {
+        var u = UNIT[kind];
+        dm = dm === undefined ? u.dp[0] : dm;
+        di = di === undefined ? u.dp[1] : di;
+        function r(x, dp) { var p = Math.pow(10, dp), y = x * p, e = 1e-9 * Math.max(1, Math.abs(y)); return num((up ? Math.ceil(y - e) : Math.floor(y + e)) / p, dp); }
+        var a = r(v / u.m, dm) + ' ' + u.met, b = r(v / u.i, di) + ' ' + u.imp;
+        return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']';
+    }
+    function qUp(kind, v, dm, di) { return qLim(kind, v, true, dm, di); }
+    function qDn(kind, v, dm, di) { return qLim(kind, v, false, dm, di); }
+    function qUp1(kind, v, dm, di) { return qUp(kind, v, dm, di).split(' [')[0]; }
+    function qDn1(kind, v, dm, di) { return qDn(kind, v, dm, di).split(' [')[0]; }
+    /* A number with as many decimals as it takes to show which side of a limit it is on */
+    function numBy(x, lim, dp) {
+        for (var n = dp; n < dp + 5; n++) { var r = Number(x.toFixed(n)); if (Math.abs(x - lim) < 1e-7 * Math.max(1, Math.abs(lim)) || (r - lim) * (x - lim) > 0) { return num(x, n); } }
+        return num(x, dp + 5);
+    }
+    function pct(x, dp) { return num(x * 100, dp || 0) + '%'; }
+    function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+
+    /* ── Elements and stored values ── */
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $('calcForm');
+    var numInputs = Array.prototype.slice.call(form.querySelectorAll('input[data-kind]'));
+    var si = {};
+    function kindOf(el) { return el.getAttribute('data-kind'); }
+    function display(el) {
+        var v = si[el.id], k = kindOf(el);
+        if (!isFinite(v)) { el.value = ''; return; }
+        var dp = UNIT[k] ? UNIT[k].dp[sys === 'met' ? 0 : 1] : 3;
+        el.value = String(Number(fromSI(k, v).toFixed(dp)));
+    }
+    function readInput(el) {
+        var t = el.value.trim();
+        si[el.id] = t === '' ? NaN : toSI(kindOf(el), parseFloat(t));
+    }
+    function has(id) { return isFinite(si[id]); }
+    function setSI(id, v) { si[id] = v; display($(id)); }
+    function show(key, on) { form.querySelectorAll('[data-show="' + key + '"]').forEach(function (e) { e.hidden = !on; }); }
+
+    /* ── Input checks: need() marks an input and names it, and bad() shows the message in place of the results ── */
+    var errs = [];
+    function startChecks() { errs = []; form.querySelectorAll('.is-invalid').forEach(function (e) { e.classList.remove('is-invalid'); }); }
+    function need(id, ok, label) { if (!ok) { $(id).classList.add('is-invalid'); errs.push(label); } }
+    function bad() {
+        $('resultError').hidden = !errs.length;
+        $('resultBody').hidden = !!errs.length;
+        if (errs.length) {
+            $('resultError').textContent = 'Check these inputs: ' + errs.map(function (t, i) { return i ? capS(t) : t; }).join('. ') + '.';
+            $('barValue').textContent = 'Check the inputs';
+        }
+        return errs.length > 0;
+    }
+    function warnings(w) {
+        $('warnList').innerHTML = w.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+        $('warnBox').hidden = !w.length;
+    }
+
+    /* ── Result rows ── */
+    var OKT = ' <span class="text-success fw-semibold">OK</span>', NOT = ' <span class="text-danger fw-semibold">Not OK</span>';
+    function hintS(t) { return t ? '<span class="calc-hint">' + t + '</span>' : ''; }
+    function row(label, value, hint, cls, lhint) {
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + label + hintS(lhint) + '</th><td><span class="calc-num">' + value + '</span>' + hintS(hint) + '</td></tr>';
+    }
+    function rowN(cells, cls) {                                    /* each cell is text or [text, hint] */
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' + cells.map(function (c, i) {
+            var a = Array.isArray(c) ? c : [c, ''];
+            return i ? '<td><span class="calc-num">' + a[0] + '</span>' + hintS(a[1]) + '</td>' : '<th scope="row">' + a[0] + hintS(a[1]) + '</th>';
+        }).join('') + '</tr>';
+    }
+
+    /* ── Drawing ── */
+    var COL = '#2a78d6', GREEN = '#1baf7a', RED = '#d6453d', GRID = '#dee2e6', DARK = '#495057', BAND = '#f1f3f5', INK = '#212529';
+    var SVGNS = 'http://www.w3.org/2000/svg';
+    function el(name, attrs, parent, text) {
+        var e = document.createElementNS(SVGNS, name);
+        Object.keys(attrs).forEach(function (key) { e.setAttribute(key, attrs[key]); });
+        if (text !== undefined) { e.textContent = text; }
+        if (parent) { parent.appendChild(e); }
+        return e;
+    }
+    function svgIn(box, H, aria) {
+        box.innerHTML = '';
+        var W = Math.max(280, box.clientWidth);
+        return el('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': aria }, box);
+    }
+    function niceStep(span, n) {
+        var raw = span / n, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10 + 1e-9)), m = raw / p;
+        return (m <= 1.0001 ? 1 : m <= 2.0001 ? 2 : m <= 2.5001 ? 2.5 : m <= 5.0001 ? 5 : 10) * p;
+    }
+    function dpOf(step) { for (var d = 0; d < 4; d++) { if (Math.abs(step * Math.pow(10, d) - Math.round(step * Math.pow(10, d))) < 1e-6) { return d; } } return 4; }
+    function legend(id, items) {                                   /* [text, colour, 'line' | 'dash' | 'area' | 'dot'] */
+        $(id).innerHTML = items.map(function (t) {
+            var g = t[2] === 'area' ? '<rect width="22" height="10" fill="' + t[1] + '"/>' : t[2] === 'dot' ? '<circle cx="11" cy="5" r="4" fill="' + t[1] + '"/>' :
+                '<path d="M0 5h22" stroke="' + t[1] + '" stroke-width="2.5"' + (t[2] === 'dash' ? ' stroke-dasharray="5 3"' : '') + '/>';
+            return '<span><svg viewBox="0 0 22 10" aria-hidden="true">' + g + '</svg>' + t[0] + '</span>';
+        }).join('');
+    }
+    var tip = $('tip');
+    function showTip(text, anchor, x, y) {
+        anchor.appendChild(tip);
+        tip.textContent = text;
+        tip.hidden = false;
+        var w = tip.offsetWidth, wrap = anchor.clientWidth;
+        tip.style.left = Math.max(0, Math.min(wrap - w, x - w / 2)) + 'px';
+        tip.style.top = (y - tip.offsetHeight - 10) + 'px';
+    }
+    function hideTip() { tip.hidden = true; }
+    function hover(node, box, text) {
+        function at(e) { var r = box.getBoundingClientRect(); showTip(text, box, e.clientX - r.left, e.clientY - r.top); }
+        node.addEventListener('mouseenter', at);
+        node.addEventListener('mousemove', at);
+        node.addEventListener('mouseleave', hideTip);
+    }
+    /* An x-y chart. o: x0, x1, y0, y1, xLab, yLab, h, hN, areas [{ pts, fill }], lines [{ pts, col, w, dash }], marks [{ x, y, r, fill, stroke, tip }],
+       xText and yText for the axis numbers, tip (x) => { text, y } for the pointer */
+    function xyChart(box, o) {
+        var W = Math.max(280, box.clientWidth), narrow = W < 560, H = narrow ? o.hN || 250 : o.h || 300;
+        var padL = o.padL || (narrow ? 48 : 56), padR = 14, padT = o.yLab ? 26 : 10, padB = 42, pw = W - padL - padR, ph = H - padT - padB;
+        var svg = svgIn(box, H, o.aria || '');
+        function X(x) { return padL + (x - o.x0) / (o.x1 - o.x0) * pw; }
+        function Y(y) { return padT + (1 - (y - o.y0) / (o.y1 - o.y0)) * ph; }
+        function P(list) { return list.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' '); }
+        var cid = box.id + 'Clip', c = el('clipPath', { id: cid }, el('defs', {}, svg));
+        el('rect', { x: padL, y: padT, width: pw, height: ph }, c);
+        var g0 = el('g', { 'clip-path': 'url(#' + cid + ')' }, svg);
+        (o.areas || []).forEach(function (a) { el('polygon', { points: P(a.pts), fill: a.fill }, g0); });
+        var ys = o.ys || niceStep(o.y1 - o.y0, narrow ? 4 : 5), xs = o.xs || niceStep(o.x1 - o.x0, narrow ? 4 : 8), v;
+        for (v = Math.ceil(o.y0 / ys - 1e-9) * ys; v <= o.y1 + 1e-9 * ys; v += ys) {
+            el('line', { x1: padL, x2: padL + pw, y1: Y(v), y2: Y(v), stroke: GRID, 'stroke-width': 1, 'stroke-dasharray': Math.abs(v - o.y0) < 1e-9 ? '' : '3 3' }, svg);
+            el('text', { x: padL - 6, y: Y(v) + 4, 'text-anchor': 'end' }, svg, o.yText ? o.yText(v) : num(v, dpOf(ys)));
+        }
+        for (v = Math.ceil(o.x0 / xs - 1e-9) * xs; v <= o.x1 + 1e-9 * xs; v += xs) {
+            var lab = o.xText ? o.xText(v) : num(v, dpOf(xs));
+            el('line', { x1: X(v), x2: X(v), y1: padT, y2: padT + ph, stroke: GRID, 'stroke-width': 1, 'stroke-dasharray': Math.abs(v - o.x0) < 1e-9 ? '' : '3 3' }, svg);
+            el('text', { x: X(v), y: padT + ph + 16, 'text-anchor': X(v) + lab.length * 3.4 > W - 1 ? 'end' : 'middle' }, svg, lab);
+        }
+        if (o.yLab) { el('text', { x: Math.min(padL - 6, 8), y: 12, 'text-anchor': 'start' }, svg, o.yLab); }
+        el('text', { x: padL + pw / 2, y: H - 5, 'text-anchor': 'middle' }, svg, o.xLab);
+        var g1 = el('g', { 'clip-path': 'url(#' + cid + ')' }, svg);
+        (o.lines || []).forEach(function (l) {
+            if (l.pts.length) { el('polyline', { points: P(l.pts), fill: 'none', stroke: l.col, 'stroke-width': l.w || 2, 'stroke-dasharray': l.dash || '', 'stroke-linejoin': 'round' }, g1); }
+        });
+        var guide, dot;
+        if (o.tip) {
+            guide = el('line', { x1: 0, x2: 0, y1: padT, y2: padT + ph, stroke: DARK, 'stroke-width': 1, visibility: 'hidden' }, svg);
+            dot = el('circle', { cx: 0, cy: 0, r: 4.5, fill: o.tipCol || COL, stroke: '#fff', 'stroke-width': 1.5, visibility: 'hidden' }, svg);
+            var hit = el('rect', { x: padL, y: padT, width: pw, height: ph, fill: 'transparent' }, svg);
+            var at = function (e) {
+                var pt = e.touches ? e.touches[0] : e, b = svg.getBoundingClientRect(), x = clamp((pt.clientX - b.left - padL) / pw, 0, 1) * (o.x1 - o.x0) + o.x0, t = o.tip(x);
+                if (!t) { off(); return; }
+                var xx = t.x === undefined ? x : t.x;
+                guide.setAttribute('x1', X(xx)); guide.setAttribute('x2', X(xx)); guide.setAttribute('visibility', 'visible');
+                dot.setAttribute('cx', X(xx)); dot.setAttribute('cy', Y(clamp(t.y, o.y0, o.y1))); dot.setAttribute('visibility', 'visible');
+                showTip(t.text, box, X(xx), Y(clamp(t.y, o.y0, o.y1)));
+            }, off = function () { hideTip(); guide.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); };
+            hit.addEventListener('mousemove', at);
+            hit.addEventListener('mouseleave', off);
+            hit.addEventListener('touchstart', at, { passive: true });
+            hit.addEventListener('touchmove', at, { passive: true });
+        }
+        (o.marks || []).forEach(function (m) {
+            var n = el('circle', { cx: X(m.x), cy: Y(m.y), r: m.r || 4, fill: m.fill || '#fff', stroke: m.stroke || COL, 'stroke-width': 1.75 }, svg);
+            if (m.tip) { hover(n, box, m.tip); }
+        });
+        return { svg: svg, X: X, Y: Y, padL: padL, padT: padT, pw: pw, ph: ph, narrow: narrow, W: W, H: H };
+    }
+    /* A dimension line between two points on the screen, with end ticks and its text beside it */
+    function dimH(svg, xa, xb, y, text, below) {
+        el('line', { x1: xa, x2: xb, y1: y, y2: y, stroke: DARK, 'stroke-width': 1 }, svg);
+        [xa, xb].forEach(function (x) { el('line', { x1: x, x2: x, y1: y - 4, y2: y + 4, stroke: DARK, 'stroke-width': 1 }, svg); });
+        var hw = text.length * 3.3, w = svg.viewBox ? svg.viewBox.baseVal.width : 1e6;                     /* the text stays inside the drawing */
+        el('text', { x: Math.max(hw, Math.min(w - hw, (xa + xb) / 2)), y: below ? y + 15 : y - 6, 'text-anchor': 'middle' }, svg, text);
+    }
+    function dimV(svg, x, ya, yb, text, left) {
+        el('line', { x1: x, x2: x, y1: ya, y2: yb, stroke: DARK, 'stroke-width': 1 }, svg);
+        [ya, yb].forEach(function (y) { el('line', { x1: x - 4, x2: x + 4, y1: y, y2: y, stroke: DARK, 'stroke-width': 1 }, svg); });
+        el('text', { x: left ? x - 7 : x + 7, y: (ya + yb) / 2 + 4, 'text-anchor': left ? 'end' : 'start' }, svg, text);
+    }
+
+    /* ── Events, the share link and the first run. compute works the page out, render draws it, after (id) runs before compute on a change of a select ── */
+    function start(compute, render, onSelect, auto) {
+        numInputs.forEach(function (e) {
+            e.addEventListener('input', function () {
+                readInput(e);
+                if (auto && auto.hasOwnProperty(e.id)) { auto[e.id] = e.value.trim() === ''; }   /* a cleared box goes back to the suggestion */
+                compute();
+            });
+            if (auto && auto.hasOwnProperty(e.id)) { e.addEventListener('change', function () { if (auto[e.id]) { display(e); } }); }
+        });
+        form.querySelectorAll('input:not([data-kind])').forEach(function (e) { e.addEventListener('input', compute); });
+        form.querySelectorAll('select').forEach(function (s) {
+            s.addEventListener('change', function () {
+                if (s.id === 'units') {
+                    sys = s.value;
+                    numInputs.forEach(display);
+                    document.querySelectorAll('[data-unit]').forEach(function (t) { t.textContent = UNIT[t.getAttribute('data-unit')][sys]; });
+                } else if (onSelect) { onSelect(s.id); }
+                compute();
+            });
+        });
+        form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+        /* The values at full precision and the inputs the page sets itself, for the share link and the kept settings (handbook.js) */
+        form.calcModel = { si: si, toSI: toSI, compute: compute };
+        if (auto) {
+            form.calcModel.auto = function (a) {
+                if (a) { Object.keys(auto).forEach(function (id) { auto[id] = !!a[id]; }); }
+                var o = {};
+                Object.keys(auto).forEach(function (id) { o[id] = auto[id]; });
+                return o;
+            };
+        }
+
+        /* The bottom result bar hides while the results are on screen */
+        var bar = $('calcBar');
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { bar.hidden = e.isIntersecting; });
+            }, { rootMargin: '0px 0px -15% 0px' }).observe($('results'));
+        }
+        var timer = null, lastW = 0;
+        window.addEventListener('resize', function () {
+            clearTimeout(timer);
+            timer = setTimeout(function () { var w = $('resultBody').clientWidth; if (w !== lastW) { lastW = w; hideTip(); render(); } }, 120);
+        });
+
+        /* Start from the example values (metric), whatever the browser restored */
+        form.querySelectorAll('input').forEach(function (e) {
+            var v = e.getAttribute('value');
+            e.value = v === null ? '' : v;
+            if (e.hasAttribute('data-kind')) { readInput(e); }
+        });
+        form.querySelectorAll('select').forEach(function (s) {
+            var o = s.querySelector('option[selected]');
+            if (o) { s.value = o.value; }
+        });
+        if (onSelect) { onSelect(''); }
+        compute();
+        lastW = $('resultBody').clientWidth;
+    }
+
+    var G = 9.81, NR = 6, C0 = '#868e96', C1 = '#2a78d6', C2 = '#1a8f5f';
+    var CT = [[80, 1.92], [90, 1.86], [100, 1.78], [120, 1.70], [140, 1.63], [160, 1.56], [180, 1.50], [200, 1.45], [250, 1.38], [300, 1.31], [350, 1.27], [400, 1.25],
+        [500, 1.20], [550, 1.18], [600, 1.17], [700, 1.14], [800, 1.12], [900, 1.10], [1000, 1.09], [1500, 1.06], [2000, 1.05], [2500, 1.04], [5000, 1.03]];
+    function coef(L) { if (L <= 80) { return 1.92; } for (var i = 1; i < CT.length; i++) { if (L <= CT[i][0]) { var a = CT[i - 1], b = CT[i]; return a[1] + (b[1] - a[1]) * (L - a[0]) / (b[0] - a[0]); } } return 1.03; }
+    function money(v) { return (v < 0 ? '-$' : '$') + num(Math.abs(v), 0); }
+    function mwh(v) { return num(v / 1000, v === 0 ? 0 : Math.abs(v) < 1e3 ? 3 : Math.abs(v) < 1e5 ? 1 : 0) + ' MWh'; }
+    function same(a, b) { return Math.abs(a - b) <= 1e-9 * Math.max(Math.abs(a), Math.abs(b)); }      /* the same but for rounding in the arithmetic */
+    var MODE = { cont: 'any speed', 4: 'four set speeds', 3: 'three set speeds', 2: 'two set speeds' };
+
+    function force(c, Q, v, up) { var m = Q / (3.6 * v); return (c.C * c.f * (up || 1) * c.L * G * (c.mr + 2 * c.mb + m * c.cos) + 1000 * c.Fx + m * G * c.H) / 1000; }      /* kN */
+    function speed(c, Q) {
+        var v = Math.max(c.vm, Q / (c.Qd * c.k) * c.vd), i, n;
+        if (c.mode !== 'cont') { n = +c.mode; for (i = 0; i < n; i++) { var s = c.vm + (c.vd - c.vm) * i / (n - 1); if (s >= v - 1e-9) { v = s; break; } } }
+        return Math.min(v, c.vd);
+    }
+    var ZL = 0.7;                                                  /* loss of the motor and drive near standstill over the loss at half speed, both with a full belt */
+    /* losses as a share of the full speed output. x: share of full speed. A straight line through the two entered points, then down to ZL of the half speed loss at standstill */
+    function loss(c, x) { var a = 1 / c.e1 - 1, h = (1 / c.e2 - 1) / 2, z = c.zl || ZL; return x >= 0.5 ? h + (a - h) * (2 * x - 1) : h * (z + (1 - z) * 2 * x); }
+    function eff(c, v) { var x = v / c.vd; return x / (x + loss(c, x)); }
+    function fixed(c, Q) { return Math.max(0, force(c, Q, c.vd) * c.vd / c.e0); }
+    function slow(c, Q, v) {
+        var x = Q / (3.6 * v) / c.md, x0 = Q / (3.6 * c.vd) / c.md, up = 1 + (c.rise || 0) * Math.max(0, x - x0) / Math.max(1e-9, 1) + (c.slowf || 0) * 2 * (1 - v / c.vd) * Math.max(0, 1 - x0 / 0.2);      /* rise: more friction on a fuller belt, for the last table */
+        return Math.max(0, force(c, Q, v, up) * v / eff(c, v));
+    }
+    function total(c) {
+        var o = { E0: 0, E1: 0, S0: 0, S1: 0, hrs: 0, t: 0, W: 0, Wl: 0, rows: [] };
+        c.rows.forEach(function (r) {
+            var v = speed(c, r.q), p0 = fixed(c, r.q), p1 = slow(c, r.q, v), f0 = force(c, r.q, c.vd) * c.vd;
+            if (same(p0, p1)) { p1 = p0; }
+            o.rows.push({ n: r.n, q: r.q, h: r.h, v: v, p0: p0, p1: p1, e: eff(c, v), x0: r.q / (3.6 * c.vd) / c.md, x1: r.q / (3.6 * v) / c.md, neg: force(c, r.q, c.vd) < 0 || force(c, r.q, v) < 0 });
+            o.E0 += p0 * r.h; o.E1 += p1 * r.h; o.W += Math.max(0, f0) * r.h; o.Wl += Math.max(0, r.q * G * c.H / 3600) * r.h;      /* W: work at the pulley at fixed speed, and Wl the part that lifts the material */
+            o.S0 += 3.6 * c.vd * r.h; o.S1 += 3.6 * v * r.h; o.hrs += r.h; o.t += r.q * r.h;
+        });
+        o.E = same(o.E0, o.E1) ? 0 : o.E0 - o.E1; o.net = o.E * c.ep - c.ann; o.pay = o.net > 0 ? c.cap / o.net : NaN;
+        return o;
+    }
+    /* The belt section. Roll length (mm) by belt width (mm) for each arrangement, all rolls of a set alike. A 4-roll set lies between the 3-roll and 5-roll lengths */
+    var ROLL = {
+        two:   [[400, 250], [500, 315], [650, 380], [800, 465], [1000, 600], [1200, 700], [1400, 800], [1600, 900], [1800, 1000], [2000, 1100], [2200, 1250], [2400, 1400], [2600, 1500]],
+        three: [[400, 160], [500, 200], [650, 250], [800, 315], [1000, 380], [1200, 465], [1400, 530], [1600, 600], [1800, 670], [2000, 750], [2200, 800], [2400, 900], [2600, 950]],
+        five:  [[800, 165], [1000, 205], [1200, 250], [1400, 290], [1600, 340], [1800, 380], [2000, 420], [2200, 460], [2400, 500], [2600, 540]]
+    }, GAP = 0.01, RAD = Math.PI / 180;
+    var ARR = { two: ['2-roll', 20, 0, 'Typically 10 to 30 deg'], three: ['3-roll', 35, 0, 'Typically 20 to 45 deg'], four: ['4-roll', 45, 15, 'Angle of the outer rolls, typically 40 to 60 deg', 'Angle of the two inner rolls, typically 10 to 20 deg'], five: ['5-roll', 45, 20, 'Angle of the outer rolls, typically 45 to 60 deg', 'Angle of the inner wing rolls, typically 20 to 30 deg'] };
+    function fromTable(t, b) {
+        var n = t.length, i;
+        if (b <= t[0][0]) { return t[0][1] * b / t[0][0]; } if (b >= t[n - 1][0]) { return t[n - 1][1] * b / t[n - 1][0]; }
+        for (i = 1; b > t[i][0]; i++) { }
+        return t[i - 1][1] + (t[i][1] - t[i - 1][1]) * (b - t[i - 1][0]) / (t[i][0] - t[i - 1][0]);
+    }
+    function rollLen(arr, B) { var b = B * 1000, l = arr === 'four' ? (3 * fromTable(ROLL.three, b) + 5 * fromTable(ROLL.five, b)) / 8 : fromTable(ROLL[arr], b); return Math.round(l / 5) * 5 / 1000; }
+    /* The belt line from its centre to its edge as points [x, y, distance along the belt], and the rolls on one side as [x, y, angle]. The belt bends midway between two rolls */
+    function shape(arr, B, l, lam, lamIn) {
+        var h = GAP / 2, seg = arr === 'two' ? [[h + l, lam]] : arr === 'three' ? [[l / 2 + h, 0], [h + l, lam]] : arr === 'four' ? [[h + l + h, lamIn], [h + l, lam]] : [[l / 2 + h, 0], [l + GAP, lamIn], [h + l, lam]];
+        var p = [[0, 0, 0]], rolls = [], x = 0, y = 0, s = 0, i;
+        for (i = 0; i < seg.length; i++) {
+            var a = seg[i][1], c = Math.cos(a), n = Math.sin(a), len = Math.min(i === seg.length - 1 ? Infinity : seg[i][0], B / 2 - s), flat = !i && (arr === 'three' || arr === 'five');
+            rolls.push(flat ? [-l / 2, 0, 0] : [x + h * c, y + h * n, a]);
+            if (len > 1e-9) { p.push([x + len * c, y + len * n, s + len]); s += len; }
+            x += seg[i][0] * c; y += seg[i][0] * n;
+        }
+        return { p: p, rolls: rolls };
+    }
+    function part(b, s) {                                          /* the belt line up to a distance s along the belt */
+        var o = [], i;
+        for (i = 0; i < b.p.length; i++) { if (b.p[i][2] < s - 1e-12) { o.push(b.p[i]); } else { var u = b.p[i], v = b.p[i - 1] || u, f = u[2] > v[2] ? (s - v[2]) / (u[2] - v[2]) : 0; o.push([v[0] + (u[0] - v[0]) * f, v[1] + (u[1] - v[1]) * f, s]); break; } }
+        return o;
+    }
+    function filled(b, s) { var q = part(b, s), e = q[q.length - 1], A = 4 * e[0] * e[0] * b.tb / 6, i; for (i = 1; i < q.length; i++) { A += (q[i][0] + q[i - 1][0]) * (q[i][1] - q[i - 1][1]); } return { A: A, w: 2 * e[0], y: e[1], q: q }; }
+    function lie(b, A) {                                           /* w: load width, y: height of its edge, d: depth at the centre, e: edge distance along the belt, q: the belt line under the load */
+        var lo = 0, hi = b.B / 2, i, m, o;
+        if (filled(b, hi).A < A * (1 - 1e-9)) { return { A: A, fits: false }; }
+        for (i = 0; i < 60; i++) { m = (lo + hi) / 2; if (filled(b, m).A < A) { lo = m; } else { hi = m; } }
+        o = filled(b, hi);
+        return { A: A, w: o.w, y: o.y, d: o.y + o.w * b.tb / 4, e: b.B / 2 - hi, q: o.q, fits: true };
+    }
+    function edit(c, f) { var o = {}; Object.keys(c).forEach(function (x) { o[x] = c[x]; }); f(o); return o; }
+
+    function pick(id) { if (id === 'arr') { var a = ARR[$('arr').value]; setSI('lam', a[1]); if (a[2]) { setSI('lamIn', a[2]); } } }
+
+    var last = null;
+    function compute() {
+        startChecks();
+        var arr = $('arr').value, inner = arr === 'four' || arr === 'five';
+        show('inner', inner); $('lam-hint').textContent = ARR[arr][3]; $('lamIn-hint').textContent = ARR[arr][4] || '';
+        var rows = [], i;
+        function pos(id, l) { need(id, si[id] > 0, l); }
+        function zero(id, l) { need(id, si[id] >= 0, l + ', zero or more'); }
+        need('L', si.L >= 10, 'conveyor length, ' + q1('m', 10) + ' or more'); need('H', Math.abs(si.H) < si.L, 'lift, less than the length');
+        pos('Qd', 'design capacity'); pos('vd', 'full belt speed'); pos('mb', 'belt mass'); zero('mr', 'rotating mass of the idlers'); need('ff', si.ff >= 0.005 && si.ff <= 0.1, 'friction factor, from 0.005 to 0.1'); zero('Fx', 'extra resistance');
+        for (i = 1; i <= NR; i++) {
+            if (!has('q' + i) && !has('h' + i)) { continue; }
+            need('q' + i, si['q' + i] >= 0 && !(si['q' + i] > si.Qd * (1 + 1e-9)), 'load ' + i + ' rate, up to the design capacity'); need('h' + i, si['h' + i] >= 0, 'load ' + i + ' hours');
+            rows.push({ n: i, q: si['q' + i], h: si['h' + i] });
+        }
+        var hrs = rows.reduce(function (a, r) { return a + r.h; }, 0);
+        if (!errs.length) { if (!(hrs > 0)) { need('h1', false, 'at least one load with hours'); } else if (hrs > 8784.5) { rows.forEach(function (r) { $('h' + r.n).classList.add('is-invalid'); }); errs.push('the hours add up to ' + num(hrs, 0) + ', more than the 8,784 in a year'); } }
+        need('vm', si.vm >= 10 && si.vm < 100, 'lowest belt speed, from 10% to under 100%'); need('fill', si.fill >= 30 && si.fill <= 100, 'fullest the belt may run, from 30% to 100%');
+        need('e0', si.e0 >= 30 && si.e0 <= 100, 'drive efficiency now, from 30% to 100%'); need('e1', si.e1 >= 30 && si.e1 <= 100, 'drive efficiency with speed control, from 30% to 100%'); need('e2', si.e2 >= 30 && si.e2 <= si.e1, 'drive efficiency at half speed, from 30% up to the value at full speed');
+        zero('ep', 'electricity price'); zero('cap', 'cost of the speed control'); zero('ann', 'extra running cost'); zero('eg', 'carbon dioxide from electricity');
+        pos('B', 'belt width'); need('lam', si.lam >= 0 && si.lam < 80, 'trough angle, from 0 to under 80 deg'); if (inner) { need('lamIn', si.lamIn >= 0 && si.lamIn <= si.lam, 'inner roll angle, from 0 up to the trough angle'); } need('beta', si.beta > 0 && si.beta <= 45, 'surcharge angle, above zero and up to 45 deg'); pos('rho', 'bulk density');
+        if (bad()) { last = null; return; }
+
+        var c = { L: si.L, H: si.H, cos: Math.sqrt(1 - Math.pow(si.H / si.L, 2)), C: coef(si.L), Qd: si.Qd, vd: si.vd, mb: si.mb, mr: si.mr, f: si.ff, Fx: si.Fx, rows: rows, mode: $('mode').value, vm: si.vd * si.vm / 100, k: si.fill / 100, e0: si.e0 / 100, e1: si.e1 / 100, e2: si.e2 / 100, ep: si.ep, cap: si.cap, ann: si.ann, eg: si.eg, md: si.Qd / (3.6 * si.vd) };
+        var z = total(c), share = z.E0 > 0 ? z.E / z.E0 : 0, W = 'table-primary fw-semibold', payT = function (o) { return isFinite(o.pay) ? num(o.pay, 1) + ' years' : 'Never'; };
+        $('mainBody').innerHTML = [
+            row('Energy saved', mwh(z.E), (z.E < 0 ? pct(-share, 1) + ' more than the ' : pct(share, 1) + ' of the ') + mwh(z.E0) + ' used at fixed speed', W),
+            row('Energy with speed control', mwh(z.E1), z.t > 0 ? num(z.E1 / fromSI('th', z.t), 3) + ' kWh/' + (sys === 'met' ? 't' : 'st') + ', from ' + num(z.E0 / fromSI('th', z.t), 3) + ' at fixed speed' : 'The belt carries no material'),
+            row('Electricity cost saved', money(z.E * c.ep), money(z.net) + ' after the extra running cost'),
+            row('Payback', payT(z), isFinite(z.pay) ? 'On ' + money(c.cap) + ', without interest' : 'The saving does not cover the extra running cost'),
+            row('Carbon dioxide saved', num(z.E * c.eg / 1000, 0) + ' t', 'At ' + num(c.eg, 2) + ' kg/kWh'),
+            row('Belt travel', q('km', z.S1), pct(1 - z.S1 / z.S0) + ' less than the ' + q1('km', z.S0) + ' at fixed speed. The rolls and pulleys turn less by the same share'),
+            row('Average load on the belt', pct(z.t / z.S1 / c.md), 'Of the design load, up from ' + pct(z.t / z.S0 / c.md) + '. Averaged over the belt travel')
+        ].join('');
+        $('rowBody').innerHTML = z.rows.map(function (r) {
+            return rowN([[r.q > 0 ? q('th', r.q) : 'Empty', num(r.h, 0) + ' h, ' + pct(r.q / c.Qd) + ' of capacity'], [q('bs', r.v), pct(r.v / c.vd) + ' of full speed'], r.q > 0 ? [q('kgm', r.q / (3.6 * r.v)), pct(r.x1) + ' of the design load, from ' + pct(r.x0)] : 'None', num(r.p0, 0) + ' kW', [num(r.p1, 0) + ' kW', 'At ' + pct(r.e) + ' efficiency'], [mwh((r.p0 - r.p1) * r.h), !r.h ? 'No hours' : r.p0 > 0 ? r.p1 === r.p0 ? 'The same' : pct(Math.abs(1 - r.p1 / r.p0)) + (r.p1 > r.p0 ? ' more' : ' less') : '']]);
+        }).join('');
+
+        /* the belt section at the rate with the most hours, and at the design capacity */
+        var b = { B: si.B, l: rollLen(arr, si.B), tb: Math.tan(si.beta * RAD), name: ARR[arr][0] + ' idlers at ' + (inner ? num(si.lamIn, si.lamIn % 1 ? 1 : 0) + ' / ' : '') + num(si.lam, si.lam % 1 ? 1 : 0) + ' deg', std: si.B <= 2 ? 0.05 * si.B + 0.025 : 0.125 }, top = z.rows.filter(function (x) { return x.q > 0 && x.h > 0; }).sort(function (x, y) { return y.h - x.h; })[0];
+        var sh = shape(arr, si.B, b.l, si.lam * RAD, si.lamIn * RAD); b.p = sh.p; b.rolls = sh.rolls; b.mid = arr === 'three' || arr === 'five';
+        b.at = [[c.Qd, c.vd]].concat(top ? [[top.q, c.vd], [top.q, top.v]] : []).map(function (x) { var o = lie(b, x[0] / (3.6 * x[1]) / si.rho); o.v = x[1]; o.m = x[0] / (3.6 * x[1]); return o; });
+        function three(name, f, cls) { return rowN([name].concat([0, 1, 2].map(function (i2) { return b.at[i2] ? f(b.at[i2]) : 'Empty'; })), cls); }
+        function held(f) { return function (o) { return o.fits ? f(o) : 'Does not fit'; }; }
+        $('secBody').innerHTML = [
+            three('Edge distance', held(function (o) { return [q('mm', o.e) + (o.e < b.std - 5e-4 ? NOT : OKT), 'Standard ' + q1('mm', b.std)]; }), W),
+            three('Load width', held(function (o) { return q('mm', o.w); })), three('Depth at the centre', held(function (o) { return q('mm', o.d); })),
+            three('Area of the load', function (o) { return q('m2', o.A); }), three('Belt speed', function (o) { return q('bs', o.v); }), three('Material on the belt', function (o) { return q('kgm', o.m); })
+        ].join('');
+
+        var V = [['As entered', function () { }]];
+        ['cont', '4', '3', '2'].forEach(function (m) { if (m !== c.mode) { V.push([capS(m === 'cont' ? 'any speed down to the lowest' : MODE[m]), function (o) { o.mode = m; }]); } });
+        if (si.vm > 35) { V.push(['Lowest speed of ' + num(si.vm - 20, 0) + '%', function (o) { o.vm = c.vd * (si.vm - 20) / 100; }]); }
+        if (si.fill >= 50) { V.push(['Belt no fuller than ' + num(si.fill - 15, 0) + '%', function (o) { o.k = (si.fill - 15) / 100; }]); }
+        V.push(['Friction factor 10% higher on a full belt', function (o) { o.rise = 0.1; }], ['Empty belt with a friction factor 20% higher at half speed', function (o) { o.slowf = 0.2; }], ['Friction factor 20% lower at every load', function (o) { o.f *= 0.8; }]);
+        if (z.rows.some(function (r) { return r.h > 0 && r.v < 0.5 * c.vd * (1 - 1e-9); })) { V.push(['Drive losses 80% of the half speed value at standstill, not ' + pct(ZL), function (o) { o.zl = 0.8; }]); }
+        $('sensBody').innerHTML = V.map(function (s, i2) { var y = total(edit(c, s[1])); return rowN([s[0], mwh(y.E), pct(y.E0 > 0 ? y.E / y.E0 : 0, 1), payT(y)], i2 ? '' : 'table-primary'); }).join('');
+
+        $('barValue').textContent = mwh(z.E) + ' a year, ' + pct(share, 1) + '. Payback ' + payT(z).toLowerCase();
+        var w = [], mt = z.rows.filter(function (r) { return r.q === 0 && r.h > 0; });
+        if (z.E < 0) { w.push('Speed control uses more energy than a fixed speed here. The extra drive losses are greater than the friction saved.'); }
+        else if (z.E === 0) { w.push('Speed control and a fixed speed use the same energy at the loads entered.'); }
+        if (mt.length) { var E = mt.reduce(function (a, r) { return a + r.p1 * r.h; }, 0); if (E > 0) { w.push('The belt runs empty for ' + num(mt.reduce(function (a, r) { return a + r.h; }, 0), 0) + ' h a year. Stopping it then would save a further ' + mwh(E) + ' or ' + money(E * c.ep) + '.'); } }
+        if (si.vm < 50) { w.push('Below about half speed, a motor cooled by its own fan can overheat with a full belt. Check with the motor manufacturer or fit a separate fan.'); }
+        if (z.rows.some(function (r) { return r.neg && r.h > 0; })) { w.push('Some loads drive the conveyor. They are counted as zero power. Check the braking at the lower speed.'); }
+        if (z.W > 0 && z.Wl / z.W > 0.5) { w.push('Lifting the material takes ' + pct(Math.min(1, z.Wl / z.W)) + ' of the work at the pulley, so speed control can save little.'); }
+        if (si.fill > 95) { w.push('A belt filled to more than about 95% has little margin for a surge in the feed. Material can spill before the belt speeds up.'); }
+        if (!b.at[0].fits) { w.push('The design capacity does not fit on the belt section entered. Check the belt width, bulk density and angles.'); }
+        else if (b.at[0].e < b.std - 5e-4) { w.push('At the design capacity the edge distance is ' + q1('mm', b.at[0].e) + ', less than the standard ' + q1('mm', b.std) + '. Check the belt width, bulk density and angles, or lower the design capacity.'); }
+        warnings(w);
+        last = { c: c, z: z, b: b, r: top };
+        render();
+    }
+
+    /* ── Charts and drawing ── */
+    function render() {
+        if (!last) { return; }
+        var c = last.c, z = last.z, i, Q, a = [], b = [], n = 200, u = fromSI('th', 1), top = 0;
+        section(c, last.b, last.r);
+        for (i = 0; i <= n; i++) { Q = c.Qd * i / n; a.push([Q * u, fixed(c, Q)]); b.push([Q * u, slow(c, Q, speed(c, Q))]); top = Math.max(top, a[i][1], b[i][1]); }
+        legend('powKey', [['Fixed speed', C0, 'line'], ['Speed control', C1, 'line']]);
+        xyChart($('pow'), { x0: 0, x1: c.Qd * u, y0: 0, y1: top * 1.08 || 1, xLab: 'Material rate, ' + UNIT.th[sys], yLab: 'Electrical power, kW', h: 300, hN: 250, aria: 'Electrical power against material rate at fixed speed and with speed control', lines: [{ pts: a, col: C0, w: 2.25 }, { pts: b, col: C1, w: 2.25 }],
+            marks: z.rows.filter(function (r) { return r.h > 0; }).map(function (r) { return { x: r.q * u, y: r.p1, r: 4, fill: C1, stroke: '#fff', tip: 'Load ' + r.n + '\n' + q1('th', r.q) + '\n' + num(r.p1, 0) + ' kW at ' + q1('bs', r.v) }; }),
+            tip: function (x) { var q2 = x / u, v = speed(c, q2); return { y: slow(c, q2, v), text: q1('th', q2) + '\nFixed speed ' + num(fixed(c, q2), 0) + ' kW\nSpeed control ' + num(slow(c, q2, v), 0) + ' kW at ' + q1('bs', v) }; } });
+        bars(c, z);
+    }
+    function bars(c, z) {
+        var box = $('en'), W = Math.max(280, box.clientWidth), narrow = W < 560, R = z.rows, padL = narrow ? 64 : 110, padR = narrow ? 58 : 80, rh = 44, H = R.length * rh + 34, svg = svgIn(box, H, 'Energy each year at each load at fixed speed and with speed control'), mx = Math.max.apply(null, R.map(function (r) { return Math.max(r.p0, r.p1) * r.h / 1000; })) || 1, pw = W - padL - padR, st = niceStep(mx, narrow ? 4 : 8), v;
+        legend('enKey', [['Fixed speed', C0, 'area'], ['Speed control', C1, 'area']]);
+        for (v = 0; v <= mx * 1.0001; v += st) { var x = padL + v / mx * pw; el('line', { x1: x, x2: x, y1: 0, y2: R.length * rh, stroke: GRID, 'stroke-width': 1 }, svg); el('text', { x: x, y: R.length * rh + 15, 'text-anchor': 'middle' }, svg, num(v, dpOf(st))); }
+        el('text', { x: padL + pw / 2, y: H - 2, 'text-anchor': 'middle' }, svg, 'Energy each year, MWh');
+        R.forEach(function (r, i) {
+            var y = i * rh + 5, g = el('g', {}, svg), A = r.p0 * r.h / 1000, B = r.p1 * r.h / 1000;
+            el('text', { x: padL - 8, y: y + 21, 'text-anchor': 'end', 'class': 'calc-dark' }, svg, r.q > 0 ? q1('th', r.q) : 'Empty');
+            el('rect', { x: padL, y: y, width: Math.max(0.5, A / mx * pw), height: 15, fill: C0 }, g); el('rect', { x: padL, y: y + 16, width: Math.max(0.5, B / mx * pw), height: 15, fill: C1 }, g);
+            el('text', { x: padL + Math.max(A, B) / mx * pw + 6, y: y + 21, 'class': 'calc-dark' }, svg, !r.h ? 'No hours' : A === B ? 'The same' : (A > B ? '-' : '+') + num(Math.abs(A - B), mx < 10 ? 1 : 0) + ' MWh');
+            hover(g, box, 'Load ' + r.n + ', ' + num(r.h, 0) + ' h\nFixed speed ' + num(A, 1) + ' MWh\nSpeed control ' + num(B, 1) + ' MWh');
+        });
+    }
+    /* The belt section at the load with the most hours, to scale: at fixed speed, then with speed control */
+    function section(c, b, r) {
+        var box = $('sec');
+        if (!r) { box.innerHTML = ''; $('secNote').textContent = 'The belt carries no material.'; return; }
+        var W = Math.max(280, box.clientWidth), B = b.B, D = B <= 0.5 ? 0.089 : B <= 0.8 ? 0.108 : B <= 1 ? 0.127 : B <= 1.4 ? 0.152 : B <= 2 ? 0.159 : B <= 2.4 ? 0.194 : 0.219;
+        /* the rolls as polygons, square-ended and just under the belt, the outer ones first */
+        var two = b.at.slice(1), tip = b.p[b.p.length - 1], xm = tip[0], up = tip[1], dn = 0, rolls = [];
+        function roll(x, y, a, sg) { var ux = Math.cos(a), uy = Math.sin(a), q = [[x, y], [x + b.l * ux, y + b.l * uy], [x + b.l * ux + D * uy, y + b.l * uy - D * ux], [x + D * uy, y - D * ux]]; q.forEach(function (p) { xm = Math.max(xm, Math.abs(p[0])); up = Math.max(up, p[1]); dn = Math.min(dn, p[1]); }); rolls.push([q.map(function (p) { return [sg * p[0], p[1]]; }), sg * uy, ux]); }
+        b.rolls.slice().reverse().forEach(function (q, n) { var mid = b.mid && n === b.rolls.length - 1; (mid ? [1] : [1, -1]).forEach(function (sg) { roll(q[0], q[1], q[2], sg); }); });
+        two.forEach(function (k) { if (k.fits) { up = Math.max(up, k.d); } });
+        var s = Math.min(Math.min(W - 4, 400) / (2 * xm), 120 / up), cx = W / 2, y0 = 60 + Math.max(up * s, 28), cell = y0 - dn * s + 34, svg = svgIn(box, 2 * cell - 6, 'Belt section to scale at the most common load, at fixed speed and with speed control');
+        [['Fixed Speed', r.x0, r.p0], ['Speed Control', r.x1, r.p1]].forEach(function (o, i) {
+            var g = el('g', { transform: 'translate(0 ' + i * cell + ')' }, svg), k = two[i], j, x;
+            function X(v) { return cx + v * s; } function Y(v) { return y0 - v * s; }
+            function both(a) { return a.slice(1).reverse().map(function (p) { return [-p[0], p[1]]; }).concat(a); }
+            function P(a) { return a.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' '); }
+            function at(v) { var i2, q2 = k.q; for (i2 = 1; i2 < q2.length; i2++) { if (q2[i2][1] >= v && q2[i2][1] > q2[i2 - 1][1]) { return q2[i2 - 1][0] + (q2[i2][0] - q2[i2 - 1][0]) * (v - q2[i2 - 1][1]) / (q2[i2][1] - q2[i2 - 1][1]); } } return k.w / 2; }      /* half the width of the load at a height v */
+            el('text', { x: 0, y: 13, 'class': 'calc-dark', 'font-weight': 600 }, g, o[0]);
+            rolls.forEach(function (q) { var h = 2.5 / s; el('polygon', { points: P(q[0].map(function (p) { return [p[0] + h * q[1], p[1] - h * q[2]]; })), fill: '#f1f3f5', stroke: '#868e96', 'stroke-width': 1 }, g); });
+            if (k.fits) {
+                var xe = k.w / 2, pts = [];
+                for (j = 0; j <= 30; j++) { x = xe - 2 * xe * j / 30; pts.push([x, k.y + k.w * b.tb / 4 * (1 - x * x / (xe * xe))]); }
+                hover(el('polygon', { points: P(both(k.q).concat(pts)), fill: '#a3a9b0', stroke: '#5c636a', 'stroke-width': 1, 'stroke-linejoin': 'round' }, g), box, o[0] + '\nArea of the load ' + q1('m2', k.A) + '\nMaterial on the belt ' + q1('kgm', k.m));
+            }
+            el('polyline', { points: P(both(b.p)), fill: 'none', stroke: '#343a40', 'stroke-width': 5, 'stroke-linejoin': 'round' }, g);
+            var yd = 40;                                                                      /* the load width above */
+            if (k.fits) {
+                [1, -1].forEach(function (sg) { el('line', { x1: X(sg * xe), x2: X(sg * xe), y1: yd - 4, y2: Y(k.y) - 4, stroke: '#6c757d', 'stroke-width': 0.75, 'stroke-dasharray': '2 3' }, g); });
+                el('line', { x1: X(-xe), x2: X(xe), y1: yd, y2: yd, stroke: DARK, 'stroke-width': 1 }, g); [1, -1].forEach(function (sg) { el('line', { x1: X(sg * xe), x2: X(sg * xe), y1: yd - 4, y2: yd + 4, stroke: DARK, 'stroke-width': 1 }, g); });
+                el('text', { x: cx, y: yd - 7, 'text-anchor': 'middle' }, g, 'Load width ' + q1('mm', k.w));
+                /* depth at the centre */
+                var ya = Y(k.d), yb = Y(0) - 2.5; el('line', { x1: cx, x2: cx, y1: ya, y2: yb, stroke: INK, 'stroke-width': 1 }, g); [ya, yb].forEach(function (v) { el('line', { x1: cx - 5, x2: cx + 5, y1: v, y2: v, stroke: INK, 'stroke-width': 1 }, g); });
+                var hm = k.d / 2, room = yb - ya > 26 && at(Math.max(0, hm - 6 / s)) * s > 60;      /* room for the text beside the line, or it goes above the load */
+                (room ? [['Depth', -8, 'end'], [q1('mm', k.d), 8, 'start']] : [['Depth ' + q1('mm', k.d), 0, 'middle']]).forEach(function (z) { el('text', { x: cx + z[1], y: room ? (ya + yb) / 2 + 5 : ya - 6, 'text-anchor': z[2], 'class': 'calc-dark' }, g, z[0]); });
+            } else { el('text', { x: cx, y: yd - 7, 'text-anchor': 'middle', 'class': 'calc-dark' }, g, 'The load does not fit on this belt'); }
+            el('text', { x: cx, y: y0 - dn * s + 20, 'text-anchor': 'middle' }, g, q1('bs', k.v) + ', ' + pct(o[1]) + ' of the design load, ' + num(o[2], 0) + ' kW');
+        });
+        $('secNote').textContent = 'At ' + q1('th', r.q) + ', the rate with the most hours. To scale for a ' + q1('mm', b.B) + ' belt on ' + b.name + ', with a surcharge angle of ' + num(si.beta, 0) + ' deg.';
+    }
+    start(compute, render, pick);
+})();
+</script>
+
+</body>
+</html>

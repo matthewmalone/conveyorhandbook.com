@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-21T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-22T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-21",
-                "dateModified": "2026-12-22",
+                "dateModified": "2026-12-31",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/19-conveyor-starting-methods-and-control.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -178,7 +178,7 @@
                 </div>
             </figure>
             <div class="callout" role="note">
-                <p><strong>Note:</strong> E_b * B is the belt axial stiffness (force per unit strain). Use manufacturer stiffness data where available. Typical v_w is 1,000 to 3,000 m/s [3,300 to 9,800 ft/s] for steel cord belts and 250 to 850 m/s [820 to 2,800 ft/s] for EP fabric belts, at the lower end of each range when loaded.</p>
+                <p><strong>Note:</strong> E_b * B is the belt axial stiffness (force per unit strain). Use manufacturer stiffness data where available. Typical v_w is 600 to 2,500 m/s [2,000 to 8,200 ft/s] for steel cord belts and 200 to 1,000 m/s [650 to 3,300 ft/s] for EP fabric belts, at the lower end of each range when loaded.</p>
             </div>
             <div class="callout" role="note">
                 <p><strong>Engineering Takeaway:</strong> Wave speed rises with axial stiffness and falls with moving mass, so a steel cord belt carries tension waves faster than a fabric belt, and a loaded belt slower than an empty one.</p>
@@ -304,12 +304,13 @@
         <ul>
             <li><strong>Acceleration, plant conveyors:</strong> 0.1 to 0.2 m/s2 [0.33 to 0.66 ft/s2].</li>
             <li><strong>Acceleration, long systems:</strong> 0.02 to 0.05 m/s2 [0.07 to 0.16 ft/s2].</li>
-            <li><strong>Jerk:</strong> 0.05 to 0.1 m/s3 [0.16 to 0.33 ft/s3].</li>
+            <li><strong>Jerk, plant conveyors:</strong> 0.05 to 0.1 m/s3 [0.16 to 0.33 ft/s3].</li>
+            <li><strong>Jerk, long systems:</strong> 0.001 to 0.004 m/s3 [0.003 to 0.013 ft/s3], from the acceleration divided by the knee time.</li>
             <li><strong>Total ramp time, short conveyors (less than 500 m [1,640 ft]):</strong> 10 to 20 seconds.</li>
             <li><strong>Total ramp time, medium conveyors (500 m to 3 km [1,640 ft to 1.9 mi]):</strong> 30 to 60 seconds.</li>
             <li><strong>Total ramp time, long conveyors (3 to 15 km [1.9 to 9.3 mi]):</strong> 90 to 180 seconds.</li>
         </ul>
-        <p>Jerk above this range induces take-up oscillation and destabilises T2.</p>
+        <p>Jerk above these ranges induces take-up oscillation and destabilises T2.</p>
         <p>The total ramp time is the sum of the three S-curve segments: the lower knee (acceleration ramp-up), the constant acceleration body and the upper knee (acceleration ramp-down). For a symmetrical S-curve, the lower and upper knees are each typically 15% to 25% of the total ramp time, with the constant acceleration segment comprising the balance.</p>
         <p>Factors governing rate selection include the following:</p>
         <ul>
@@ -337,7 +338,7 @@
                 <tbody>
                     <tr><th scope="row">1. Pre-Magnetisation</th><td>Establish stator flux before shaft rotation.</td><td>Magnetising current level. Flux hold time.</td><td>40% to 60% of rated current. LV motors: 0.3 to 1.5 s. MV motors: 1.5 to 3.0 s.</td><td>Motor rotor time constant (L_r / R_r). Worst-case cold rotor resistance determines the longest required hold.</td></tr>
                     <tr><th scope="row">2. Breakaway Dwell</th><td>Ramp torque to overcome stiction while holding speed at zero. Allow tension wave to propagate the full belt length.</td><td>Dwell torque setpoint and dwell time.</td><td>110% to 125% of nominal torque. Total dwell = (L / v_w) + 1.0 s, increased 20% to 50% in practice.</td><td>Dwell torque within the T1 / T2 traction limit at the drive pulley. Dwell time longer than the one-way wave transit time on the loaded belt.</td></tr>
-                    <tr><th scope="row">3. Lower Knee (Acceleration Ramp-Up)</th><td>Increase acceleration linearly from zero, so velocity follows a parabolic path and belt tension builds gradually.</td><td>Jerk limit (da/dt). Knee duration as a fraction of total ramp time.</td><td>0.05 to 0.1 m/s3 [0.16 to 0.33 ft/s3]. 15% to 25% of total ramp time.</td><td>Limit jerk to avoid take-up oscillation and T2 instability. On active take-up systems, keep jerk within the winch response bandwidth.</td></tr>
+                    <tr><th scope="row">3. Lower Knee (Acceleration Ramp-Up)</th><td>Increase acceleration linearly from zero, so velocity follows a parabolic path and belt tension builds gradually.</td><td>Jerk limit (da/dt). Knee duration as a fraction of total ramp time.</td><td>Plant conveyors: 0.05 to 0.1 m/s3 [0.16 to 0.33 ft/s3]. Long systems: 0.001 to 0.004 m/s3 [0.003 to 0.013 ft/s3]. 15% to 25% of total ramp time.</td><td>Limit jerk to avoid take-up oscillation and T2 instability. On active take-up systems, keep jerk within the winch response bandwidth.</td></tr>
                     <tr><th scope="row">4. Constant Acceleration Body</th><td>Maintain a steady acceleration rate. This phase produces the majority of the velocity increase.</td><td>Acceleration rate. Duration (balance of total ramp time after both knees).</td><td>Plant conveyors: 0.1 to 0.2 m/s2 [0.33 to 0.66 ft/s2]. Long systems: 0.02 to 0.05 m/s2 [0.07 to 0.16 ft/s2]. 50% to 70% of ramp time.</td><td>Peak T1 during the ramp not greater than 115% to 120% of steady-state T1. The take-up system (gravity or active) holds the T2 setpoint at this acceleration rate. Elastic stretch (0.1% to 0.3% of belt length on long systems) develops gradually within the take-up stroke.</td></tr>
                     <tr><th scope="row">5. Upper Knee (Acceleration Taper)</th><td>Reduce acceleration linearly from the constant rate to zero as the belt approaches full speed.</td><td>Jerk limit (da/dt). Knee duration as a fraction of ramp time.</td><td>Same jerk limit as the lower knee. 15% to 25% of ramp time.</td><td>Taper gradually enough to limit take-up carriage overshoot past its running position as stored elastic energy releases at steady state.</td></tr>
                     <tr><th scope="row">6. Post-Ramp Stabilisation</th><td>Reduce take-up tension from the elevated starting setpoint to the running setpoint. Allow elastic stretch to equalise. Active take-ups only.</td><td>Tension reduction rate. Stabilisation duration.</td><td>Running T2 restored over 10 to 15 s (e.g. 85 kN [19,100 lbf] starting to 50 kN [11,200 lbf] running).</td><td>Reducing T2 too quickly can induce belt slip at the drive pulley before the tension profile has stabilised along the full belt length. Reduction time longer than the round-trip wave transit time (2 * t_transit).</td></tr>
@@ -505,14 +506,14 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-21">21 November 2026</time><br>
-        Updated <time datetime="2026-12-22">22 December 2026</time><br>
+        Updated <time datetime="2026-12-31">31 December 2026</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
 </main>
 
-<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
-<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
+<script src="chapters.js?v=478df5db8fd6e2f81c5d3104b3ddc9bb"></script>
+<script src="handbook.js?v=e9cb66958cd1f9fe964350fa6ee5d7d2"></script>
 
 </body>
 </html>

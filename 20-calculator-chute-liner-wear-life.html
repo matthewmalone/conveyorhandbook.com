@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator 20 Chute Liner Wear Life – Modern Conveyor Handbook</title>
+    <meta name="description" content="Chute liner wear life calculator: wear rate at each position from thickness surveys, tonnes left, change-out date matched to planned shutdowns, liner thickness for a target life, and life and cost per tonne of two liner options.">
+    <meta name="author" content="Matthew Malone">
+    <link rel="canonical" href="https://www.conveyorhandbook.com/20-calculator-chute-liner-wear-life.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Calculator 20 Chute Liner Wear Life – Modern Conveyor Handbook">
+    <meta property="og:description" content="Chute liner wear life calculator: wear rate at each position from thickness surveys, tonnes left, change-out date matched to planned shutdowns, liner thickness for a target life, and life and cost per tonne of two liner options.">
+    <meta property="og:url" content="https://www.conveyorhandbook.com/20-calculator-chute-liner-wear-life.html">
+    <meta property="og:site_name" content="Modern Conveyor Handbook">
+    <meta property="og:locale" content="en_AU">
+    <meta property="article:published_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:author" content="Matthew Malone">
+    <meta property="article:section" content="Engineering">
+    <meta property="article:tag" content="conveyors">
+    <meta property="article:tag" content="transfer chute">
+    <meta property="article:tag" content="chute liner">
+    <meta property="article:tag" content="wear life">
+    <meta property="article:tag" content="liner replacement">
+    <meta property="article:tag" content="engineering calculator">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Calculator 20 Chute Liner Wear Life – Modern Conveyor Handbook">
+    <meta name="twitter:description" content="Chute liner wear life calculator: wear rate at each position from thickness surveys, tonnes left, change-out date matched to planned shutdowns, liner thickness for a target life, and life and cost per tonne of two liner options.">
+
+    <link rel="icon" type="image/svg+xml" href="ico/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="ico/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="ico/apple-touch-icon.png">
+    <link rel="home" href="https://www.conveyorhandbook.com/">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "TechArticle",
+                "headline": "Calculator 20 Chute Liner Wear Life",
+                "description": "Chute liner wear life calculator: wear rate at each position from thickness surveys, tonnes left, change-out date matched to planned shutdowns, liner thickness for a target life, and life and cost per tonne of two liner options.",
+                "author": {
+                    "@type": "Person",
+                    "name": "Matthew Malone"
+                },
+                "copyrightYear": "2026",
+                "copyrightHolder": {
+                    "@type": "Person",
+                    "name": "Matthew Malone"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "@id": "https://www.conveyorhandbook.com/#organization",
+                    "name": "Modern Conveyor Handbook",
+                    "url": "https://www.conveyorhandbook.com/"
+                },
+                "datePublished": "2026-12-31",
+                "dateModified": "2026-12-31",
+                "mainEntityOfPage": "https://www.conveyorhandbook.com/20-calculator-chute-liner-wear-life.html",
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "@id": "https://www.conveyorhandbook.com/#website",
+                    "name": "Modern Conveyor Handbook",
+                    "url": "https://www.conveyorhandbook.com/"
+                },
+                "inLanguage": "en-AU",
+                "about": {
+                    "@type": "Thing",
+                    "name": "Calculator 20 Chute Liner Wear Life"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Modern Conveyor Handbook",
+                        "item": "https://www.conveyorhandbook.com/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Calculator 20 Chute Liner Wear Life",
+                        "item": "https://www.conveyorhandbook.com/20-calculator-chute-liner-wear-life.html"
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="bootstrap.min.css?v=626ab8d5b6bfb510b38af5d3cfed9559">
+    <link rel="stylesheet" href="handbook.css?v=4f04238096293dc50ffc1b8b1a65bfbb">
+    <style>
+        /* Calculator page: only what Bootstrap's classes and handbook.css do not cover */
+        .calc-page { padding-bottom: 6rem; }
+        .calc-group { margin: 2rem 0 0.25rem; }
+
+        /* One input or result per row: label and hint on the left, field or value on the right */
+        .calc-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            column-gap: 1.5rem;
+            row-gap: 0.35rem;
+            align-items: center;
+            padding: 0.6rem 0.5rem;
+            border-bottom: 1px solid var(--bs-border-color);
+        }
+        .calc-row > label { margin: 0; }
+        .calc-hint { display: block; margin-top: 0.1rem; font-size: 0.8125rem; font-weight: 400; color: var(--bs-secondary-color); }
+        .calc-num { font-variant-numeric: tabular-nums; }
+        #resultBody th[scope="row"] { min-width: 8.5rem; }
+        #resultBody td { min-width: 6.25rem; }
+        #barValue { white-space: normal; }
+        @media (max-width: 575.98px) {
+            .calc-row { grid-template-columns: minmax(0, 1fr); padding-left: 0; padding-right: 0; }
+        }
+        #results { scroll-margin-top: 1rem; }
+
+        /* Charts and drawings */
+        .calc-drawing { position: relative; }
+        .calc-drawing svg { display: block; width: 100%; overflow: visible; }
+        .calc-drawing text { font-size: 12px; fill: var(--bs-secondary-color); font-variant-numeric: tabular-nums; }
+        .calc-drawing text.calc-dark { fill: #212529; }
+        .calc-drawing text.calc-halo { paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 4px; stroke-linejoin: round; }
+        .calc-legend { display: flex; flex-wrap: wrap; column-gap: 1.1rem; row-gap: 0.2rem; margin-bottom: 0.4rem; font-size: 0.8125rem; color: var(--bs-secondary-color); }
+        .calc-legend svg { width: 22px; height: 10px; margin-right: 0.35rem; }
+        .calc-tip {
+            position: absolute;
+            z-index: 5;
+            padding: 0.3rem 0.55rem;
+            border: 1px solid var(--bs-border-color);
+            border-radius: var(--bs-border-radius-sm);
+            background: var(--bs-body-bg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            max-width: min(320px, 90vw);
+            width: max-content;
+            font-size: 0.8rem;
+            white-space: pre-line;
+            pointer-events: none;
+        }
+
+        /* Result bar fixed to the bottom of the window while the inputs are on screen */
+        .calc-bar {
+            position: fixed;
+            left: 260px;
+            right: 0;
+            bottom: 0;
+            z-index: 1010;
+            padding: 0.6rem 3rem;
+            border-top: 1px solid var(--bs-border-color);
+            background: var(--bs-body-bg);
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+        }
+        @media (max-width: 991.98px) {
+            .calc-bar { left: 0; padding: 0.55rem 1rem; }
+        }
+        @media print {
+            .calc-page { padding-bottom: 0; }
+            .calc-bar, .calc-tip { display: none !important; }
+            .calc-drawing svg, .calc-legend svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+        /* One line for each position or option, and pairs of values for a change to the chute */
+        .calc-point { display: grid; grid-template-columns: 1.7fr repeat(3, minmax(0, 1fr)); column-gap: 0.75rem; row-gap: 0.35rem; align-items: end; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--bs-border-color); }
+        .calc-five { grid-template-columns: 1.7fr repeat(4, minmax(0, 1fr)); }
+        .calc-point label { font-size: 0.8125rem; line-height: 1.25; color: var(--bs-secondary-color); margin-bottom: 0.2rem; }
+        .calc-name label { font-weight: 600; color: var(--bs-body-color); }
+        .calc-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0.75rem; }
+        .calc-pair label { margin: 0 0 0.2rem; }
+        .calc-nochange tr > :nth-child(3) { display: none; }
+        @media (max-width: 575.98px) {
+            .calc-point { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-left: 0; padding-right: 0; }
+            .calc-five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .calc-name { grid-column: 1 / -1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center bg-white border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title">Modern Conveyor Handbook</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="chapterMenuBtn" aria-expanded="false" aria-controls="chapterMenu">Chapters</button>
+    </p>
+    <div class="chapter-menu" id="chapterMenu"></div>
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="false" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-3">Table of Contents</p>
+    <div class="toc">
+        <a href="#calculator-20-chute-liner-wear-life">1. Calculator 20. Chute Liner Wear Life</a>
+        <a href="#inputs">2. Inputs</a>
+        <a href="#results">3. Results</a>
+        <a href="#how-it-works">4. How It Works</a>
+        <a href="#data-sources">5. Data Sources</a>
+        <a href="#equations-used">6. Equations Used</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="calculator-20-chute-liner-wear-life">
+        <h1 class="mb-3">1. Calculator 20. Chute Liner Wear Life</h1>
+        <p>Calculates the wear rate at each position of a chute liner from thickness surveys, and when the first position reaches its change-out thickness. It matches the change-out to planned shutdowns, sizes the liner for a target life, and compares liner options and a change to the chute.</p>
+        <noscript><div class="alert alert-warning">This calculator needs JavaScript.</div></noscript>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate>
+    <section id="inputs">
+        <h2 class="border-top pt-4 mt-5">2. Inputs</h2>
+
+        <div>
+            <div class="calc-row mt-3">
+                <label for="units">Units</label>
+                <select class="form-select" id="units">
+                    <option value="met" selected>Metric</option>
+                    <option value="imp">Imperial</option>
+                </select>
+            </div>
+
+            <h3 class="h5 calc-group">Surveys</h3>
+            <div class="calc-row">
+                <label for="d0">Date fitted</label>
+                <input type="date" class="form-control" id="d0" value="2026-03-02">
+            </div>
+            <div class="calc-row">
+                <label for="d1">Date of the earlier survey (optional)</label>
+                <input type="date" class="form-control" id="d1" value="2026-07-06">
+            </div>
+            <div class="calc-row">
+                <label for="q1">Tonnes since fitting at the earlier survey (optional)<span class="calc-hint">With an earlier survey the page also finds the recent wear rate. Liners often wear faster as they thin</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="q1" data-kind="mt" min="0" step="any" value="3.1">
+                    <span class="input-group-text" data-unit="mt">Mt</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="d2">Date of the latest survey</label>
+                <input type="date" class="form-control" id="d2" value="2026-11-16">
+            </div>
+            <div class="calc-row">
+                <label for="q2">Tonnes since fitting at the latest survey</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="q2" data-kind="mt" min="0" step="any" value="6.6">
+                    <span class="input-group-text" data-unit="mt">Mt</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="err">Gauge accuracy<span class="calc-hint">Largest error of one reading, either way. Used for the early date</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="err" data-kind="th" min="0" step="any" value="0.3">
+                    <span class="input-group-text" data-unit="th">mm</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Liner Thickness by Position</h3>
+            <p class="calc-hint mb-1">Take each reading at the same marked spot every time. Leave the rows that are not used blank. The earlier survey is optional.</p>
+            <div class="calc-point" role="group" aria-label="Position 1">
+                <div class="calc-name"><label for="nm1">Position 1</label><input type="text" class="form-control" id="nm1" maxlength="40" value="Impact zone, left"></div>
+                <div><label for="a1">When fitted, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="a1" data-kind="th" min="0" step="any" value="40"></div>
+                <div><label for="b1">Earlier survey, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="b1" data-kind="th" min="0" step="any" value="34.6"></div>
+                <div><label for="c1">Latest survey, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="c1" data-kind="th" min="0" step="any" value="26.1"></div>
+            </div>
+            <div class="calc-point" role="group" aria-label="Position 2">
+                <div class="calc-name"><label for="nm2">Position 2</label><input type="text" class="form-control" id="nm2" maxlength="40" value="Impact zone, centre"></div>
+                <div><label for="a2">When fitted, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="a2" data-kind="th" min="0" step="any" value="40"></div>
+                <div><label for="b2">Earlier survey, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="b2" data-kind="th" min="0" step="any" value="32.8"></div>
+                <div><label for="c2">Latest survey, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="c2" data-kind="th" min="0" step="any" value="22.4"></div>
+            </div>
+            <div class="calc-point" role="group" aria-label="Position 3">
+                <div class="calc-name"><label for="nm3">Position 3</label><input type="text" class="form-control" id="nm3" maxlength="40" value="Impact zone, right"></div>
+                <div><label for="a3">When fitted, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="a3" data-kind="th" min="0" step="any" value="40"></div>
+                <div><label for="b3">Earlier survey, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="b3" data-kind="th" min="0" step="any" value="35.2"></div>
+                <div><label for="c3">Latest survey, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="c3" data-kind="th" min="0" step="any" value="28"></div>
+            </div>
+            <div class="calc-point" role="group" aria-label="Position 4">
+                <div class="calc-name"><label for="nm4">Position 4</label><input type="text" class="form-control" id="nm4" maxlength="40" value="Slide, top"></div>
+                <div><label for="a4">When fitted, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="a4" data-kind="th" min="0" step="any" value="40"></div>
+                <div><label for="b4">Earlier survey, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="b4" data-kind="th" min="0" step="any" value="36.9"></div>
+                <div><label for="c4">Latest survey, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="c4" data-kind="th" min="0" step="any" value="33.2"></div>
+            </div>
+            <div class="calc-point" role="group" aria-label="Position 5">
+                <div class="calc-name"><label for="nm5">Position 5</label><input type="text" class="form-control" id="nm5" maxlength="40" value="Slide, middle"></div>
+                <div><label for="a5">When fitted, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="a5" data-kind="th" min="0" step="any" value="40"></div>
+                <div><label for="b5">Earlier survey, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="b5" data-kind="th" min="0" step="any" value="37.3"></div>
+                <div><label for="c5">Latest survey, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="c5" data-kind="th" min="0" step="any" value="34.1"></div>
+            </div>
+            <div class="calc-point" role="group" aria-label="Position 6">
+                <div class="calc-name"><label for="nm6">Position 6</label><input type="text" class="form-control" id="nm6" maxlength="40" value="Slide, bottom"></div>
+                <div><label for="a6">When fitted, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="a6" data-kind="th" min="0" step="any" value="40"></div>
+                <div><label for="b6">Earlier survey, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="b6" data-kind="th" min="0" step="any" value="36.5"></div>
+                <div><label for="c6">Latest survey, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="c6" data-kind="th" min="0" step="any" value="32.4"></div>
+            </div>
+            <div class="calc-point" role="group" aria-label="Position 7">
+                <div class="calc-name"><label for="nm7">Position 7</label><input type="text" class="form-control" id="nm7" maxlength="40" value=""></div>
+                <div><label for="a7">When fitted, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="a7" data-kind="th" min="0" step="any" value=""></div>
+                <div><label for="b7">Earlier survey, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="b7" data-kind="th" min="0" step="any" value=""></div>
+                <div><label for="c7">Latest survey, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="c7" data-kind="th" min="0" step="any" value=""></div>
+            </div>
+            <div class="calc-point" role="group" aria-label="Position 8">
+                <div class="calc-name"><label for="nm8">Position 8</label><input type="text" class="form-control" id="nm8" maxlength="40" value=""></div>
+                <div><label for="a8">When fitted, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="a8" data-kind="th" min="0" step="any" value=""></div>
+                <div><label for="b8">Earlier survey, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="b8" data-kind="th" min="0" step="any" value=""></div>
+                <div><label for="c8">Latest survey, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="c8" data-kind="th" min="0" step="any" value=""></div>
+            </div>
+
+            <h3 class="h5 calc-group">Change-Out</h3>
+            <div class="calc-row">
+                <label for="lim">Change-out thickness<span class="calc-hint">The least thickness allowed at any position, above the bolt heads or backing plate</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="lim" data-kind="th" min="0" step="any" value="10">
+                    <span class="input-group-text" data-unit="th">mm</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="rate">Tonnes per year from now</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="rate" data-kind="mt" min="0" step="any" value="9">
+                    <span class="input-group-text" data-unit="mt">Mt</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="sd">Next planned shutdown (optional)</label>
+                <input type="date" class="form-control" id="sd" value="2027-01-18">
+            </div>
+            <div class="calc-row">
+                <label for="int">Weeks between planned shutdowns (optional)</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="int" data-kind="n" min="0" step="any" value="12">
+                    <span class="input-group-text">weeks</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="tgt">Target liner life (optional)<span class="calc-hint">Gives the thickness each position needs to last this long</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="tgt" data-kind="n" min="0" step="any" value="60">
+                    <span class="input-group-text">weeks</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Cost (optional)</h3>
+            <div class="calc-row">
+                <label for="sup">Supply cost of the present liner<span class="calc-hint">For the whole area that is changed</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="sup" data-kind="n" min="0" step="any" value="38000">
+                    <span class="input-group-text">$</span>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="chg">Cost of each change-out<span class="calc-hint">Labour, access and lost production. The same for every liner</span></label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="chg" data-kind="n" min="0" step="any" value="22000">
+                    <span class="input-group-text">$</span>
+                </div>
+            </div>
+
+            <h3 class="h5 calc-group">Liner Options (optional)</h3>
+            <p class="calc-hint mb-1">Enter the wear rate against the present liner from a trial in the same chute. 100% wears at the same rate. Laboratory abrasion tests rank liners poorly for chute duty.</p>
+            <div class="calc-point calc-five" role="group" aria-label="Option A">
+                <div class="calc-name"><label for="on1">Option A</label><input type="text" class="form-control" id="on1" maxlength="40" value="Same steel, thicker"></div>
+                <div><label for="ot1">New thickness, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="ot1" data-kind="th" min="0" step="any" value="50"></div>
+                <div><label for="oe1">Change-out, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="oe1" data-kind="th" min="0" step="any" value="10"></div>
+                <div><label for="ow1">Wear rate, %</label><input type="number" class="form-control" id="ow1" data-kind="n" min="0" step="any" value="100"></div>
+                <div><label for="os1">Supply cost, $</label><input type="number" class="form-control" id="os1" data-kind="n" min="0" step="any" value="47000"></div>
+            </div>
+            <div class="calc-point calc-five" role="group" aria-label="Option B">
+                <div class="calc-name"><label for="on2">Option B</label><input type="text" class="form-control" id="on2" maxlength="40" value="Hard overlay plate"></div>
+                <div><label for="ot2">New thickness, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="ot2" data-kind="th" min="0" step="any" value="30"></div>
+                <div><label for="oe2">Change-out, <span data-unit="th">mm</span></label><input type="number" class="form-control" id="oe2" data-kind="th" min="0" step="any" value="12"></div>
+                <div><label for="ow2">Wear rate, %</label><input type="number" class="form-control" id="ow2" data-kind="n" min="0" step="any" value="35"></div>
+                <div><label for="os2">Supply cost, $</label><input type="number" class="form-control" id="os2" data-kind="n" min="0" step="any" value="82000"></div>
+            </div>
+
+            <h3 class="h5 calc-group">Change to the Chute (optional)</h3>
+            <div class="calc-row">
+                <label for="zone">Position that wears fastest<span class="calc-hint">Scales the measured wear rate to a new shape</span></label>
+                <select class="form-select" id="zone">
+                    <option value="" selected>No change to the chute</option>
+                    <option value="flat">Slides on a straight slope</option>
+                    <option value="curve">Slides round a curve</option>
+                    <option value="hit">Takes the impact of the stream</option>
+                </select>
+            </div>
+            <div class="calc-row" data-show="slide">
+                <div>Slope at this position<span class="calc-hint">Below horizontal</span></div>
+                <div class="calc-pair"><div><label class="calc-hint" for="sl1">As it is</label><div class="input-group"><input type="number" class="form-control" id="sl1" data-kind="n" min="0" step="any" value="50"><span class="input-group-text">deg</span></div></div><div><label class="calc-hint" for="sl2">Proposed</label><div class="input-group"><input type="number" class="form-control" id="sl2" data-kind="n" min="0" step="any" value="60"><span class="input-group-text">deg</span></div></div></div>
+            </div>
+            <div class="calc-row" data-show="curve">
+                <div>Curve radius<span class="calc-hint">The stream runs on the inside of the curve</span></div>
+                <div class="calc-pair"><div><label class="calc-hint" for="ra1">As it is</label><div class="input-group"><input type="number" class="form-control" id="ra1" data-kind="len" min="0" step="any" value="3"><span class="input-group-text" data-unit="len">m</span></div></div><div><label class="calc-hint" for="ra2">Proposed</label><div class="input-group"><input type="number" class="form-control" id="ra2" data-kind="len" min="0" step="any" value="4"><span class="input-group-text" data-unit="len">m</span></div></div></div>
+            </div>
+            <div class="calc-row" data-show="speed">
+                <div>Stream speed at this position</div>
+                <div class="calc-pair"><div><label class="calc-hint" for="sp1">As it is</label><div class="input-group"><input type="number" class="form-control" id="sp1" data-kind="speed" min="0" step="any" value="5"><span class="input-group-text" data-unit="speed">m/s</span></div></div><div><label class="calc-hint" for="sp2">Proposed</label><div class="input-group"><input type="number" class="form-control" id="sp2" data-kind="speed" min="0" step="any" value="5"><span class="input-group-text" data-unit="speed">m/s</span></div></div></div>
+            </div>
+            <div class="calc-row" data-show="slide">
+                <div>Width of the stream on the liner</div>
+                <div class="calc-pair"><div><label class="calc-hint" for="wi1">As it is</label><div class="input-group"><input type="number" class="form-control" id="wi1" data-kind="len" min="0" step="any" value="1.2"><span class="input-group-text" data-unit="len">m</span></div></div><div><label class="calc-hint" for="wi2">Proposed</label><div class="input-group"><input type="number" class="form-control" id="wi2" data-kind="len" min="0" step="any" value="1.2"><span class="input-group-text" data-unit="len">m</span></div></div></div>
+            </div>
+            <div class="calc-row" data-show="hit">
+                <div>Impact angle<span class="calc-hint">Between the stream and the face of the liner. 90 deg is square on</span></div>
+                <div class="calc-pair"><div><label class="calc-hint" for="an1">As it is</label><div class="input-group"><input type="number" class="form-control" id="an1" data-kind="n" min="0" step="any" value="50"><span class="input-group-text">deg</span></div></div><div><label class="calc-hint" for="an2">Proposed</label><div class="input-group"><input type="number" class="form-control" id="an2" data-kind="n" min="0" step="any" value="25"><span class="input-group-text">deg</span></div></div></div>
+            </div>
+            <div class="calc-row" data-show="hit">
+                <label for="kind">Liner behaviour under impact</label>
+                <select class="form-select" id="kind">
+                    <option value="duct" selected>Hard and ductile, such as wear plate</option>
+                    <option value="soft">Soft and ductile, such as mild steel</option>
+                    <option value="brit">Hard and brittle, such as ceramic or carbide overlay</option>
+                </select>
+            </div>
+            <div class="calc-row" data-show="duct">
+                <label for="hb">Liner hardness</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="hb" data-kind="n" min="0" step="any" value="400">
+                    <span class="input-group-text">HB</span>
+                </div>
+            </div>
+            <div class="calc-row" data-show="hit">
+                <label for="ex">Speed exponent<span class="calc-hint">About 1.7 to 2 for steel struck by crushed rock. 2 to 3.5 for metals in fine sand. 1.5 to 2.6 for alumina</span></label>
+                <input type="number" class="form-control" id="ex" data-kind="n" min="0" step="any" value="1.8">
+            </div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">3. Results</h2>
+        <div class="alert alert-warning mt-3" role="note">
+            <p class="mb-0"><span class="fw-semibold">Measured wear carried forward.</span> The dates hold only while the material, tonnage and stream position stay the same. A wet or harder material, a moved stream, lost bolts or cracked tiles can end the life of a liner earlier. The effect of a change to the chute is a first estimate. Survey again shortly after any change.</p>
+        </div>
+        <div class="alert alert-danger" id="resultError" role="alert" hidden></div>
+        <div id="resultBody">
+            <div class="alert alert-danger mt-3 fw-semibold" id="limAlert" role="alert" hidden></div>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Liner Change-Out</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mainBody"></tbody>
+                </table>
+            </div>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Liner Thickness by Position</figcaption>
+                <div class="calc-legend" id="mapKey"></div>
+                <div class="calc-drawing" id="map"></div>
+            </figure>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Positions</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Position</th>
+                            <th scope="col">Wear Rate Since Fitting</th>
+                            <th scope="col">Wear Rate Since the Earlier Survey</th>
+                            <th scope="col">Tonnes Left</th>
+                            <th scope="col">Reaches the Limit</th>
+                            <th scope="col">Thickness for the Target Life</th>
+                        </tr>
+                    </thead>
+                    <tbody id="posBody"></tbody>
+                </table>
+            </div>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Thickness Against Tonnes</figcaption>
+                <div class="calc-legend" id="fitKey"></div>
+                <div class="calc-drawing" id="fit"></div>
+            </figure>
+            <figure class="mt-4 mb-4">
+                <figcaption class="small fw-semibold mb-2">Change to the Chute</figcaption>
+                <div class="calc-drawing" id="zoneD"></div>
+                <p class="calc-hint mt-2 mb-0" id="zoneDNote"></p>
+            </figure>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Change to the Chute</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">As It Is</th>
+                            <th scope="col">Proposed</th>
+                        </tr>
+                    </thead>
+                    <tbody id="zoneBody"></tbody>
+                </table>
+            </div>
+            <div class="my-4 table-responsive">
+                <table class="table table-bordered table-sm table-hover caption-top">
+                    <caption class="small fw-semibold">Liner Life and Cost</caption>
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Liner</th>
+                            <th scope="col">Life</th>
+                            <th scope="col">Life With the Chute Change</th>
+                            <th scope="col">Used Between Shutdowns</th>
+                            <th scope="col">Cost per Unit Carried</th>
+                            <th scope="col">Cost per Year</th>
+                        </tr>
+                    </thead>
+                    <tbody id="optBody"></tbody>
+                </table>
+            </div>
+            <div class="alert alert-warning mt-4" id="warnBox" hidden>
+                <p class="fw-semibold mb-2">Check</p>
+                <ul class="mb-0 ps-3" id="warnList"></ul>
+            </div>
+            <div class="calc-tip" id="tip" hidden></div>
+        </div>
+    </section>
+
+    <!-- calc-notes:start -->
+    <div class="calc-notes">
+    <section id="how-it-works" class="calc-acc">
+        <details>
+            <summary><h2>4. How It Works</h2></summary>
+            <ul>
+                <li>The wear rate at each position is the thickness lost over the tonnes carried. It is calculated since fitting and, where there is an earlier survey, since that survey.</li>
+                <li>The faster of the two rates is carried forward from the latest survey. The position that reaches its change-out thickness first sets the change-out.</li>
+                <li>The early date takes the gauge error at its worst. The latest thickness is lower and the wear between the surveys is greater by the error of each reading.</li>
+                <li>The shutdown to use is the last planned one on or before the early date and on or after the latest survey. A repeating schedule is carried forward from the date entered.</li>
+                <li>The thickness for the target life is the change-out thickness plus the wear at that position over the target life. Thicker liner is needed only where the rate is high.</li>
+                <li>The present liner is costed as fitted again with the same thickness at each position, so the position that reaches its change-out thickness first sets its life. Options wear at the entered share of the present rate from one new thickness everywhere to their own change-out thickness, so the fastest wearing position sets theirs. With planned shutdowns entered, the life used is reduced to a whole number of intervals and the cost is spread over that.</li>
+                <li>On a straight slope the wear for each tonne follows the weight of the stream square to the liner. The stream speed has no effect. A narrower stream wears deeper.</li>
+                <li>Round a curve the stream also presses outward, so the wear rises with the square of the speed and falls with the radius.</li>
+                <li>Under impact a ductile liner wears most at low angles and a hard brittle one wears most when it is struck square on. The wear rises with speed to the entered power. For a hard ductile liner two angle curves are used, one fitted to many metals and one measured on a low alloy steel. For soft steel the two curves are the cutting law of Finnie and one measured on mild steel. The range covers both curves, and a stream that keeps its size or thins as it speeds up. The higher end is used for the life.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="data-sources" class="calc-acc">
+        <details>
+            <summary><h2>5. Data Sources</h2></summary>
+            <ul>
+                <li>Sliding wear follows the abrasive wear factor in Chute Design Considerations for Feeding and Transfer, A. W. Roberts, Beltcon 11, 2001. It shows that wear on a straight chute does not depend on the stream speed. It also gives low angles of about 15 to 30 deg as the worst for ductile liners and angles near 90 deg as the worst for hard brittle ones.</li>
+                <li>Wear in proportion to the force on the liner and the distance slid is also the law used for chutes in Surface Wear Reduction of Bulk Solids Handling Equipment Using Bionic Design, G. Chen, Delft University of Technology, 2017. It has no speed term.</li>
+                <li>The impact angle function for ductile metals is that of Oka, Okamura and Yoshida, Wear, 2005, with its constants for quartz sand. For steel of 400 HB it peaks at 46 deg. A review, Slurry Erosion of Steel, Wear, 2018, places the peak for ductile steels at 30 to 50 deg.</li>
+                <li>The second ductile curve is the loss measured on AISI 4140 steel of 280 HV at 30, 45, 60 and 90 deg in Solid Particle Erosion on Different Metallic Materials, InTech, 2013. Soft mild steel gains less from a lower angle than either curve shows, and austenitic stainless steel gains more.</li>
+                <li>Effect of Erodent Particle Impact Energy on Wear of Cemented Carbides, Wear, 2017, struck wear plate of 400 HB with 3.0 mm to 5.6 mm granite at 10 m/s to 140 m/s. The wear rose with speed to the power of 1.73. For each kilogram it was much the same for 0.8 mm to 1.0 mm granite, so wear for each unit of mass does not depend much on the size of the rock. With the smaller size the most wear was at 30 deg.</li>
+                <li>Wear plate of 400 HB lost 1.23 times as much at 30 deg as at 90 deg in granite sand (Wear Resistance and Mechanisms of Composite Hardfacings at Abrasive Impact Erosion Wear, Journal of Physics: Conference Series, 2017). That lies between the two curves used here, 1.11 and 1.38. A thesis from the same university, Characterization and Modelling of Erosion Wear of Powder Composite Materials and Coatings, found the most wear on this plate at 60 deg at 50 m/s and at 30 deg at lower speeds.</li>
+                <li>In tests that tumble wear steels in coarse granite, tilting the sample made little difference to the wear in the middle of it, and more to the wear at its edges (Surface Deformation of Steels in Impact-Abrasion: The Effect of Sample Angle and Test Duration, Wear, 2013). Protect exposed liner edges and bolt heads.</li>
+                <li>At chute speed, Calibrated and Validated Wear Prediction for Bulk Material Handling Equipment Using DEM Simulations, T. Roessler and A. Katterfeld, ICBMH 2023, struck soft metal plates with crushed granite and porphyry at up to 6 m/s and 15 to 90 deg. The most wear on an aluminium plate was at 20 to 25 deg. Wear in proportion to load and distance for sliding, with the cutting law of Finnie on an energy basis for impact, then predicted the wear of a full-size transfer chute to within 5.5% on average and 18% at worst. Those are the laws used here for sliding and for soft steel.</li>
+                <li>Two more tests at chute speed give the same shape. Carbon steel in a slurry at up to 4.8 m/s wore most at 45 deg and least at 90 deg (Role of the Jet Angle, Particle Size, and Particle Concentration in the Degradation Behavior of Carbon Steel Under Slow Slurry Erosion-Corrosion Conditions, Metals, 2021). Mild and stainless steels struck by 0.56 mm grains at 1 m/s to 3 m/s wore most at 20 to 35 deg (Low Impact Velocity Wastage in FBCs).</li>
+                <li>The curve measured on mild steel is for AISI 1018 from the same 2013 work as the AISI 4140 curve.</li>
+                <li>From 60 to 90 deg the two ductile curves give 0.92 to 1.01 times the wear on each unit area of a 400 HB plate, so they agree with the tests in coarse granite, where the angle made little difference. Modelling of Impeller-Tumbler Wear Test with Discrete Element Method, Wear, 2022, with rock of 25 mm and larger, also found no less wear at 90 deg than at 60 or 30 deg at the exposed tip of the plate. At 30 deg, natural granite in the same type of test cut three steels more than at 90 deg (The Role of Edge-Concentrated Wear in Impact-Abrasion Testing, Tribology Online, 2016), which agrees with the direction of both curves. The amount below 60 deg has been measured on hard wear plate only with grains up to 1 mm. Survey the liner after any change to its angle.</li>
+                <li>Speed exponents: 2 to 3 for metals in Erosion by Solid Particle Impact, US National Bureau of Standards, 1978. The mean is 2.45 over the equations in the 2018 review, which also gives 2.9 for mild steel struck by steel balls. US Bureau of Mines Report 9490, 1994, measured 2.3 to 3.5 for stainless steels and 2.8 for a white iron.</li>
+                <li>For hard brittle liners the wear follows the part of the speed square to the liner, as in the deformation wear of Bitter, Wear, 1963. Two sets of tests on alumina at the University of Cape Town, 1993 and 2005, also found the most wear at 90 deg. The second gave a speed exponent of 1.5.</li>
+                <li>Published surveys of an ore chute liner in the Journal of Materials Exploration and Findings, 2023, show 1.6 mm/Mt over the first 2.3 Mt and 3.4 mm/Mt over the next 4.7 Mt. This is why the page uses the faster of the two rates.</li>
+                <li>The Challenge of Accurate Prediction of Industrial Wear Performance from Laboratory Tests found the laboratory advantage of an overlay over plate to change from 1.2 times in sand to 39 times in one ore. The page therefore takes no laboratory wear figures.</li>
+                <li>All thicknesses, tonnes, dates, costs and option wear rates are entered.</li>
+            </ul>
+        </details>
+    </section>
+    <section id="equations-used" class="calc-acc">
+        <details>
+            <summary><h2>6. Equations Used</h2></summary>
+            <p>Each result on this page, the equation that gives it and every symbol in it with its unit. Thickness is in mm and tonnes carried in Mt. Imperial values are turned into these units first.</p>
+            <h3 class="eq-group">Wear and Change-Out</h3>
+            <div class="eq-row">
+                <div class="eq-name">Wear rate</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>w</mi><mo>=</mo><mi>max</mi><mspace width="0.167em" /><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><msub><mi>t</mi><mrow><mn>0</mn></mrow></msub><mo>−</mo><msub><mi>t</mi><mrow><mn>2</mn></mrow></msub></mrow><mrow><msub><mi>q</mi><mrow><mn>2</mn></mrow></msub></mrow></mfrac><mo>,</mo><mfrac><mrow><msub><mi>t</mi><mrow><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>t</mi><mrow><mn>2</mn></mrow></msub></mrow><mrow><msub><mi>q</mi><mrow><mn>2</mn></mrow></msub><mo>−</mo><msub><mi>q</mi><mrow><mn>1</mn></mrow></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <p class="eq-note">The first term alone where there is no earlier survey</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>w</mi></mrow></math></th><td>Wear rate at the position</td><td>mm/Mt</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Thickness when fitted</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Thickness at the earlier survey</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Thickness at the latest survey</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>q</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Tonnes since fitting at the earlier survey</td><td>Mt</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>q</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Tonnes since fitting at the latest survey</td><td>Mt</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Tonnes left and date</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>q</mi><mo>=</mo><mfrac><mrow><msub><mi>t</mi><mrow><mn>2</mn></mrow></msub><mo>−</mo><msub><mi>t</mi><mrow><mtext>e</mtext></mrow></msub></mrow><mrow><mi>w</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>D</mi><mo>=</mo><msub><mi>D</mi><mrow><mn>2</mn></mrow></msub><mo>+</mo><mfrac><mrow><mn>365.25</mn><mi>q</mi></mrow><mrow><mi>R</mi></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>q</mi></mrow></math></th><td>Tonnes left at the position</td><td>Mt</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Thickness at the latest survey</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Change-out thickness</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>w</mi></mrow></math></th><td>Wear rate</td><td>mm/Mt</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>D</mi></mrow></math></th><td>Date the position reaches the limit</td><td>days</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>D</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Date of the latest survey</td><td>days</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Tonnes per year from now</td><td>Mt</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Early date</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>q</mi><mrow><mtext>a</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>t</mi><mrow><mn>2</mn></mrow></msub><mo>−</mo><mi>e</mi><mo>−</mo><msub><mi>t</mi><mrow><mtext>e</mtext></mrow></msub></mrow><mrow><msub><mi>w</mi><mrow><mtext>a</mtext></mrow></msub></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>w</mi><mrow><mtext>a</mtext></mrow></msub><mo>=</mo><mi>max</mi><mspace width="0.167em" /><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><msub><mi>t</mi><mrow><mn>0</mn></mrow></msub><mo>−</mo><msub><mi>t</mi><mrow><mn>2</mn></mrow></msub><mo>+</mo><mn>2</mn><mi>e</mi></mrow><mrow><msub><mi>q</mi><mrow><mn>2</mn></mrow></msub></mrow></mfrac><mo>,</mo><mfrac><mrow><msub><mi>t</mi><mrow><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>t</mi><mrow><mn>2</mn></mrow></msub><mo>+</mo><mn>2</mn><mi>e</mi></mrow><mrow><msub><mi>q</mi><mrow><mn>2</mn></mrow></msub><mo>−</mo><msub><mi>q</mi><mrow><mn>1</mn></mrow></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>q</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Tonnes left with the gauge error at its worst</td><td>Mt</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>w</mi><mrow><mtext>a</mtext></mrow></msub></mrow></math></th><td>Wear rate with the gauge error at its worst</td><td>mm/Mt</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>e</mi></mrow></math></th><td>Gauge accuracy</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mn>0</mn></mrow></msub></mrow></math></th><td>Thickness when fitted</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Thickness at the earlier survey</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Thickness at the latest survey</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Change-out thickness</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>q</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Tonnes at the earlier survey</td><td>Mt</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>q</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Tonnes at the latest survey</td><td>Mt</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Thickness for the target life</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>t</mi><mrow><mtext>n</mtext></mrow></msub><mo>=</mo><msub><mi>t</mi><mrow><mtext>e</mtext></mrow></msub><mo>+</mo><mfrac><mrow><mi>w</mi><mi>R</mi><mi>W</mi></mrow><mrow><mn>52.18</mn></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>n</mtext></mrow></msub></mrow></math></th><td>New thickness needed at the position</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>e</mtext></mrow></msub></mrow></math></th><td>Change-out thickness</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>w</mi></mrow></math></th><td>Wear rate</td><td>mm/Mt</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Tonnes per year from now</td><td>Mt</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>W</mi></mrow></math></th><td>Target life</td><td>weeks</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Liner Options</h3>
+            <div class="eq-row">
+                <div class="eq-name">Life and cost</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>X</mi><mo>=</mo><mfrac><mrow><msub><mi>t</mi><mrow><mtext>n</mtext></mrow></msub><mo>−</mo><msub><mi>t</mi><mrow><mtext>x</mtext></mrow></msub></mrow><mrow><mi>w</mi><mi>F</mi><mi>k</mi><mo>/</mo><mn>100</mn></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>C</mi><mo>=</mo><mfrac><mrow><msub><mi>K</mi><mrow><mtext>s</mtext></mrow></msub><mo>+</mo><msub><mi>K</mi><mrow><mtext>c</mtext></mrow></msub></mrow><mrow><msub><mi>X</mi><mrow><mtext>u</mtext></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>X</mi></mrow></math></th><td>Liner life</td><td>Mt</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>n</mtext></mrow></msub></mrow></math></th><td>New thickness of the option</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>t</mi><mrow><mtext>x</mtext></mrow></msub></mrow></math></th><td>Change-out thickness of the option</td><td>mm</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>w</mi></mrow></math></th><td>Wear rate at the governing position</td><td>mm/Mt</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>F</mi></mrow></math></th><td>Wear factor of the change to the chute, 1 for none</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>k</mi></mrow></math></th><td>Wear rate against the present liner</td><td>%</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>C</mi></mrow></math></th><td>Cost for each Mt carried</td><td>$/Mt</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>K</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Supply cost</td><td>$</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>K</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Cost of each change-out</td><td>$</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>X</mi><mrow><mtext>u</mtext></mrow></msub></mrow></math></th><td>Life used, a whole number of shutdown intervals where they are entered</td><td>Mt</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <h3 class="eq-group">Change to the Chute</h3>
+            <div class="eq-row">
+                <div class="eq-name">Sliding on a slope or curve</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>N</mi><mo>=</mo><mi>cos</mi><mspace width="0.167em" /><mi>α</mi><mo>+</mo><mfrac><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>g</mi><mi>r</mi></mrow></mfrac></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mrow><mn>2</mn></mrow></msub><msub><mi>b</mi><mrow><mn>1</mn></mrow></msub></mrow><mrow><msub><mi>N</mi><mrow><mn>1</mn></mrow></msub><msub><mi>b</mi><mrow><mn>2</mn></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">The second term of <math display="inline"><mrow><mi>N</mi></mrow></math> is zero on a straight slope. Subscript 1 is the chute as it is and 2 is the proposed chute</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>N</mi></mrow></math></th><td>Pressure number of the stream</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>α</mi></mrow></math></th><td>Slope below horizontal</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Stream speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>r</mi></mrow></math></th><td>Curve radius</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>F</mi></mrow></math></th><td>Wear factor, proposed over present</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>b</mi></mrow></math></th><td>Width of the stream on the liner</td><td>m</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Impact, ductile liner</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>f</mi><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mi>sin</mi><mspace width="0.167em" /><mi>θ</mi><mo stretchy="false">)</mo></mrow><mrow><msub><mi>n</mi><mrow><mn>1</mn></mrow></msub></mrow></msup><msup><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>H</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>sin</mi><mspace width="0.167em" /><mi>θ</mi><mo stretchy="false">)</mo></mrow><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mrow><msub><mi>n</mi><mrow><mn>2</mn></mrow></msub></mrow></msup></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>n</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mn>0.71</mn><msup><mi>H</mi><mrow><mn>0.14</mn></mrow></msup></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>n</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>2.4</mn><msup><mi>H</mi><mrow><mo>−</mo><mn>0.94</mn></mrow></msup></mrow></math></span></div>
+                    <p class="eq-note">The second curve is read from the measured losses, which are 1.38, 1.23, 1.06 and 1 times the loss at 90 deg for 30, 45, 60 and 90 deg. Below 30 deg it falls with the sine of the angle</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>f</mi></mrow></math></th><td>Wear for each unit of mass against wear at 90 deg</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>θ</mi></mrow></math></th><td>Impact angle</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>H</mi></mrow></math></th><td>Hardness of the liner, taken as 0.0104 times the Brinell value</td><td>GPa</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>n</mi><mrow><mn>1</mn></mrow></msub></mrow></math></th><td>Exponent for repeated deformation</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>n</mi><mrow><mn>2</mn></mrow></msub></mrow></math></th><td>Exponent for cutting</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Impact, soft steel</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>f</mi><mo>=</mo><mi>sin</mi><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>θ</mi><mo stretchy="false">)</mo></mrow><mo>−</mo><mn>3</mn><msup><mrow><mo stretchy="false">(</mo><mi>sin</mi><mspace width="0.167em" /><mi>θ</mi><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><mi>f</mi><mo>=</mo><mfrac><mrow><msup><mrow><mo stretchy="false">(</mo><mi>cos</mi><mspace width="0.167em" /><mi>θ</mi><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">The first up to 18.4 deg and the second above it. The second curve is read from the measured losses, which are 1, 0.78 and 0.56 of the loss at 30 deg for 30, 45 and 60 deg, and 0.15 at 90 deg. Above 60 deg only the measured curve is used, as the cutting law gives no wear at 90 deg</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>f</mi></mrow></math></th><td>Relative wear for each unit of mass</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>θ</mi></mrow></math></th><td>Impact angle</td><td>deg</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Impact, hard brittle liner</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>f</mi><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mi>sin</mi><mspace width="0.167em" /><mi>θ</mi><mo stretchy="false">)</mo></mrow><mrow><mi>n</mi></mrow></msup></mrow></math></span></div>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>f</mi></mrow></math></th><td>Wear for each unit of mass against wear at 90 deg</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>θ</mi></mrow></math></th><td>Impact angle</td><td>deg</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>n</mi></mrow></math></th><td>Speed exponent</td><td>-</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="eq-row">
+                <div class="eq-name">Wear factor under impact</div>
+                <div class="eq-body">
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><mi>F</mi><mo>=</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><msub><mi>v</mi><mrow><mn>2</mn></mrow></msub></mrow><mrow><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mrow><mi>m</mi></mrow></msup><mfrac><mrow><msub><mi>f</mi><mrow><mn>2</mn></mrow></msub><mspace width="0.167em" /><mi>sin</mi><mspace width="0.167em" /><msub><mi>θ</mi><mrow><mn>2</mn></mrow></msub></mrow><mrow><msub><mi>f</mi><mrow><mn>1</mn></mrow></msub><mspace width="0.167em" /><mi>sin</mi><mspace width="0.167em" /><msub><mi>θ</mi><mrow><mn>1</mn></mrow></msub></mrow></mfrac></mrow></math></span></div>
+                    <p class="eq-note">The sine terms outside <math display="inline"><mrow><mi>f</mi></mrow></math> spread the stream over a longer footprint at a low angle</p>
+                    <table class="eq-sym"><tbody>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>F</mi></mrow></math></th><td>Wear factor, proposed over present</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Stream speed</td><td>m/s</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>m</mi></mrow></math></th><td>The speed exponent <math display="inline"><mrow><mi>n</mi></mrow></math> for a stream that keeps its size, and <math display="inline"><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math> for one that thins as it speeds up</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>f</mi></mrow></math></th><td>Wear for each unit of mass</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><mi>θ</mi></mrow></math></th><td>Impact angle</td><td>deg</td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </details>
+    </section>
+    </div>
+    <!-- calc-notes:end -->
+
+    <div class="calc-bar d-print-none" id="calcBar">
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold">Change liner</span>
+            <span class="fs-5 fw-semibold calc-num" id="barValue" role="status"></span>
+            <a href="#results" class="small">Results</a>
+        </div>
+    </div>
+
+    <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        Published <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
+    </footer>
+
+</main>
+
+<script src="chapters.js?v=478df5db8fd6e2f81c5d3104b3ddc9bb"></script>
+<script src="handbook.js?v=e9cb66958cd1f9fe964350fa6ee5d7d2"></script>
+<script>
+/* Calculator 20 Chute Liner Wear Life. Plain JavaScript. Thickness is held in mm, tonnes in Mt, dates in days, lengths in m and speeds in m/s.
+   Each position wears at the faster of its rate since fitting and its rate since the earlier survey. The first position to reach the change-out
+   thickness governs. A change to the chute scales that rate by the pressure of a sliding stream, or by speed and angle under impact. */
+(function () {
+    'use strict';
+    var UNIT = {
+        mt:    { met: 'Mt', imp: 'Mst', m: 1, i: 0.90718474, dp: [2, 2] },
+        th:    { met: 'mm', imp: 'in', m: 1, i: 25.4, dp: [1, 3] },
+        wq:    { met: 'mm/Mt', imp: 'in/Mst', m: 1, i: 27.998707, dp: [2, 4] },
+        len:   { met: 'm', imp: 'ft', m: 1, i: 0.3048, dp: [2, 2] },
+        speed: { met: 'm/s', imp: 'ft/s', m: 1, i: 0.3048, dp: [2, 1] }
+    };
+
+    /* ── Units and formatting ── */
+    var sys = 'met';
+    function toSI(kind, v) { var u = UNIT[kind]; return u ? v * (sys === 'met' ? u.m : u.i) : v; }
+    function fromSI(kind, v) { var u = UNIT[kind]; return u ? v / (sys === 'met' ? u.m : u.i) : v; }
+    function capS(t) { return String(t).replace(/^((?:\s|<[^>]+>)*)([a-z])/, function (m, a, b) { return a + b.toUpperCase(); }); }   /* a sentence after a full stop */
+    function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+    function num(v, dp) {
+        if (Math.abs(v) < 0.5 * Math.pow(10, -dp)) { v = 0; }
+        return v.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+    }
+    /* A value in SI as "metric [imperial]", or the other way round with imperial units chosen. dp: decimals for each */
+    function q(kind, v, dm, di) {
+        var u = UNIT[kind];
+        dm = dm === undefined ? u.dp[0] : dm;
+        di = di === undefined ? u.dp[1] : di;
+        var a = num(v / u.m, dm) + ' ' + u.met, b = num(v / u.i, di) + ' ' + u.imp;
+        return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']';
+    }
+    function q1(kind, v, dm, di) { return q(kind, v, dm, di).split(' [')[0]; }      /* the chosen units only */
+    /* A limit rounded so that it still holds when it is typed back in: a least value up, a greatest value down */
+    function qLim(kind, v, up, dm, di) {
+        var u = UNIT[kind];
+        dm = dm === undefined ? u.dp[0] : dm;
+        di = di === undefined ? u.dp[1] : di;
+        function r(x, dp) { var p = Math.pow(10, dp), y = x * p, e = 1e-9 * Math.max(1, Math.abs(y)); return num((up ? Math.ceil(y - e) : Math.floor(y + e)) / p, dp); }
+        var a = r(v / u.m, dm) + ' ' + u.met, b = r(v / u.i, di) + ' ' + u.imp;
+        return sys === 'met' ? a + ' [' + b + ']' : b + ' [' + a + ']';
+    }
+    function qUp(kind, v, dm, di) { return qLim(kind, v, true, dm, di); }
+    function qDn(kind, v, dm, di) { return qLim(kind, v, false, dm, di); }
+    function qUp1(kind, v, dm, di) { return qUp(kind, v, dm, di).split(' [')[0]; }
+    function qDn1(kind, v, dm, di) { return qDn(kind, v, dm, di).split(' [')[0]; }
+    /* A number with as many decimals as it takes to show which side of a limit it is on */
+    function numBy(x, lim, dp) {
+        for (var n = dp; n < dp + 5; n++) { var r = Number(x.toFixed(n)); if (Math.abs(x - lim) < 1e-7 * Math.max(1, Math.abs(lim)) || (r - lim) * (x - lim) > 0) { return num(x, n); } }
+        return num(x, dp + 5);
+    }
+    function pct(x, dp) { return num(x * 100, dp || 0) + '%'; }
+    function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+
+    /* ── Elements and stored values ── */
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $('calcForm');
+    var numInputs = Array.prototype.slice.call(form.querySelectorAll('input[data-kind]'));
+    var si = {};
+    function kindOf(el) { return el.getAttribute('data-kind'); }
+    function display(el) {
+        var v = si[el.id], k = kindOf(el);
+        if (!isFinite(v)) { el.value = ''; return; }
+        var dp = UNIT[k] ? UNIT[k].dp[sys === 'met' ? 0 : 1] : 3;
+        el.value = String(Number(fromSI(k, v).toFixed(dp)));
+    }
+    function readInput(el) {
+        var t = el.value.trim();
+        si[el.id] = t === '' ? NaN : toSI(kindOf(el), parseFloat(t));
+    }
+    function has(id) { return isFinite(si[id]); }
+    function setSI(id, v) { si[id] = v; display($(id)); }
+    function show(key, on) { form.querySelectorAll('[data-show="' + key + '"]').forEach(function (e) { e.hidden = !on; }); }
+
+    /* ── Input checks: need() marks an input and names it, and bad() shows the message in place of the results ── */
+    var errs = [];
+    function startChecks() { errs = []; form.querySelectorAll('.is-invalid').forEach(function (e) { e.classList.remove('is-invalid'); }); }
+    function need(id, ok, label) { if (!ok) { $(id).classList.add('is-invalid'); errs.push(label); } }
+    function bad() {
+        $('resultError').hidden = !errs.length;
+        $('resultBody').hidden = !!errs.length;
+        if (errs.length) {
+            $('resultError').textContent = 'Check these inputs: ' + errs.map(function (t, i) { return i ? capS(t) : t; }).join('. ') + '.';
+            $('barValue').textContent = 'Check the inputs';
+        }
+        return errs.length > 0;
+    }
+    function warnings(w) {
+        $('warnList').innerHTML = w.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+        $('warnBox').hidden = !w.length;
+    }
+
+    /* ── Result rows ── */
+    var OKT = ' <span class="text-success fw-semibold">OK</span>', NOT = ' <span class="text-danger fw-semibold">Not OK</span>';
+    function hintS(t) { return t ? '<span class="calc-hint">' + t + '</span>' : ''; }
+    function row(label, value, hint, cls, lhint) {
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + label + hintS(lhint) + '</th><td><span class="calc-num">' + value + '</span>' + hintS(hint) + '</td></tr>';
+    }
+    function rowN(cells, cls) {                                    /* each cell is text or [text, hint] */
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' + cells.map(function (c, i) {
+            var a = Array.isArray(c) ? c : [c, ''];
+            return i ? '<td><span class="calc-num">' + a[0] + '</span>' + hintS(a[1]) + '</td>' : '<th scope="row">' + a[0] + hintS(a[1]) + '</th>';
+        }).join('') + '</tr>';
+    }
+
+    /* ── Drawing ── */
+    var COL = '#2a78d6', GREEN = '#1baf7a', RED = '#d6453d', GRID = '#dee2e6', DARK = '#495057', BAND = '#f1f3f5', INK = '#212529';
+    var SVGNS = 'http://www.w3.org/2000/svg';
+    function el(name, attrs, parent, text) {
+        var e = document.createElementNS(SVGNS, name);
+        Object.keys(attrs).forEach(function (key) { e.setAttribute(key, attrs[key]); });
+        if (text !== undefined) { e.textContent = text; }
+        if (parent) { parent.appendChild(e); }
+        return e;
+    }
+    function svgIn(box, H, aria) {
+        box.innerHTML = '';
+        var W = Math.max(280, box.clientWidth);
+        return el('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': aria }, box);
+    }
+    function niceStep(span, n) {
+        var raw = span / n, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10 + 1e-9)), m = raw / p;
+        return (m <= 1.0001 ? 1 : m <= 2.0001 ? 2 : m <= 2.5001 ? 2.5 : m <= 5.0001 ? 5 : 10) * p;
+    }
+    function dpOf(step) { for (var d = 0; d < 4; d++) { if (Math.abs(step * Math.pow(10, d) - Math.round(step * Math.pow(10, d))) < 1e-6) { return d; } } return 4; }
+    function legend(id, items) {                                   /* [text, colour, 'line' | 'dash' | 'area' | 'dot'] */
+        $(id).innerHTML = items.map(function (t) {
+            var g = t[2] === 'area' ? '<rect width="22" height="10" fill="' + t[1] + '"/>' : t[2] === 'dot' ? '<circle cx="11" cy="5" r="4" fill="' + t[1] + '"/>' :
+                '<path d="M0 5h22" stroke="' + t[1] + '" stroke-width="2.5"' + (t[2] === 'dash' ? ' stroke-dasharray="5 3"' : '') + '/>';
+            return '<span><svg viewBox="0 0 22 10" aria-hidden="true">' + g + '</svg>' + t[0] + '</span>';
+        }).join('');
+    }
+    var tip = $('tip');
+    function showTip(text, anchor, x, y) {
+        anchor.appendChild(tip);
+        tip.textContent = text;
+        tip.hidden = false;
+        var w = tip.offsetWidth, wrap = anchor.clientWidth;
+        tip.style.left = Math.max(0, Math.min(wrap - w, x - w / 2)) + 'px';
+        tip.style.top = (y - tip.offsetHeight - 10) + 'px';
+    }
+    function hideTip() { tip.hidden = true; }
+    function hover(node, box, text) {
+        function at(e) { var r = box.getBoundingClientRect(); showTip(text, box, e.clientX - r.left, e.clientY - r.top); }
+        node.addEventListener('mouseenter', at);
+        node.addEventListener('mousemove', at);
+        node.addEventListener('mouseleave', hideTip);
+    }
+    /* An x-y chart. o: x0, x1, y0, y1, xLab, yLab, h, hN, areas [{ pts, fill }], lines [{ pts, col, w, dash }], marks [{ x, y, r, fill, stroke, tip }],
+       xText and yText for the axis numbers, tip (x) => { text, y } for the pointer */
+    function xyChart(box, o) {
+        var W = Math.max(280, box.clientWidth), narrow = W < 560, H = narrow ? o.hN || 250 : o.h || 300;
+        var padL = o.padL || (narrow ? 48 : 56), padR = 14, padT = o.yLab ? 26 : 10, padB = 42, pw = W - padL - padR, ph = H - padT - padB;
+        var svg = svgIn(box, H, o.aria || '');
+        function X(x) { return padL + (x - o.x0) / (o.x1 - o.x0) * pw; }
+        function Y(y) { return padT + (1 - (y - o.y0) / (o.y1 - o.y0)) * ph; }
+        function P(list) { return list.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' '); }
+        var cid = box.id + 'Clip', c = el('clipPath', { id: cid }, el('defs', {}, svg));
+        el('rect', { x: padL, y: padT, width: pw, height: ph }, c);
+        var g0 = el('g', { 'clip-path': 'url(#' + cid + ')' }, svg);
+        (o.areas || []).forEach(function (a) { el('polygon', { points: P(a.pts), fill: a.fill }, g0); });
+        var ys = o.ys || niceStep(o.y1 - o.y0, narrow ? 4 : 5), xs = o.xs || niceStep(o.x1 - o.x0, narrow ? 4 : 8), v;
+        for (v = Math.ceil(o.y0 / ys - 1e-9) * ys; v <= o.y1 + 1e-9 * ys; v += ys) {
+            el('line', { x1: padL, x2: padL + pw, y1: Y(v), y2: Y(v), stroke: GRID, 'stroke-width': 1, 'stroke-dasharray': Math.abs(v - o.y0) < 1e-9 ? '' : '3 3' }, svg);
+            el('text', { x: padL - 6, y: Y(v) + 4, 'text-anchor': 'end' }, svg, o.yText ? o.yText(v) : num(v, dpOf(ys)));
+        }
+        for (v = Math.ceil(o.x0 / xs - 1e-9) * xs; v <= o.x1 + 1e-9 * xs; v += xs) {
+            var lab = o.xText ? o.xText(v) : num(v, dpOf(xs));
+            el('line', { x1: X(v), x2: X(v), y1: padT, y2: padT + ph, stroke: GRID, 'stroke-width': 1, 'stroke-dasharray': Math.abs(v - o.x0) < 1e-9 ? '' : '3 3' }, svg);
+            el('text', { x: X(v), y: padT + ph + 16, 'text-anchor': X(v) + lab.length * 3.4 > W - 1 ? 'end' : 'middle' }, svg, lab);
+        }
+        if (o.yLab) { el('text', { x: Math.min(padL - 6, 8), y: 12, 'text-anchor': 'start' }, svg, o.yLab); }
+        el('text', { x: padL + pw / 2, y: H - 5, 'text-anchor': 'middle' }, svg, o.xLab);
+        var g1 = el('g', { 'clip-path': 'url(#' + cid + ')' }, svg);
+        (o.lines || []).forEach(function (l) {
+            if (l.pts.length) { el('polyline', { points: P(l.pts), fill: 'none', stroke: l.col, 'stroke-width': l.w || 2, 'stroke-dasharray': l.dash || '', 'stroke-linejoin': 'round' }, g1); }
+        });
+        var guide, dot;
+        if (o.tip) {
+            guide = el('line', { x1: 0, x2: 0, y1: padT, y2: padT + ph, stroke: DARK, 'stroke-width': 1, visibility: 'hidden' }, svg);
+            dot = el('circle', { cx: 0, cy: 0, r: 4.5, fill: o.tipCol || COL, stroke: '#fff', 'stroke-width': 1.5, visibility: 'hidden' }, svg);
+            var hit = el('rect', { x: padL, y: padT, width: pw, height: ph, fill: 'transparent' }, svg);
+            var at = function (e) {
+                var pt = e.touches ? e.touches[0] : e, b = svg.getBoundingClientRect(), x = clamp((pt.clientX - b.left - padL) / pw, 0, 1) * (o.x1 - o.x0) + o.x0, t = o.tip(x);
+                if (!t) { off(); return; }
+                var xx = t.x === undefined ? x : t.x;
+                guide.setAttribute('x1', X(xx)); guide.setAttribute('x2', X(xx)); guide.setAttribute('visibility', 'visible');
+                dot.setAttribute('cx', X(xx)); dot.setAttribute('cy', Y(clamp(t.y, o.y0, o.y1))); dot.setAttribute('visibility', 'visible');
+                showTip(t.text, box, X(xx), Y(clamp(t.y, o.y0, o.y1)));
+            }, off = function () { hideTip(); guide.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); };
+            hit.addEventListener('mousemove', at);
+            hit.addEventListener('mouseleave', off);
+            hit.addEventListener('touchstart', at, { passive: true });
+            hit.addEventListener('touchmove', at, { passive: true });
+        }
+        (o.marks || []).forEach(function (m) {
+            var n = el('circle', { cx: X(m.x), cy: Y(m.y), r: m.r || 4, fill: m.fill || '#fff', stroke: m.stroke || COL, 'stroke-width': 1.75 }, svg);
+            if (m.tip) { hover(n, box, m.tip); }
+        });
+        return { svg: svg, X: X, Y: Y, padL: padL, padT: padT, pw: pw, ph: ph, narrow: narrow, W: W, H: H };
+    }
+    /* A dimension line between two points on the screen, with end ticks and its text beside it */
+    function dimH(svg, xa, xb, y, text, below) {
+        el('line', { x1: xa, x2: xb, y1: y, y2: y, stroke: DARK, 'stroke-width': 1 }, svg);
+        [xa, xb].forEach(function (x) { el('line', { x1: x, x2: x, y1: y - 4, y2: y + 4, stroke: DARK, 'stroke-width': 1 }, svg); });
+        var hw = text.length * 3.3, w = svg.viewBox ? svg.viewBox.baseVal.width : 1e6;                     /* the text stays inside the drawing */
+        el('text', { x: Math.max(hw, Math.min(w - hw, (xa + xb) / 2)), y: below ? y + 15 : y - 6, 'text-anchor': 'middle' }, svg, text);
+    }
+    function dimV(svg, x, ya, yb, text, left) {
+        el('line', { x1: x, x2: x, y1: ya, y2: yb, stroke: DARK, 'stroke-width': 1 }, svg);
+        [ya, yb].forEach(function (y) { el('line', { x1: x - 4, x2: x + 4, y1: y, y2: y, stroke: DARK, 'stroke-width': 1 }, svg); });
+        el('text', { x: left ? x - 7 : x + 7, y: (ya + yb) / 2 + 4, 'text-anchor': left ? 'end' : 'start' }, svg, text);
+    }
+
+    /* ── Events, the share link and the first run. compute works the page out, render draws it, after (id) runs before compute on a change of a select ── */
+    function start(compute, render, onSelect, auto) {
+        numInputs.forEach(function (e) {
+            e.addEventListener('input', function () {
+                readInput(e);
+                if (auto && auto.hasOwnProperty(e.id)) { auto[e.id] = e.value.trim() === ''; }   /* a cleared box goes back to the suggestion */
+                compute();
+            });
+            if (auto && auto.hasOwnProperty(e.id)) { e.addEventListener('change', function () { if (auto[e.id]) { display(e); } }); }
+        });
+        form.querySelectorAll('input:not([data-kind])').forEach(function (e) { e.addEventListener('input', compute); });
+        form.querySelectorAll('select').forEach(function (s) {
+            s.addEventListener('change', function () {
+                if (s.id === 'units') {
+                    sys = s.value;
+                    numInputs.forEach(display);
+                    document.querySelectorAll('[data-unit]').forEach(function (t) { t.textContent = UNIT[t.getAttribute('data-unit')][sys]; });
+                } else if (onSelect) { onSelect(s.id); }
+                compute();
+            });
+        });
+        form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+        /* The values at full precision and the inputs the page sets itself, for the share link and the kept settings (handbook.js) */
+        form.calcModel = { si: si, toSI: toSI, compute: compute };
+        if (auto) {
+            form.calcModel.auto = function (a) {
+                if (a) { Object.keys(auto).forEach(function (id) { auto[id] = !!a[id]; }); }
+                var o = {};
+                Object.keys(auto).forEach(function (id) { o[id] = auto[id]; });
+                return o;
+            };
+        }
+
+        /* The bottom result bar hides while the results are on screen */
+        var bar = $('calcBar');
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { bar.hidden = e.isIntersecting; });
+            }, { rootMargin: '0px 0px -15% 0px' }).observe($('results'));
+        }
+        var timer = null, lastW = 0;
+        window.addEventListener('resize', function () {
+            clearTimeout(timer);
+            timer = setTimeout(function () { var w = $('resultBody').clientWidth; if (w !== lastW) { lastW = w; hideTip(); render(); } }, 120);
+        });
+
+        /* Start from the example values (metric), whatever the browser restored */
+        form.querySelectorAll('input').forEach(function (e) {
+            var v = e.getAttribute('value');
+            e.value = v === null ? '' : v;
+            if (e.hasAttribute('data-kind')) { readInput(e); }
+        });
+        form.querySelectorAll('select').forEach(function (s) {
+            var o = s.querySelector('option[selected]');
+            if (o) { s.value = o.value; }
+        });
+        if (onSelect) { onSelect(''); }
+        compute();
+        lastW = $('resultBody').clientWidth;
+    }
+
+    var NP = 8, YEAR = 365.25, G = 9.81, RAD = Math.PI / 180;
+    var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    function day(id) { var t = Date.parse($(id).value + 'T00:00:00Z'); return isFinite(t) ? t / 864e5 : NaN; }
+    function dateT(d) { var t = new Date(Math.floor(d + 1e-6) * 864e5); return t.getUTCDate() + ' ' + MON[t.getUTCMonth()] + ' ' + t.getUTCFullYear(); }
+    function dateF(d, from) { return !isFinite(d) || d - from > 50 * YEAR ? 'More than 50 years' : dateT(d); }
+    function money(v) { return '$' + num(v, 0); }
+    function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+    function nameOf(id, alt) { return $(id).value.trim() || alt; }
+    function wks(w) { return num(w, w < 20 ? 1 : 0) + ' weeks'; }
+
+    /* wear for each unit of mass that strikes the liner, against the wear at 90 deg */
+    function hit(kind, deg, hb, n) {
+        var s = Math.sin(deg * RAD);
+        if (kind === 'brit') { return Math.pow(s, n); }
+        var H = 0.0104 * hb;
+        return Math.pow(s, 0.71 * Math.pow(H, 0.14)) * Math.pow(1 + H * (1 - s), 2.4 * Math.pow(H, -0.94));
+    }
+
+    /* a second ductile curve, measured on AISI 4140 of 280 HV at 30, 45, 60 and 90 deg. Below 30 deg it follows the sine of the angle */
+    var AN = [30, 45, 60, 90], WE = [0.0741, 0.0657, 0.057, 0.0536], WS = [0.1372, 0.1066, 0.0771, 0.0206];      /* WS: the same for AISI 1018 mild steel */
+    function hitM(deg, T, ref) {
+        if (deg <= 30) { return T[0] / ref * Math.sin(deg * RAD) / 0.5; }
+        for (var i = 1; i < 4; i++) { if (deg <= AN[i]) { return (T[i - 1] + (T[i] - T[i - 1]) * (deg - AN[i - 1]) / (AN[i] - AN[i - 1])) / ref; } }
+        return T[3] / ref;
+    }
+    /* the cutting law of Finnie for soft ductile metals, against its value at 30 deg */
+    function finnie(deg) { var t = deg * RAD, s = Math.sin(t), c = Math.cos(t); return (3 * Math.tan(t) <= 1 ? Math.sin(2 * t) - 3 * s * s : c * c / 3) / 0.25; }
+
+    var last = null;
+    function onSelect(id) {
+        if (!id || id === 'zone' || id === 'kind') {
+            var z = $('zone').value;
+            show('slide', z === 'flat' || z === 'curve'); show('curve', z === 'curve'); show('speed', z === 'curve' || z === 'hit'); show('hit', z === 'hit'); show('duct', z === 'hit' && $('kind').value === 'duct');
+        }
+    }
+    function compute() {
+        startChecks();
+        var d0 = day('d0'), d1 = day('d1'), d2 = day('d2'), early1 = $('d1').value !== '' || has('q1'), p = [], i, zone = $('zone').value;
+        need('d0', isFinite(d0), 'date fitted');
+        need('d2', isFinite(d2) && !(d2 <= d0), 'date of the latest survey, after the date fitted');
+        need('q2', si.q2 > 0, 'tonnes at the latest survey');
+        if (early1) {
+            need('q1', si.q1 > 0 && !(si.q1 >= si.q2), 'tonnes at the earlier survey, less than at the latest');
+            need('d1', $('d1').value === '' || isFinite(d1) && !(d1 <= d0) && !(d1 >= d2), 'date of the earlier survey, between the other two dates');
+        }
+        need('err', si.err >= 0, 'gauge accuracy');
+        need('lim', si.lim >= 0, 'change-out thickness');
+        need('rate', si.rate > 0, 'tonnes per year from now');
+        need('sd', $('sd').value === '' || isFinite(day('sd')), 'next planned shutdown');
+        need('int', !has('int') || si.int > 0, 'weeks between planned shutdowns');
+        need('tgt', !has('tgt') || si.tgt > 0, 'target liner life');
+        [['sup', 'supply cost of the present liner'], ['chg', 'cost of each change-out']].forEach(function (k) { need(k[0], !has(k[0]) || si[k[0]] >= 0, k[1] + ', zero or more'); });
+        for (i = 1; i <= NP; i++) {
+            if (!has('a' + i) && !has('b' + i) && !has('c' + i)) { continue; }
+            var nm = nameOf('nm' + i, 'Position ' + i), lab = 'position ' + i;
+            need('a' + i, si['a' + i] > si.lim, lab + ' thickness when fitted, above the change-out thickness');
+            need('c' + i, si['c' + i] >= 0 && !(si['c' + i] > si['a' + i]), lab + ' latest thickness, no more than when fitted');
+            var hb = has('b' + i);
+            if (hb) { need('b' + i, early1 && si['b' + i] <= si['a' + i] && si['b' + i] >= si['c' + i], early1 ? lab + ' earlier thickness, between the other two readings' : lab + ' has an earlier reading, so the tonnes at that survey are needed'); }
+            p.push({ n: nm, a: si['a' + i], b: hb ? si['b' + i] : NaN, c: si['c' + i] });
+        }
+        if (!errs.length && !p.length) { need('c1', false, 'at least one position is needed'); }
+        if (zone) {
+            [1, 2].forEach(function (k) {
+                var w = k === 1 ? ' as it is' : ' proposed';
+                if (zone !== 'hit') { need('sl' + k, si['sl' + k] >= 0 && si['sl' + k] < 90, 'slope' + w + ', from 0 to less than 90 deg'); need('wi' + k, si['wi' + k] > 0, 'stream width' + w); }
+                if (zone === 'curve') { need('ra' + k, si['ra' + k] > 0, 'curve radius' + w); }
+                if (zone !== 'flat') { need('sp' + k, si['sp' + k] > 0, 'stream speed' + w); }
+                if (zone === 'hit') { need('an' + k, si['an' + k] >= 5 && si['an' + k] <= 90, 'impact angle' + w + ', from 5 to 90 deg'); }
+            });
+            if (zone === 'hit') { need('ex', si.ex >= 1 && si.ex <= 5, 'speed exponent, from 1 to 5'); if ($('kind').value === 'duct') { need('hb', si.hb >= 80 && si.hb <= 750, 'liner hardness, from 80 to 750 HB'); } }
+        }
+        var opts = [];
+        [1, 2].forEach(function (k) {
+            if (!has('ot' + k) && !has('ow' + k)) { return; }
+            var w = 'option ' + 'AB'[k - 1];
+            need('oe' + k, si['oe' + k] >= 0, w + ' change-out thickness'); need('ot' + k, si['ot' + k] > si['oe' + k], w + ' new thickness, above its change-out thickness'); need('ow' + k, si['ow' + k] > 0, w + ' wear rate');
+            need('os' + k, !has('os' + k) || si['os' + k] >= 0, w + ' supply cost, zero or more');
+            opts.push({ n: nameOf('on' + k, 'Option ' + 'AB'[k - 1]), t: si['ot' + k], e: si['oe' + k], k: si['ow' + k], K: si['os' + k] });
+        });
+        if (bad()) { last = null; return; }
+
+        /* wear at each position */
+        var Q2 = si.q2, dQ = Q2 - si.q1, R = si.rate, perDay = R / YEAR, lim = si.lim, e = si.err;
+        p.forEach(function (z) {
+            z.w0 = (z.a - z.c) / Q2; z.w1 = isFinite(z.b) ? (z.b - z.c) / dQ : NaN; z.w = Math.max(z.w0, isFinite(z.w1) ? z.w1 : 0);
+            z.wa = Math.max((z.a - z.c + 2 * e) / Q2, isFinite(z.b) ? (z.b - z.c + 2 * e) / dQ : 0);
+            z.due = z.c <= lim + 1e-9;
+            z.q = z.due ? 0 : z.w > 0 ? (z.c - lim) / z.w : Infinity; z.qa = z.c - e <= lim ? 0 : z.wa > 0 ? (z.c - e - lim) / z.wa : Infinity;
+            z.D = d2 + z.q / perDay; z.Da = d2 + z.qa / perDay;
+        });
+        if (!p.some(function (z) { return z.w > 1e-9; })) { errs.push('the readings show no wear, so there is no rate to project'); bad(); last = null; return; }
+        var gov = p.reduce(function (x, y) { return y.q < x.q || y.q === x.q && y.w > x.w ? y : x; }), ge = p.reduce(function (x, y) { return y.qa < x.qa ? y : x; }), due = gov.due, Da = ge.Da;
+        var fast = p.reduce(function (x, y) { return y.w > x.w ? y : x; });
+
+        /* planned shutdowns: the last one on or before the early date */
+        var sd0 = day('sd'), sd = sd0, step = has('int') ? si.int * 7 : NaN, use = NaN, hasSd = isFinite(sd0), old = hasSd && sd0 < d2;
+        /* only a stop on or after the latest survey counts. A repeating schedule is brought forward to its first stop after the survey. A single stop before it is refused */
+        if (old && isFinite(step)) { sd = sd0 + Math.ceil((d2 - sd0) / step - 1e-9) * step; old = false; }
+        if (old) { $('sd').classList.add('is-invalid'); }
+        if (hasSd && !old && !due && sd <= Da) { use = isFinite(step) ? sd + Math.floor((Da - sd) / step + 1e-9) * step : sd; }
+        function thickAt(z, d) { return z.c - z.w * (d - d2) * perDay; }
+
+        var b = [];
+        $('limAlert').hidden = !due;
+        $('limAlert').textContent = due ? list(p.filter(function (z) { return z.due; }).map(function (z) { return z.n + ' at ' + q1('th', z.c, 2, 3); })) + ' had reached the change-out thickness of ' + q1('th', lim, 2, 3) + ' on ' + dateT(d2) + '. Inspect the liner now and arrange its change.' : '';
+        b.push(row('Governing position', esc(gov.n), due ? 'At or below the change-out thickness at the latest survey' : q1('th', gov.c) + ' at the latest survey, ' + pct((gov.a - gov.c) / (gov.a - lim)) + ' of its wearing thickness used', due ? 'table-danger' : ''));
+        b.push(row('Wear rate used', q('wq', gov.w), isFinite(gov.w1) && gov.w1 > gov.w0 ? 'Since the earlier survey, the faster of the two. ' + q1('wq', gov.w0) + ' since fitting' : 'Since fitting' + (isFinite(gov.w1) ? ', the faster of the two' : '')));
+        b.push(row('Reaches the change-out thickness', due ? 'Due now' : dateF(gov.D, d2), due ? '' : 'After ' + q('mt', gov.q) + ' more, ' + wks((gov.D - d2) / 7) + ' after the latest survey', due ? 'table-danger fw-semibold' : 'table-primary fw-semibold'));
+        b.push(row('Early date', ge.qa <= 0 ? 'From the latest survey' : dateF(Da, d2), 'With every reading out by ' + q1('th', e, 2, 3) + ' in the worst direction' + (ge !== gov ? '. ' + esc(ge.n) + ' sets it' : '')));
+        if (hasSd) {
+            b.push(row('Planned shutdown to use', isFinite(use) ? dateT(use) : 'None in time', isFinite(use) ? 'The last one on or before the early date. The thinnest position will be at ' + q1('th', Math.min.apply(null, p.map(function (z) { return thickAt(z, use); }))) : due ? 'The liner is due now' : old ? 'The shutdown entered, ' + dateT(sd0) + ', is before the latest survey of ' + dateT(d2) + '. Enter the next one after it, or the weeks between shutdowns' : 'The first planned shutdown' + (sd > sd0 ? ' after the latest survey' : '') + ', ' + dateT(sd) + ', is after the early date. An earlier stop is needed', isFinite(use) ? '' : 'table-danger'));
+        }
+        var at = isFinite(use) ? use : gov.D, un = 0, all = 0;
+        p.forEach(function (z) { un += Math.max(0, (isFinite(at) ? thickAt(z, at) : z.c) - lim); all += z.a - lim; });
+        var spare = un / all;
+        b.push(row('Wearing thickness left over', pct(spare), 'Average of all positions at the change-out. A liner that wore evenly would leave almost none'));
+        $('mainBody').innerHTML = b.join('');
+
+        /* positions */
+        var W = has('tgt') ? si.tgt : NaN;
+        $('posBody').innerHTML = p.map(function (z) {
+            var tn = lim + z.w * R * W * 7 / YEAR;
+            return rowN([[esc(z.n), q1('th', z.c) + ' at the latest survey'], q('wq', z.w0), isFinite(z.w1) ? [q('wq', z.w1), z.w0 > 0 ? pct(z.w1 / z.w0) + ' of the rate since fitting' : ''] : 'No earlier reading', z.due ? 'None' : isFinite(z.q) ? q('mt', z.q) : 'No wear yet', [z.due ? 'Due now' : dateF(z.D, d2), z.due ? '' : 'Early date ' + (z.qa <= 0 ? 'from the latest survey' : dateF(z.Da, d2))],
+                isFinite(W) ? [qUp('th', tn), z.w > 0 ? '' : 'No wear yet'] : 'No target entered'], z.due ? 'table-danger' : z === gov ? 'table-primary' : '');
+        }).join('');
+
+        /* a change to the chute */
+        var F = 1, F0 = 1, c = null;
+        $('zoneD').closest('figure').hidden = !zone; $('zoneBody').closest('.table-responsive').hidden = !zone;
+        if (zone) {
+            c = { zone: zone, kind: $('kind').value, v: [1, 2].map(function (k) { return { sl: si['sl' + k], r: si['ra' + k], v: si['sp' + k], w: si['wi' + k], an: si['an' + k] }; }) };
+            var u = c.v[0], v = c.v[1], z = [];
+            function two(l, f, x) { return rowN([l, f(u), x === undefined ? f(v) : x]); }
+            if (zone !== 'hit') {
+                c.v.forEach(function (o) { o.N = Math.cos(o.sl * RAD) + (zone === 'curve' ? o.v * o.v / (G * o.r) : 0); });
+                F = F0 = v.N * u.w / (u.N * v.w);
+                z.push(two('Slope', function (o) { return num(o.sl, 1) + ' deg'; }));
+                if (zone === 'curve') { z.push(two('Curve radius', function (o) { return q('len', o.r); }), two('Stream speed', function (o) { return q('speed', o.v); })); }
+                z.push(two('Stream width', function (o) { return q('len', o.w); }), two('Pressure number', function (o) { return num(o.N, 3); }));
+            } else {
+                var soft = c.kind === 'soft', cut = soft && u.an <= 60 && v.an <= 60;
+                c.v.forEach(function (o) { o.f = soft ? hitM(o.an, WS, WS[0]) : hit(c.kind, o.an, si.hb, si.ex); });
+                var base = v.f * Math.sin(v.an * RAD) / (u.f * Math.sin(u.an * RAD)), s = v.v / u.v;
+                var bases = [base], ends;
+                if (c.kind === 'duct' || cut) { c.v.forEach(function (o) { o.fm = cut ? finnie(o.an) : hitM(o.an, WE, WE[3]); }); bases.push(v.fm * Math.sin(v.an * RAD) / (u.fm * Math.sin(u.an * RAD))); }
+                ends = bases.map(function (b2) { return Math.pow(s, si.ex) * b2; }).concat(bases.map(function (b2) { return Math.pow(s, si.ex + 1) * b2; }));
+                F0 = Math.min.apply(null, ends); F = Math.max.apply(null, ends);
+                z.push(two('Impact angle', function (o) { return num(o.an, 0) + ' deg'; }), two('Stream speed', function (o) { return q('speed', o.v); }), two('Wear for each unit of mass, against ' + (soft ? '30' : '90') + ' deg', function (o) { return c.kind === 'duct' || cut ? num(Math.min(o.f, o.fm), 2) + (Math.abs(o.f - o.fm) < 0.005 ? '' : ' to ' + num(Math.max(o.f, o.fm), 2)) : num(o.f, 2); }), two('Mass on each unit of liner area, against 90 deg', function (o) { return num(Math.sin(o.an * RAD), 2); }));
+            }
+            var wf = Math.abs(F - F0) < 0.005 ? num(F, 2) + ' times' : num(F0, 2) + ' to ' + num(F, 2) + ' times';
+            z.push(rowN(['Wear rate at ' + esc(fast.n), q('wq', fast.w), [q('wq', fast.w * F), wf + ' the present rate' + (Math.abs(F - F0) < 0.005 ? '' : '. The higher end is used')]], F > 1.0005 ? 'table-danger' : 'table-primary'));
+            $('zoneBody').innerHTML = z.join('');
+            c.name = fast.n;
+        }
+
+        /* options: the life of a lining is that of the position that reaches its change-out thickness first. The present liner is repeated as it was fitted, with its own thickness at each position,
+           and an option starts at one thickness everywhere. A change to the chute changes the rate where the wear is fastest and nowhere else */
+        var weeks = function (x) { return x / perDay / 7; }, iv = has('int') ? si.int : NaN, chg = has('chg') ? si.chg : 0;
+        var aLo = Math.min.apply(null, p.map(function (z) { return z.a; })), aHi = Math.max.apply(null, p.map(function (z) { return z.a; })), mixed = aHi - aLo > 1e-9;
+        opts.unshift({ n: 'Present liner', own: true, e: lim, k: 100, K: si.sup });
+        function first(o, fx) {                                     /* the position that reaches its change-out thickness first, with the change to the chute (fx) or without it */
+            return p.filter(function (z) { return z.w > 0; }).map(function (z) { return { z: z, X: ((o.own ? z.a : o.t) - o.e) / (z.w * o.k / 100 * (z === fast ? fx : 1)) }; }).reduce(function (x, y) { return y.X < x.X ? y : x; });
+        }
+        opts.forEach(function (o) {
+            o.g1 = first(o, 1); o.g2 = first(o, F); o.X = o.g1.X; o.X2 = o.g2.X; o.life = weeks(o.X2);
+            o.cut = isFinite(iv) && o.life >= iv * (1 - 1e-9); o.used = o.cut ? Math.floor(o.life / iv + 1e-9) * iv : o.life;
+            o.cost = isFinite(o.K) ? o.K + chg : NaN; o.py = o.cost / (o.used * 7 / YEAR); o.pt = o.py / R;
+        });
+        var priced = opts.filter(function (o) { return isFinite(o.pt); }), best = priced.length > 1 ? priced.reduce(function (x, y) { return y.pt < x.pt ? y : x; }) : null;
+        $('optBody').closest('table').classList.toggle('calc-nochange', !zone);
+        $('optBody').innerHTML = opts.map(function (o) {
+            var cu = o.pt * (sys === 'met' ? 1 : UNIT.mt.i);
+            return rowN([[esc(o.n), (o.own ? mixed ? 'Fitted again as it was, ' + q1('th', aLo) + ' to ' + q1('th', aHi) : q1('th', aHi) + ' new' : q1('th', o.t) + ' new') + ', ' + q1('th', o.e) + ' at change-out, ' + num(o.k, 0) + '% wear rate'], [q('mt', o.X, 1, 1), wks(weeks(o.X)) + (o.own && mixed ? '. Set by ' + esc(o.g1.z.n) : '')], zone ? [q('mt', o.X2, 1, 1), wks(o.life) + (o.g2.z !== o.g1.z ? '. Set by ' + esc(o.g2.z.n) : '')] : '',
+                isFinite(iv) ? o.cut ? [num(o.used / iv, 0) + (Math.round(o.used / iv) === 1 ? ' interval' : ' intervals') + ', ' + wks(o.used), pct(o.used / o.life) + ' of the life'] : [wks(o.life), 'Shorter than one interval, so extra stops are needed'] : [wks(o.life), 'No shutdown interval entered'],
+                isFinite(cu) ? '$' + num(cu / 1e6, 4) + (sys === 'met' ? ' per t' : ' per st') + (o === best ? ' <span class="text-success fw-semibold">Lowest</span>' : '') : 'No cost entered', isFinite(o.py) ? money(o.py) : ''], o === best ? 'table-primary' : '');
+        }).join('');
+
+        $('barValue').textContent = due ? 'Due now' : (isFinite(use) ? 'By the shutdown of ' + dateT(use) : 'By ' + dateF(Da, d2)) + ', ' + gov.n;
+        var wr = [];
+        if (isFinite(gov.w1) && gov.w1 > 1.25 * gov.w0) { wr.push('Wear at ' + esc(gov.n) + ' since the earlier survey is ' + num((gov.w1 / gov.w0 - 1) * 100, 0) + '% faster than since fitting. If it is still rising, the liner is due before the early date. Survey again at a shorter interval.'); }
+        if (!early1) { wr.push('There is no earlier survey, so a rising wear rate cannot be seen. Take another survey before relying on the date.'); }
+        if (!due && gov.a - gov.c < 5 * e) { wr.push('The wear so far is small against the gauge accuracy, so the wear rate is uncertain.'); }
+        if (!due && gov.q > 1.5 * Q2) { wr.push('The projection runs well past the surveys. Take more readings before relying on it.'); }
+        if (old) { wr.push('The next planned shutdown entered is before the latest survey, so it is not used.'); }
+        else if (hasSd && !isFinite(use) && !due) { wr.push('No planned shutdown falls before the early date. Advance one or fit a patch at ' + esc(ge.n) + '.'); }
+        if (spare > 0.4) { wr.push('Much of the liner is discarded at change-out because the wear is uneven. Use thicker or harder liner at ' + esc(fast.n) + ', in smaller panels that change on their own.'); }
+        if (zone && fast !== gov) { wr.push('The change to the chute is applied to ' + esc(fast.n) + ', which wears fastest. ' + esc(gov.n) + ' reaches its limit first on the present liner because it started thinner.'); }
+        if (zone === 'hit' && c.kind === 'soft' && F > 0.9 && c.v[1].an < c.v[0].an) { wr.push('A lower angle does little for soft steel, as it cuts fastest at about 20 to 30 deg. Use wear plate or a rock box here, or reach a true sliding zone below about 15 deg.'); }
+        if (zone === 'hit' && c.kind !== 'brit' && c.v[1].an < 15) { wr.push('The ductile angle function decreases below about 15 deg, where sliding wear governs. Check this position as a sliding zone as well.'); }
+        if (zone && F < 1) { wr.push((opts[0].g2.z !== fast ? 'After the change ' + esc(opts[0].g2.z.n) + ' sets the life of the present liner. ' : '') + 'A change to the chute can also move the wear to a place that was not surveyed. The page does not check for this.'); }
+        if (opts.some(function (o) { return isFinite(iv) && !o.cut; })) { wr.push('At least one liner does not last from one planned shutdown to the next.'); }
+        warnings(wr);
+        last = { p: p, gov: gov, lim: lim, Q1: si.q1, Q2: Q2, c: c, use: isFinite(use) ? Q2 + (use - d2) * perDay : NaN, d2: d2, perDay: perDay, F: F };
+        render();
+    }
+
+    /* ── Drawings ── */
+    var WORN = '#e9ecef', KEEP = '#adb5bd', PLATE = '#ced4da', STREAM = '#d8b48f', EDGE = '#5c636a';
+    function render() {
+        if (!last) { return; }
+        var z = last, k = sys === 'met' ? 'm' : 'i', ct = 1 / UNIT.th[k], cq = 1 / UNIT.mt[k];
+        map(z, ct); lines(z, ct, cq);
+        if (z.c) { zoneDraw(z.c); }
+    }
+    function map(z, ct) {
+        var box = $('map'), W = Math.max(280, box.clientWidth), narrow = W < 560, padL = narrow ? 0 : 150, padR = narrow ? 58 : 66, rowH = narrow ? 44 : 30, top = 6, H = top + z.p.length * rowH + 40;
+        var mx = Math.max.apply(null, z.p.map(function (o) { return o.a; })), svg = svgIn(box, H, 'Liner thickness left at each position against the change-out thickness'), pw = W - padL - padR;
+        function X(t) { return padL + t / mx * pw; }
+        legend('mapKey', [['Left to wear', COL, 'area'], ['Below the change-out thickness', KEEP, 'area'], ['Worn away', WORN, 'area']].concat([['Earlier survey', INK, 'line']]));
+        var st = niceStep(mx * ct, narrow ? 4 : 8) / ct, yb = top + z.p.length * rowH + 2, v;
+        for (v = 0; v <= mx + 1e-9; v += st) { el('line', { x1: X(v), x2: X(v), y1: top, y2: yb, stroke: GRID, 'stroke-width': 1 }, svg); el('text', { x: X(v), y: yb + 15, 'text-anchor': v === 0 ? 'start' : 'middle' }, svg, num(v * ct, dpOf(st * ct))); }
+        el('text', { x: padL + pw / 2, y: H - 4, 'text-anchor': 'middle' }, svg, 'Thickness, ' + UNIT.th[sys]);
+        z.p.forEach(function (o, i) {
+            var y = top + i * rowH + (narrow ? 19 : 5), h = 19, g = el('g', {}, svg);
+            el('text', narrow ? { x: 0, y: y - 5, 'class': 'calc-dark', 'font-weight': o === z.gov ? 600 : 400 } : { x: padL - 8, y: y + 14, 'text-anchor': 'end', 'class': 'calc-dark', 'font-weight': o === z.gov ? 600 : 400 }, svg, o.n.length > 23 && !narrow ? o.n.slice(0, 22) + '…' : o.n);
+            el('rect', { x: X(0), y: y, width: X(o.a) - X(0), height: h, fill: WORN }, g);
+            el('rect', { x: X(0), y: y, width: X(Math.min(o.c, z.lim)) - X(0), height: h, fill: KEEP }, g);
+            if (o.c > z.lim) { el('rect', { x: X(z.lim), y: y, width: X(o.c) - X(z.lim), height: h, fill: COL }, g); }
+            if (isFinite(o.b)) { el('path', { d: 'M' + X(o.b) + ' ' + y + 'v' + h, stroke: INK, 'stroke-width': 2 }, g); }
+            el('text', { x: X(o.a) + 7, y: y + 14, 'text-anchor': 'start', style: o.due ? 'fill:' + RED : '' }, svg, q1('th', o.c));
+            hover(g, box, o.n + '\nFitted ' + q1('th', o.a) + (isFinite(o.b) ? '\nEarlier survey ' + q1('th', o.b) : '') + '\nLatest survey ' + q1('th', o.c) + '\nWear rate ' + q1('wq', o.w));
+        });
+        el('line', { x1: X(z.lim), x2: X(z.lim), y1: top, y2: yb, stroke: RED, 'stroke-width': 1.75, 'stroke-dasharray': '5 4' }, svg);
+        $('mapKey').innerHTML += '<span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h22" stroke="' + RED + '" stroke-width="2.5" stroke-dasharray="5 3"/></svg>Change-out thickness</span>';
+    }
+    function lines(z, ct, cq) {
+        var end = z.gov.due ? z.Q2 * 1.2 : z.Q2 + z.gov.q, x1 = Math.max(end, isFinite(z.use) ? z.use : 0) * 1.08, y1 = Math.max.apply(null, z.p.map(function (o) { return o.a; })) * 1.08, ln = [], mk = [];
+        z.p.forEach(function (o) {
+            var g = o === z.gov, c = g ? COL : '#9aa3ab', a = [[0, o.a * ct]].concat(isFinite(o.b) ? [[z.Q1 * cq, o.b * ct]] : [], [[z.Q2 * cq, o.c * ct]]);
+            ln[g ? 'push' : 'unshift']({ pts: a, col: c, w: g ? 2.5 : 1.5 });
+            ln[g ? 'push' : 'unshift']({ pts: [[z.Q2 * cq, o.c * ct], [x1 * cq, (o.c - o.w * (x1 - z.Q2)) * ct]], col: c, w: g ? 2 : 1.25, dash: '5 4' });
+            [[0, o.a, 'Fitted'], [z.Q1, o.b, 'Earlier survey'], [z.Q2, o.c, 'Latest survey']].forEach(function (m) { if (isFinite(m[1])) { mk[g ? 'push' : 'unshift']({ x: m[0] * cq, y: m[1] * ct, r: g ? 4.5 : 3, fill: c, stroke: '#fff', tip: o.n + '\n' + m[2] + ' ' + q1('th', m[1]) }); } });
+        });
+        ln.unshift({ pts: [[0, z.lim * ct], [x1 * cq, z.lim * ct]], col: RED, w: 1.75, dash: '6 4' });
+        if (isFinite(z.use)) { ln.unshift({ pts: [[z.use * cq, 0], [z.use * cq, y1 * ct]], col: GREEN, w: 1.75 }); }
+        legend('fitKey', [[esc(z.gov.n), COL, 'line'], ['Other positions', '#9aa3ab', 'line'], ['Projected', DARK, 'dash'], ['Change-out thickness', RED, 'dash']].concat(isFinite(z.use) ? [['Shutdown to use', GREEN, 'line']] : []));
+        xyChart($('fit'), { x0: 0, x1: x1 * cq, y0: 0, y1: y1 * ct, xLab: 'Tonnes since fitting, ' + UNIT.mt[sys], yLab: 'Thickness, ' + UNIT.th[sys], h: 320, hN: 260, lines: ln, marks: mk, aria: 'Thickness at each position against tonnes carried, projected to the change-out thickness',
+            tip: function (v) { var x = v / cq, o = z.gov, t = x > z.Q2 ? o.c - o.w * (x - z.Q2) : isFinite(o.b) ? x < z.Q1 ? o.a - (o.a - o.b) * x / z.Q1 : o.b - (o.b - o.c) * (x - z.Q1) / (z.Q2 - z.Q1) : o.a - (o.a - o.c) * x / z.Q2; return { y: t * ct, text: q1('mt', x) + (x > z.Q2 ? ', ' + dateT(z.d2 + (x - z.Q2) / z.perDay) : '') + '\n' + o.n + ' ' + q1('th', Math.max(0, t)) }; } });
+    }
+    /* The zone as it is and as proposed. Side views, not to scale: a lined plate with its bolts, and the stream on it */
+    function zoneDraw(c) {
+        var box = $('zoneD'), W = Math.max(280, box.clientWidth), narrow = W < 560, pw = narrow ? W : (W - 24) / 2, ph = 232, svg = svgIn(box, narrow ? 2 * ph + 10 : ph, 'Side views of the chute at the position that wears fastest, as it is and as proposed');
+        c.v.forEach(function (o, i) { panel(c, o, narrow ? 0 : i * (pw + 24), narrow ? i * (ph + 10) : 0, pw, ph, i ? 'Proposed' : 'As It Is', svg); });
+        $('zoneDNote').textContent = 'Side views, not to scale. ' + (c.zone === 'hit' ? 'The impact angle is measured from the face of the liner.' : 'The slope is measured below horizontal.');
+    }
+    function panel(c, o, x0, y0, w, h, name, svg) {
+        function pt(p) { return p.map(function (v) { return v[0].toFixed(1) + ',' + v[1].toFixed(1); }).join(' '); }
+        function arrow(ax, ay, bx, by) { var a = Math.atan2(by - ay, bx - ax), s = 8; el('path', { d: 'M' + ax + ' ' + ay + 'L' + bx + ' ' + by + 'M' + (bx - s * Math.cos(a - 0.45)) + ' ' + (by - s * Math.sin(a - 0.45)) + 'L' + bx + ' ' + by + 'L' + (bx - s * Math.cos(a + 0.45)) + ' ' + (by - s * Math.sin(a + 0.45)), stroke: INK, 'stroke-width': 1.75, fill: 'none' }, svg); }
+        el('text', { x: x0, y: y0 + 13, 'class': 'calc-dark', 'font-weight': 600 }, svg, name);
+        var cx = x0 + w / 2, cy = y0 + h / 2 + 8, i;
+        if (c.zone === 'curve') {                                  /* an arc through the position, its centre up the normal */
+            var Ro = clamp(135 * Math.sqrt(o.r / 3), 95, 175), a = o.sl * RAD, nx = Math.sin(a), ny = -Math.cos(a), ox = cx - 20 + nx * Ro, oy = cy + 12 + ny * Ro, T = 14, S = 24;
+            var at = function (r, t) { return [ox - nx * r * Math.cos(t) + -ny * r * Math.sin(t) * -1, oy - ny * r * Math.cos(t) + nx * r * Math.sin(t) * -1]; };      /* t is counted from the position, back up the chute */
+            var band = function (r1, r2) { var p = [], q2 = []; for (i = 0; i <= 40; i++) { var t = -0.55 + 1.15 * i / 40; p.push(at(r1, t)); q2.push(at(r2, t)); } return p.concat(q2.reverse()); };
+            el('polygon', { points: pt(band(Ro, Ro + 6)), fill: '#f1f3f5', stroke: '#868e96', 'stroke-width': 1 }, svg);
+            el('polygon', { points: pt(band(Ro - T, Ro)), fill: PLATE, stroke: EDGE, 'stroke-width': 1 }, svg);
+            el('polygon', { points: pt(band(Ro - T - S, Ro - T)), fill: STREAM }, svg);
+            var p0 = at(Ro - T - S / 2, 0.42), p1 = at(Ro - T - S / 2, 0.08); arrow(p0[0], p0[1], p1[0], p1[1]);
+            var e0 = at(Ro - T, 0), e1 = [e0[0] + nx * 74, e0[1] + ny * 74];
+            el('path', { d: 'M' + e0[0] + ' ' + e0[1] + 'L' + (e0[0] + nx * (T + S)) + ' ' + (e0[1] + ny * (T + S)), stroke: 'none' }, svg);
+            el('line', { x1: e0[0] + nx * (S + 4), y1: e0[1] + ny * (S + 4), x2: e1[0], y2: e1[1], stroke: DARK, 'stroke-width': 1 }, svg);
+            el('text', { x: clamp(e1[0] + 4, x0 + 30, x0 + w - 60), y: Math.max(y0 + 30, e1[1] - 4) }, svg, 'R ' + q1('len', o.r));
+            el('circle', { cx: e0[0], cy: e0[1], r: 4, fill: RED, stroke: '#fff', 'stroke-width': 1.25 }, svg);
+            el('text', { x: x0, y: y0 + h - 22 }, svg, 'Slope ' + num(o.sl, 1) + ' deg at the marked position'); el('text', { x: x0, y: y0 + h - 6 }, svg, 'Speed ' + q1('speed', o.v) + ', stream ' + q1('len', o.w) + ' wide');
+            return;
+        }
+        var b = c.zone === 'flat' ? o.sl * RAD : 35 * RAD, L = Math.min(w * 0.42, 118, c.zone === 'flat' ? 74 / Math.max(0.1, Math.sin(b)) : 118), ux = Math.cos(b), uy = Math.sin(b), mx = uy, my = -ux, TT = 13;      /* along the plate, and square to it towards the stream */
+        var P = function (s, n) { return [cx + ux * s + mx * n, cy + uy * s + my * n]; };
+        el('polygon', { points: pt([P(-L, -TT - 7), P(L, -TT - 7), P(L, -TT), P(-L, -TT)]), fill: '#f1f3f5', stroke: '#868e96', 'stroke-width': 1 }, svg);
+        [-0.62, 0, 0.62].forEach(function (t) { el('polygon', { points: pt([P(L * t - 3, -TT - 13), P(L * t + 3, -TT - 13), P(L * t + 3, -4), P(L * t + 7, -1), P(L * t - 7, -1), P(L * t - 3, -4)]), fill: '#868e96' }, svg); });
+        var plate = el('polygon', { points: pt([P(-L, -TT), P(L, -TT), P(L, 0), P(-L, 0)]), fill: PLATE, stroke: EDGE, 'stroke-width': 1 }, svg); svg.insertBefore(plate, svg.lastChild.previousSibling.previousSibling);
+        if (c.zone === 'flat') {
+            el('polygon', { points: pt([P(-L, 0), P(L, 0), P(L, 20), P(-L, 20)]), fill: STREAM }, svg);
+            var f0 = P(-L * 0.55, 10), f1 = P(L * 0.15, 10); arrow(f0[0], f0[1], f1[0], f1[1]);
+            var lo = P(L, -TT - 7), rA = Math.min(46, L * 0.6);
+            var q0 = P(-L, -TT - 7);
+            el('line', { x1: lo[0], y1: lo[1], x2: lo[0] - rA - 12, y2: lo[1], stroke: DARK, 'stroke-width': 1, 'stroke-dasharray': '4 3' }, svg);
+            el('path', { d: 'M' + (lo[0] - rA) + ' ' + lo[1] + 'A' + rA + ' ' + rA + ' 0 0 1 ' + (lo[0] - rA * ux) + ' ' + (lo[1] - rA * uy), fill: 'none', stroke: DARK, 'stroke-width': 1 }, svg);
+            el('text', { x: lo[0] - rA - 16, y: lo[1] + 4, 'text-anchor': 'end' }, svg, num(o.sl, 1) + ' deg');
+            el('text', { x: x0, y: y0 + h - 6 }, svg, 'Stream ' + q1('len', o.w) + ' wide');
+            return;
+        }
+        /* impact: the stream comes in at the angle to the plate and runs off down it */
+        var g = o.an * RAD, dx = -(ux * Math.cos(g)) + mx * Math.sin(g), dy = -(uy * Math.cos(g)) + my * Math.sin(g), sx = -dy, sy = dx, hw = 11, far = 92;      /* back up the stream, and across it */
+        var foot = Math.min(L * 0.7, hw / Math.sin(g));
+        el('polygon', { points: pt([P(foot, 0), P(-foot, 0), [P(-foot, 0)[0] + dx * far, P(-foot, 0)[1] + dy * far], [P(foot, 0)[0] + dx * far, P(foot, 0)[1] + dy * far]]), fill: STREAM }, svg);
+        el('polygon', { points: pt([P(foot * 0.4, 0), P(L, 0), P(L, 11), P(foot * 0.8, 13)]), fill: STREAM }, svg);
+        arrow(cx + dx * 82, cy + dy * 82, cx + dx * 26, cy + dy * 26);
+        var rB = Math.min(L * 0.8, 62), s0 = P(-rB, 0);
+        el('path', { d: 'M' + s0[0] + ' ' + s0[1] + 'A' + rB + ' ' + rB + ' 0 0 1 ' + (cx + dx * rB) + ' ' + (cy + dy * rB), fill: 'none', stroke: DARK, 'stroke-width': 1 }, svg);
+        el('circle', { cx: cx, cy: cy, r: 4, fill: RED, stroke: '#fff', 'stroke-width': 1.25 }, svg);
+        el('text', { x: x0, y: y0 + h - 22 }, svg, 'Impact angle ' + num(o.an, 0) + ' deg'); el('text', { x: x0, y: y0 + h - 6 }, svg, 'Speed ' + q1('speed', o.v));
+    }
+    start(compute, render, onSelect);
+})();
+</script>
+
+</body>
+</html>

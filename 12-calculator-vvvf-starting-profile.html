@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculator 12 VVVF Starting Profile – Modern Conveyor Handbook</title>
-    <meta name="description" content="VVVF drive starting curve for a belt conveyor: breakaway by a ramp to creep speed or a dwell at zero speed, a pre-tension stage at creep and a jerk-limited S-curve with optional mid-ramp holds, suggested from the length, lift, belt, profile and take-up location, with standard belt classes and their parameters, the speed and acceleration against time and speed points for the drive in percent of full speed.">
+    <meta name="description" content="VVVF drive starting curve for a belt conveyor: breakaway, a pre-tension stage at creep speed and a jerk-limited S-curve with optional holds, suggested from the length, lift, belt, profile and take-up, with belt tensions and speed points for the drive.">
     <meta name="author" content="Matthew Malone">
     <link rel="canonical" href="https://www.conveyorhandbook.com/12-calculator-vvvf-starting-profile.html">
 
     <meta property="og:type" content="article">
     <meta property="og:title" content="Calculator 12 VVVF Starting Profile – Modern Conveyor Handbook">
-    <meta property="og:description" content="VVVF drive starting curve for a belt conveyor: breakaway by a ramp to creep speed or a dwell at zero speed, a pre-tension stage at creep and a jerk-limited S-curve with optional mid-ramp holds, suggested from the length, lift, belt, profile and take-up location, with standard belt classes and their parameters, the speed and acceleration against time and speed points for the drive in percent of full speed.">
+    <meta property="og:description" content="VVVF drive starting curve for a belt conveyor: breakaway, a pre-tension stage at creep speed and a jerk-limited S-curve with optional holds, suggested from the length, lift, belt, profile and take-up, with belt tensions and speed points for the drive.">
     <meta property="og:url" content="https://www.conveyorhandbook.com/12-calculator-vvvf-starting-profile.html">
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
@@ -25,7 +25,7 @@
 
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Calculator 12 VVVF Starting Profile – Modern Conveyor Handbook">
-    <meta name="twitter:description" content="VVVF drive starting curve for a belt conveyor: breakaway by a ramp to creep speed or a dwell at zero speed, a pre-tension stage at creep and a jerk-limited S-curve with optional mid-ramp holds, suggested from the length, lift, belt, profile and take-up location, with standard belt classes and their parameters, the speed and acceleration against time and speed points for the drive in percent of full speed.">
+    <meta name="twitter:description" content="VVVF drive starting curve for a belt conveyor: breakaway, a pre-tension stage at creep speed and a jerk-limited S-curve with optional holds, suggested from the length, lift, belt, profile and take-up, with belt tensions and speed points for the drive.">
 
     <link rel="icon" type="image/svg+xml" href="ico/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="ico/favicon-32x32.png">
@@ -39,7 +39,7 @@
             {
                 "@type": "TechArticle",
                 "headline": "Calculator 12 VVVF Starting Profile",
-                "description": "VVVF drive starting curve for a belt conveyor: breakaway by a ramp to creep speed or a dwell at zero speed, a pre-tension stage at creep and a jerk-limited S-curve with optional mid-ramp holds, suggested from the length, lift, belt, profile and take-up location, with standard belt classes and their parameters, the speed and acceleration against time and speed points for the drive in percent of full speed.",
+                "description": "VVVF drive starting curve for a belt conveyor: breakaway, a pre-tension stage at creep speed and a jerk-limited S-curve with optional holds, suggested from the length, lift, belt, profile and take-up, with belt tensions and speed points for the drive.",
                 "author": { "@type": "Person", "name": "Matthew Malone" },
                 "copyrightYear": "2026",
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
@@ -181,7 +181,7 @@
 
     <section id="calculator-12-vvvf-starting-profile">
         <h1 class="mb-3">1. Calculator 12. VVVF Starting Profile</h1>
-        <p>Builds the starting curve for a conveyor on variable voltage variable frequency (VVVF) drives from the main conveyor data. The curve runs through breakaway by a ramp to creep speed or a dwell at zero speed, a pre-tension stage at creep and a jerk-limited S-curve to full speed, with optional mid-ramp holds and, on an active winch take-up, post-ramp stabilisation. The belt can be picked from the standard classes, with their parameters, or entered as custom values. It suggests the creep speed and time, the acceleration, the knee time and typical holds from the length, lift, belt, profile and take-up location, draws the speed and acceleration against time, and lists speed points for the drive that follow the curve to a set tolerance.</p>
+        <p>Builds the starting curve for a conveyor on variable voltage variable frequency (VVVF) drives from the main conveyor data. The curve runs through breakaway by a ramp to creep speed or a dwell at zero speed, a pre-tension stage at creep and a jerk-limited S-curve to full speed, with optional mid-ramp holds and, on an active winch take-up, post-ramp stabilisation. The belt can be selected from the standard classes, with their parameters, or entered as custom values. It suggests the creep speed and time, the acceleration, the knee time and typical holds from the length, lift, belt, profile and take-up location, draws the speed and acceleration against time, and lists speed points for the drive that follow the curve to a set tolerance.</p>
         <noscript><div class="alert alert-warning">This calculator needs JavaScript.</div></noscript>
     </section>
 
@@ -239,7 +239,7 @@
                 <input type="number" class="form-control" id="f" data-kind="n" min="0" step="any" value="0.02">
             </div>
             <div class="calc-row">
-                <label for="geo">Conveyor profile<span class="calc-hint">Flat then incline counts as a few vertical curves. The lift sets the direction</span></label>
+                <label for="geo">Conveyor profile<span class="calc-hint">Flat then incline is treated as several vertical curves. The lift sets the direction</span></label>
                 <select class="form-select" id="geo">
                     <option value="straight">Straight, no major curves</option>
                     <option value="curves" selected>A few vertical curves</option>
@@ -418,7 +418,7 @@
                 </select>
             </div>
             <div class="calc-row">
-                <label for="hsp">Own hold speed<span class="calc-hint">Optional: a hold of your own, as a share of full speed. Leave blank for none</span></label>
+                <label for="hsp">Own hold speed<span class="calc-hint">Optional: an additional hold, as a share of full speed. Leave blank for none</span></label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="hsp" data-kind="n" min="0" step="any" value="">
                     <span class="input-group-text">%</span>
@@ -554,7 +554,7 @@
             <ul>
                 <li>The belt, load and idler masses give the moving mass and the effective tension, loaded and empty. The take-up tension is set so the drive does not slip when running, driving or holding back a regenerating belt, and the tight side tension follows.</li>
                 <li>The drive force of a start is the effective tension plus the moving mass times the acceleration, with its sign. It is checked against the drive grip and the running tight side tension in every phase, loaded and empty, whether the acceleration is suggested or entered.</li>
-                <li>The belt tension is then followed around the loop at rest, running and accelerating. The return strand gains the friction and loses the weight of the belt over the lift, so the tail of an incline can go slack and the tail of a decline can carry the highest tension. A start is not given where the belt goes slack or its highest local tension is above the belt limit. The sag between idlers is checked at rest and running.</li>
+                <li>The belt tension is then followed around the loop at rest, running and accelerating. The return strand gains the friction and loses the weight of the belt over the lift, so the tail of an incline can go slack and the tail of a decline can carry the highest tension. A start is not given where the belt becomes slack or its highest local tension is above the belt limit. The sag between idlers is checked at rest and running.</li>
                 <li>A gravity or winch take-up holds the slack side tension. A fixed take-up keeps the length of the belt loop, so the mean tension round the loop stays at the installed tension. The slack side falls as friction and acceleration raise the rest, and no belt is drawn into the take-up.</li>
                 <li>A change of tension travels along the belt at the wave speed, the square root of the belt stiffness over the moving mass per metre. The wave time is the loaded transit from head to tail, plus the round trip to the take-up where it is away from the drive.</li>
                 <li>The belt breaks away on a slow ramp to creep speed, or on a dwell at zero speed, timed from the wave time and kept within the jerk limit. The tail does not move until the drive has drawn in the stretch of the carry strand.</li>
@@ -1028,8 +1028,8 @@
 
 </main>
 
-<script src="chapters.js?v=201e9980c192ccf495c889013aa7759a"></script>
-<script src="handbook.js?v=0d36c15169d8a4934c3fef0fd9a9ca56"></script>
+<script src="chapters.js?v=478df5db8fd6e2f81c5d3104b3ddc9bb"></script>
+<script src="handbook.js?v=e9cb66958cd1f9fe964350fa6ee5d7d2"></script>
 <script>
 /* Calculator 12 VVVF Starting Profile. Plain JavaScript. Lengths are held in m, speeds in m/s, widths in m, capacity in t/h,
    belt mass in kg/m2, rating and modulus in kN/m and acceleration in m/s2.
@@ -1277,7 +1277,7 @@
         setAuto('covB', cov0[1]);
         var bName = cls ? cls.name : 'the breaking strength', covWhy = c === 'sw' ? 'PVC covers' : 'rubber covers';
         $('std-hint').textContent = custom ? 'Enter the breaking strength. The covers, mass and modulus are estimated from it, and can be typed over' :
-            'A standard ' + K.name + ' class with its tabled parameters, or Custom values to enter your own';
+            'A standard ' + K.name + ' class with its tabulated parameters, or Custom values to enter other data';
         ['covT', 'covB'].forEach(function (id, k) {
             $(id + '-hint').textContent = AUTO[id] ? 'Typical ' + covWhy + (minC ? '. At least ' + first(pair(num(minC, 0) + ' mm', num(minC / 25.4, 2) + ' in')) + ' each side for ' + cls.name : '') + '. Type over to change' :
                 'Entered. Clear it to return to ' + first(pair(num(cov0[k], 1) + ' mm', num(cov0[k] / 25.4, 2) + ' in'));
@@ -1381,6 +1381,20 @@
             aTen = Math.min(aTen, (1.15 * T1ref - k.T2 - k.Te) * 1000 / (k.M - k.dip));                     /* T1 = T2 + T_e + M a, with the same T2 */
         });
         var aT1 = Math.min(aTen, aGrip), gripGov = aGrip < aTen;
+        /* no acceleration is left once the drive grip or the starting tension is used up at a steady speed. There is no ramp to build, so nothing is given */
+        if (AUTO.acc && !(aT1 >= 1e-5 && isFinite(aT1))) {
+            var kb = cases.reduce(function (p1, p2) { return p2.T2 * (ek - 1) - p2.Te < p1.T2 * (ek - 1) - p1.Te ? p2 : p1; });
+            if (ownT2) { $('T2u').classList.add('is-invalid'); }
+            $('resultError').hidden = false;
+            $('resultError').textContent = 'The drive cannot start this belt. ' + (gripGov ? 'With ' + first(kN(Math.max(0, kb.T2))) + ' on the slack side it grips ' + first(kN(Math.max(0, kb.T2 * (ek - 1)))) + ', and the ' + (qG > 0 ? kb.n.toLowerCase() + ' ' : '') + 'belt takes ' + first(kN(kb.Te)) +
+                ' to run at a steady speed, so no tension remains to accelerate it. Set the ' + (tuT === 'fix' ? 'installed' : 'slack side') + ' tension to at least ' + first(pair(num(Math.ceil(T2slip * 10 - 1e-6) / 10, 1) + ' kN', num(Math.ceil(T2slip * 224.80894 - 1e-6), 0) + ' lbf')) + '.' : 'The running tension leaves no margin within the starting tension limit.') +
+                ' No starting sequence or speed points are given.';
+            $('resultBody').hidden = true;
+            $('barValue').textContent = 'The drive cannot start the belt';
+            last = null;
+            hideTip();
+            return;
+        }
         function waveTxt() { return tuGov ? 'the ' + secs(tW) + ' loaded transit and take-up round trip' : 'the ' + secs(tL) + ' loaded transit'; }
         $('tuLoc-hint').textContent = far === 'drive' ? 'T2 is held at the drive from the start' : 'The tension wave reaches the take-up and its answer returns to the drive in ' + secs(tTU) +
             ', added to the ' + secs(tL) + ' loaded transit for the breakaway, pre-tension and knee times';
@@ -1491,7 +1505,7 @@
             add({ kind: 's', seg: g1, T: g1.T, creep: true, name: 'Ramp to creep', note: 'Breakaway at low speed. The tension wave needs about ' + secs(brk) + ' to reach the tail' + (tuGov ? ' and for the take-up to answer' : ' and settle') +
                 (!decl && sTail > vC * t1 / 2 + 1e-9 ? '. The tail starts to move once the drive has drawn in about ' + first(len(sTail)) + ' of stretch' : '') + '. Peak ' + first(accT(ac)) });
         }
-        if (ptOn && tpt > 0) { add({ kind: 'flat', v: vC, T: tpt, name: 'Pre-tension at creep', note: fixT ? 'The drive moves about ' + first(len(dShift)) + ' of stretch from the return strand to the carry strand, and the tension settles. No belt goes into the fixed take-up' :
+        if (ptOn && tpt > 0) { add({ kind: 'flat', v: vC, T: tpt, name: 'Pre-tension at creep', note: fixT ? 'The drive moves about ' + first(len(dShift)) + ' of stretch from the return strand to the carry strand, and the tension settles. No belt enters the fixed take-up' :
             'Draws about ' + first(len(1.5 * dL)) + ' of stretch and slack into the take-up' }); }
         var vNow = vC, sTot = 0, nS = 0;
         useHolds.concat([{ p: 100, t: 0 }]).forEach(function (h, n) {
@@ -1595,7 +1609,7 @@
         bb.push(rowN('Tension wave speed', [[pair(sig(vwL) + ' m/s loaded, ' + sig(vwE) + ' m/s empty', sig(vwL * 3.2808399) + ' ft/s loaded, ' + sig(vwE * 3.2808399) + ' ft/s empty'), 'The square root of the belt stiffness over the moving mass per metre']]));
         bb.push(rowN('One-way transit time', [[num(tL, 1) + ' s loaded, ' + num(tE, 1) + ' s empty', 'Head to tail']]));
         bb.push(rowN('Ramp against the wave', [[num(mT[0] / tRound, mT[0] / tRound < 10 ? 1 : 0) + ' round trips' + (mT[0] < 5 * tRound * (1 - 1e-3) ? ' <span class="text-danger fw-semibold">Short</span>' : ''),
-            (main.length > 1 ? 'The ' + (mT[1] - mT[0] < 0.05 ? main.length + ' S-curves last ' + secs(mT[0]) + ' each' : 'shortest of the ' + main.length + ' S-curves lasts ' + secs(mT[0])) : 'The S-curve lasts ' + secs(mT[0])) + '. The wave goes round the belt in ' + num(tRound, 1) + ' s. Allow at least 5 round trips']]));
+            (main.length > 1 ? 'The ' + (mT[1] - mT[0] < 0.05 ? main.length + ' S-curves last ' + secs(mT[0]) + ' each' : 'shortest of the ' + main.length + ' S-curves lasts ' + secs(mT[0])) : 'The S-curve lasts ' + secs(mT[0])) + '. The wave travels round the belt in ' + num(tRound, 1) + ' s. Allow at least 5 round trips']]));
         if (xTU > 0) { bb.push(rowN('Take-up response', [[secs(tTU), 'The tension wave to the take-up, ' + first(len(xTU)) + ' along the return belt, and back. Added to the loaded transit for the breakaway, pre-tension and knee times']])); }
         bb.push(rowN('Pre-magnetisation', [['Before time 0', 'The drive builds the motor flux at zero speed first: 0.3 to 1.5 s for LV motors, 1.5 to 3.0 s for MV motors']]));
         bb.push(rowN('PLC scan time', [['Up to ' + sig(tE * 100) + ' ms', '10% of the empty belt transit time']]));
@@ -1606,17 +1620,16 @@
         bb.push(rowN('Running T1', [[kN(T1ref), ref.n + '. Lagged drive pulley, ' + num(MU, 2) + ' friction, ' + WRAP + ' deg wrap, slip factor ' + num(SLIP, 1) +
             ', with T2 at ' + first(kN(T2run)) + (cases.some(function (k) { return k.Te < 0 && k.need >= T2set - 1e-12; }) ? ', set by the regenerating loaded belt' : '')]]));
         if (fixT) { bb.push(rowN('Installed tension', [[kN(Tinst), 'At the drive, stopped and empty. The belt loop keeps its length, so this falls to ' + list(cases.map(function (k) { return first(kN(k.T2)) + ' ' + k.n.toLowerCase(); })) + ' as T2 when running']])); }
-        /* Each load case in each phase at its peak acceleration: the signed drive force, the slack side left, the tight side and the grip in the direction of the force */
+        /* Each load case in each phase, at a steady speed and at its peak acceleration: the signed drive force, the slack side left, the tight side and the grip in the direction of the force */
         var gG = null, gT = null;
-        ph.forEach(function (p) {
-            var ap = p.kind === 's' ? p.seg.ap : 0;
+        ph.forEach(function (p) { (p.kind === 's' ? [0, p.seg.ap] : [0]).forEach(function (ap) {      /* a ramp starts and ends at a steady speed, where a belt that drives itself needs the most braking */
             cases.forEach(function (k) {
                 var F = k.Te + k.M * ap / 1000, t2 = k.T2 - k.dip * ap / 1000, r = { k: k, p: p, a: ap, F: F, t2: t2, dip: k.dip * ap / 1000, T1: t2 + Math.max(0, F),
                     use: t2 > 0 ? (F >= 0 ? F / (t2 * (ek - 1)) : -F / (t2 * (1 - 1 / ek))) : Infinity };
                 if (!gG || r.use > gG.use + 1e-9) { gG = r; }
                 if (!gT || r.T1 > gT.T1 + 1e-9) { gT = r; }
             });
-        });
+        }); });
         /* ── Belt tension around the loop ──
            Straight strands from tail to head with the lift spread evenly, so the tension is linear along each and its extremes are at the drive and the tail.
            Along the return strand from the drive it gains the friction and loses the weight of the belt down the lift. The carry strand gains friction, belt and load.
@@ -1627,21 +1640,29 @@
             var tail = t2 + (run ? RretK : 0) - Wbelt + qR * L * ap / 1000;
             return [t2, tail, tail + (run ? RcarK(k.q) : 0) + (qB + k.q) * G * H / 1000 + (qB + k.q + qRO) * L * ap / 1000];
         }
-        var PLACE = ['leaving the drive', 'at the tail', 'entering the drive'], states = [], lowest = null, highest = null, short0 = 0, sagBad = null;
+        var PLACE = ['leaving the drive', 'at the tail', 'entering the drive'], states = [], lowest = null, highest = null, topT = null, short0 = 0, sagBad = null;
         cases.forEach(function (k) {
             var sagC = (qB + k.q) * G * si.sC / (8 * hSag) / 1000, need = [sagR, Math.max(sagR, sagC), sagC];
-            var set = [{ n: 'at rest', T: around(k, false, 0), lim: Wk, steady: true }, { n: 'running', T: around(k, true, 0), lim: Wk, steady: true }], worst = null;
+            var set = [{ n: 'at rest', T: around(k, false, 0), lim: Wk, steady: true }, { n: 'running', T: around(k, true, 0), lim: Wk, steady: true }], worst = null, most = null, least = null;
             ph.forEach(function (p, i) {                          /* the phase that brings the belt nearest a limit: its least tension against the running one, or the most against the starting limit */
                 if (p.kind !== 's') { return; }
                 var T = around(k, true, p.seg.ap), m = Math.min(Math.min.apply(null, T) / Wk, 1 - Math.max.apply(null, T) / (pkF * Wk));
-                if (!worst || m < worst.m) { worst = { m: m, n: 'accelerating, phase ' + (i + 1), T: T, lim: pkF * Wk, steady: false }; }
+                var st0 = { m: m, hi: Math.max.apply(null, T), lo: Math.min.apply(null, T), n: 'accelerating, phase ' + (i + 1), T: T, lim: pkF * Wk, steady: false };
+                if (!worst || m < worst.m - 1e-12) { worst = st0; }
+                if (!most || st0.hi > most.hi + 1e-9) { most = st0; }
+                if (!least || st0.lo < least.lo - 1e-9) { least = st0; }
             });
-            if (worst) { set.push(worst); }
+            [most, worst, least].forEach(function (st0) {             /* the phases with the most tension, nearest a limit and with the least tension. The table leaves out one within 1% of another */
+                if (!st0 || set.indexOf(st0) >= 0) { return; }
+                st0.same = set.some(function (o) { return !o.steady && Math.abs(o.hi - st0.hi) < 0.01 * Math.abs(o.hi) && Math.abs(o.lo - st0.lo) < 0.01 * Math.abs(o.lo); });
+                set.push(st0);
+            });
             set.forEach(function (st) {
-                st.k = k; st.need = need; states.push(st);
+                st.k = k; st.need = need; if (!st.same) { states.push(st); }
                 st.T.forEach(function (T, i) {
                     var o = { T: T, i: i, st: st, over: T / st.lim };
                     if (!lowest || T < lowest.T) { lowest = o; }
+                    if (!topT || T > topT.T) { topT = o; }
                     if (!highest || o.over > highest.over) { highest = o; }
                     short0 = Math.max(short0, (st.steady ? need[i] : 0) - T);
                     if (st.steady && T < need[i] * (1 - 1e-9) && (!sagBad || need[i] - T > sagBad.d)) { sagBad = { d: need[i] - T, T: T, need: need[i], i: i, st: st }; }
@@ -1660,7 +1681,7 @@
         var wantTxt = (fixT ? 'an installed tension' : 'a slack side tension') + ' of at least ' + first(pair(num(Math.ceil(T2want * 10 - 1e-6) / 10, 1) + ' kN', num(Math.ceil(T2want * 224.80894 - 1e-6), 0) + ' lbf')) + ' at the drive';
         function stTxt(o) { return o.st.k.n + ', ' + o.st.n + ': '; }
         if (lowest.T <= 0) {
-            reject.push(stTxt(lowest) + 'the belt goes slack ' + PLACE[lowest.i] + ', where the tension works out at ' + first(kN(lowest.T)) + '. Set ' + wantTxt + ' to keep it taut and within the sag limit.');
+            reject.push(stTxt(lowest) + 'the belt becomes slack ' + PLACE[lowest.i] + ', where the calculated tension is ' + first(kN(lowest.T)) + '. Set ' + wantTxt + ' to keep it taut and within the sag limit.');
         }
         if (highest.over > 1 + 1e-9) {
             reject.push(stTxt(highest) + 'the tension ' + PLACE[highest.i] + ' is ' + first(kN(highest.T)) + ', above the ' + first(kN(highest.st.lim)) + (highest.st.steady ? ' belt working tension' : ' the belt takes when starting') + '. Choose a stronger belt' +
@@ -1676,7 +1697,8 @@
         bb.push(rowN('Drive grip', [[(use > 9.99 ? 'Over 999%' : pctS(use * 100)) + ' used', gG.k.n + ', in phase ' + (ph.indexOf(gG.p) + 1) + ', ' + first(kN(Math.abs(gG.F))) + (gG.F < 0 ? ' braking' : ' driving') + ' on the lagged pulley, with T2 at ' + first(kN(gG.k.T2)) + dipTxt(gG) +
             (tuT === 'win' ? '. A winch that raises T2 for the start allows more' : '') +
             (use > 1 + 1e-6 ? '. <span class="text-danger fw-semibold">The drive slips</span>' : '')]]));
-        bb.push(rowN('Lowest and highest belt tension', [[pair(sig(lowest.T) + ' to ' + sig(highest.T) + ' kN', sig(lowest.T * 224.80894) + ' to ' + sig(highest.T * 224.80894) + ' lbf'), 'The lowest ' + PLACE[lowest.i] + ', ' + lowest.st.k.n.toLowerCase() + ' ' + lowest.st.n + '. The nearest to its limit ' + PLACE[highest.i] + ', ' + highest.st.k.n.toLowerCase() + ' ' + highest.st.n + ', ' + pctS(highest.over * 100) + ' of it']]));
+        bb.push(rowN('Lowest and highest belt tension', [[pair(sig(lowest.T) + ' to ' + sig(topT.T) + ' kN', sig(lowest.T * 224.80894) + ' to ' + sig(topT.T * 224.80894) + ' lbf'), 'The lowest ' + PLACE[lowest.i] + ', ' + lowest.st.k.n.toLowerCase() + ' ' + lowest.st.n + '. The highest ' + PLACE[topT.i] + ', ' + topT.st.k.n.toLowerCase() + ' ' + topT.st.n]]));
+        bb.push(rowN('Most of a belt tension limit used', [[(highest.over > 1 + 1e-9 ? red(pctS(highest.over * 100)) : pctS(highest.over * 100)), first(kN(highest.T)) + ' ' + PLACE[highest.i] + ', ' + highest.st.k.n.toLowerCase() + ' ' + highest.st.n + ', against the ' + first(kN(highest.st.lim)) + (highest.st.steady ? ' working limit' : ' starting limit')]]));
         var Wb0 = si.R / K.sf * B;
         bb.push(rowN('Belt working tension', [[kN(Wb0), 'The breaking strength over ' + num(K.sf, K.sf % 1 ? 1 : 0) + ':1 across the belt. The running T1 is ' + pctS(T1ref / Wb0 * 100) + ' of it' +
             (T1ref > Wb0 * (1 + 1e-9) ? '. <span class="text-danger fw-semibold">Too weak</span>' : '')]]));
@@ -1701,7 +1723,7 @@
         rb.push(rowN('Acceleration', [[pair(num(aLo, 3) + ' to ' + num(aHi, 3) + ' m/s2', num(aLo * 3.2808399, 3) + ' to ' + num(aHi * 3.2808399, 3) + ' ft/s2'), '0.1 to 0.2 for plant conveyors, 0.02 to 0.05 for long systems'],
             [accT(aPk), aPk < aLo - 1e-9 ? 'Gentler' : aPk > aHi + 1e-9 ? 'Faster' : 'Within the range']]));
         rb.push(rowN('Knees', [['15% to 25%', 'Of the S-curve, each'], [pct2S(mS), mS[0] < 0.15 - 1e-3 ? 'Shorter' : mS[1] > 0.25 + 1e-3 ? 'Longer' : 'Within the range']]));
-        rb.push(rowN('Jerk', [[pair('0.05 to 0.1 m/s3', '0.16 to 0.33 ft/s3'), 'Higher jerk unsettles the take-up'], [jerkT(jAll), jAll > JMAX + 1e-9 ? 'Above the range' : jAll < 0.05 ? 'Gentler' : 'Within the range']]));
+        rb.push(rowN('Jerk', [['Up to ' + pair('0.1 m/s3', '0.33 ft/s3'), '0.05 to 0.1 m/s3 for plant conveyors, and lower on long systems, where the ramp time sets it'], [jerkT(jAll), jAll > JMAX + 1e-9 ? 'Above the range' : 'Within the range']]));
         rb.push(rowN('Total start', [[num(R4[4], 0) + ' to ' + num(R4[5], 0) + ' s', lenName], [secs(total), inR(total, R4[4], R4[5])]]));
         $('rangeBody').innerHTML = rb.join('');
 
@@ -1723,7 +1745,6 @@
         ph.forEach(function (p) { if (p.kind === 's' && !p.creep && p.seg.v1 - p.seg.v0 >= 0.05 * v - 1e-9) { kMin = Math.min(kMin, p.seg.tk); } });
         if (kMin < tW - 1e-6) { warn.push((kMin < tk - 1e-6 ? 'A knee (' + secs(kMin) + ', between holds)' : 'Each knee (' + secs(tk) + ')') + ' is shorter than ' + waveTxt() + '. Lengthen the knees or lower the acceleration.'); }
         if (xTU >= 5000) { warn.push('The take-up is over 5 km from the drive: hold the take-up through the breakaway until the lower knee confirms positive speed, and confirm by dynamic simulation.'); }
-        if (use > 1 + 1e-6) { warn.push('The starting force is ' + (use > 9.99 ? 'over 999%' : pctS(use * 100)) + ' of the drive grip, ' + gG.k.n.toLowerCase() + '. Lower the acceleration' + (tuT === 'grav' && xTU > 0 ? ', move the take-up nearer the drive' : '') + ' or raise T2 for the start.'); }
         if (rise > 0.2 + 1e-9) { warn.push('The start takes T1 to ' + pctS((1 + rise) * 100) + ' of the running T1, ' + gT.k.n.toLowerCase() + '. Lower the acceleration to keep it within 115% to 120%.'); }
         if (!AUTO.acc && (aPk > aHi * (1 + 1e-6) || aPk < aLo * (1 - 1e-6))) { warn.push('The acceleration is outside the typical range for this length.'); }
         if (regen) { warn.push('The loaded conveyor regenerates. The drive must hold it back at steady speed, and may drive it while it accelerates. Check braking and the decline take-up by dynamic analysis.'); }
@@ -1731,8 +1752,14 @@
             warn.push(sagBad.st.k.n + ', ' + sagBad.st.n + ': the tension ' + PLACE[sagBad.i] + ', ' + first(kN(sagBad.T)) + ', is below the ' + first(kN(sagBad.need)) + ' that holds the sag to ' + trimN(si.sag) + '%. Set ' + wantTxt + '.');
         }
         if (ownT2 && T2now < T2slip * (1 - 1e-6)) { warn.push('The ' + (fixT ? 'installed' : 'slack side') + ' tension entered is below the ' + first(kN(T2slip)) + ' that stops the drive slipping when running, with the slip factor of ' + num(SLIP, 1) + '.'); }
+        if (use > 1 + 1e-6) {
+            reject.push('The drive slips. The ' + (gG.a > 0 ? 'starting' : 'steady') + (gG.F < 0 ? ' braking' : '') + ' force is ' + (use > 9.99 ? 'over 999%' : pctS(use * 100)) + ' of the drive grip, ' + gG.k.n.toLowerCase() + '. ' + (gG.a > 0 && gG.F >= 0 ? 'Lower the acceleration' + (tuT === 'grav' && xTU > 0 ? ', move the take-up nearer the drive' : '') + ' or raise' : 'Raise') +
+                ' the ' + (fixT ? 'installed' : 'slack side') + ' tension.' + (ownT2 && T2now < T2slip * (1 - 1e-6) ? ' When running it needs at least ' + first(kN(T2slip)) + ', with the slip factor of ' + num(SLIP, 1) + '.' : ''));
+        }
+        var seqOk = pts.length > 1 && Math.abs(pts[pts.length - 1][3] - 100) < 1e-9 && pts[pts.length - 1][0] >= tFull - 0.011 && pts.every(function (q, n) { return isFinite(q[0]) && isFinite(q[1]) && (!n || q[0] > pts[n - 1][0]); });
+        if (!seqOk) { reject.push('The speed points do not run on in time to full speed, so they are not a complete start. Check the acceleration, knees and creep speed.'); }
         if (tolBad) { reject.push('The speed points cannot hold the ' + trimN(si.tol) + '% tolerance. The straight lines between them are up to ' + num(Math.ceil(gapMax / v * 1e5 - 1e-6) / 1000, 3) + '% from the curve. Raise the tolerance or lengthen the ramp.'); }
-        $('rejectList').innerHTML = reject.map(function (t) { return '<li>' + t + '</li>'; }).join('') + (reject.length ? '<li>The speed points are withheld until this is put right. The curve and tables below are for diagnosis only.</li>' : '');
+        $('rejectList').innerHTML = reject.map(function (t) { return '<li>' + t + '</li>'; }).join('') + (reject.length ? '<li>The speed points are withheld until this is corrected. The curve and tables below are for diagnosis only.</li>' : '');
         $('rejectBox').hidden = !reject.length;
         $('ptsWrap').hidden = reject.length > 0;
         $('dlPts').hidden = reject.length > 0;
@@ -1748,7 +1775,7 @@
         $('warnBox').hidden = !warn.length;
 
         $('barValue').textContent = secs(total) + (ptOn && tpt > 0 ? ', creep ' + pctS(vcP) + ' for ' + secs(tpt) : '') + ', ' + first(accT(aPk));
-        if (reject.length) { $('barValue').textContent = 'Not usable: ' + (lowest.T <= 0 ? 'the belt goes slack' : highest.over > 1 + 1e-9 ? 'the belt is too weak' : 'the speed points miss the tolerance'); }
+        if (reject.length) { $('barValue').textContent = 'Not usable: ' + (lowest.T <= 0 ? 'the belt becomes slack' : highest.over > 1 + 1e-9 ? 'the belt is too weak' : use > 1 + 1e-6 ? 'the drive slips' : 'the speed points miss the tolerance'); }
         last = { ph: ph, v: v, total: total, tFull: tFull, pts: reject.length ? [] : pts, a: aPk };
         renderCharts();
     }
