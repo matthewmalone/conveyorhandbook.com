@@ -444,7 +444,7 @@
                 </div>
             </div>
             <div class="calc-row" data-show="concave">
-                <label for="Fl">Lift-off design factor<span class="calc-hint">Multiplies the belt tension in the radius that holds the belt down. CEMA uses 1.11 as a margin against lift-off. Leave blank for 1</span></label>
+                <label for="Fl">Lift-off design factor<span class="calc-hint">Multiplies the belt tension in the radius that holds the belt down. CEMA uses 1.11 in place of the slope term, for inclines up to 25 deg. The slope is already applied here, so 1.11 adds margin. Leave blank for 1</span></label>
                 <input type="number" class="form-control" id="Fl" data-kind="num" min="0" step="any" value="1.11">
             </div>
             <div class="calc-row" data-show="curve">
