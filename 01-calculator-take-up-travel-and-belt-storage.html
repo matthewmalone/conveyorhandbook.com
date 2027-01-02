@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-22T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2027-01-02T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-22",
-                "dateModified": "2026-12-31",
+                "dateModified": "2027-01-02",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/01-calculator-take-up-travel-and-belt-storage.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -673,7 +673,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-22">22 November 2026</time><br>
-        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2027-01-02">2 January 2027</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -944,7 +944,7 @@
             need('plies', isInt('plies') && si.plies >= 2, 'number of plies (a whole number, 2 or more)');
             need('step', fin('step') && si.step > 0, 'step length');
         }
-        if (sm === 'stepped' || steel) { need('B', fin('B') && si.B > 0, 'belt width'); }
+        if (sm === 'stepped' || steel) { need('B', fin('B') && si.B > 0 && si.B <= 6 + 1e-9, 'belt width (up to ' + first(mmLen(6)) + ')'); }
         if (sm === 'fastener' || sm === 'direct') { need('Ldirect', fin('Ldirect') && si.Ldirect > 0, 'belt length per splice'); }
         var Lsc = steel ? steelLength(sm, gradeSel.value) : null;
         if (steel && Lsc === null) {

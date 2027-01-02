@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-12-31T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2027-01-02T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -58,7 +58,7 @@
                     "url": "https://www.conveyorhandbook.com/"
                 },
                 "datePublished": "2026-12-31",
-                "dateModified": "2026-12-31",
+                "dateModified": "2027-01-02",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/24-calculator-belt-speed-control-savings.html",
                 "isPartOf": {
                     "@type": "WebSite",
@@ -555,7 +555,7 @@
                 <li>Field tests on mine conveyors found a friction factor above 0.026 with the belt empty on one conveyor, and a lowest value of 0.018 at about 40% load on another (Experimental Determination of Belt Conveyors Artificial Friction Coefficient, Acta Montanistica Slovaca, 2017). A lightly loaded belt that is kept fuller by a lower speed therefore gains slightly more than a constant factor shows.</li>
                 <li>The loss at low speed follows two sets of figures. The reference drive systems of 45 kW to 1,000 kW in IEC 61800-9-2:2017 lose 70% to 81% as much at zero speed as at half speed, at full torque. A 75 kW motor and converter measured from 5 Hz to 50 Hz gives 70% (Experimental Investigation of the Losses and Efficiency of 75 kW Induction Motor Drive System, IECON, 2019). Its efficiency at full torque was 94% at full speed, 90% at half speed, 84% at a quarter and 71% at a tenth. A gearbox lowers the share slightly.</li>
                 <li>Length coefficient C of ISO 5048.</li>
-                <li>The load on the belt has the parabolic surcharge of ISO 5048 and DIN 22101. Roll lengths are typical for the belt width and the idler arrangement, with a gap of 10 mm between rolls. The standard edge distance is 0.05 x belt width + 25 mm, and 125 mm for belts wider than 2,000 mm.</li>
+                <li>The load on the belt has the parabolic surcharge of ISO 5048. Roll lengths are typical for the belt width and the idler arrangement, with a gap of 10 mm between rolls. The standard edge distance is 0.05 x belt width + 25 mm, and 125 mm for belts wider than 2,000 mm.</li>
                 <li>All loads, hours, belt data, efficiencies and costs are entered.</li>
             </ul>
         </details>
@@ -716,7 +716,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-12-31">31 December 2026</time><br>
-        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2027-01-02">2 January 2027</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -1103,7 +1103,7 @@
         need('vm', si.vm >= 10 && si.vm < 100, 'lowest belt speed, from 10% to under 100%'); need('fill', si.fill >= 30 && si.fill <= 100, 'fullest the belt may run, from 30% to 100%');
         need('e0', si.e0 >= 30 && si.e0 <= 100, 'drive efficiency now, from 30% to 100%'); need('e1', si.e1 >= 30 && si.e1 <= 100, 'drive efficiency with speed control, from 30% to 100%'); need('e2', si.e2 >= 30 && si.e2 <= si.e1, 'drive efficiency at half speed, from 30% up to the value at full speed');
         zero('ep', 'electricity price'); zero('cap', 'cost of the speed control'); zero('ann', 'extra running cost'); zero('eg', 'carbon dioxide from electricity');
-        pos('B', 'belt width'); need('lam', si.lam >= 0 && si.lam < 80, 'trough angle, from 0 to under 80 deg'); if (inner) { need('lamIn', si.lamIn >= 0 && si.lamIn <= si.lam, 'inner roll angle, from 0 up to the trough angle'); } need('beta', si.beta > 0 && si.beta <= 45, 'surcharge angle, above zero and up to 45 deg'); pos('rho', 'bulk density');
+        need('B', si.B > 0 && si.B <= 6 + 1e-9, 'belt width, up to ' + q1('mm', 6)); need('lam', si.lam >= 0 && si.lam < 80, 'trough angle, from 0 to under 80 deg'); if (inner) { need('lamIn', si.lamIn >= 0 && si.lamIn <= si.lam, 'inner roll angle, from 0 up to the trough angle'); } need('beta', si.beta > 0 && si.beta <= 45, 'surcharge angle, above zero and up to 45 deg'); pos('rho', 'bulk density');
         if (bad()) { last = null; return; }
 
         var c = { L: si.L, H: si.H, cos: Math.sqrt(1 - Math.pow(si.H / si.L, 2)), C: coef(si.L), Qd: si.Qd, vd: si.vd, mb: si.mb, mr: si.mr, f: si.ff, Fx: si.Fx, rows: rows, mode: $('mode').value, vm: si.vd * si.vm / 100, k: si.fill / 100, e0: si.e0 / 100, e1: si.e1 / 100, e2: si.e2 / 100, ep: si.ep, cap: si.cap, ann: si.ann, eg: si.eg, md: si.Qd / (3.6 * si.vd) };

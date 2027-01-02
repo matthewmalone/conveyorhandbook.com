@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-21T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2027-01-02T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-21",
-                "dateModified": "2026-12-31",
+                "dateModified": "2027-01-02",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/11-transfer-points-belt-cleaning-and-skirting.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -140,8 +140,8 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr><th scope="row">Conveyor Equipment Manufacturers Association (CEMA) Analytical Method</th><td>Treats the material stream as a rigid body rotating with the pulley. Calculates the centroid radius, R_c, centroid velocity, v_c, and separation angle, theta, then plots the free-fall path from the separation point using the formulas below.</td><td>Common practice for moderate-speed dry materials.</td><td>Assumes rigid-body behaviour. Overestimates trajectory range at high belt speed. Ignores air resistance and post-impact flow.</td></tr>
-                    <tr><th scope="row">Mechanical Handling Engineers' Association (MHEA) / Booth</th><td>Uses the belt speed, v_b, in place of the centroid velocity, v_c, to plot the trajectory. The Korzen method adds an air-drag deceleration term derived from bulk density and equivalent particle diameter.</td><td>Reduces trajectory overestimation at high belt speed. The Korzen method accounts for aerodynamic drag.</td><td>Limited to theoretical 2D curves. Relies on generalised drag coefficients. Ignores post-impact flow dynamics.</td></tr>
+                    <tr><th scope="row">Conveyor Equipment Manufacturers Association (CEMA) Analytical Method</th><td>Treats the material stream as a rigid body rotating with the pulley. Calculates the centroid radius, R_c, centroid velocity, v_c, and separation angle, theta, then plots the free-fall path from the separation point using the formulas below. The Mechanical Handling Engineers' Association (MHEA) method follows the same approach.</td><td>Common practice for moderate-speed dry materials.</td><td>Assumes rigid-body behaviour. Overestimates trajectory range at high belt speed up to the 5th edition. From the 6th edition it takes the belt speed at high belt speed. Ignores air resistance and post-impact flow.</td></tr>
+                    <tr><th scope="row">Booth, Dunlop and Goodyear</th><td>Uses the belt speed, v_b, in place of the centroid velocity, v_c, to plot the trajectory. The Korzen method adds an air-drag deceleration term derived from bulk density and equivalent particle diameter.</td><td>Reduces trajectory overestimation at high belt speed. The Korzen method accounts for aerodynamic drag.</td><td>Limited to theoretical 2D curves. Relies on generalised drag coefficients. Ignores post-impact flow dynamics.</td></tr>
                     <tr><th scope="row">Discrete Element Method (DEM)</th><td>Computational simulation that assigns properties to discrete particles and solves Newton's laws of motion for position, collision and gravity interactions.</td><td>Models 3D flow, wear zones and blockages. Accommodates cohesive and variable materials.</td><td>Requires specialised software, significant computational resources and laboratory calibration of material parameters. Accuracy depends on that calibration.</td></tr>
                 </tbody>
             </table>
@@ -163,6 +163,9 @@
                 </div>
             </figure>
             <div class="callout" role="note">
+                <p><strong>Note:</strong> The load reaches v_c only where it turns with the pulley before it separates. A load that separates at the tangent point has travelled at belt speed, so v_c overestimates its range (Table 1). The note to Formula 2 gives its separation speed.</p>
+            </div>
+            <div class="callout" role="note">
                 <p><strong>Engineering Takeaway:</strong> The rigid-rotation assumption gives the centroid a higher speed than the belt. Deep beds on small pulleys therefore produce the longest predicted trajectories.</p>
             </div>
         </div>
@@ -181,7 +184,7 @@
                 </div>
             </figure>
             <div class="callout" role="note">
-                <p><strong>Note:</strong> On a horizontal belt, material separates at the tangent point where v_c^2 / (g * R_c) is 1 or more, and theta = 0 deg. On an inclined belt, material that lifts off at the tangent point can land back on the belt. Its path clears the pulley only where v_c^2 / (g * R_c) is 1 / COS(incline) or more. Below that, take separation at the top of the pulley, or past it at theta where the ratio is below 1.</p>
+                <p><strong>Note:</strong> On a horizontal belt, material separates at the tangent point where v_c^2 / (g * R_c) is 1 or more, and theta = 0 deg. It leaves at belt speed, v_b, where v_b^2 / (g * R_c) is also 1 or more. Where it is not, the load begins to turn with the pulley and leaves at SQRT(g * R_c). On an inclined belt, material that lifts off at the tangent point can land back on the belt. Its path clears the pulley only where v_b^2 / (g * R_c) is 1 / COS(incline) or more. Below that, take separation at the top of the pulley at the greater of v_b and SQRT(g * R_c), or past it at theta where v_c^2 / (g * R_c) is below 1.</p>
             </div>
             <div class="callout" role="note">
                 <p><strong>Engineering Takeaway:</strong> Low belt speed on a large pulley carries material over the pulley before separation, which steepens the discharge and shortens the trajectory.</p>
@@ -204,7 +207,7 @@
                 </div>
             </figure>
             <div class="callout" role="note">
-                <p><strong>Note:</strong> The MHEA and Booth methods substitute the belt speed, v_b, for v_c.</p>
+                <p><strong>Note:</strong> Where the load separates at the tangent point or at the top of the pulley, use its separation speed from the note to Formula 2 in place of v_c. The Booth, Dunlop and Goodyear methods substitute the belt speed, v_b, for v_c.</p>
             </div>
             <div class="callout" role="note">
                 <p><strong>Engineering Takeaway:</strong> Plot the trajectory at minimum and maximum design throughput, since bed depth changes the centroid radius and velocity. Position the hood or impact plate so it intercepts the full stream envelope within the lined zone.</p>
@@ -537,7 +540,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-21">21 November 2026</time><br>
-        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2027-01-02">2 January 2027</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 

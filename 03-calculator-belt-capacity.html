@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-22T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2027-01-02T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-22",
-                "dateModified": "2026-12-31",
+                "dateModified": "2027-01-02",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/03-calculator-belt-capacity.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -443,7 +443,7 @@
         <details>
             <summary><h2>5. Data Sources</h2></summary>
             <ul>
-                <li>Cross-section method, parabolic surcharge and incline reduction as in ISO 5048 and DIN 22101, with the section taken on the real roll lengths, roll gap and belt thickness.</li>
+                <li>Cross-section method and incline reduction as in ISO 5048 and DIN 22101, with the parabolic surcharge of ISO 5048. The section is taken on the real roll lengths, roll gap and belt thickness.</li>
                 <li>Standard edge clearance 0.05 x belt width + 25 mm [1 in], and 125 mm [5 in] for belts wider than 2,000 mm [79 in].</li>
                 <li>Bulk density, surcharge angle and maximum incline by material are typical published values. Standard roll lengths by belt width are typical for each idler arrangement.</li>
                 <li>Largest lump for a belt width from Belt Conveyors for Bulk Materials, Conveyor Equipment Manufacturers Association.</li>
@@ -668,7 +668,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-22">22 November 2026</time><br>
-        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2027-01-02">2 January 2027</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -1108,7 +1108,7 @@
         function fin(id) { return isFinite(si[id]); }
         function blank(id) { return $(id).value.trim() === ''; }
         function need(id, ok, label) { if (!ok) { $(id).classList.add('is-invalid'); bad.push(label); } }
-        need('B', fin('B') && si.B >= 0.2 && si.B <= 4, 'belt width (' + first(mm(0.2)) + ' to ' + first(mm(4)) + ')');
+        need('B', fin('B') && si.B >= 0.2 && si.B <= 6 + 1e-9, 'belt width (' + first(mm(0.2)) + ' to ' + first(mm(6)) + ')');
         need('thick', fin('thick') && si.thick >= 0 && si.thick <= 0.08, 'belt thickness (0 to ' + first(mm(0.08)) + ')');
         if (arr !== 'flat') { need('lam', fin('lam') && si.lam > 0 && si.lam < 80, (five ? 'outer roll angle' : 'troughing angle') + ' (above 0 and below 80 deg)'); }
         if (five) { need('lamIn', fin('lamIn') && si.lamIn > 0 && si.lamIn < 80, 'inner roll angle (above 0 and below 80 deg)'); }

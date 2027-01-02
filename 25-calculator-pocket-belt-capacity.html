@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-12-31T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2027-01-02T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -59,7 +59,7 @@
                     "url": "https://www.conveyorhandbook.com/"
                 },
                 "datePublished": "2026-12-31",
-                "dateModified": "2026-12-31",
+                "dateModified": "2027-01-02",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/25-calculator-pocket-belt-capacity.html",
                 "isPartOf": {
                     "@type": "WebSite",
@@ -514,7 +514,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-12-31">31 December 2026</time><br>
-        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2027-01-02">2 January 2027</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -841,7 +841,7 @@
         $('e-hint').textContent = has('e') ? 'Space for the wheels that hold the belt down on inward bends' : 'Space for the wheels that hold the belt down on inward bends.' + (isFinite(e) ? ' Leave blank for ' + q1('mm', e) : '');
         function pos(id, l) { need(id, si[id] > 0, l); }
         pos('Q', 'design capacity'); pos('rho', 'bulk density'); need('lam', si.lam >= 0 && si.lam <= 40, 'surcharge angle, from 0 to 40 deg'); need('lump', !has('lump') || si.lump > 0, 'largest lump');
-        need('th', si.th >= 20 && si.th <= 90, 'steepest incline, from 20 to 90 deg'); need('v', si.v > 0 && si.v <= VTOP * (1 + 1e-9), 'belt speed, up to ' + q1('bs', VTOP)); pos('W', 'belt width'); pos('hs', 'sidewall height'); pos('b', 'sidewall base width'); need('e', !has('e') || si.e >= 0, 'free belt edge, zero or more');
+        need('th', si.th >= 20 && si.th <= 90, 'steepest incline, from 20 to 90 deg'); need('v', si.v > 0 && si.v <= VTOP * (1 + 1e-9), 'belt speed, up to ' + q1('bs', VTOP)); need('W', si.W > 0 && si.W <= 6 + 1e-9, 'belt width, up to ' + q1('mm', 6)); pos('hs', 'sidewall height'); pos('b', 'sidewall base width'); need('e', !has('e') || si.e >= 0, 'free belt edge, zero or more');
         pos('h', 'cleat height'); need('a', si.a > 0, 'cleat pitch'); need('fill', si.fill > 0 && si.fill <= 100, 'pocket fill, up to 100%'); need('thl', si.thl >= 0 && si.thl <= 90, 'incline where the belt is loaded, from 0 to 90 deg');
         if (!errs.length && si.thl > si.th) { need('thl', false, 'incline where the belt is loaded, no more than the steepest incline'); }
         if (!errs.length && si.h > si.hs) { need('h', false, 'cleat height, no more than the sidewall height of ' + q1('mm', si.hs)); }

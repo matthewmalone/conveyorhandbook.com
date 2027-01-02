@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-24T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2027-01-02T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-24",
-                "dateModified": "2026-12-31",
+                "dateModified": "2027-01-02",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/09-calculator-belt-rating-converter.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -794,7 +794,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-24">24 November 2026</time><br>
-        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2027-01-02">2 January 2027</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -1278,7 +1278,7 @@
         if (!need) { req('val', fin('val') && si.val > 0, (V ? V[0].toLowerCase() : 'rating') + ' (above 0)'); }
         if (fab && !need) { req('plies', fin('plies') && si.plies >= 1 && si.plies <= 10 && Math.abs(si.plies - Math.round(si.plies)) < 1e-9, 'number of plies (a whole number, 1 to 10)'); }
         req('sf', fin('sf') && si.sf >= 3 && si.sf <= 20, 'safety factor (3 to 20)');
-        req('B', need ? fin('B') && si.B > 0 : blank('B') || fin('B') && si.B > 0, 'belt width' + (need ? ' (needed for the class)' : ''));
+        req('B', need ? fin('B') && si.B > 0 && si.B <= 6 + 1e-9 : blank('B') || fin('B') && si.B > 0 && si.B <= 6 + 1e-9, 'belt width (' + (need ? 'needed for the class, ' : '') + 'up to ' + first(mm(6)) + ')');
         req('T', need ? fin('T') && si.T > 0 : blank('T') || fin('T') && si.T > 0, 'maximum belt tension' + (need ? ' (needed for the class)' : ''));
         if (hasDuty) {
             req('lump', fin('lump') && si.lump > 0, 'largest lump size (above 0)');

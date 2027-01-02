@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-23T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2027-01-02T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-23",
-                "dateModified": "2026-12-31",
+                "dateModified": "2027-01-02",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/05-calculator-vertical-curve-radius.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -404,13 +404,13 @@
             <div class="calc-row">
                 <label for="Tmin">Minimum edge and centre tension<span class="calc-hint" id="Tmin-hint"></span></label>
                 <div class="input-group">
-                    <input type="number" class="form-control" id="Tmin" data-kind="kNm" min="0" step="any" value="4.4">
+                    <input type="number" class="form-control" id="Tmin" data-kind="kNm" min="0" step="any" value="5.25">
                     <span class="input-group-text" data-unit="kNm">kN/m</span>
                 </div>
             </div>
             <div class="calc-row">
-                <label for="Fl">Lift-off design factor (optional)<span class="calc-hint">Multiplies the belt tension in the lift-off check. About 1.1 allows for the belt lifting near the ends of the curve. Leave blank for 1</span></label>
-                <input type="number" class="form-control" id="Fl" data-kind="n" min="0" step="any" value="">
+                <label for="Fl">Lift-off design factor<span class="calc-hint">Multiplies the belt tension in the lift-off check. CEMA uses 1.11 as a margin against lift-off. Leave blank for 1</span></label>
+                <input type="number" class="form-control" id="Fl" data-kind="n" min="0" step="any" value="1.11">
             </div>
         </div>
     </section>
@@ -561,7 +561,7 @@
                     <p class="eq-note"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math> only where the belt is loaded at the curve</p>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Radius for lift-off</td><td>m</td></tr>
-                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Lift-off design factor, 1 unless entered</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Lift-off design factor, 1.11 unless changed and 1 where left blank</td><td>-</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension at the curve in the load case</td><td>kN</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>b</mtext></mrow></msub></mrow></math></th><td>Belt mass, worn where entered for lift-off</td><td>kg/m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>m</mi><mrow><mtext>m</mtext></mrow></msub></mrow></math></th><td>Material mass on the belt</td><td>kg/m</td></tr>
@@ -607,7 +607,7 @@
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Radius for lift-off</td><td>m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>n</mtext></mrow></msub></mrow></math></th><td>Nominal radius</td><td>m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>Δ</mi></mrow></math></th><td>Change of slope through the curve</td><td>rad</td></tr>
-                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Lift-off design factor, 1 unless entered</td><td>-</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Lift-off design factor, 1.11 unless changed and 1 where left blank</td><td>-</td></tr>
                     </tbody></table>
                 </div>
             </div>
@@ -778,7 +778,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-23">23 November 2026</time><br>
-        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2027-01-02">2 January 2027</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -793,10 +793,10 @@
    the belt centre, rising to h at the edge. Through a curve of radius R a strip's strain differs by its height / R, and the
    mean tension is unchanged, so each strip's tension shifts by E (height - mean height) / R: at the edge by E (h - mean) / R
    and at the centre by E mean / R. A concave curve lowers the edge tension and raises the centre; a convex curve does the
-   opposite. A 3-roll set with a third of the belt on each roll gives two thirds and one third of E h / R, the handbook
+   opposite. A 3-roll set with a third of the belt on each roll gives two thirds and one third of E h / R, the standard
    formulas. The roll profile follows Calculator 3: rolls of one length, and the belt bends midway across each roll gap.
    The entered belt tensions apply through the whole curve. Every check is made in every load case; the case needing the largest radius
-   sets each check. Beyond the handbook: an optional lift-off design factor, a worn belt mass for lift-off, the lift height of a nominal
+   sets each check. Beyond the standard formulas: a lift-off design factor that can be changed, a worn belt mass for lift-off, the lift height of a nominal
    curve that is too tight, and the idler spacing for an idler load rating. */
 (function () {
     'use strict';
@@ -1034,7 +1034,7 @@
         $('lroll-hint').textContent = 'Leave blank for ' + (arr === 'four' ? 'a typical' : 'the standard') + ' length for this belt width' +
             (isFinite(lStd) ? ': ' + len(lStd) : '');
         $('lroll').placeholder = isFinite(lStd) ? first(len(lStd)).replace(/ (mm|in)$/, '') : '';
-        $('Tmin-hint').textContent = 'Typically ' + tpw(4.4) + '. 0 gives the zero tension limit';
+        $('Tmin-hint').textContent = 'Typically ' + pair('5.25 kN/m', '30 PIW') + '. 0 gives the zero tension limit';
         var st = START[$('start').value];
         $('Fs-hint').textContent = st ? st.text : 'Typically 1.3 to 2.5, depending on the starting method';
 
@@ -1048,7 +1048,7 @@
         need('a2', fin('a2') && si.a2 >= 0 && si.a2 < 90, 'belt slope leaving the curve (0 to below 90 deg, with uphill or downhill beside it)');
         if (isFinite(e1) && isFinite(e2) && Math.abs(e2 - e1) < 1e-9) { need('a2', false, 'belt slopes (they are the same, so there is no curve)'); }
         need('Rn', blank('Rn') || fin('Rn') && si.Rn > 0, 'nominal curve radius');
-        need('W', fin('W') && si.W > 0, 'belt width');
+        need('W', fin('W') && si.W > 0 && si.W <= 6 + 1e-9, 'belt width (up to ' + first(len(6)) + ')');
         need('mb', fin('mb') && si.mb > 0, 'belt mass per metre');
         need('E', fin('E') && si.E > 0, 'belt elastic modulus');
         need('Ta', fin('Ta') && si.Ta > 0, 'allowable working tension');

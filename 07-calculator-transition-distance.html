@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-24T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2027-01-02T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-24",
-                "dateModified": "2026-12-31",
+                "dateModified": "2027-01-02",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/07-calculator-transition-distance.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -236,7 +236,7 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="btype">Belt carcass<span class="calc-hint">For the handbook Table 8 estimate</span></label>
+                <label for="btype">Belt carcass<span class="calc-hint">For the belt width multiple estimate</span></label>
                 <select class="form-select" id="btype">
                     <option value="fabric">Fabric</option>
                     <option value="steel" selected>Steel cord</option>
@@ -280,7 +280,7 @@
             <div class="calc-row">
                 <label for="Tmin">Minimum belt tension<span class="calc-hint" id="Tmin-hint"></span></label>
                 <div class="input-group">
-                    <input type="number" class="form-control" id="Tmin" data-kind="kNm" min="0" step="any" value="4.4">
+                    <input type="number" class="form-control" id="Tmin" data-kind="kNm" min="0" step="any" value="5.25">
                     <span class="input-group-text" data-unit="kNm">kN/m</span>
                 </div>
             </div>
@@ -469,7 +469,7 @@
             <summary><h2>5. Data Sources</h2></summary>
             <ul>
                 <li>Strain-based transition method from the geometry of the belt paths, with the tension shared across the width by the belt modulus, as in the belt manufacturer and CEMA methods.</li>
-                <li>The table estimate beside each result is the usual multiple of the belt width by trough angle, carcass and tension for full and half trough pulley heights.</li>
+                <li>The estimate beside each result is the usual multiple of the belt width by trough angle, carcass and tension for full and half trough pulley heights.</li>
                 <li>Standard roll lengths by belt width are typical values. At least one transition set for each 20 degrees of trough beyond the first, with gaps within the carrying idler spacing, is common practice.</li>
             </ul>
         </details>
@@ -606,7 +606,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-24">24 November 2026</time><br>
-        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2027-01-02">2 January 2027</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -624,7 +624,7 @@
    roll, so its extremes lie at the bends, the belt centre and edge, or where a roll's path is shortest; the mean is by Simpson's rule.
    Transition idlers set on the straight-line paths carry the belt without changing these strains: a fraction a of the way from the pulley
    to the troughing idler, a roll at lambda sits at atan(a sin(lambda) / (a cos(lambda) + 1 - a)) and the centre roll at (1 - a) lift.
-   The handbook (Chapter 14 Tables 8 and 9) gives the preliminary lengths as multiples of the belt width and the least number of
+   Common practice gives the preliminary lengths as multiples of the belt width and the least number of
    intermediate sets; the gaps between sets are kept within the carrying idler spacing. */
 (function () {
     'use strict';
@@ -645,7 +645,7 @@
     var ARR_HINT = { two: 'Typically 10 to 30 deg', three: 'Typically 20 to 45 deg', four: 'Typically 40 to 60 deg', five: 'Typically 45 to 60 deg' };
     var INNER_HINT = { four: 'Typically 10 to 20 deg', five: 'Typically 20 to 30 deg' };
     var SEG_NAME = { two: ['roll'], three: ['centre roll', 'wing roll'], four: ['inner roll', 'outer roll'], five: ['centre roll', 'inner wing roll', 'outer wing roll'] };
-    var T8 = {         /* handbook Table 8: [trough angle, tension above 60%, 60% or less] as multiples of the belt width */
+    var T8 = {         /* preliminary lengths: [trough angle, tension above 60%, 60% or less] as multiples of the belt width */
         half: { fabric: [[20, 0.9, 0.8], [35, 1.6, 1.3], [45, 2.0, 1.6]], steel: [[20, 2.0, 1.6], [35, 3.2, 2.7], [45, 4.0, 3.2]] },
         full: { fabric: [[20, 1.8, 1.4], [35, 3.2, 2.4], [45, 4.0, 3.0]], steel: [[20, 4.0, 3.2], [35, 6.6, 5.2], [45, 8.0, 6.6]] }
     };
@@ -828,13 +828,13 @@
         $('droll').placeholder = isFinite(dStd) ? first(len(dStd)).replace(/ (mm|in)$/, '') : '';
         $('Dp-hint').textContent = 'For the drawing only. Leave blank for a typical diameter' + (isFinite(pStd) ? ': ' + len(pStd) : '');
         $('Dp').placeholder = isFinite(pStd) ? first(len(pStd)).replace(/ (mm|in)$/, '') : '';
-        $('Tmin-hint').textContent = 'Anywhere across the belt. Typically ' + tpw(4.4) + '. 0 for the zero tension limit';
+        $('Tmin-hint').textContent = 'Anywhere across the belt. Typically ' + pair('5.25 kN/m', '30 PIW') + '. 0 for the zero tension limit';
 
         /* validation */
         var errs = [];
         numInputs.forEach(function (el) { el.classList.remove('is-invalid'); });
         function need(id, okv, text) { if (!okv) { errs.push(text); $(id).classList.add('is-invalid'); } }
-        need('W', fin('W') && si.W > 0, 'belt width');
+        need('W', fin('W') && si.W > 0 && si.W <= 6 + 1e-9, 'belt width (up to ' + first(len(6)) + ')');   /* the pulley lift search runs on a 1 mm grid over the trough depth, so a far wider belt would stall it */
         need('E', fin('E') && si.E > 0, 'belt elastic modulus');
         need('Ta', fin('Ta') && si.Ta > 0, 'allowable working tension');
         need('TaT', blank('TaT') || fin('TaT') && si.TaT > 0, 'allowable starting and stopping tension');
@@ -1211,7 +1211,7 @@
             it2.push(idRow('First troughing idler', Ld, fullAng, 0, edgeH, 'Fully troughed', ''));
             var tab9 = lamMax <= 20 + 1e-9 ? 'none for a ' + deg(lamMax) + ' trough' : 'at least ' + nMin + ' for a ' + deg(lamMax) + ' trough';
             var setsTxt = nSets === 0 ? 'None' : nSets + ' set' + (nSets > 1 ? 's' : '') + ', ' + first(dist(gapT)) + ' apart';
-            var tr = rowN('Transition idlers', [[setsTxt, 'Handbook Table 9: ' + tab9 + '. The gaps are within the ' + first(dist(spc)) + ' carrying idler spacing. The edge heights are with the belt lying on the rolls at its full width']]);
+            var tr = rowN('Transition idlers', [[setsTxt, 'Common practice: ' + tab9 + '. The gaps are within the ' + first(dist(spc)) + ' carrying idler spacing. The edge heights are with the belt lying on the rolls at its full width']]);
             it2.push(tr.replace('<td>', '<td colspan="' + (lift > 0 ? 4 : 3) + '">'));
         }
         $('idlerBody').innerHTML = it2.join('');
@@ -1243,13 +1243,13 @@
                     { key: 'half', name: 'Half trough', h: edgeH / 2, note: 'Half the trough depth', t8: t8('half') }];
         if (isFinite(best.r)) { opts.push({ key: 'best', name: 'Shortest transition', h: best.h, note: num(best.h / edgeH * 100, 0) + '% of the trough depth, to the nearest ' + first(pair('1 mm', '0.1 in')), t8: NaN }); }
         if (ph === 'lift') { opts.push({ key: 'lift', name: 'Entered lift', h: lift, note: num(lift / edgeH * 100, 0) + '% of the trough depth', t8: NaN }); }
-        $('cmpHead').innerHTML = head(['Pulley Height', 'Pulley Lift', 'Required Length', 'Handbook Table 8 Estimate']);
+        $('cmpHead').innerHTML = head(['Pulley Height', 'Pulley Lift', 'Required Length', 'Belt Width Multiple Estimate']);
         $('cmpBody').innerHTML = opts.map(function (o) {
             var s = Math.abs(o.h - lift) < 1e-12 ? main : solve(o.h), chosen = o.key === ph;
             return rowN(o.name, [[len(o.h), o.note],
                 [lenText(s.gov.r), isFinite(s.gov.r) ? (s.gov.r > 0 ? cap1(lc1(s.gov.name)) + ' ' + whenCase(s.gov.c) + '. ' + capS(num(roundUp(s.gov.r) / W, 1)) + ' times the belt width' : '') : 'The ' + lc1(s.gov.name) + ' check cannot be met'],
                 isFinite(o.t8) ? [dist(o.t8), num(o.t8 / W, 1) + ' times the belt width. ' + capS(t8Hint)] :
-                    [o.key === 'full' || o.key === 'half' ? '–' : '', o.key === 'full' || o.key === 'half' ? 'Table 8 covers 20 to 45° troughs' : '']],
+                    [o.key === 'full' || o.key === 'half' ? '–' : '', o.key === 'full' || o.key === 'half' ? 'The estimate covers 20 to 45° troughs' : '']],
                 chosen ? 'table-primary fw-semibold' : '', chosen ? 'Entered' : '');
         }).join('');
 

@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-12-30T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2027-01-02T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -57,7 +57,7 @@
                     "url": "https://www.conveyorhandbook.com/"
                 },
                 "datePublished": "2026-12-30",
-                "dateModified": "2026-12-31",
+                "dateModified": "2027-01-02",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/17-calculator-belt-turnover.html",
                 "isPartOf": {
                     "@type": "WebSite",
@@ -368,9 +368,9 @@
                 </div>
             </div>
             <div class="calc-row">
-                <label for="Tmin">Minimum centre tension<span class="calc-hint">Keeps the belt centre from becoming slack and folding. Typically 4.4 to 5 kN/m [25 to 29 PIW]</span></label>
+                <label for="Tmin">Minimum centre tension<span class="calc-hint">Keeps the belt centre from becoming slack and folding. Typically 5 to 5.25 kN/m [29 to 30 PIW]</span></label>
                 <div class="input-group">
-                    <input type="number" class="form-control" id="Tmin" data-kind="kNm" min="0" step="any" value="4.4">
+                    <input type="number" class="form-control" id="Tmin" data-kind="kNm" min="0" step="any" value="5">
                     <span class="input-group-text" data-unit="kNm">kN/m</span>
                 </div>
             </div>
@@ -510,7 +510,7 @@
             <ul>
                 <li>Strain method from the length of each helical strip, with the tension shared across the width by the belt modulus.</li>
                 <li>Guide lengths and largest belt widths are the DIN 22101 values for textile and steel cord belts. DIN 22101 limits them to a turnover in a part of the return strand with low belt tension. It gives no guide length for a quarter turn.</li>
-                <li>The edge limit of 115%, the minimum centre tension near 5 kN/m and a real sag of 1% are the values recommended in Local Stresses in Belt Turnovers in Conveyor Belts, SME, 2002. The real sags calculated there are 59% and 68% of the freely hanging sag, so a freely hanging limit of 1.5% matches the 1% limit. All of these were calculated for half turns.</li>
+                <li>The edge limit of 115%, the minimum centre tension of 5 kN/m and a real sag of 1% are the values recommended in Local Stresses in Belt Turnovers in Conveyor Belts, SME, 2002. The real sags calculated there are 59% and 68% of the freely hanging sag, so a freely hanging limit of 1.5% matches the 1% limit. All of these were calculated for half turns.</li>
             </ul>
         </details>
     </section>
@@ -621,7 +621,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-12-30">30 December 2026</time><br>
-        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2027-01-02">2 January 2027</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -929,7 +929,7 @@
         var type = $('type').value, carc = $('carc').value, deg = $('turn').value === '90' ? 90 : 180, qt = deg === 90;
         if (type === 'supp') { need('n', si.n >= 2 && si.n <= 40 && Math.abs(si.n - Math.round(si.n)) < 1e-9, 'support spans, a whole number of 2 or more'); }
         need('L', !has('L') || si.L > 0, 'turnover length');
-        need('B', si.B > 0, 'belt width');
+        need('B', si.B > 0 && si.B <= 6 + 1e-9, 'belt width, up to ' + q1('mm', 6));
         need('mB', si.mB > 0, 'belt mass');
         need('E', si.E > 0, 'belt modulus');
         need('Ta', si.Ta > 0, 'allowable working tension');

@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-21T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-20T00:00:00+11:00">
+    <meta property="article:modified_time" content="2027-01-02T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-21",
-                "dateModified": "2026-12-20",
+                "dateModified": "2027-01-02",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/14-horizontal-and-vertical-curves-and-transitions.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -182,7 +182,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr><th scope="row">Static lift-off</th><td>Belt lifting off the idlers during high-tension events.</td><td>LC1, LC2, LC3, LC5</td><td>Set material load to zero for the empty-belt and partial-load cases. The minimum radius is the local belt tension divided by the weight per unit length of belt and material at the curve.</td></tr>
+                    <tr><th scope="row">Static lift-off</th><td>Belt lifting off the idlers during high-tension events.</td><td>LC1, LC2, LC3, LC5</td><td>Set material load to zero for the empty-belt and partial-load cases. The minimum radius is 1.11 times the local belt tension divided by the weight per unit length of belt and material at the curve.</td></tr>
                     <tr><th scope="row">Dynamic lift-off (centrifugal effect)</th><td>Belt lifting off the idlers at operating speed.</td><td>As static lift-off, at full belt speed</td><td>Centrifugal force acts outward from the centre of curvature, downward at a valley, and improves belt seating. The dynamic radius is always smaller than the static result, so the static check governs. Retain as a verification step only.</td></tr>
                     <tr><th scope="row">Edge slackness (belt stress)</th><td>Edge buckling and waviness from loss of edge tension. Centre overstress in high-modulus belts.</td><td>LC1 at running tension, at the lowest-tension location in the curve. LC4 and LC5 for the companion centre tension.</td><td>At a valley the edges follow the shorter path, so edge tension falls and centre tension rises. The edge tension drop grows with belt modulus and trough height and shrinks with larger radius. Set the minimum radius so the edges remain tensile. Check the companion centre tension against the allowable working tension. Rarely governs for fabric belts. Can govern for steel cord belts at low-tension locations near the tail.</td></tr>
                     <tr><th scope="row">Belt seating and tracking</th><td>Belt wander, spillage and off-centre loading from reduced idler contact pressure.</td><td>LC1, LC2</td><td>High tension with low mass reduces the normal force between belt and idlers even where full lift-off is avoided, weakening the self-centring action of the troughed profile. Verify adequate seating pressure through the curve. Do not place training idlers, belt weighers or loading points within it.</td></tr>
@@ -220,10 +220,11 @@
             <figure class="formula">
                 <figcaption class="small fw-semibold text-body-secondary py-2">Formula 1: Concave Curve Radius to Prevent Lift-Off</figcaption>
                 <div class="border rounded p-3">
-                    <p class="font-monospace mt-0 mb-3">Metric: R = (F_s * T_i * 1000) / (W_b * g)<br>Imperial: R = (F_s * T_i) / w_b</p>
+                    <p class="font-monospace mt-0 mb-3">Metric: R = (1.11 * F_s * T_i * 1000) / (W_b * g)<br>Imperial: R = (1.11 * F_s * T_i) / w_b</p>
                     <p class="mb-1">Where:</p>
                     <ul class="list-unstyled ms-3 mb-0">
                         <li>R = Minimum curve radius (m) [ft]</li>
+                        <li>1.11 = CEMA lift-off factor (dimensionless)</li>
                         <li>F_s = Starting factor (dimensionless). 2.0 to 2.5 for a squirrel-cage motor with a direct-on-line start. 1.7 to 2.0 with a traction-type fluid coupling or centrifugal clutch. 1.3 to 1.6 with a scoop-type fluid coupling or eddy-current clutch, a slip-ring motor, or an electrically controlled start such as a variable frequency drive. Not less than 1.8 at the foot of a steep regenerative decline</li>
                         <li>T_i = Maximum operating tension across the full belt width at the tangent point (kN) [lbf]</li>
                         <li>W_b = Belt mass per unit length (kg/m)</li>
@@ -252,7 +253,7 @@
                         <li>E = Elastic modulus per ply, from the belt manufacturer (kN/m) [lbf/in]. For steel cord belts, the belt modulus.</li>
                         <li>N = Number of plies (dimensionless). For steel cord belts, N = 1.</li>
                         <li>T_c = Maximum operating tension per unit width at the tangent point (kN/m) [PIW]</li>
-                        <li>T_min = Minimum edge tension, typically 4.4 kN/m [25 PIW]. A value of zero gives the zero edge tension limit.</li>
+                        <li>T_min = Minimum edge tension, typically 5.25 kN/m [30 PIW]. A value of zero gives the zero edge tension limit.</li>
                     </ul>
                 </div>
             </figure>
@@ -300,7 +301,7 @@
                         <li>E = Elastic modulus per ply, from the belt manufacturer (kN/m) [lbf/in]. For steel cord belts, the belt modulus.</li>
                         <li>N = Number of plies (dimensionless). For steel cord belts, N = 1.</li>
                         <li>T_c = Maximum operating tension per unit width at the tangent point (kN/m) [PIW]</li>
-                        <li>T_min = Minimum centre tension, typically 4.4 kN/m [25 PIW]. A value of zero gives the zero centre tension limit.</li>
+                        <li>T_min = Minimum centre tension, typically 5.25 kN/m [30 PIW]. A value of zero gives the zero centre tension limit.</li>
                     </ul>
                 </div>
             </figure>
@@ -497,7 +498,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-21">21 November 2026</time><br>
-        Updated <time datetime="2026-12-20">20 December 2026</time><br>
+        Updated <time datetime="2027-01-02">2 January 2027</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 

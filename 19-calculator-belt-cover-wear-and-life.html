@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-12-30T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2027-01-02T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -57,7 +57,7 @@
                     "url": "https://www.conveyorhandbook.com/"
                 },
                 "datePublished": "2026-12-30",
-                "dateModified": "2026-12-31",
+                "dateModified": "2027-01-02",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/19-calculator-belt-cover-wear-and-life.html",
                 "isPartOf": {
                     "@type": "WebSite",
@@ -578,7 +578,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-12-30">30 December 2026</time><br>
-        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2027-01-02">2 January 2027</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -865,7 +865,11 @@
     var N = 6, YEAR = 365.25, T95 = [6.314, 2.920, 2.353, 2.132, 2.015, 1.943, 1.895];
     var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     function day(id) { var t = Date.parse($(id).value + 'T00:00:00Z'); return isFinite(t) ? t / 864e5 : NaN; }
-    function dateT(d) { var t = new Date(Math.round(d) * 864e5); return t.getUTCDate() + ' ' + MON[t.getUTCMonth()] + ' ' + t.getUTCFullYear(); }
+    function dateT(d) {
+        var t = new Date(Math.round(d) * 864e5);
+        if (isNaN(t.getTime())) { return 'more than 100 years on'; }       /* a date too far ahead for the browser to hold */
+        return t.getUTCDate() + ' ' + MON[t.getUTCMonth()] + ' ' + t.getUTCFullYear();
+    }
     function money(v) { return '$' + num(v, 0); }
     function per(id) { return id === 'q' ? 'mt' : ''; }
 
@@ -944,15 +948,16 @@
         /* the last measured thickness on its own: the least of any readings taken on that day */
         var cL = Math.min.apply(null, r.filter(function (p) { return p.d === L.d; }).map(function (p) { return p.c; })), hitLim = cL <= si.lim + 1e-9, due = fitDue || hitLim;
         var past = n > 2 && late <= L.x + 1e-9, nowIn = n > 2 && !past && !(early > L.x), far = isFinite(late) && late - L.x > 3 * (L.x - r[0].x);       /* the range already takes in the last reading, and a late limit too far out to rely on */
-        function dateFar(d) { return d - L.d > 100 * YEAR ? 'more than 100 years on' : dateT(d); }
+        function isFar(d) { return d - L.d > 100 * YEAR; }
+        function dateFar(d) { return isFar(d) ? 'more than 100 years on' : dateT(d); }
         var xT = function (x) { return byQ ? q('mt', x, 1, 1) : num(x, past ? 2 : 1) + ' years'; }, wT = function (v) { return byQ ? q('wq', v) : q('wy', v); };
 
         var b = [];
         b.push(row('Last measured cover', q('cov', cL) + (hitLim ? NOT : ''), (cL > si.lim ? q1('cov', cL - si.lim, 2, 3) + ' above the change-out thickness' : cL < si.lim ? q1('cov', si.lim - cL, 2, 3) + ' below the change-out thickness' : 'At the change-out thickness') + ', on ' + dateT(L.d), hitLim ? 'table-danger fw-semibold' : ''));
-        b.push(row('Replacement date', due ? 'Due now' : dateT(De), hitLim ? 'The last reading has reached the change-out thickness.' + (fitDue ? ' The fitted line has also reached it' : ' The fitted line reaches it on ' + dateT(De) + ', which holds only if the last reading is shown to be wrong') : fitDue ? 'The fitted thickness at the last reading is at or below the change-out thickness' : 'At ' + xT(xe) + (byQ ? ' carried' : ' in service'), (due ? 'table-danger' : 'table-primary') + ' fw-semibold'));
-        b.push(row('90% range', past ? 'Already passed' : n > 2 ? (nowIn ? 'From now' : dateT(Da)) + ' to ' + (isFinite(Db) ? dateFar(Db) : 'no late limit') : 'Needs three readings', past ? (early > r[0].x ? xT(early) : 'Before ' + xT(r[0].x)) + ' to ' + xT(late) + ', about ' + (early > r[0].x ? dateT(dateAt(early)) : 'before ' + dateT(r[0].d)) + ' to ' + dateT(dateAt(late)) + ' by the readings. All of it is before the last reading' : n > 2 ? (nowIn ? 'The range already takes in the change-out thickness at the last reading' : xT(early)) + ' to ' + (isFinite(late) ? xT(late) + (far ? '. The late limit is far past the readings, so do not rely on it' : '') : 'no limit') : 'Two readings give a line with no measure of its scatter'));
-        if (!due) { b.push(row('With 20% faster wear from now', dateT(L.d + (xe - L.x) / 1.2 / rate * YEAR), 'A check on wear that speeds up as the cover thins')); }
-        b.push(row('Order by', due || past || nowIn || order <= L.d ? 'Now' : dateT(order), due || nowIn ? 'The belt can be due already' : num(si.lead, 0) + ' weeks before the ' + (n > 2 ? 'early' : 'replacement') + ' date' + (order <= L.d ? ', which falls on or before the last reading' : '')));
+        b.push(row('Replacement date', due ? 'Due now' : capS(dateFar(De)), hitLim ? 'The last reading has reached the change-out thickness.' + (fitDue ? ' The fitted line has also reached it' : ' The fitted line reaches it ' + (isFar(De) ? '' : 'on ') + dateFar(De) + ', which holds only if the last reading is shown to be wrong') : fitDue ? 'The fitted thickness at the last reading is at or below the change-out thickness' : 'At ' + xT(xe) + (byQ ? ' carried' : ' in service'), (due ? 'table-danger' : 'table-primary') + ' fw-semibold'));
+        b.push(row('90% range', past ? 'Already passed' : n > 2 ? (!nowIn && isFar(Da) ? 'More than 100 years on' : (nowIn ? 'From now' : dateT(Da)) + ' to ' + (isFinite(Db) ? dateFar(Db) : 'no late limit')) : 'Needs three readings', past ? (early > r[0].x ? xT(early) : 'Before ' + xT(r[0].x)) + ' to ' + xT(late) + ', about ' + (early > r[0].x ? dateT(dateAt(early)) : 'before ' + dateT(r[0].d)) + ' to ' + dateT(dateAt(late)) + ' by the readings. All of it is before the last reading' : n > 2 ? (nowIn ? 'The range already takes in the change-out thickness at the last reading' : xT(early)) + ' to ' + (isFinite(late) ? xT(late) + (far ? '. The late limit is far past the readings, so do not rely on it' : '') : 'no limit') : 'Two readings give a line with no measure of its scatter'));
+        if (!due) { b.push(row('With 20% faster wear from now', capS(dateFar(L.d + (xe - L.x) / 1.2 / rate * YEAR)), 'A check on wear that speeds up as the cover thins')); }
+        b.push(row('Order by', due || past || nowIn || order <= L.d ? 'Now' : capS(dateFar(order)), due || nowIn ? 'The belt can be due already' : num(si.lead, 0) + ' weeks before the ' + (n > 2 ? 'early' : 'replacement') + ' date' + (order <= L.d ? ', which falls on or before the last reading' : '')));
         b.push(row('Wear rate', wT(w), byQ ? q('wy', w * si.rate) + ' at ' + q1('mt', si.rate, 1, 1) + ' per year' : ''));
         b.push(row('Cover left to wear', q('cov', Math.max(0, Math.min(now, cL) - si.lim)), 'At the last reading, by the lesser of the measured and fitted thickness. ' + pct(clamp((Math.min(now, cL) - si.lim) / (a - si.lim), 0, 1)) + ' of the wearing cover. The fitted line is at ' + q1('cov', now)));
         b.push(row(byQ ? 'Tonnes left' : 'Time left', due ? 'None' : xT(xe - L.x), 'From the last reading, on the fitted line'));
@@ -988,7 +993,7 @@
                 isFinite(o.cu) ? (byQ ? '$' + num(v / 1e6, 4) + (sys === 'met' ? ' per t' : ' per st') : money(v) + ' per year') + (o === best ? ' <span class="text-success fw-semibold">Lowest</span>' : '') : '', isFinite(o.tot) ? money(o.tot / o.yr) : ''], o === best ? 'table-primary' : '');
         }).join('');
 
-        $('barValue').textContent = hitLim ? 'Due now. Measured cover at the limit' : due ? 'Due now' : dateT(De) + (n > 2 ? nowIn ? ', and can be due already' : ', as early as ' + dateT(Da) : '');
+        $('barValue').textContent = hitLim ? 'Due now. Measured cover at the limit' : due ? 'Due now' : capS(dateFar(De)) + (n > 2 ? nowIn ? ', and can be due already' : isFar(Da) ? '' : ', as early as ' + dateT(Da) : '');
         var wr = [];
         if (n === 2) { wr.push('Two readings give no range. Take a third before setting the change-out date.'); }
         if (n > 2 && !isFinite(late)) { wr.push('The readings scatter too much to give a late limit. Check the reading positions and the gauge.'); }

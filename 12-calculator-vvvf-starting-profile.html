@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-12-15T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2027-01-02T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-12-15",
-                "dateModified": "2026-12-31",
+                "dateModified": "2027-01-02",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/12-calculator-vvvf-starting-profile.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -560,7 +560,7 @@
                 <li>The belt breaks away on a slow ramp to creep speed, or on a dwell at zero speed, timed from the wave time and kept within the jerk limit. The tail does not move until the drive has drawn in the stretch of the carry strand.</li>
                 <li>The pre-tension stage holds creep speed long enough to draw in the elastic stretch, the change of belt length from rest to running, with a 50% allowance for slack. With a fixed take-up it gives the tension time to settle round the loop.</li>
                 <li>The main ramp is an S-curve. Its acceleration comes from a ramp time for the conveyor length, kept within the starting tension limit, the drive grip and the jerk limit. The S-curve lasts at least five round trips of the tension wave. Each knee is a share of the ramp and is lengthened to cover the wave time.</li>
-                <li>Mid-ramp holds are optional practice settings and are left out unless chosen. Typical holds are offered where an incline runs into a long decline, where the loaded belt regenerates and below tight crests. The speed points are chords across each knee. They are rounded once, and the same numbers are listed, exported and checked on every segment. Points are added until the straight lines stay within the tolerance of the curve, and no points are given where that is not reached. The times, knees, acceleration and force in the tables are those of the generated curve, with any holds.</li>
+                <li>Mid-ramp holds are optional practice settings and are left out unless chosen. Typical holds are offered where an incline runs into a long decline, where the loaded belt regenerates and below tight crests. The speed points are chords across each knee. They are rounded once, and the same numbers are listed, exported and checked on every segment. The check is made on the speeds as listed in m/s and in fpm, so the points are the same in both unit systems. Points are added until the straight lines stay within the tolerance of the curve, and no points are given where that is not reached. The times, knees, acceleration and force in the tables are those of the generated curve, with any holds.</li>
                 <li>The starting tension is a rigid-body value. Tension waves add to it, so confirm the profile by dynamic analysis and at commissioning.</li>
             </ul>
         </details>
@@ -1022,7 +1022,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-12-15">15 December 2026</time><br>
-        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2027-01-02">2 January 2027</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -1302,7 +1302,7 @@
         req('L', fin('L') && si.L >= 10, 'conveyor centres (' + lim('10 m', '33 ft') + ' or more)');
         req('H', fin('H') && (!fin('L') || Math.abs(si.H) < 0.5 * si.L), 'lift (less than half the length either way)');
         req('v', fin('v') && si.v > 0 && si.v <= 15, 'belt speed (above 0, to ' + lim('15 m/s', '2,953 fpm') + ')');
-        req('B', fin('B') && si.B >= 0.2 && si.B <= 4, 'belt width (' + lim('200 to 4,000 mm', '8 to 157 in') + ')');
+        req('B', fin('B') && si.B >= 0.2 && si.B <= 6 + 1e-9, 'belt width (' + lim('200 to 6,000 mm', '8 to 236 in') + ')');
         req('Q', fin('Q') && si.Q >= 0, 'capacity (0 or more)');
         req('f', fin('f') && si.f >= 0.005 && si.f <= 0.1, 'friction factor (0.005 to 0.1)');
         if (custom) { req('R', rOK && si.R >= 50, 'breaking strength (' + lim('50 kN/m', '286 PIW') + ' or more)'); }
@@ -1551,7 +1551,8 @@
             return v;
         }
         function rnd(x, dp) { return Number(x.toFixed(dp)); }
-        function outSpeed(pc) { return sys === 'met' ? rnd(pc / 100 * v, SDP.met) : rnd(pc / 100 * v * 196.85039, SDP.imp) / 196.85039; }
+        function listSpeed(pc, s) { return s === 'met' ? rnd(pc / 100 * v, SDP.met) : rnd(pc / 100 * v * 196.85039, SDP.imp) / 196.85039; }   /* the speed as listed in m/s or in fpm, held in m/s */
+        function outSpeed(pc) { return listSpeed(pc, sys); }
         /* The largest gap, m/s, between the curve and the straight lines through the points: at the points, at the phase changes and where the
            curve has the slope of the line */
         function worstGap(q, sp) {
@@ -1570,7 +1571,7 @@
             }
             return w;
         }
-        var pts, gapMax, share = 1;
+        var pts, gapMax, gapAll, share = 1;
         for (var tries = 0; tries < 12; tries++, share *= 0.85) {
         pts = [[0, 0, 'Start']];
         ph.forEach(function (p) {
@@ -1587,7 +1588,9 @@
             return out;
         }, []);
         gapMax = Math.max(worstGap(pts, function (q) { return q[3] / 100 * v; }), worstGap(pts, function (q) { return q[1]; }));
-        if (gapMax <= tolV * (1 + 1e-9)) { break; }
+        /* The other unit system lists its own rounded speeds. Points are added until both listings pass, so the points are the same in metric and imperial */
+        gapAll = Math.max(gapMax, worstGap(pts, function (q) { return listSpeed(q[3], sys === 'met' ? 'imp' : 'met'); }));
+        if (gapAll <= tolV * (1 + 1e-9)) { break; }
         }
         var stepMax = 0;                                          /* the acceleration step at a point, where the drive joins them with straight lines */
         for (var n2 = 1; n2 < pts.length - 1; n2++) {
@@ -1599,7 +1602,8 @@
                 [nx ? (Math.abs(rate) < 0.005 ? 'Hold' : num(rate, 2) + '%/s') : '', nx && Math.abs(rate) >= 0.005 ? '0 to 100% in ' + secs(100 / rate) : '']], '', q[2]);
         }).join('');
         $('ptsBody').innerHTML = ptsHtml;
-        var tolBad = gapMax > tolV * (1 + 1e-9);
+        var tolBad = gapAll > tolV * (1 + 1e-9);
+        if (tolBad) { gapMax = gapAll; }                           /* the messages then give the worse of the two listings */
         $('ptsNote').className = 'calc-hint' + (tolBad ? ' text-danger fw-semibold' : '');
         $('ptsNote').textContent = (tolBad ? 'Outside the ' + trimN(si.tol) + '% tolerance. ' : '') + pts.length + ' points. With the numbers as listed, the straight lines between them stay within ' + num(Math.ceil(gapMax / v * 1e5 - 1e-6) / 1000, 3) + '% of the curve, and step the acceleration by up to ' +
             first(accT(stepMax)) + ' at a point, so use the drive\'s own ramp rounding where it has one';

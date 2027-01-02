@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-12-20T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2027-01-02T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -46,7 +46,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-12-20",
-                "dateModified": "2026-12-31",
+                "dateModified": "2027-01-02",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/13-calculator-idler-design.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -442,6 +442,10 @@
                     <input type="number" class="form-control" id="Tcs" data-kind="force" min="0" step="any" value="">
                     <span class="input-group-text" data-unit="force">kN</span>
                 </div>
+            </div>
+            <div class="calc-row" data-show="concave">
+                <label for="Fl">Lift-off design factor<span class="calc-hint">Multiplies the belt tension in the radius that holds the belt down. CEMA uses 1.11 as a margin against lift-off. Leave blank for 1</span></label>
+                <input type="number" class="form-control" id="Fl" data-kind="num" min="0" step="any" value="1.11">
             </div>
             <div class="calc-row" data-show="curve">
                 <label for="Eb">Belt modulus (optional)<span class="calc-hint">Elastic modulus of the whole belt per unit of width, from the belt manufacturer. It sets the tension at the belt edges and centre in the curve. Leave blank to share the curve load by belt width</span></label>
@@ -1028,7 +1032,7 @@
             <summary><h2>4. How It Works</h2></summary>
             <ul>
                 <li>The load cross-section on the idler set gives the capacity. Each roll then takes the material standing above it and the belt lying on it, over one idler spacing, with the lump factor on the material and the dynamic factor on a return belt.</li>
-                <li>Belt tension adds load where the idler sits high or low against its neighbours, and in a vertical curve, where the belt presses on the idlers in a convex curve and lifts in a concave curve.</li>
+                <li>Belt tension adds load where the idler sits high or low against its neighbours, and in a vertical curve, where the belt presses on the idlers in a convex curve and lifts in a concave curve. The radius that holds the belt down in a concave curve includes the lift-off design factor.</li>
                 <li>An inclined roll takes the force normal to it and a share of the load down its slope as an axial load on its fixed bearing. That load acts at the roll surface, so it also shifts load from the upper bearing to the lower one. The weight of the roll acts at its axis. The share the roll does not take acts outwards on its brackets.</li>
                 <li>The load on a roll is split between its two bearings by where it acts along the roll. Bearing life follows from the equivalent load, the basic rating and the roll speed, and the static safety from the static rating.</li>
                 <li>The shaft is a beam on the frame slots carrying the two bearing loads. The shell is a tube on the two bearings under the roll load. The bearing misalignment is the greater of the shaft slope and its difference from the shell slope.</li>
@@ -1045,7 +1049,7 @@
         <details>
             <summary><h2>5. Data Sources</h2></summary>
             <ul>
-                <li>Capacity by the cross-section method of ISO 5048 and DIN 22101. Idler loads follow the CEMA method, with the lump factor and the misalignment load.</li>
+                <li>Capacity by the cross-section method of ISO 5048 and DIN 22101. Idler loads follow the CEMA method, with the lump factor and the misalignment load. The default lift-off design factor of 1.11 for a concave curve is the CEMA value.</li>
                 <li>Bearing life and equivalent dynamic load to ISO 281 and static load to ISO 76, with the factors read against the limit <math display="inline"><mrow><mi>e</mi></mrow></math> of each bearing. Basic ratings for each bearing size are the lowest found across manufacturer catalogues.</li>
                 <li>Shaft, shell and base member by beam theory, with an allowable bending stress of 0.66 of yield. Section properties are standard values for tube and hollow sections.</li>
                 <li>Lump impact from the energy balance on a linear spring. The rubber disc stiffness is a rough value, so use the figure from the idler manufacturer where there is one.</li>
@@ -1241,7 +1245,7 @@
             <div class="eq-row">
                 <div class="eq-name">Vertical curve</div>
                 <div class="eq-body">
-                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msub><mi>T</mi><mrow><mtext>c</mtext></mrow></msub><mo>−</mo><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mi>sin</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><msub><mi>s</mi><mrow><mtext>c</mtext></mrow></msub></mrow><mrow><mn>2</mn><mi>R</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mrow><mtext>l</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mo>max</mo><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>,</mo><msub><mi>T</mi><mrow><mtext>s</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow><mrow><mi>m</mi><mi>g</mi><mi>cos</mi><mi>δ</mi></mrow></mfrac></mrow></math></span></div>
+                    <div class="eq-maths"><span><math display="inline" displaystyle="true"><mrow><msub><mi>F</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><msub><mi>T</mi><mrow><mtext>c</mtext></mrow></msub><mo>−</mo><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mi>sin</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><msub><mi>s</mi><mrow><mtext>c</mtext></mrow></msub></mrow><mrow><mn>2</mn><mi>R</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span><span><math display="inline" displaystyle="true"><mrow><msub><mi>R</mi><mrow><mtext>l</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mrow><mtext>l</mtext></mrow></msub><mspace width="0.167em" /><mo>max</mo><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>,</mo><msub><mi>T</mi><mrow><mtext>s</mtext></mrow></msub><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow><mrow><mi>m</mi><mi>g</mi><mi>cos</mi><mi>δ</mi></mrow></mfrac></mrow></math></span></div>
                     <p class="eq-note">Added in a convex curve and taken off in a concave curve. <math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math> uses the whole belt tension and mass, for the empty and the loaded belt. <math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math> is the running tension where no starting tension is entered</p>
                     <table class="eq-sym"><tbody>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Load on a roll from the curve</td><td>N</td></tr>
@@ -1250,7 +1254,8 @@
                         <tr><th scope="row"><math display="inline"><mrow><mi>v</mi></mrow></math></th><td>Belt speed</td><td>m/s</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>s</mi><mrow><mtext>c</mtext></mrow></msub></mrow></math></th><td>Idler spacing in the curve</td><td>m</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>R</mi></mrow></math></th><td>Vertical curve radius</td><td>m</td></tr>
-                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Radius below which the belt lifts off</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>R</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Radius that holds the belt down</td><td>m</td></tr>
+                        <tr><th scope="row"><math display="inline"><mrow><msub><mi>F</mi><mrow><mtext>l</mtext></mrow></msub></mrow></math></th><td>Lift-off design factor, 1.11 unless changed and 1 where left blank</td><td>-</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>T</mi></mrow></math></th><td>Belt tension</td><td>N</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><msub><mi>T</mi><mrow><mtext>s</mtext></mrow></msub></mrow></math></th><td>Starting tension at the curve</td><td>N</td></tr>
                         <tr><th scope="row"><math display="inline"><mrow><mi>g</mi></mrow></math></th><td>Gravitational acceleration, 9.81</td><td>m/s2</td></tr>
@@ -1711,7 +1716,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-12-20">20 December 2026</time><br>
-        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2027-01-02">2 January 2027</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -1730,7 +1735,7 @@
    are integrated piecewise along the journal and body, so plain, stepped, slim and hollow shafts use the same model.
    Shell: a tube carried on the two bearings under the roll load spread along its face. Its bending stress reverses every turn. The bearing
    misalignment is the greater of the shaft slope and the difference between the shaft and shell slopes. The critical speed is the first
-   bending frequency of the shell on pinned ends (Chapter 21 Formula 13).
+   bending frequency of the shell on pinned ends.
    Base member: a beam simply supported at the mounting centres with a point load at each shaft support and its own weight.
    The centre roll and the wing rolls can differ in length, bearing and shaft.
    Impact: the falling stream applies a downward force of its mass flow times its landing speed, and one idler takes a share of that. A lump of
@@ -1738,6 +1743,7 @@
    stiffness is the base member, shaft, shell and any rubber discs in series.
    Vertical curve: a belt at tension T bending through a radius R presses on each idler with T s / R in a convex curve and lifts off it
    by the same amount in a concave curve, for an idler spacing s. The curve has its own tension and spacing, apart from the normal run.
+   The radius that holds the belt down in a concave curve is the belt tension over the weight per metre, times the lift-off design factor. The default of 1.11 is the CEMA value.
    Seized roll: the belt slides over the stopped roll with a drag of the friction coefficient times the roll load. The drag bends the
    base member sideways and twists it, because it acts at the top of the roll above the shear centre of the member.
    Wear: the shell wears from the outside until the wall left just carries the bending stress limit. */
@@ -2589,6 +2595,7 @@
         show('wing', wingDiff);
         var curve = $('curve').value, hasCurve = curve === 'convex' || curve === 'concave';
         show('curve', hasCurve);
+        show('concave', curve === 'concave');
         $('curve-hint').textContent = curve === 'convex' ? 'The belt bends over the idlers and presses on them' : curve === 'concave' ? 'The belt tension lifts the belt off the idlers' : 'Checked as a separate case from the normal run';
         PRE.forEach(function (p) {
             var st = $(p + 'stype').value;
@@ -2696,7 +2703,7 @@
         numInputs.forEach(function (el) { el.classList.remove('is-invalid'); });
         ['stype', 'wstype', 'arr', 'tube', 'wtube', 'brg', 'wbrg'].forEach(function (id) { $(id).classList.remove('is-invalid'); });
         function need(id, good, label) { if (!good) { $(id).classList.add('is-invalid'); errs.push(label); } }
-        need('B', fin('B') && si.B >= 0.2 && si.B <= 4, 'belt width (' + first(mm(0.2)) + ' to ' + first(mm(4)) + ')');
+        need('B', fin('B') && si.B >= 0.2 && si.B <= 6 + 1e-9, 'belt width (' + first(mm(0.2)) + ' to ' + first(mm(6)) + ')');
         need('thick', fin('thick') && si.thick >= 0 && si.thick <= 0.08, 'belt thickness (0 to ' + first(mm(0.08)) + ')');
         need('mb', fin('mb') && si.mb > 0, 'belt mass');
         if (impact) { need('arr', arr === 'flat' || arr === 'three' || arr === 'five', 'idler arrangement (the lump is taken on a centre roll. Use a flat, 3-roll or 5-roll set)'); }
@@ -2739,6 +2746,7 @@
             var spcNow = fin('spc') ? si.spc : si.sp;
             need('Rc', fin('Rc') && si.Rc >= 5 && si.Rc <= 100000 && (!isFinite(spcNow) || si.Rc >= 2 * spcNow), 'curve radius (' + first(lenM(5)) + ' or more, and at least twice the idler spacing)');
             need('Tcs', blank('Tcs') || fin('Tcs') && si.Tcs > 0, 'starting tension in the curve');
+            if (curve === 'concave') { need('Fl', blank('Fl') || fin('Fl') && si.Fl >= 1 && si.Fl <= 2, 'lift-off design factor (1 to 2)'); }
             need('Tc', blank('Tc') ? fin('T') && si.T > 0 : fin('Tc') && si.Tc > 0, 'belt tension in the curve');
             need('Eb', blank('Eb') || fin('Eb') && si.Eb > 0 && si.Eb <= 1e6, 'belt modulus');
             need('spc', blank('spc') || fin('spc') && si.spc > 0 && si.spc <= 20, 'idler spacing in the curve');
@@ -3078,12 +3086,14 @@
         if (hasCurve) {
             var Tcu = (fin('Tc') ? si.Tc : si.T) * 1000, spc2 = fin('spc') ? si.spc : sp, mMov = mb + mmat, sgn = curve === 'convex' ? 1 : -1, ang = 2 * Math.sin(spc2 / (2 * si.Rc));
             var Tst = fin('Tcs') ? si.Tcs * 1000 : Tcu;                /* with no starting tension entered the running tension is taken at rest */
-            /* lift-off in a concave curve: the belt running at the curve tension, and at rest at the starting tension, where nothing turns it. The mass decides which governs */
+            /* lift-off in a concave curve: the belt running at the curve tension, and at rest at the starting tension, where nothing turns it. The mass decides which governs.
+               The radius that holds the belt down carries the lift-off design factor on the tension, 1 where the input is left blank */
+            var Fl = curve === 'concave' && fin('Fl') ? si.Fl : 1;
             function atRest(m) { return Tst > Math.max(0, Tcu - m * v * v); }
-            function liftR(m) { return Math.max(Math.max(0, Tcu - m * v * v), Tst) / (m * G * cosD); }
+            function liftR(m) { return Fl * Math.max(Math.max(0, Tcu - m * v * v), Tst) / (m * G * cosD); }
             cu = { T: Tcu, Teff: Tcu - mMov * v * v, sp: spc2, R: si.Rc, convex: curve === 'convex', load: sgn * ang * (Tcu - mMov * v * v), mis: 2 * Tcu * si.dh / spc2,
                    Wm: mmat * G * cosD * spc2 * k1, Wb: mb * G * cosD * spc2 * Kd, Tst: Tst, liftEmpty: liftR(mb), liftFull: liftR(mMov),
-                   restEmpty: atRest(mb), restFull: atRest(mMov), Fs: impact ? Fstream * streamShare(spc2) : 0 };
+                   restEmpty: atRest(mb), restFull: atRest(mMov), Fl: Fl, Fs: impact ? Fstream * streamShare(spc2) : 0 };
             /* the tension across the belt width where the modulus is known */
             cu.split = fin('Eb') && arr !== 'flat' ? curveSplit(set.segs, B, Tcu, si.Eb, si.Rc, cu.convex) : null;
             var lcu = rollCase(matD, 'mD', cu.Wm, cu.Wb + cu.mis, cu.Fs);
@@ -3870,7 +3880,7 @@
             if (!cu.convex) {
                 var liftAt = function (rest, what) {
                     return (rest ? 'At rest at the ' + first(kN(cu.Tst / 1000)) + (fin('Tcs') ? ' starting tension' : ' running tension, as no starting tension is entered. The starting tension is higher, so enter it') + '. Belt tension over the weight of the ' + what + ' per metre'
-                        : 'Running at the ' + first(kN(cu.T / 1000)) + ' curve tension, which governs over the starting tension entered. Belt tension, less what turns the moving ' + what + ', over the weight per metre');
+                        : 'Running at the ' + first(kN(cu.T / 1000)) + ' curve tension, which governs over the starting tension entered. Belt tension, less what turns the moving ' + what + ', over the weight per metre') + (cu.Fl !== 1 ? ', with the lift-off design factor of ' + num(cu.Fl, 2) : '');
                 };
                 if (carry) { wide('Radius that holds the loaded belt down', lenLong(Math.ceil(cu.liftFull - 1e-9)) + ' ' + verdict(cu.R >= cu.liftFull), liftAt(cu.restFull, 'belt and load')); }
                 wide('Radius that holds the ' + (carry ? 'empty ' : '') + 'belt down', lenLong(Math.ceil(cu.liftEmpty - 1e-9)) + ' ' + verdict(cu.R >= cu.liftEmpty), liftAt(cu.restEmpty, 'belt'), 'fw-semibold');
@@ -4053,7 +4063,11 @@ if (isFinite(x.K.C0) && x.s0 < s0Need(x.K)) { warn.push('The ' + nm1 + ' bearing
                 if (!x.cu.okSh) { warn.push('In the ' + cuWord + ' curve the ' + nm2 + ' ' + shWord + ' bending stress is ' + mpa1(x.cu.shell.stress) + ', above the ' + first(mpa(si.slim)) + ' limit.'); }
             });
             if (cu.split && cu.split.slack) { warn.push('In the ' + cuWord + ' curve the belt ' + (cu.convex ? 'centre goes' : 'edges go') + ' slack at ' + first(kN(cu.T / 1000)) + '. Use a larger radius or a flatter trough through the curve.'); }
-            if (!cu.convex && cu.R < cu.liftEmpty) { warn.push('The ' + (carry ? 'empty ' : '') + 'belt lifts off the idlers in the concave curve. ' + (cu.restEmpty ? 'At rest at ' + first(kN(cu.Tst / 1000)) : 'At the ' + first(kN(cu.T / 1000)) + ' running tension') + ' the radius needs to be ' + lenLong(Math.ceil(cu.liftEmpty - 1e-9)) + ' or more.'); }
+            if (!cu.convex && cu.R < cu.liftEmpty) {
+                /* below the radius with the factor taken out the belt lifts. Between the two it stays down, with less margin than the design factor */
+                warn.push('The ' + (carry ? 'empty ' : '') + 'belt ' + (cu.R < cu.liftEmpty / cu.Fl ? 'lifts off the idlers in the concave curve. ' : 'stays on the idlers in the concave curve, with less margin than the lift-off design factor of ' + num(cu.Fl, 2) + '. ') +
+                    (cu.restEmpty ? 'At rest at ' + first(kN(cu.Tst / 1000)) : 'At the ' + first(kN(cu.T / 1000)) + ' running tension') + ' the radius needs to be ' + lenLong(Math.ceil(cu.liftEmpty - 1e-9)) + ' or more.');
+            }
         }
         if (allow > 0 && worn.L10 < si.life * (1 - 1e-8) && minL10 >= si.life) { warn.push('At the worn diameter the roll turns ' + num((worn.n / n - 1) * 100, 0) + '% faster and the shortest bearing life falls to ' + hours(worn.L10) + ', below the required ' + num(si.life, 0) + ' h.'); }
         if (cu && allow > 0 && worn.L10c < si.life * (1 - 1e-8) && wearNew.L10c >= si.life) { warn.push('In the curve the shortest bearing life falls to ' + hours(worn.L10c) + ' at the worn diameter, below the required ' + num(si.life, 0) + ' h.'); }

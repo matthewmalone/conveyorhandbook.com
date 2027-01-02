@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-12-31T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2027-01-02T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -59,7 +59,7 @@
                     "url": "https://www.conveyorhandbook.com/"
                 },
                 "datePublished": "2026-12-31",
-                "dateModified": "2026-12-31",
+                "dateModified": "2027-01-02",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/22-calculator-idler-failures-and-spares.html",
                 "isPartOf": {
                     "@type": "WebSite",
@@ -657,7 +657,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-12-31">31 December 2026</time><br>
-        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2027-01-02">2 January 2027</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -1034,7 +1034,7 @@
         for (i = 1; i <= NG; i++) {
             if (!has('nr' + i) && !has('lf' + i)) { continue; }
             var pt = $('pt' + i).value;
-            need('nr' + i, si['nr' + i] >= 1 && Math.abs(si['nr' + i] - Math.round(si['nr' + i])) < 1e-9, 'group ' + i + ' rolls in service, a whole number');
+            need('nr' + i, si['nr' + i] >= 1 && si['nr' + i] <= 1e6 && Math.abs(si['nr' + i] - Math.round(si['nr' + i])) < 1e-9, 'group ' + i + ' rolls in service, a whole number up to 1 million');   /* the spares sums grow with the number of rolls, so a far larger entry would stall the page */
             need('lf' + i, basis === 'count' ? si['lf' + i] >= 0 && Math.abs(si['lf' + i] - Math.round(si['lf' + i])) < 1e-9 : si['lf' + i] > 0, 'group ' + i + (basis === 'count' ? ' failures counted since the rolls were new, a whole number, 0 where none have failed' : ' life'));
             g.push({ n: $('nm' + i).value.trim() || 'Group ' + i, N: si['nr' + i], L: si['lf' + i], pt: pt, col: PAL[i - 1], id: 'lf' + i }); used[pt] = true;
         }

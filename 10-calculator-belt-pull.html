@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-25T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2027-01-02T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-25",
-                "dateModified": "2026-12-31",
+                "dateModified": "2027-01-02",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/10-calculator-belt-pull.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -800,7 +800,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-25">25 November 2026</time><br>
-        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2027-01-02">2 January 2027</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -1268,7 +1268,7 @@
         $('route-hint').textContent = drive ? 'From the trailing end of the new belt to the drive pulley' : off ? 'From the free end of the belt to the winch' : 'From the trailing end of the belt to the winch';
         $('T0-hint').textContent = off ? 'Hold-back on the free end of the old belt. A brake winch where it would run away downhill' :
             'Let-off stand brake that keeps the belt tight. A brake winch where it would run ahead downhill';
-        var okB = fin('B') && si.B >= 0.2 && si.B <= 4, estC = okB ? idlerMass(si.B, 'carry') : NaN, estR = okB ? idlerMass(si.B, 'return') : NaN;
+        var okB = fin('B') && si.B >= 0.2 && si.B <= 6 + 1e-9, estC = okB ? idlerMass(si.B, 'carry') : NaN, estR = okB ? idlerMass(si.B, 'return') : NaN;
         $('mRc-hint').textContent = 'Rolls of one carry set. Blank uses ' + (okB ? 'about ' + first(kgs(estC)) : 'an estimate') + ' for steel rolls on this belt width';
         $('mRr-hint').textContent = 'Rolls of one return set. Blank uses ' + (okB ? 'about ' + first(kgs(estR)) : 'an estimate') + ' for steel rolls on this belt width';
 
@@ -1279,7 +1279,7 @@
         function u(met, imp) { return first(pair(met, imp)); }          /* a range in the units shown */
         req('L', fin('L') && si.L >= 5, 'conveyor centres (' + u('5 m', '16.4 ft') + ' or more)');
         req('H', fin('H') && (!fin('L') || Math.abs(si.H) < 0.5 * si.L), 'lift (less than half the length either way)');
-        req('B', okB, 'belt width (' + u('200 to 4,000 mm', '7.9 to 157.4 in') + ')');
+        req('B', okB, 'belt width (' + u('200 to 6,000 mm', '7.9 to 236.2 in') + ')');
         req('mB', fin('mB') && si.mB > 0 && si.mB <= 300, 'belt mass (above 0, to ' + u('300 kg/m2', '61.4 lb/ft2') + ')');
         req('R', blank('R') || fin('R') && si.R > 0, 'belt rating (above 0, or blank)');
         if (loop) {

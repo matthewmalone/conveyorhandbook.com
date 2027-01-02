@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-11-24T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2027-01-02T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -45,7 +45,7 @@
                 "copyrightHolder": { "@type": "Person", "name": "Matthew Malone" },
                 "publisher": { "@type": "Organization", "@id": "https://www.conveyorhandbook.com/#organization", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "datePublished": "2026-11-24",
-                "dateModified": "2026-12-31",
+                "dateModified": "2027-01-02",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/06-calculator-horizontal-curve-radius.html",
                 "isPartOf": { "@type": "WebSite", "@id": "https://www.conveyorhandbook.com/#website", "name": "Modern Conveyor Handbook", "url": "https://www.conveyorhandbook.com/" },
                 "inLanguage": "en-AU",
@@ -304,7 +304,7 @@
             <div class="calc-row">
                 <label for="Tmin">Minimum edge and centre tension<span class="calc-hint" id="Tmin-hint"></span></label>
                 <div class="input-group">
-                    <input type="number" class="form-control" id="Tmin" data-kind="kNm" min="0" step="any" value="4.4">
+                    <input type="number" class="form-control" id="Tmin" data-kind="kNm" min="0" step="any" value="5.25">
                     <span class="input-group-text" data-unit="kNm">kN/m</span>
                 </div>
             </div>
@@ -835,7 +835,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-11-24">24 November 2026</time><br>
-        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2027-01-02">2 January 2027</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -844,7 +844,7 @@
 <script src="chapters.js?v=478df5db8fd6e2f81c5d3104b3ddc9bb"></script>
 <script>
 /* Calculator 6 Horizontal Curve Radius. Plain JavaScript; every value is held in SI units (m, kg/m, kN, kN/m, deg).
-   Equilibrium radius (Chapter 14 Formula 5): R = (T - m v^2) / (m g tan(banking)), where the inward pull of the belt tension, T / R per
+   Equilibrium radius: R = (T - m v^2) / (m g tan(banking)), where the inward pull of the belt tension, T / R per
    metre less the m v^2 / R that turns the moving belt and load, balances the pull of their weight down the banked idlers. A vertical curve through the horizontal curve
    lifts (concave) or presses (convex) the belt with (T - m v^2) / Rv per metre, which changes the weight pressing on the idlers.
    Edge tension: in-plane bending stretches the strips of belt on the outside of the curve and relaxes those on the inside, so each
@@ -859,7 +859,7 @@
    it, so the required radius is also given with the friction left out. The belt and load
    moving round the curve at belt speed take m v^2 / R of the tension's inward pull. The required radius also keeps every load case
    within the drift limit, which can set a largest radius as well as a smallest one where the banking overbalances the pull.
-   Load cases follow the handbook and Calculator 5: running full and running empty, each at its own tension, and the part loaded belt at
+   Load cases follow Calculator 5: running full and running empty, each at its own tension, and the part loaded belt at
    both running tensions, as the empty belt at the higher tension drifts furthest inwards and the loaded belt at the lower tension furthest
    outwards; starting and stopping take the lightest belt at the highest tension and the heaviest at the lowest. The carry and return
    strands are run separately; the return strand carries no material. */
@@ -1153,7 +1153,7 @@
         var dStd = fin('W') && si.W > 0 ? stdDia(si.W) : NaN;
         $('droll-hint').textContent = 'For the drawing only. Leave blank for a typical diameter' + (isFinite(dStd) ? ': ' + len(dStd) : '');
         $('droll').placeholder = isFinite(dStd) ? first(len(dStd)).replace(/ (mm|in)$/, '') : '';
-        $('Tmin-hint').textContent = 'Typically ' + tpw(4.4) + '. 0 for the zero tension limit';
+        $('Tmin-hint').textContent = 'Typically ' + pair('5.25 kN/m', '30 PIW') + '. 0 for the zero tension limit';
         var lHint = fin('lroll') && si.lroll > 0 ? si.lroll : lStd, gHint = arr === 'flat' ? 0 : si.gap, spaceHint = NaN;
         if (isFinite(lHint) && isFinite(gHint) && fin('W')) {
             spaceHint = profile(arr, fin('lam') ? si.lam : 0, fin('lamIn') ? si.lamIn : 0, lHint, gHint).end - si.W / 2;
@@ -1170,7 +1170,7 @@
         need('Rn', blank('Rn') || fin('Rn') && si.Rn > 0, 'nominal curve radius');
         need('theta', blank('theta') || fin('theta') && si.theta > 0 && si.theta <= 180, 'curve angle (above 0 and up to 180 deg)');
         need('Rv', blank('Rv') || fin('Rv') && si.Rv > 0, 'vertical curve radius');
-        need('W', fin('W') && si.W > 0, 'belt width');
+        need('W', fin('W') && si.W > 0 && si.W <= 6 + 1e-9, 'belt width (up to ' + first(len(6)) + ')');
         need('v', fin('v') && si.v > 0, 'belt speed');
         need('mb', fin('mb') && si.mb > 0, 'belt mass per metre');
         need('mbw', blank('mbw') || fin('mbw') && si.mbw > 0 && (!fin('mb') || si.mbw <= si.mb), 'worn belt mass per metre (above 0 and not more than the belt mass)');
@@ -1636,7 +1636,7 @@
         var ckRows = checks.map(function (k) {
             var cells = [[radRange(k.r, k.rx), checkHint(k)]];
             if (hasNom) { cells.push(atNominal(k)); }
-            return rowN(k.name, cells, k === gov ? 'fw-semibold' : '', k.key === 'eq' ? 'Formula 5' : '');
+            return rowN(k.name, cells, k === gov ? 'fw-semibold' : '');
         });
         var govHint = thin ? thinText : isFinite(gov.r) ? 'Set by ' + setBy(gov) + (!isFinite(Rtop) ? '' : Math.ceil(gov.r - 1e-9) > Math.floor(Rtop + 1e-9) ? '. ' + capS(topWord) + (wd.byTen ? ' allow' : ' allows') + ' only about this radius' : '. At most ' + first(radDown(Rtop)) + ' for ' + topWord)
             : gov.key === 'cap' ? 'The ' + lc1(gov.clash.name) + ' check needs ' + first(radUp(gov.clash.r)) + ', above the ' + first(radDown(Rtop)) + ' that ' + topWord + ' allow'

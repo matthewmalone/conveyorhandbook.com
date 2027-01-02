@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Modern Conveyor Handbook">
     <meta property="og:locale" content="en_AU">
     <meta property="article:published_time" content="2026-12-31T00:00:00+11:00">
-    <meta property="article:modified_time" content="2026-12-31T00:00:00+11:00">
+    <meta property="article:modified_time" content="2027-01-02T00:00:00+11:00">
     <meta property="article:author" content="Matthew Malone">
     <meta property="article:section" content="Engineering">
     <meta property="article:tag" content="conveyors">
@@ -58,7 +58,7 @@
                     "url": "https://www.conveyorhandbook.com/"
                 },
                 "datePublished": "2026-12-31",
-                "dateModified": "2026-12-31",
+                "dateModified": "2027-01-02",
                 "mainEntityOfPage": "https://www.conveyorhandbook.com/20-calculator-chute-liner-wear-life.html",
                 "isPartOf": {
                     "@type": "WebSite",
@@ -736,7 +736,7 @@
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
         Published <time datetime="2026-12-31">31 December 2026</time><br>
-        Updated <time datetime="2026-12-31">31 December 2026</time><br>
+        Updated <time datetime="2027-01-02">2 January 2027</time><br>
         &copy; 2026 Modern Conveyor Handbook &middot; All rights reserved &middot; <a href="01-introduction.html#disclaimer-of-liability-and-engineering-responsibility" class="link-secondary">Disclaimer</a>
     </footer>
 
@@ -1023,7 +1023,11 @@
     var NP = 8, YEAR = 365.25, G = 9.81, RAD = Math.PI / 180;
     var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     function day(id) { var t = Date.parse($(id).value + 'T00:00:00Z'); return isFinite(t) ? t / 864e5 : NaN; }
-    function dateT(d) { var t = new Date(Math.floor(d + 1e-6) * 864e5); return t.getUTCDate() + ' ' + MON[t.getUTCMonth()] + ' ' + t.getUTCFullYear(); }
+    function dateT(d) {
+        var t = new Date(Math.floor(d + 1e-6) * 864e5);
+        if (isNaN(t.getTime())) { return 'more than 50 years'; }       /* a date too far ahead for the browser to hold */
+        return t.getUTCDate() + ' ' + MON[t.getUTCMonth()] + ' ' + t.getUTCFullYear();
+    }
     function dateF(d, from) { return !isFinite(d) || d - from > 50 * YEAR ? 'More than 50 years' : dateT(d); }
     function money(v) { return '$' + num(v, 0); }
     function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
@@ -1131,7 +1135,7 @@
         b.push(row('Reaches the change-out thickness', due ? 'Due now' : dateF(gov.D, d2), due ? '' : 'After ' + q('mt', gov.q) + ' more, ' + wks((gov.D - d2) / 7) + ' after the latest survey', due ? 'table-danger fw-semibold' : 'table-primary fw-semibold'));
         b.push(row('Early date', ge.qa <= 0 ? 'From the latest survey' : dateF(Da, d2), 'With every reading out by ' + q1('th', e, 2, 3) + ' in the worst direction' + (ge !== gov ? '. ' + esc(ge.n) + ' sets it' : '')));
         if (hasSd) {
-            b.push(row('Planned shutdown to use', isFinite(use) ? dateT(use) : 'None in time', isFinite(use) ? 'The last one on or before the early date. The thinnest position will be at ' + q1('th', Math.min.apply(null, p.map(function (z) { return thickAt(z, use); }))) : due ? 'The liner is due now' : old ? 'The shutdown entered, ' + dateT(sd0) + ', is before the latest survey of ' + dateT(d2) + '. Enter the next one after it, or the weeks between shutdowns' : 'The first planned shutdown' + (sd > sd0 ? ' after the latest survey' : '') + ', ' + dateT(sd) + ', is after the early date. An earlier stop is needed', isFinite(use) ? '' : 'table-danger'));
+            b.push(row('Planned shutdown to use', isFinite(use) ? dateF(use, d2) : 'None in time', isFinite(use) ? 'The last one on or before the early date. The thinnest position will be at ' + q1('th', Math.min.apply(null, p.map(function (z) { return thickAt(z, use); }))) : due ? 'The liner is due now' : old ? 'The shutdown entered, ' + dateT(sd0) + ', is before the latest survey of ' + dateT(d2) + '. Enter the next one after it, or the weeks between shutdowns' : 'The first planned shutdown' + (sd > sd0 ? ' after the latest survey' : '') + ', ' + dateT(sd) + ', is after the early date. An earlier stop is needed', isFinite(use) ? '' : 'table-danger'));
         }
         var at = isFinite(use) ? use : gov.D, un = 0, all = 0;
         p.forEach(function (z) { un += Math.max(0, (isFinite(at) ? thickAt(z, at) : z.c) - lim); all += z.a - lim; });
@@ -1198,7 +1202,8 @@
                 isFinite(cu) ? '$' + num(cu / 1e6, 4) + (sys === 'met' ? ' per t' : ' per st') + (o === best ? ' <span class="text-success fw-semibold">Lowest</span>' : '') : 'No cost entered', isFinite(o.py) ? money(o.py) : ''], o === best ? 'table-primary' : '');
         }).join('');
 
-        $('barValue').textContent = due ? 'Due now' : (isFinite(use) ? 'By the shutdown of ' + dateT(use) : 'By ' + dateF(Da, d2)) + ', ' + gov.n;
+        var nearD = function (d) { return isFinite(d) && d - d2 <= 50 * YEAR; };      /* a date the page can give, as dateF does */
+        $('barValue').textContent = due ? 'Due now' : (nearD(use) ? 'By the shutdown of ' + dateT(use) : isFinite(use) || !nearD(Da) ? 'More than 50 years' : 'By ' + dateT(Da)) + ', ' + gov.n;
         var wr = [];
         if (isFinite(gov.w1) && gov.w1 > 1.25 * gov.w0) { wr.push('Wear at ' + esc(gov.n) + ' since the earlier survey is ' + num((gov.w1 / gov.w0 - 1) * 100, 0) + '% faster than since fitting. If it is still rising, the liner is due before the early date. Survey again at a shorter interval.'); }
         if (!early1) { wr.push('There is no earlier survey, so a rising wear rate cannot be seen. Take another survey before relying on the date.'); }
